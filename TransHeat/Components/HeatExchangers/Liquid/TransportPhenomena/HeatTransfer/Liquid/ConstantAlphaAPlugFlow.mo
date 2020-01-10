@@ -1,0 +1,18 @@
+within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid;
+model ConstantAlphaAPlugFlow "Constant alphaA"
+  extends BaseClasses.PartiaPlugFlowHeatTransfer(
+      final computeTransportProperties = false,
+      final useAlphaAState = false);
+
+  //
+  // Definition of parameters
+  //
+  parameter Modelica.SIunits.ThermalConductance constantAlphaA = 25
+    "Constant value for alphaA for entire tube"
+    annotation(Dialog(tab="General",group="Heat Transfer"));
+
+equation
+  alphaA = constantAlphaA
+    "Constant alphaA";
+
+end ConstantAlphaAPlugFlow;
