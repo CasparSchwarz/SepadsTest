@@ -1,0 +1,68 @@
+//////////////////////////
+// test_isotherm_toth.c //
+//////////////////////////
+#include <stdlib.h>
+#include "isotherm_toth.h"
+
+
+int main() {
+	// Define parameter record for executing Toth equation. Data for working
+	// pair "Zeolite 5A / H2O" is taken from:
+	//
+	// 	Wang Y. and M.D. LeVan Adsorption equilibrium of carbon dioxide and 
+	//	water vapor on zeolites 5A and 13X and silica gel: pure components. 
+	//	Journal of Chemical & Engineering Data 2009. 54(10): p. 2839-2844.
+	//
+	double isotherm_par[] = 
+		{4.714e-13, -51.114, 1, 0.3548, 9955, -1, 0.422675081243106};
+
+
+	// Define some input values for calculating equilibrium data
+	//
+	double p_Pa = 1270;
+	double T_K = 373.15;
+	
+	
+	// Calculate equilibrium data
+	//
+	double w_kgkg = isotherm_toth_w_pT(p_Pa, T_K, isotherm_par);
+	double p_Pa_inv = isotherm_toth_p_wT(w_kgkg, T_K, isotherm_par);
+	double T_K_inv = isotherm_toth_T_pw(p_Pa, w_kgkg, isotherm_par);
+
+
+	// Calculate derivatives
+	//
+	double dw_dp_func_kgkgPa = isotherm_toth_dw_dp_pT(p_Pa, T_K, isotherm_par);
+	double dw_dp_plus_kgkgPa = isotherm_toth_w_pT(p_Pa+0.1, T_K, isotherm_par);
+	double dw_dp_minus_kgkgPa = isotherm_toth_w_pT(p_Pa-0.1, T_K, isotherm_par);
+	double dw_dp_num_kgkgPa = (dw_dp_plus_kgkgPa - dw_dp_minus_kgkgPa)/0.2;
+	
+	double dw_dT_func_kgkgK = isotherm_toth_dw_dT_pT(p_Pa, T_K, isotherm_par);
+	double dw_dT_plus_kgkgK = isotherm_toth_w_pT(p_Pa, T_K+0.1, isotherm_par);
+	double dw_dT_minus_kgkgK = isotherm_toth_w_pT(p_Pa, T_K-0.1, isotherm_par);
+	double dw_dT_num_kgkgK = (dw_dT_plus_kgkgK - dw_dT_minus_kgkgK)/0.2;
+
+
+	// Print calculated values
+	//
+	printf("\n\n##\n##\nSelected working pair is \"Zeolite 5A / H2O\".");	
+	printf("\nSelected isotherm is \"Toth\".");
+	
+	printf("\n\nFor T = %f K and p = %f Pa, equilibrium loading results in x = %f kg/kg.", 
+		T_K, p_Pa, w_kgkg);
+	printf("\nFor T = %f K and w = %f kg/kg, equilibrium pressure results in p = %f Pa.", 
+		T_K, w_kgkg, p_Pa_inv);
+	printf("\nFor p = %f Pa and w = %f kg/kg equilibrium temperature results in T = %f K.", 
+		p_Pa, w_kgkg, T_K_inv);
+		
+	printf("\n\nFor T = %f K and p = %f Pa, analytical derivative of w with respect to p results in dw_dp = %f kg/kg/Pa.",
+		T_K, p_Pa, dw_dp_func_kgkgPa);
+	printf("\nFor T = %f K and p = %f Pa, numerical derivative of w with respect to p results in dw_dp = %f kg/kg/Pa.",
+		T_K, p_Pa, dw_dp_num_kgkgPa);
+	printf("\nFor T = %f K and p = %f Pa, analytical derivative of w with respect to T results in dw_dT = %f kg/kg/K.",
+		T_K, p_Pa, dw_dT_func_kgkgK);
+	printf("\nFor T = %f K and p = %f Pa, numerical derivative of w with respect to T results in dw_dT = %f kg/kg/K.",
+		T_K, p_Pa, dw_dT_num_kgkgK);
+
+    return EXIT_SUCCESS;	
+}
