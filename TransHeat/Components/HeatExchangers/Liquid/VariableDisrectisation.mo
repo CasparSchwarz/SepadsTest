@@ -152,7 +152,6 @@ public
       final volume=tubeGeometry.innerVolume*dl_liquid,
       final heatTransferArea=tubeGeometry.innerHeatTransferArea*dl_liquid,
       each final hydraulicCrossSectionalArea=tubeGeometry.innerCrossSectionalArea,
-
       each final nParallelHydraulicFlows=tubeGeometry.nParallelTubes),
     redeclare each final model HeatTransferModel = TubeSideHeatTransferModel,
     each final fixed_startValues=fixed_startValues,
