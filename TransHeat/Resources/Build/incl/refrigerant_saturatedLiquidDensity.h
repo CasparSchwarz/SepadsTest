@@ -5,18 +5,12 @@
 #define refrigerant_saturatedLiquidDensity_h
 
 
-///////////////////////
-// Include libraries //
-///////////////////////
-#include <math.h>
-
-
 ///////////////////////////////////////
 // Definition of function prototypes //
 ///////////////////////////////////////
 /*
- * General form of equation for vapour pressure:
- * ---------------------------------------------
+ * General form of equation for saturated liquid density:
+ * ------------------------------------------------------
  * 	X = ln(rho_l / rho_crit) if flag<0 else rho_l / rho_crit
  *	X = [fac1*THETA^exp1 + fac2*THETA^exp2 + fac3*THETA^exp3 +
  *		 fac4*THETA^exp4 + fac5*THETA^exp5 + fac6*THETA^exp6 +

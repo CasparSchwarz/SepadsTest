@@ -1,6 +1,7 @@
 ///////////////////////////////////////////////
 // test_refrigerant_saturatedLiquidDensity.c //
 ///////////////////////////////////////////////
+#include <stdio.h>
 #include <stdlib.h>
 #include "refrigerant_saturatedLiquidDensity.h"
 

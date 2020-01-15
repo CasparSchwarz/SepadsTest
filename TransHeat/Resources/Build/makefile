@@ -7,6 +7,14 @@
 PROJECT = sorpPropLib
 
 
+#
+# Change between 32 and 64 bit
+#
+# "C:/Program Files (x86)/Microsoft Visual Studio/2017/Community/VC/Auxiliary/Build/vcvarsall.bat" x86
+# "C:/Program Files (x86)/Microsoft Visual Studio/2017/Community/VC/Auxiliary/Build/vcvarsall.bat" amd64
+#
+
+
 # Specify build release:
 #
 # YES: Disable debugging information
@@ -19,11 +27,11 @@ BUILD_RELEASE = YES
 #	
 SOURCES_LIB = $(DIR_SRC)\json_interface.c\
 	$(DIR_SRC)\cJSON.c\
-	$(DIR_SRC)\isotherm.c\
-	$(DIR_SRC)\isotherm_dualSiteSips.c\
-	$(DIR_SRC)\isotherm_langmuir.c\
-	$(DIR_SRC)\isotherm_toth.c\
-	$(DIR_SRC)\isotherm_dubininAstakhov.c\
+	$(DIR_SRC)\adsorption.c\
+	$(DIR_SRC)\adsorption_dualSiteSips.c\
+	$(DIR_SRC)\adsorption_langmuir.c\
+	$(DIR_SRC)\adsorption_toth.c\
+	$(DIR_SRC)\adsorption_dubininAstakhov.c\
 	$(DIR_SRC)\refrigerant.c\
 	$(DIR_SRC)\refrigerant_vapourPressure.c\
 	$(DIR_SRC)\refrigerant_saturatedLiquidDensity.c
@@ -93,7 +101,7 @@ LIBRARY	= lib
 #
 # C compiler options
 #
-FLAGS_CC 		= /c /TC
+FLAGS_CC 		= /c
 FLAGS_CC_OBJ	= $(FLAGS_CC_BUILD_DEBUG) /Fo$(DIR_OBJ)\ /I$(DIR_INCL)
 
 
@@ -108,13 +116,13 @@ FLAGS_LIBRARY	= /OUT:$(DIR_LIB)\$(PROJECT).lib
 
 
 # Program options depending on build
-# or debug release
+# or debug release /Zi
 #
 !IF "$(BUILD_RELEASE)"=="YES"
 FLAGS_CC_BUILD_DEBUG = /Ot
 FLAGS_LINK_BUILD_DEBUG = 
 !ELSE
-FLAGS_CC_BUILD_DEBUG = /Zi
+FLAGS_CC_BUILD_DEBUG = /W4 /WX
 FLAGS_LINK_BUILD_DEBUG = /DEBUG
 !ENDIF
 
@@ -127,7 +135,7 @@ FLAGS_LINK_BUILD_DEBUG = /DEBUG
 #
 # Test all files
 #
-all: test_isotherms\
+all: test_adsorption\
 	test_refrigerants\
 	test_workingPair\
 	test_libraries
@@ -140,20 +148,20 @@ static_library: $(DIR_LIB)\$(PROJECT).lib
 shared_library: $(DIR_LIB)\workingPair.dll
 	
 	
-# Execute test scripts for isotherms
+# Execute test scripts for adsorption
 #
-test_isotherms: test_isotherm_dualSiteSips.exe\
-	test_isotherm_langmuir.exe\
-	test_isotherm_toth.exe\
-	test_isotherm_dubininAstakhov.exe\
-	test_isotherm.exe	
+test_adsorption: test_adsorption_dualSiteSips.exe\
+	test_adsorption_langmuir.exe\
+	test_adsorption_toth.exe\
+	test_adsorption_dubininAstakhov.exe\
+	test_adsorption.exe		
 	cd $(DIR_TEST)	
 	
-	test_isotherm_dualSiteSips.exe
-	test_isotherm_langmuir.exe
-	test_isotherm_toth.exe
-	test_isotherm_dubininAstakhov.exe
-	test_isotherm.exe
+	test_adsorption_dualSiteSips.exe
+	test_adsorption_langmuir.exe
+	test_adsorption_toth.exe
+	test_adsorption_dubininAstakhov.exe
+	test_adsorption.exe
 	
 	
 # Execute test scripts for refrigerants
@@ -220,6 +228,7 @@ $(DIR_LIB)\workingPair.dll: $(OBJECTS_LIB)
 	del workingPair.lib
 	del workingPair.dll
 	del workingPair.exp
+	
 
 # Create test scripts
 #	
@@ -232,19 +241,19 @@ test_workingPair_staticLibrary.exe: $(DIR_OBJ)\test_workingPair_staticLibrary.ob
 test_workingPair.exe: $(DIR_OBJ)\test_workingPair.obj $(OBJECTS)
 	$(LINK) $(FLAGS_LINK)$(@F) $**
 	
-test_isotherm_dualSiteSips.exe: $(DIR_OBJ)\test_isotherm_dualSiteSips.obj $(OBJECTS)
+test_adsorption_dualSiteSips.exe: $(DIR_OBJ)\test_adsorption_dualSiteSips.obj $(OBJECTS)
 	$(LINK) $(FLAGS_LINK)$(@F) $**
 	
-test_isotherm_langmuir.exe: $(DIR_OBJ)\test_isotherm_langmuir.obj $(OBJECTS)
+test_adsorption_langmuir.exe: $(DIR_OBJ)\test_adsorption_langmuir.obj $(OBJECTS)
 	$(LINK) $(FLAGS_LINK)$(@F) $**
 	
-test_isotherm_toth.exe: $(DIR_OBJ)\test_isotherm_toth.obj $(OBJECTS)
+test_adsorption_toth.exe: $(DIR_OBJ)\test_adsorption_toth.obj $(OBJECTS)
 	$(LINK) $(FLAGS_LINK)$(@F) $**
 	
-test_isotherm_dubininAstakhov.exe: $(DIR_OBJ)\test_isotherm_dubininAstakhov.obj $(OBJECTS)
+test_adsorption_dubininAstakhov.exe: $(DIR_OBJ)\test_adsorption_dubininAstakhov.obj $(OBJECTS)
 	$(LINK) $(FLAGS_LINK)$(@F) $**
 	
-test_isotherm.exe: $(DIR_OBJ)\test_isotherm.obj $(OBJECTS)
+test_adsorption.exe: $(DIR_OBJ)\test_adsorption.obj $(OBJECTS)
 	$(LINK) $(FLAGS_LINK)$(@F) $**
 	
 test_refrigerant_vapourPressure.exe: $(DIR_OBJ)\test_refrigerant_vapourPressure.obj $(OBJECTS)

@@ -5,16 +5,9 @@
 #define refrigerant_h
 
 
-///////////////////////
-// Include libraries //
-///////////////////////
-#include "refrigerant_vapourPressure.h"
-#include "refrigerant_saturatedLiquidDensity.h"
-
-
-///////////////////////////
-// Definition of structs //
-///////////////////////////
+////////////////////////////
+// Definition of typedefs //
+////////////////////////////
 /*
  * Refrigerant:
  * ------------
@@ -41,9 +34,7 @@
  *
  * Remarks:
  * --------
- *	Function returns -1 when function does not exist for a specific refrigerant.
- *	Moreover, function returns warning during initialisation if refrigerant
- *	function does not exist.
+ *	Function pointer is NULL-pointer if refrigerant function does not exist.
  *
  * History:
  * --------
@@ -51,18 +42,7 @@
  *		First implementation.
  *
  */
-typedef struct {	
-	// Pointers for functions describing state of refrigerant
-	//
-    double (*psat_T)(double T_K, double refrigerant_par[]);
-    double (*rho_l_T)(double T_K, double refrigerant_par[]);
-    double (*dpsat_dT)(double T_K, double refrigerant_par[]);
-    double (*drho_l_dT)(double T_K, double refrigerant_par[]);
-	
-	// Pointers for functions describing auxillary variables, e.g. activity
-	// coefficients of mixtures: Nothing added yet
-	//
-} Refrigerant;
+typedef struct Refrigerant Refrigerant;
 
 
 ///////////////////////////////////////
@@ -72,7 +52,7 @@ typedef struct {
  * newRefrigerant:
  * ---------------
  *
- * Initialisation function to create a new "Refrigerant" struct. Therefore,
+ * Initialization function to create a new Refrigerant-struct. Therefore,
  * function checks first if enough memory available to allocate refrigerant
  * struct and then set function pointers within the struct depending on the
  * calculation approach that is given as input. If memory allocation fails,
@@ -84,13 +64,11 @@ typedef struct {
  *		Calculation approach for vapour pressure.
  * 	const char *saturatedLiquidDensity_approach:
  *		Calculation approach for saturated liquid density.
- * 	const char *activityCoefficients_approach:
- *		Calculation approach for activity coefficents.
  *
  * Returns:
  * --------
  *	struct *Refrigerant:
- *		Returns malloc-ed "Refrigerant" struct that contains function pointers
+ *		Returns malloc-ed Refrigerant-struct that contains function pointers
  *		reffering to functions of refrigerant.
  *
  * History:
@@ -100,20 +78,19 @@ typedef struct {
  *
  */
 Refrigerant *newRefrigerant(const char *vapourPressure_approach,
-	const char *saturatedLiquidDensity_approach,
-	const char *activityCoefficients_approach);
+	const char *saturatedLiquidDensity_approach);
 
 
 /*
  * delRefrigerant:
  * ---------------
  *
- * Destructor function to free allocated memory of a "Refrigerant" struct.
+ * Destructor function to free allocated memory of a Refrigerant-struct.
  *
  * Parameters:
  * -----------
  * 	struct *Refrigerant
- *		Pointer of "Refrigerant" struct.
+ *		Pointer of Refrigerant-struct.
  *
  * History:
  * --------
@@ -121,7 +98,6 @@ Refrigerant *newRefrigerant(const char *vapourPressure_approach,
  *		First implementation.
  *
  */
-void delRefrigerant(Refrigerant *refrigerant);
+void delRefrigerant(void *refrigerant);
  
-
 #endif

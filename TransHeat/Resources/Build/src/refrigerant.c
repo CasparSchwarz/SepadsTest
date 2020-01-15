@@ -1,7 +1,14 @@
 ///////////////////
 // refrigerant.c //
 ///////////////////
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "refrigerant.h"
+#include "refrigerant_saturatedLiquidDensity.h"
+#include "refrigerant_vapourPressure.h"
+
+#include "structDefinitions.c"
 
 
 /////////////////////////////
@@ -11,7 +18,7 @@
  * newRefrigerant:
  * ---------------
  *
- * Initialisation function to create a new "Refrigerant" struct. Therefore,
+ * Initialization function to create a new Refrigerant-struct. Therefore,
  * function checks first if enough memory available to allocate refrigerant
  * struct and then set function pointers within the struct depending on the
  * calculation approach that is given as input. If memory allocation fails,
@@ -23,13 +30,11 @@
  *		Calculation approach for vapour pressure.
  * 	const char *saturatedLiquidDensity_approach:
  *		Calculation approach for saturated liquid density.
- * 	const char *activityCoefficients_approach:
- *		Calculation approach for activity coefficents.
  *
  * Returns:
  * --------
  *	struct *Refrigerant:
- *		Returns malloc-ed "Refrigerant" struct that contains function pointers
+ *		Returns malloc-ed Refrigerant-struct that contains function pointers
  *		reffering to functions of refrigerant.
  *
  * History:
@@ -39,8 +44,7 @@
  *
  */
 Refrigerant *newRefrigerant(const char *vapourPressure_approach,
-	const char *saturatedLiquidDensity_approach,
-	const char *activityCoefficients_approach) {
+	const char *saturatedLiquidDensity_approach) {
     // Try to allocate memory for vector structure
 	//
     Refrigerant *retRefrigerant = (Refrigerant *) malloc(sizeof(Refrigerant));
@@ -49,12 +53,12 @@ Refrigerant *newRefrigerant(const char *vapourPressure_approach,
 		// Not enough memory available for vector structure
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nCannot allocate memory for \"Refrigerant\"-structure.");
+		printf("\nCannot allocate memory for Refrigerant-struct.");
         return NULL;
 	}
 
 	// Initialise all function pointers with NULL because NULL is used by
-	// functions of Isotherm-struct and WorkingPair-struct to check if 
+	// functions of Adsorption-struct and WorkingPair-struct to check if 
 	// refrigerant function is implemented or not
 	//
 	retRefrigerant->psat_T = NULL;
@@ -72,7 +76,7 @@ Refrigerant *newRefrigerant(const char *vapourPressure_approach,
 		// Calculation approach does not exist. Therefore, throw warning.
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nChosen approach \"%100s\" does not exist four vapour pressure.",
+		printf("\nChosen approach \"%s\" does not exist for vapour pressure.",
 			vapourPressure_approach);
 		
 	}
@@ -88,13 +92,10 @@ Refrigerant *newRefrigerant(const char *vapourPressure_approach,
 		// Calculation approach does not exist. Therefore, throw warning.
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nChosen approach \"%100s\" does not exist four saturated liquid density.",
+		printf("\nChosen approach \"%s\" does not exist for saturated liquid density.",
 			saturatedLiquidDensity_approach);
 		
 	}
-	
-	// Set function pointers for activity coefficents: Nothing implemented yet
-	//
 	
 	// Return structure
 	//
@@ -106,12 +107,12 @@ Refrigerant *newRefrigerant(const char *vapourPressure_approach,
  * delRefrigerant:
  * ---------------
  *
- * Destructor function to free allocated memory of a "Refrigerant" struct.
+ * Destructor function to free allocated memory of a Refrigerant-struct.
  *
  * Parameters:
  * -----------
  * 	struct *Refrigerant
- *		Pointer of "Refrigerant" struct.
+ *		Pointer of Refrigerant-struct.
  *
  * History:
  * --------
@@ -119,10 +120,14 @@ Refrigerant *newRefrigerant(const char *vapourPressure_approach,
  *		First implementation.
  *
  */
-void delRefrigerant(Refrigerant *refrigerant) {
+void delRefrigerant(void *refrigerant) {
+	// Typecast void pointer given as input to pointer of Refrigerant-struct
+	//
+	Refrigerant *retRefrigerant = (Refrigerant *) refrigerant;
+	
     // Because of initialization function, refrigerant is NULL or fully built
 	//
-    if (refrigerant != NULL) {
-		free(refrigerant);
+    if (retRefrigerant != NULL) {
+		free(retRefrigerant);
     }
 }

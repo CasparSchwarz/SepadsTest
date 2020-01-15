@@ -1,9 +1,17 @@
 ////////////////////////
 // test_workingPair.c //
 ////////////////////////
+#include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include "workingPair.h"
 
+#include "structDefinitions.c"
+
+
+/////////////////////////////
+// Definition of functions //
+/////////////////////////////
 void testWorkingPair(const char *path_db, const char *wp_as, 
 	const char *wp_st, const char *wp_rf, const char *wp_iso, 
 	const char *rf_psat, const char *rf_rhol, const char *rf_ac) {
@@ -41,6 +49,10 @@ void testWorkingPair(const char *path_db, const char *wp_as,
 		double T_K_sur_inv = iso_T_pw(p_Pa, w_kgkg_sur, workingPair);	
 		double dw_dp_kgkgPa_sur = iso_dw_dp_pT(p_Pa, T_K, workingPair);
 		double dw_dT_kgkgK_sur = iso_dw_dT_pT(p_Pa, T_K, workingPair);
+		double dp_dw_Pakgkg_sur = iso_dp_dw_wT(w_kgkg_sur, T_K, workingPair);
+		double dp_dT_PaK_sur = iso_dp_dT_wT(w_kgkg_sur, T_K, workingPair);
+		double piStar_molkg_sur = iso_piStar_pyxgTM(p_Pa, 1, 1, 1, T_K, 
+			0.04401, workingPair);
 
 
 		// Calculate equilibrium properties with functions that are only defined for
@@ -60,14 +72,23 @@ void testWorkingPair(const char *path_db, const char *wp_as,
 		double T_K_vol_inv = iso_T_pwpsatRho(p_Pa, w_kgkg_vol, p_sat_Pa, rho_kgm3, 
 			workingPair);
 		double dw_dp_kgkgPa_vol = iso_dw_dp_pTpsatRho(p_Pa, T_K, p_sat_Pa, rho_kgm3, 
-			workingPair);
-			
+			workingPair);			
 		double dw_dT_kgkgK_vol = (workingPair->refrigerant->dpsat_dT == NULL ||
 			workingPair->refrigerant->drho_l_dT == NULL) ? -1 : 
 			iso_dw_dT_pTpsatRho(p_Pa, T_K, p_sat_Pa, rho_kgm3, 
 			workingPair->refrigerant->dpsat_dT(T_K, workingPair->psat_par), 
 			workingPair->refrigerant->drho_l_dT(T_K, workingPair->rhol_par), 
+			workingPair);			
+		double dp_dw_Pakgkg_vol = iso_dp_dw_wTpsatRho(w_kgkg_vol, T_K, p_sat_Pa,
+			rho_kgm3, workingPair);			
+		double dp_dT_PaK_vol = (workingPair->refrigerant->dpsat_dT == NULL ||
+			workingPair->refrigerant->drho_l_dT == NULL) ? -1 : 
+			iso_dp_dT_wTpsatRho(w_kgkg_vol, T_K, p_sat_Pa, rho_kgm3, 
+			workingPair->refrigerant->dpsat_dT(T_K, workingPair->psat_par), 
+			workingPair->refrigerant->drho_l_dT(T_K, workingPair->rhol_par), 
 			workingPair);
+		double piStar_molkg_vol = iso_piStar_pyxgTpsatRhoM(p_Pa, 1, 1, 1, T_K, 
+			p_sat_Pa, rho_kgm3, 0.04401, workingPair);
 		
 		
 		// Print general information of selected working pair
@@ -106,7 +127,14 @@ void testWorkingPair(const char *path_db, const char *wp_as,
 		printf("\n\nFor T = %f K and p = %f Pa, derivative of loading wrt. pressure results in dwdp = %f kg/kg/Pa.",
 			T_K, p_Pa, dw_dp_kgkgPa_sur);
 		printf("\nFor T = %f K and p = %f Pa, derivative of loading wrt. temperature results in dwdT = %f kg/kg/K.",
-			T_K, p_Pa, dw_dT_kgkgK_sur);
+			T_K, p_Pa, dw_dT_kgkgK_sur);	
+		printf("\nFor T = %f K and w = %f kg/kg, derivative of p with respect to w results in dp_dw = %f Pakg/kg.", 
+			T_K, w_kgkg_sur, dp_dw_Pakgkg_sur);
+		printf("\nFor T = %f K and w = %f kg/kg, derivative of p with respect to T results in dp_dT = %f Pa/K.", 
+			T_K, w_kgkg_sur, dp_dT_PaK_sur);
+			
+		printf("\n\nFor T = %f K and p = %f Pa, reduced spreading pressure results in piStar = %f mol/kg.",
+			T_K, p_Pa, piStar_molkg_sur);
 
 		
 		printf("\n\nResults of isotherm functions that are only defined for volumetric approach:");
@@ -130,16 +158,26 @@ void testWorkingPair(const char *path_db, const char *wp_as,
 		printf("\n\nFor p = %f Pa, T = %f K, p_sat = %f Pa and rho_l = %f kg/m3, derivative of loading wrt. pressure results in dw_dp = %f kg/kg/Pa.",
 			p_Pa, T_K, p_sat_Pa, rho_kgm3, dw_dp_kgkgPa_vol);
 		printf("\nFor p = %f Pa, T = %f K, p_sat = %f Pa and rho_l = %f kg/m3, derivative of loading wrt. temperature results in dw_dT = %f kg/kg/K.",
-			p_Pa, T_K, p_sat_Pa, rho_kgm3, dw_dT_kgkgK_vol);
+			p_Pa, T_K, p_sat_Pa, rho_kgm3, dw_dT_kgkgK_vol);			
+		printf("\nFor w = %f kg/kg, T = %f K, p_sat = %f Pa and rho_l = %f kg/m3, derivative of loading wrt. pressure results in dp_dw = %f Pakg/kg.",
+			w_kgkg_vol, T_K, p_sat_Pa, rho_kgm3, dp_dw_Pakgkg_vol);
+		printf("\nFor w = %f kg/kg, T = %f K, p_sat = %f Pa and rho_l = %f kg/m3, derivative of loading wrt. temperature results in dp_dT = %f Pa/K.",
+			w_kgkg_vol, T_K, p_sat_Pa, rho_kgm3, dp_dT_PaK_vol);
+		
+		printf("\n\nFor p = %f Pa, T = %f K, p_sat = %f Pa and rho_l = %f kg/m3, reduced spreading pressure results in piStart = %f mol/kg.",
+			p_Pa, T_K, p_sat_Pa, rho_kgm3, piStar_molkg_vol);
 
 		// Free allocated memory
 		//	
 		delWorkingPair(workingPair);
-		
+	
 	}
 }
 
 
+/////////////////////////////////
+// Definition of main function //
+/////////////////////////////////
 int main() {
 	// Test working pair: Carbon Maxsorb-III / R-134a
 	//	

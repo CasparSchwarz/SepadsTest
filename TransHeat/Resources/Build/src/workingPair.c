@@ -1,7 +1,66 @@
 ///////////////////
 // workingPair.c //
 ///////////////////
+#include <stdio.h>
+#include <stdlib.h>
+#include "adsorption.h"
+#include "cJSON.h"
+#include "json_interface.h"
+#include "refrigerant.h"
 #include "workingPair.h"
+
+#include "structDefinitions.c"
+
+
+///////////////////////////
+// Definition of structs //
+///////////////////////////
+/*
+ * WorkingPair:
+ * ------------
+ *
+ * Contains strings defining working pair and calculations approaches,
+ * coefficients for calculation approaches, and structures that contain function
+ * pointers for the isotherm and the refrigerant functions of the working pair.
+ *
+ * Attributes:
+ * -----------
+ * 	const char *wp_as:
+ *		Name of sorbent.
+ * 	const char *wp_st:
+ *		Name of sub-type of sorbent.
+ * 	const char *wp_rf:
+ *		Name of refrigerant.
+ * 	const char *wp_iso:
+ *		Name of isotherm.
+ * 	const char *rf_psat:
+ *		Name of calculation approach for vapour pressure.
+ * 	const char *rf_rhol:
+ *		Name of calculation approach for liquid density.
+ * 	const char *rf_ac:
+ *		Name of calculation approach for activity coefficients.
+ *
+ * 	double *iso_par:
+ *		Array containing coefficients of isotherm.
+ * 	double *psat_par:
+ *		Array containing coefficients of vapour pressure equation.
+ * 	double *rhol_par:
+ *		Array containing coefficients of saturated liquid density equation.
+ * 	double *ac_par:
+ *		Array containing coefficients of activity coefficent equation.
+ *
+ *	Adsorption *adsorption:
+ *		Struct containing function pointers for isotherm functions.
+ *	Refrigerant *refrigerant:
+ *		Struct containing function pointers for refrigerant functions.
+ *
+ * History:
+ * --------
+ *	01/06/2020, by Mirko Engelpracht:
+ *		First implementation.
+ *
+ */
+
 
 
 /////////////////////////////
@@ -11,8 +70,8 @@
  * newWorkingPair:
  * ---------------
  *
- * Initialisation function to create a new "WorkingPair" struct. Therefore,
- * function checks first if enough memory available to allocate WorkingPair
+ * Initialisation function to create a new WorkingPair-struct. Therefore,
+ * function checks first if enough memory available to allocate WorkingPair-
  * struct and then reads coefficients of functions from database and sets
  * pointers within the struct depending on working pair given as input.
  * If memory allocation fails, functions returns NULL and prints a warning.
@@ -39,7 +98,7 @@
  * Returns:
  * --------
  *	struct *WorkingPair:
- *		Returns malloc-ed "WorkingPair" struct containg all information requird
+ *		Returns malloc-ed WorkingPair-struct containg all information requird
  *		to calculate the sorption equilibrium of the working working.
  *
  * History:
@@ -59,7 +118,7 @@ DLL_API WorkingPair *newWorkingPair(const char *path_db, const char *wp_as,
 		// Not enough memory available for vector structure
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nI cannot allocate memory for structure of type \"WorkingPair\".");
+		printf("\nI cannot allocate memory for WorkingPair-struct.");
         return NULL;
 	}
 
@@ -131,7 +190,7 @@ DLL_API WorkingPair *newWorkingPair(const char *path_db, const char *wp_as,
 		// Cannot select refrigerant, free memory
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nCannot select refrigerant \" %100s\" for calculating fluid properties.",
+		printf("\nCannot select refrigerant \"%s\" for calculating fluid properties.",
 			wp_rf);
 		retWorkingPair->psat_par = NULL;
 		retWorkingPair->rhol_par = NULL;
@@ -162,30 +221,27 @@ DLL_API WorkingPair *newWorkingPair(const char *path_db, const char *wp_as,
 		"NoVapourPressure" : rf_psat;
 	const char *rf_rhol_int= (retWorkingPair->rhol_par == NULL) ?
 		"NoSaturatedLiquidDensity" : rf_rhol;
-	const char *rf_ac_int= (retWorkingPair->ac_par == NULL) ?
-		"NoActivityCoefficients" : rf_ac;
 	
 			
 	// Initialise structs containing functions
 	//
-	retWorkingPair->isotherm = newIsotherm(wp_iso, retWorkingPair->iso_par);
-    if (retWorkingPair->isotherm == NULL) {
+	retWorkingPair->adsorption = newAdsorption(wp_iso);
+    if (retWorkingPair->adsorption == NULL) {
 		// Cannot create "Isotherm"-struct, free memory
 		//
 		printf("\n\n###########\n# Error #\n###########");
-		printf("\nCannot create \"Isotherm\"-struct within \"WorkingPair\"-struct!");
+		printf("\nCannot create Adsorption-struct within WorkingPair-struct!");
 		printf("\nTherefore, cannot execute isotherm functions!");
 		free(retWorkingPair);
         return NULL;
 	}
 	
-	retWorkingPair->refrigerant = newRefrigerant(rf_psat_int,
-		rf_rhol_int, rf_ac_int);
+	retWorkingPair->refrigerant = newRefrigerant(rf_psat_int, rf_rhol_int);
     if (retWorkingPair->refrigerant == NULL) {
 		// Cannot create "Refrigerant"-struct, free memory
 		//
 		printf("\n\n###########\n# Error #\n###########");
-		printf("\nCannot create \"Refrigerant\"-struct within \"WorkingPair\"-struct!");
+		printf("\nCannot create Refrigerant-struct within WorkingPair-struct!");
 		printf("\nTherefore, cannot execute refrigerant functions!");
 		free(retWorkingPair);
         return NULL;
@@ -201,12 +257,12 @@ DLL_API WorkingPair *newWorkingPair(const char *path_db, const char *wp_as,
  * delWorkingPair:
  * ---------------
  *
- * Destructor function to free allocated memory of a "WorkingPair" struct.
+ * Destructor function to free allocated memory of a WorkingPair-struct.
  *
  * Parameters:
  * -----------
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * History:
  * --------
@@ -214,33 +270,37 @@ DLL_API WorkingPair *newWorkingPair(const char *path_db, const char *wp_as,
  *		First implementation.
  *
  */
-DLL_API void delWorkingPair(WorkingPair *workingPair) {
+DLL_API void delWorkingPair(void *workingPair) {
+	// Typecast void pointer given as input to pointer of Refrigerant-struct
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
     // Because of initialization function, workingPair is NULL or fully built
 	//
-    if (workingPair != NULL) {
+    if (retWorkingPair != NULL) {
 		// Free allocated memory of structs containing function pointers
 		//
-		delRefrigerant(workingPair->refrigerant);
-		delIsotherm(workingPair->isotherm);
+		delRefrigerant(retWorkingPair->refrigerant);
+		delAdsorption(retWorkingPair->adsorption);
 		
 		// Free allocated memory of coefficients of functions if memeory is
 		// allocated
 		//
-		if (workingPair->ac_par != NULL) {
-			free(workingPair->ac_par);
+		if (retWorkingPair->ac_par != NULL) {
+			free(retWorkingPair->ac_par);
 		}		
-		if (workingPair->rhol_par != NULL) {
-			free(workingPair->rhol_par);
+		if (retWorkingPair->rhol_par != NULL) {
+			free(retWorkingPair->rhol_par);
 		}		
-		if (workingPair->psat_par != NULL) {
-			free(workingPair->psat_par);
+		if (retWorkingPair->psat_par != NULL) {
+			free(retWorkingPair->psat_par);
 		}
 		
-		free(workingPair->iso_par);		
+		free(retWorkingPair->iso_par);		
 		
-		// Free allocated memory of workingPair-struct
+		// Free allocated memory of WorkingPair-struct
 		//
-		free(workingPair);
+		free(retWorkingPair);
     }
 }
 
@@ -259,7 +319,7 @@ DLL_API void delWorkingPair(WorkingPair *workingPair) {
  *	double T_K:
  *		Equilibrium temperature in K.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -272,19 +332,33 @@ DLL_API void delWorkingPair(WorkingPair *workingPair) {
  *		First implementation.
  *
  */
-DLL_API double iso_w_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
+DLL_API double iso_w_pT(double p_Pa, double T_K, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_w_pT\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->w_pT==NULL) {
+	if (retWorkingPair->adsorption->w_pT==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_w_pT\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->w_pT(p_Pa, T_K, workingPair->iso_par,
-			workingPair->psat_par, workingPair->rhol_par,
-			workingPair->isotherm, workingPair->refrigerant);
+		return retWorkingPair->adsorption->w_pT(p_Pa, T_K,
+			retWorkingPair->iso_par, retWorkingPair->psat_par, 
+			retWorkingPair->rhol_par, retWorkingPair->adsorption, 
+			retWorkingPair->refrigerant);
 		
 	}
 }
@@ -304,7 +378,7 @@ DLL_API double iso_w_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
  *	double T_K:
  *		Equilibrium temperature in K.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -317,19 +391,33 @@ DLL_API double iso_w_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
  *		First implementation.
  *
  */
-DLL_API double iso_p_wT(double w_kgkg, double T_K, WorkingPair *workingPair) {
+DLL_API double iso_p_wT(double w_kgkg, double T_K, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_p_wT\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->p_wT==NULL) {
+	if (retWorkingPair->adsorption->p_wT==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_p_wT\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->p_wT(w_kgkg, T_K, workingPair->iso_par,
-			workingPair->psat_par, workingPair->rhol_par,
-			workingPair->isotherm, workingPair->refrigerant);
+		return retWorkingPair->adsorption->p_wT(w_kgkg, T_K,
+			retWorkingPair->iso_par, retWorkingPair->psat_par,
+			retWorkingPair->rhol_par, retWorkingPair->adsorption, 
+			retWorkingPair->refrigerant);
 		
 	}
 }
@@ -349,7 +437,7 @@ DLL_API double iso_p_wT(double w_kgkg, double T_K, WorkingPair *workingPair) {
  *	double w_kgkg:
  *		Equilibrium loading in kg/kg.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -361,7 +449,7 @@ DLL_API double iso_p_wT(double w_kgkg, double T_K, WorkingPair *workingPair) {
  *	Function uses equation of states implemented for calculation of vapour
  *	pressure, saturated liquid density, derivative of vapour pressure wrt.
  *	temperature, and derivative of saturated liquid density wrt. temperature
- *	when isothem of chosen working pair is based on volumetric approach (e.g.
+ *	when isothem of working pair is based on volumetric approach (e.g.
  *	Dubinin theory). 
  *
  * History:
@@ -370,19 +458,33 @@ DLL_API double iso_p_wT(double w_kgkg, double T_K, WorkingPair *workingPair) {
  *		First implementation.
  *
  */
-DLL_API double iso_T_pw(double p_Pa, double w_kgkg, WorkingPair *workingPair) {
+DLL_API double iso_T_pw(double p_Pa, double w_kgkg, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_T_pw\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->T_pw==NULL) {
+	if (retWorkingPair->adsorption->T_pw==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_T_pw\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->T_pw(p_Pa, w_kgkg, workingPair->iso_par,
-			workingPair->psat_par, workingPair->rhol_par,
-			workingPair->isotherm, workingPair->refrigerant);
+		return retWorkingPair->adsorption->T_pw(p_Pa, w_kgkg,
+			retWorkingPair->iso_par, retWorkingPair->psat_par,
+			retWorkingPair->rhol_par, retWorkingPair->adsorption,
+			retWorkingPair->refrigerant);
 		
 	}
 }
@@ -403,7 +505,7 @@ DLL_API double iso_T_pw(double p_Pa, double w_kgkg, WorkingPair *workingPair) {
  *	double T_K:
  *		Equilibrium temperature in K.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -416,19 +518,33 @@ DLL_API double iso_T_pw(double p_Pa, double w_kgkg, WorkingPair *workingPair) {
  *		First implementation.
  *
  */
-DLL_API double iso_dw_dp_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
+DLL_API double iso_dw_dp_pT(double p_Pa, double T_K, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dw_dp_pT\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->dw_dp_pT==NULL) {
+	if (retWorkingPair->adsorption->dw_dp_pT==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_dw_dp_pT\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->dw_dp_pT(p_Pa, T_K, workingPair->iso_par,
-			workingPair->psat_par, workingPair->rhol_par,
-			workingPair->isotherm, workingPair->refrigerant);
+		return retWorkingPair->adsorption->dw_dp_pT(p_Pa, T_K,
+			retWorkingPair->iso_par, retWorkingPair->psat_par,
+			retWorkingPair->rhol_par, retWorkingPair->adsorption,
+			retWorkingPair->refrigerant);
 		
 	}
 }
@@ -449,7 +565,7 @@ DLL_API double iso_dw_dp_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
  *	double T_K:
  *		Equilibrium temperature in K.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -462,19 +578,226 @@ DLL_API double iso_dw_dp_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
  *		First implementation.
  *
  */
-DLL_API double iso_dw_dT_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
+DLL_API double iso_dw_dT_pT(double p_Pa, double T_K, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dw_dT_pT\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->dw_dT_pT==NULL) {
+	if (retWorkingPair->adsorption->dw_dT_pT==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_dw_dT_pT\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->dw_dT_pT(p_Pa, T_K, workingPair->iso_par,
-			workingPair->psat_par, workingPair->rhol_par,
-			workingPair->isotherm, workingPair->refrigerant);
+		return retWorkingPair->adsorption->dw_dT_pT(p_Pa, T_K,
+			retWorkingPair->iso_par, retWorkingPair->psat_par,
+			retWorkingPair->rhol_par, retWorkingPair->adsorption,
+			retWorkingPair->refrigerant);
+		
+	}
+}
+
+
+/*
+ * iso_dp_dw_wT:
+ * -------------
+ *
+ * Calculates derivative of equilibrium pressure p with respect to loading 
+ * w in kgPa/kg depending on equilibrium loading w in kg/kg and equilibrium 
+ * temperature T in K.
+ *
+ * Parameters:
+ * -----------
+ *	double w_kgkg:
+ *		Equilibrium loading in kg/kg.
+ *	double T_K:
+ *		Equilibrium temperature in K.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
+ *
+ * Returns:
+ * --------
+ *	double:
+ *		Derivative of equilibrium pressure wrt. loading in Pakg/kg.
+ *
+ * History:
+ * --------
+ *	01/13/2020, by Mirko Engelpracht:
+ *		First implementation.
+ *
+ */
+DLL_API double iso_dp_dw_wT(double w_kgkg, double T_K, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dp_dw_wT\".");
+		return -1;
+	}
+	
+	// Check if isotherm function exists for chosen isotherm type
+	//
+	if (retWorkingPair->adsorption->dp_dw_wT==NULL) {
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nChosen isotherm function \"iso_dp_dw_wT\" is not implemented.");
+		printf("\nReturn -1 for function call.");
+		return -1;
+		
+	} else {
+		return retWorkingPair->adsorption->dp_dw_wT(w_kgkg, T_K,
+			retWorkingPair->iso_par, retWorkingPair->psat_par,
+			retWorkingPair->rhol_par, retWorkingPair->adsorption,
+			retWorkingPair->refrigerant);
+		
+	}
+}
+
+
+/*
+ * iso_dp_dT_wT:
+ * -------------
+ *
+ * Calculates derivative of equilibrium pressure p with respect to temperature 
+ * T in kg/kg/K depending on equilibrium loading w in kg/kg and equilibrium 
+ * temperature T in K.
+ *
+ * Parameters:
+ * -----------
+ *	double w_kgkg:
+ *		Equilibrium loading in kg/kg.
+ *	double T_K:
+ *		Equilibrium temperature in K.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
+ *
+ * Returns:
+ * --------
+ *	double:
+ *		Derivative of equilibrium pressure wrt. temperature in Pa/K.
+ *
+ * History:
+ * --------
+ *	01/13/2020, by Mirko Engelpracht:
+ *		First implementation.
+ *
+ */
+DLL_API double iso_dp_dT_wT(double w_kgkg, double T_K, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dp_dT_wT\".");
+		return -1;
+	}
+	
+	// Check if isotherm function exists for chosen isotherm type
+	//
+	if (retWorkingPair->adsorption->dp_dw_wT==NULL) {
+		printf("\n\n###########\n# dp_dT_wT #\n###########");
+		printf("\nChosen isotherm function \"iso_dp_dT_wT\" is not implemented.");
+		printf("\nReturn -1 for function call.");
+		return -1;
+		
+	} else {
+		return retWorkingPair->adsorption->dp_dT_wT(w_kgkg, T_K,
+			retWorkingPair->iso_par, retWorkingPair->psat_par,
+			retWorkingPair->rhol_par, retWorkingPair->adsorption,
+			retWorkingPair->refrigerant);
+		
+	}
+}
+
+
+/*
+ * iso_piStar_pyxgTM:
+ * ------------------
+ *
+ * Calculates reduced spreading pressure piStar in kg/mol depending on 
+ * equilibrium pressure p in Pa, molar fraction of refrigerant in vapour phase 
+ * in mol/mol, molar fraction of refrigerant in adsorbed phase in mol/mol, 
+ * activity coefficient of refrigerant in adsorbed phase, equilibrium 
+ * temperature T in K and molar mass of refrigerant M in kg/mol. The reduced 
+ * spreading pressure is defined as follows:
+ *
+ * 	piStar = A * pi / (R * T * m_sorbent) = 1 / M *
+ *		Integral_0^p0{w(p,T) / p * dp}
+ *
+ *	where p0 = p_total*y / (gamma*x)
+ *
+ * Parameters:
+ * -----------
+ *	double p_total_Pa:
+ *		Total pressure of vapour phase in Pa.
+ *	double y_molmol:
+ *		Molar fraction of refrigerant in vapour phase in mol/mol.
+ *	double x_molmol:
+ *		Molar fraction of refrigerant in adsorbed phase in mol/mol.
+ *	double gamma:
+ *		Activity coefficent of refrigerant in adsorbed phase.
+ *	double T_K:
+ *		Equilibrium temperature in K.
+ *	double M_kgmol:
+ *		Molar mass of refrigerant M in kg/mol.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
+ *
+ * Returns:
+ * --------
+ *	double:
+ *		Reduced spreading pressure in kg/mol.
+ *
+ */
+DLL_API double iso_piStar_pyxgTM(double p_total_Pa, double y_molmol,
+	double x_molmol, double gamma, double T_K, double M_kgmol, 
+	void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_piStar_pyxgTM\".");
+		return -1;
+	}
+	
+	// Check if isotherm function exists for chosen isotherm type
+	//
+	if (retWorkingPair->adsorption->piStar_pyxgTM==NULL) {
+		printf("\n\n###########\n# dp_dT_wT #\n###########");
+		printf("\nChosen isotherm function \"iso_piStar_pyxgTM\" is not implemented.");
+		printf("\nReturn -1 for function call.");
+		return -1;
+		
+	} else {
+		return retWorkingPair->adsorption->piStar_pyxgTM(p_total_Pa, y_molmol,
+			x_molmol, gamma, T_K, M_kgmol, retWorkingPair->iso_par,
+			retWorkingPair->psat_par, retWorkingPair->rhol_par,
+			retWorkingPair->adsorption, retWorkingPair->refrigerant);
 		
 	}
 }
@@ -495,7 +818,7 @@ DLL_API double iso_dw_dT_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
  * 	double rho_l_kgm3:
  *		Saturated liquid density of adsorpt rho_l in kg/m3.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -515,19 +838,31 @@ DLL_API double iso_dw_dT_pT(double p_Pa, double T_K, WorkingPair *workingPair) {
  *		First implementation.
  *
  */
-DLL_API double iso_W_ARho(double A_Jmol, double rho_l_kgm3, 
-	WorkingPair *workingPair) {
+DLL_API double iso_W_ARho(double A_Jmol, double rho_l_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_W_ARho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_W_ARho==NULL) {
+	if (retWorkingPair->adsorption->vol_W_ARho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_W_ARho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_W_ARho(A_Jmol, rho_l_kgm3,
-			workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_W_ARho(A_Jmol, rho_l_kgm3,
+			retWorkingPair->iso_par);
 		
 	}
 }
@@ -548,7 +883,7 @@ DLL_API double iso_W_ARho(double A_Jmol, double rho_l_kgm3,
  * 	double rho_l_kgm3:
  *		Saturated liquid density of adsorpt rho_l in kg/m3.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -567,19 +902,31 @@ DLL_API double iso_W_ARho(double A_Jmol, double rho_l_kgm3,
  *		First implementation.
  *
  */
-DLL_API double iso_A_WRho(double W_m3kg, double rho_l_kgm3, 
-	WorkingPair *workingPair) {
+DLL_API double iso_A_WRho(double W_m3kg, double rho_l_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_A_WRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_A_WRho==NULL) {
+	if (retWorkingPair->adsorption->vol_A_WRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_A_WRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_A_WRho(W_m3kg, rho_l_kgm3,
-			workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_A_WRho(W_m3kg, rho_l_kgm3,
+			retWorkingPair->iso_par);
 		
 	}
 }
@@ -604,7 +951,7 @@ DLL_API double iso_A_WRho(double W_m3kg, double rho_l_kgm3,
  *	double rho_l_kgm3:
  *		Saturated liquid density of adsorpt in kg/m³.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -618,18 +965,31 @@ DLL_API double iso_A_WRho(double W_m3kg, double rho_l_kgm3,
  *
  */
 DLL_API double iso_w_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa,
-	double rho_l_kgm3, WorkingPair *workingPair) {
+	double rho_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_w_pTpsatRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_w_pTpsatRho==NULL) {
+	if (retWorkingPair->adsorption->vol_w_pTpsatRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_w_pTpsatRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_w_pTpsatRho(p_Pa, T_K, p_sat_Pa,
-			rho_l_kgm3, workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_w_pTpsatRho(p_Pa, T_K, p_sat_Pa,
+			rho_kgm3, retWorkingPair->iso_par);
 		
 	}
 }
@@ -653,8 +1013,8 @@ DLL_API double iso_w_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa,
  *		Saturation pressure in Pa.
  *	double rho_kgm3:
  *		Density of adsorpt in kg/m³.
- * 	struct *WorkingPair
- *		Pointer of "WorkingPair" struct.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -668,18 +1028,31 @@ DLL_API double iso_w_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa,
  *
  */
 DLL_API double iso_p_wTpsatRho(double w_kgkg, double T_K, double p_sat_Pa,
-	double rho_l_kgm3, WorkingPair *workingPair) {
+	double rho_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_p_wTpsatRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_p_wTpsatRho==NULL) {
+	if (retWorkingPair->adsorption->vol_p_wTpsatRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_p_wTpsatRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_p_wTpsatRho(w_kgkg, T_K, p_sat_Pa,
-			rho_l_kgm3,workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_p_wTpsatRho(w_kgkg, T_K,
+			p_sat_Pa, rho_kgm3,retWorkingPair->iso_par);
 		
 	}
 }
@@ -704,7 +1077,7 @@ DLL_API double iso_p_wTpsatRho(double w_kgkg, double T_K, double p_sat_Pa,
  *	double rho_kgm3:
  *		Density of adsorpt in kg/m³.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -717,9 +1090,9 @@ DLL_API double iso_p_wTpsatRho(double w_kgkg, double T_K, double p_sat_Pa,
  *	liquid density of adsorpt, derivative of vapour pressure wrt. temperature
  *	and derivative of saturated liquid density of adsorpt wrt. temperature. If
  *	equation of states are not implemented for refrigerant, function returns -1
- *  throws warning. If user want to use his own equation of states, this
- *  function cannot be used and determination of root to calculate T_pw must
- *  be implemented by user using the other existing isotherm functions.
+ *  and throws warning. If user want to use his own equation of states, this
+ *  function cannot be used and determination of root to calculate T must
+ *  be implemented by user.
  *
  * History:
  * --------
@@ -728,49 +1101,69 @@ DLL_API double iso_p_wTpsatRho(double w_kgkg, double T_K, double p_sat_Pa,
  *
  */
 DLL_API double iso_T_pwpsatRho(double p_Pa, double w_kgkg, double p_sat_Pa,
-	double rho_l_kgm3, WorkingPair *workingPair) {
+	double rho_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_T_pwpsatRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_T_pwpsatRho==NULL) {
+	if (retWorkingPair->adsorption->vol_T_pwpsatRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_T_pwpsatRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
-	} else {
-		return workingPair->isotherm->vol_T_pwpsatRho(p_Pa, w_kgkg,
-			workingPair->refrigerant->psat_T,
-			workingPair->refrigerant->rho_l_T,
-			workingPair->refrigerant->dpsat_dT,
-			workingPair->refrigerant->drho_l_dT,
-			workingPair->iso_par, workingPair->psat_par, workingPair->rhol_par);
+	} else {		
+		// Avoid compiler warning C4100 by adding "do nothing" expression
+		// "Do nothing" expression will be optimised out by compiler
+		//
+		(p_sat_Pa) = (p_sat_Pa);
+		(rho_kgm3) = (rho_kgm3);
+		
+		return retWorkingPair->adsorption->vol_T_pwpsatRho(p_Pa, w_kgkg,
+			retWorkingPair->refrigerant->psat_T,
+			retWorkingPair->refrigerant->rho_l_T,
+			retWorkingPair->refrigerant->dpsat_dT,
+			retWorkingPair->refrigerant->drho_l_dT,
+			retWorkingPair->iso_par, retWorkingPair->psat_par, 
+			retWorkingPair->rhol_par);
 
 	}
 }
  
 
 /*
- * iso_dA_dW_WRho:
+ * iso_dW_dA_ARho:
  * ---------------
  *
- * Calculates derivative of equilibrium adsorption potential dA_dW in kgJ/mol/m³
- * depending on equilibrium volumetric loading W in m³/kg and saturated liquid
+ * Calculates derivative of equilibrium volumetric loading dW_dA in m³mol/kg/J
+ * depending on equilibrium adsorption potential A in J/mol and saturated liquid
  * density of adsorpt rho_l in kg/m3.
  *
  * Parameters:
  * -----------
- * 	double W_m3kg:
- *		Equilibrium volumetric loading W in m³/kg.
+ * 	double A_Jmol:
+ *		Equilibrium adsorption potential A in mol/J.
  * 	double rho_l_kgm3:
  *		Saturated liquid density of adsorpt rho_l in kg/m3.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
  *	double:
- *		Derivative of adsorption potential wrt. volumetric loading in
- *		kgJ/mol/m³.
+ *		Derivative of volumetric loading wrt. adsorption potential in
+ *		m³mol/kg/J.
  *
  * Remarks:
  * --------
@@ -785,18 +1178,31 @@ DLL_API double iso_T_pwpsatRho(double p_Pa, double w_kgkg, double p_sat_Pa,
  *
  */
 DLL_API double iso_dW_dA_ARho(double A_Jmol, double rho_l_kgm3, 
-	WorkingPair *workingPair) {
+	void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dW_dA_ARho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_dW_dA_ARho==NULL) {
+	if (retWorkingPair->adsorption->vol_dW_dA_ARho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_dW_dA_ARho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_dW_dA_ARho(A_Jmol, rho_l_kgm3,
-			workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_dW_dA_ARho(A_Jmol, rho_l_kgm3,
+			retWorkingPair->iso_par);
 		
 	}
 }
@@ -817,7 +1223,7 @@ DLL_API double iso_dW_dA_ARho(double A_Jmol, double rho_l_kgm3,
  * 	double rho_l_kgm3:
  *		Saturated liquid density of adsorpt rho_l in kg/m3.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -838,18 +1244,31 @@ DLL_API double iso_dW_dA_ARho(double A_Jmol, double rho_l_kgm3,
  *
  */
 DLL_API double iso_dA_dW_WRho(double W_m3kg, double rho_l_kgm3, 
-	WorkingPair *workingPair) {
+	void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dA_dW_WRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_dA_dW_WRho==NULL) {
+	if (retWorkingPair->adsorption->vol_dA_dW_WRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_dA_dW_WRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_dA_dW_WRho(W_m3kg, rho_l_kgm3,
-			workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_dA_dW_WRho(W_m3kg, rho_l_kgm3,
+			retWorkingPair->iso_par);
 		
 	}
 }
@@ -875,7 +1294,7 @@ DLL_API double iso_dA_dW_WRho(double W_m3kg, double rho_l_kgm3,
  *	double rho_kgm3:
  *		Density of adsorpt in kg/m³.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -889,18 +1308,31 @@ DLL_API double iso_dA_dW_WRho(double W_m3kg, double rho_l_kgm3,
  *
  */
 DLL_API double iso_dw_dp_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa, 
-	double rho_l_kgm3, WorkingPair *workingPair) {
+	double rho_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dw_dp_pTpsatRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_dw_dp_pTpsatRho==NULL) {
+	if (retWorkingPair->adsorption->vol_dw_dp_pTpsatRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_dw_dp_pTpsatRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_dw_dp_pTpsatRho(p_Pa, T_K, p_sat_Pa,
-			rho_l_kgm3, workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_dw_dp_pTpsatRho(p_Pa, T_K,
+			p_sat_Pa, rho_kgm3, retWorkingPair->iso_par);
 		
 	}
 }
@@ -932,7 +1364,7 @@ DLL_API double iso_dw_dp_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa,
  *	double drho_dT_kgm3K:
  *		Derivative of density of adsorpt wrt. temperature in kg/m³/K.
  * 	struct *WorkingPair:
- *		Pointer of "WorkingPair" struct.
+ *		Pointer of WorkingPair-struct.
  *
  * Returns:
  * --------
@@ -946,19 +1378,251 @@ DLL_API double iso_dw_dp_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa,
  *
  */
 DLL_API double iso_dw_dT_pTpsatRho(double p_Pa, double T_K, double p_sat_Pa, 
-	double rho_l_kgm3, double dp_sat_dT_PaK, double drho_l_dT_kgm3K,
-	WorkingPair *workingPair) {
+	double rho_kgm3, double dp_sat_dT_PaK, double drho_dT_kgm3K,
+	void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dw_dT_pTpsatRho\".");
+		return -1;
+	}
+	
 	// Check if isotherm function exists for chosen isotherm type
 	//
-	if (workingPair->isotherm->vol_dw_dT_pTpsatRho==NULL) {
+	if (retWorkingPair->adsorption->vol_dw_dT_pTpsatRho==NULL) {
 		printf("\n\n###########\n# Warning #\n###########");
 		printf("\nChosen isotherm function \"iso_dw_dT_pTpsatRho\" is not implemented.");
 		printf("\nReturn -1 for function call.");
 		return -1;
 		
 	} else {
-		return workingPair->isotherm->vol_dw_dT_pTpsatRho(p_Pa, T_K, p_sat_Pa,
-			rho_l_kgm3, dp_sat_dT_PaK, drho_l_dT_kgm3K, workingPair->iso_par);
+		return retWorkingPair->adsorption->vol_dw_dT_pTpsatRho(p_Pa, T_K,
+			p_sat_Pa, rho_kgm3, dp_sat_dT_PaK, drho_dT_kgm3K,
+			retWorkingPair->iso_par);
+		
+	}
+}
+
+
+/*
+ * iso_dp_dw_wTpsatRho:
+ * --------------------
+ *
+ * Calculates derivative of equilibrium pressure p with respect to loading 
+ * w in kgPa/kg depending on equilibrium loading w in kg/kg, equilibrium 
+ * temperature T in K, saturation pressure p_Sat in Pa and density of adsorpt 
+ * rho in kg/m³.
+ *
+ * Parameters:
+ * -----------
+ *	double w_kgkg:
+ *		Equilibrium loading in kg/kg.
+ *	double T_K:
+ *		Equilibrium temperature in K.
+ * 	double p_sat_Pa:
+ *		Saturation pressure in Pa.
+ *	double rho_kgm3:
+ *		Density of adsorpt in kg/m³.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
+ *
+ * Returns:
+ * --------
+ *	double:
+ *		Derivative of equilibrium pressure wrt. loading in Pakg/kg.
+ *
+ * History:
+ * --------
+ *	01/13/2020, by Mirko Engelpracht:
+ *		First implementation.
+ *
+ */
+DLL_API double iso_dp_dw_wTpsatRho(double w_kgkg, double T_K, double p_sat_Pa, 
+	double rho_kgm3, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dp_dw_wTpsatRho\".");
+		return -1;
+	}
+	
+	// Check if isotherm function exists for chosen isotherm type
+	//
+	if (retWorkingPair->adsorption->vol_dp_dw_wTpsatRho==NULL) {
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nChosen isotherm function \"iso_dp_dw_wTpsatRho\" is not implemented.");
+		printf("\nReturn -1 for function call.");
+		return -1;
+		
+	} else {
+		return retWorkingPair->adsorption->vol_dp_dw_wTpsatRho(w_kgkg, T_K,
+			p_sat_Pa, rho_kgm3, retWorkingPair->iso_par);
+		
+	}
+}
+
+
+/*
+ * iso_dp_dT_wTpsatRho:
+ * --------------------
+ *
+ * Calculates derivative of equilibrium pressure p with respect to temperature 
+ * T in kg/kg/K depending on equilibrium loading w in kg/kg, equilibrium 
+ * temperature T in K, saturation pressure p_Sat in Pa and density of adsorpt 
+ * rho in kg/m³, derivative of saturation pressure with respect to temperature
+ * dp_sat_dT in Pa/K and derivative of density of adsorpt with respect to
+ * temperature drho_dT in kg/m³/K.
+ *
+ * Parameters:
+ * -----------
+ *	double w_kgkg:
+ *		Equilibrium loading in kg/kg.
+ *	double T_K:
+ *		Equilibrium temperature in K.
+ * 	double p_sat_Pa:
+ *		Saturation pressure in Pa.
+ *	double rho_kgm3:
+ *		Density of adsorpt in kg/m³.
+ * 	double dp_sat_dT_PaK:
+ *		Derivative of saturation pressure wrt. temperature in Pa/K.
+ *	double drho_dT_kgm3K:
+ *		Derivative of density of adsorpt wrt. temperature in kg/m³/K.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
+ *
+ * Returns:
+ * --------
+ *	double:
+ *		Derivative of equilibrium pressure wrt. temperature in Pa/K.
+ *
+ * History:
+ * --------
+ *	01/13/2020, by Mirko Engelpracht:
+ *		First implementation.
+ *
+ */
+DLL_API double iso_dp_dT_wTpsatRho(double w_kgkg, double T_K, double p_sat_Pa, 
+	double rho_kgm3, double dp_sat_dT_PaK, double drho_dT_kgm3K,
+	void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_dp_dT_wTpsatRho\".");
+		return -1;
+	}
+	
+	// Check if isotherm function exists for chosen isotherm type
+	//
+	if (retWorkingPair->adsorption->vol_dp_dT_wTpsatRho==NULL) {
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nChosen isotherm function \"iso_dp_dT_wTpsatRho\" is not implemented.");
+		printf("\nReturn -1 for function call.");
+		return -1;
+		
+	} else {
+		return retWorkingPair->adsorption->vol_dp_dT_wTpsatRho(w_kgkg, T_K,
+			p_sat_Pa, rho_kgm3, dp_sat_dT_PaK, drho_dT_kgm3K,
+			retWorkingPair->iso_par);
+		
+	}
+}
+
+
+/*
+ * iso_piStar_pyxgTpsatRhoM:
+ * -------------------------
+ *
+ * Calculates reduced spreading pressure in kg/mol depending on equilibrium
+ * pressure p in Pa, molar fraction of refrigerant in vapour phase in mol/mol,
+ * molar fraction of refrigerant in adsorbed phase in mol/mol, activity
+ * coefficient of refrigerant in adsorbed phase, equilibrium temperature T in K,
+ * saturation pressure p_Sat in Pa and density of adsorpt rho in kg/m³ and molar
+ * mass of refrigerant M in kg/mol. The reduced spreading pressure is defined as 
+ * follows:
+ *
+ * 	piStar = A * pi / (R * T * m_sorbent) = 1 / M *
+ *		Integral_0^p0{w(p,T) / p * dp}
+ *
+ *	where p0 = p_total*y / (gamma*x)
+ *
+ * Parameters:
+ * -----------
+ *	double p_total_Pa:
+ *		Total pressure of vapour phase in Pa.
+ *	double y_molmol:
+ *		Molar fraction of refrigerant in vapour phase in mol/mol.
+ *	double x_molmol:
+ *		Molar fraction of refrigerant in adsorbed phase in mol/mol.
+ *	double gamma:
+ *		Activity coefficent of refrigerant in adsorbed phase.
+ *	double T_K:
+ *		Equilibrium temperature in K.
+ * 	double p_sat_Pa:
+ *		Saturation pressure in Pa.
+ *	double rho_kgm3:
+ *		Density of adsorpt in kg/m³.
+ *	double M_kgmol:
+ *		Molar mass of refrigerant M in kg/mol.
+ * 	struct *WorkingPair:
+ *		Pointer of WorkingPair-struct.
+ *
+ * Returns:
+ * --------
+ *	double:
+ *		Reduced spreading pressure in kg/mol.
+ *
+ * History:
+ * --------
+ *	01/13/2020, by Mirko Engelpracht:
+ *		First implementation.
+ *
+ */
+DLL_API double iso_piStar_pyxgTpsatRhoM(double p_total_Pa, double y_molmol,
+	double x_molmol, double gamma, double T_K, double p_sat_Pa, 
+	double rho_kgm3, double M_kgmol, void *workingPair) {
+	// Typecast void pointers given as inputs to correct structs
+	//
+	WorkingPair *retWorkingPair = (WorkingPair *) workingPair;
+	
+	if (retWorkingPair == NULL) {
+		// WorkingPair-struct does not exists
+		//
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nWorkingPair-struct does not exist.");
+		printf("\nReturn -1 for function call \"iso_piStar_pyxgTpsatRhoM\".");
+		return -1;
+	}
+	
+	// Check if isotherm function exists for chosen isotherm type
+	//
+	if (retWorkingPair->adsorption->vol_piStar_pyxgTpsatRhoM==NULL) {
+		printf("\n\n###########\n# Warning #\n###########");
+		printf("\nChosen isotherm function \"iso_piStar_pyxgTpsatRhoM\" is not implemented.");
+		printf("\nReturn -1 for function call.");
+		return -1;
+		
+	} else {
+		return retWorkingPair->adsorption->vol_piStar_pyxgTpsatRhoM(p_total_Pa, 
+			y_molmol, x_molmol, gamma, T_K, p_sat_Pa, rho_kgm3, M_kgmol, 
+			retWorkingPair->iso_par);
 		
 	}
 }

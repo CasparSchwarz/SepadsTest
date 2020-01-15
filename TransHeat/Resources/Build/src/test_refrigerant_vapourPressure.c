@@ -1,6 +1,7 @@
 ///////////////////////////////////////
 // test_refrigerant_vapourPressure.c //
 ///////////////////////////////////////
+#include <stdio.h>
 #include <stdlib.h>
 #include "refrigerant_vapourPressure.h"
 

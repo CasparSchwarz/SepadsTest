@@ -2,6 +2,7 @@
 // refrigerant_vapourPressure.c //
 //////////////////////////////////
 #include "refrigerant_vapourPressure.h"
+#include <math.h>
 
 
 ///////////////////////////////////////

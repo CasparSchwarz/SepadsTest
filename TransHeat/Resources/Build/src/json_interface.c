@@ -1,7 +1,19 @@
 //////////////////////
 // json_interface.c //
 //////////////////////
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "json_interface.h"
+
+
+/////////////////////////////
+// Definition of constants //
+/////////////////////////////
+#ifndef BUF
+#define BUF 256
+#endif
 
 
 /////////////////////////////
@@ -50,14 +62,15 @@ char *json_read_file(const char *path) {
 	//
 	FILE *fp;
 	char *data;
+	errno_t err;
 	
-	if ((fp = fopen(path, "rb")) == NULL) {
+	if ((err = fopen_s(&fp, path, "rb")) != 0) {
 		// Cannot open JSON-file
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nCannot open the JSON-file.");
+		printf("Cannot open file JSON-file.");
 		return NULL;
-
+			  
 	} else if (fseek(fp, 0, SEEK_END) != 0) {
 		// Cannot set JSON-file position
 		//
@@ -304,7 +317,7 @@ double *json_search_parameters(const char *equation, cJSON *json) {
 			// Not enough memory available for coefficients
 			//
 			printf("\n\n###########\n# Warning #\n###########");
-			printf("\nCannot allocate memory for coefficients of equation \" %100s \".",
+			printf("\nCannot allocate memory for coefficients of equation \" %s \".",
 				equation);
 			return NULL;
 			
@@ -336,7 +349,7 @@ double *json_search_parameters(const char *equation, cJSON *json) {
 		// Equation does not exist for selected working pair
 		//
 		printf("\n\n###########\n# Warning #\n###########");
-		printf("\nEquation \" %100s \" does not exist for selected working pair.",
+		printf("\nEquation \" %s \" does not exist for selected working pair.",
 			equation);
 		return NULL;
 

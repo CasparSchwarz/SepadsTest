@@ -1,8 +1,11 @@
 ////////////////////////
 // test_refrigerant.c //
 ////////////////////////
+#include <stdio.h>
 #include <stdlib.h>
 #include "refrigerant.h"
+
+#include "structDefinitions.c"
 
 
 int main() {
@@ -31,8 +34,7 @@ int main() {
 	//
 	Refrigerant *refrigerant_r134a = newRefrigerant(
 		"EoS_vapourPressure",
-		"EoS_saturatedLiquidDensity",
-		"NothingImplementedYet");
+		"EoS_saturatedLiquidDensity");
 	
 	double psat_Pa = refrigerant_r134a->psat_T(T_K, vapPre_par);
 	double psat_Pa_plus = refrigerant_r134a->psat_T(T_K+0.0001, vapPre_par);
