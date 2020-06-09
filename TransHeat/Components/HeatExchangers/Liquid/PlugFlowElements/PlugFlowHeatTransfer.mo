@@ -179,8 +179,8 @@ equation
   portB.h_outflow = liquidB.h
     "Tube works only for flow direction A-->B: Calculation of enthalpy";
 
-  T_portB = heatPort.T + (liquidA.T - heatPort.T) *
-    Modelica.Math.exp(-tau/tau_char)
+  T_portB = noEvent(max( 273.15, heatPort.T + (liquidA.T - heatPort.T) *
+    Modelica.Math.exp(-tau/tau_char)))
     "Analytical solution for outlet temperature";
 
   heatPort.Q_flow = - Modelica.Fluid.Utilities.regStep(

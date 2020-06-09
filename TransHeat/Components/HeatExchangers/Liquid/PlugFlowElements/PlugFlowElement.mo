@@ -119,7 +119,7 @@ equation
     inStream(portA.h_outflow),
     inStream(portB.h_outflow),
     x/length,
-    v >= 0,
+    noEvent(v >= 0),
     {0.0, 1.0},
     {hInitial_inlet, hInitial_outlet})
     "Plug flow";
