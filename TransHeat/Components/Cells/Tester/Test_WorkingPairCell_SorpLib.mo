@@ -14,12 +14,6 @@ model Test_WorkingPairCell_SorpLib
   //
   // Definition of models
   //
-  Modelica.Blocks.Sources.Step stepVLEBoundary1(
-    height=-0.003,
-    offset=0.003,
-    startTime=200)
-    annotation (Placement(transformation(extent={{-75,-5},{-65,5}})));
-
   WorkingPair.WorkingPairCell workingPairCell(
     m_sorbent=5,
     xInitial=0.25,
@@ -44,6 +38,13 @@ model Test_WorkingPairCell_SorpLib
     annotation (Placement(transformation(extent={{-8,-60},{12,-40}})));
 
 protected
+  Modelica.Blocks.Sources.Step stepVLEBoundary1(
+    height=-0.003,
+    offset=0.003,
+    startTime=200)
+    "Step for input mass flow rate"
+    annotation (Placement(transformation(extent={{-75,-5},{-65,5}})));
+
   SorpLib.Components.HeatTransfer.HeatTransfer heatTransfer2(
     redeclare model HeatTransfer =
         SorpLib.Components.HeatTransfer.HeatTransferPhenomena.ConstantAlphaA (

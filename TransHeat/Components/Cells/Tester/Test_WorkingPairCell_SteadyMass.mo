@@ -13,12 +13,6 @@ model Test_WorkingPairCell_SteadyMass "Model to test working pair cells"
   //
   // Definition of models
   //
-  Modelica.Blocks.Sources.Step stepVLEBoundary1(
-    height=-0.003,
-    offset=0.003,
-    startTime=200)
-    annotation (Placement(transformation(extent={{-75,-3},{-65,7}})));
-
   WorkingPair.WorkingPairCell workingPairCell(
     m_sorbent=5,
     xInitial=0.25,
@@ -36,6 +30,13 @@ protected
       HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=100))
     "Heat transfer model for working pair cell"
     annotation (Placement(transformation(extent={{-10,-6},{10,6}},rotation=270,origin={0,24})));
+
+  Modelica.Blocks.Sources.Step stepVLEBoundary1(
+    height=-0.003,
+    offset=0.003,
+    startTime=200)
+    "Step for input mass flow rate"
+    annotation (Placement(transformation(extent={{-75,-3},{-65,7}})));
 
   //
   // Definition of boundaries

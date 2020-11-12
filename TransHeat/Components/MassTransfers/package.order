@@ -1,9 +1,7 @@
 BaseClasses
 MassTransferFlow
-MassTransferFlow_Gas
-MassTransferFlow_Closable
 MassTransferDiffusion
+MassTransferFlow_Gas
 MassTransferDiffusion_Gas
-MassTransferDiffusion_Closable
 MassTransferPhenomena
 Tester

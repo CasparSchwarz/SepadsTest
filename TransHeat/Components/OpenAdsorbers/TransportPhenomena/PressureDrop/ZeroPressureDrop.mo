@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop;
 model ZeroPressureDrop
-  "Zero pressure drop (e.g. 0 Pa)"
+  "Open adsorber | Zero pressure drop (e.g. 0 Pa)"
   extends BaseClasses.PartialOpenAdsorberPressureDrop(
      final computeTransportProperties=false);
 

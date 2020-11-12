@@ -48,6 +48,10 @@ model VariableDisrectisation
     "Initial value for mass fraction"
     annotation(Dialog(group = "Initialisation", tab = "Initialisation"));
 
+  parameter Boolean calc_fluidProperties = true
+    "= true, if actual fluid properties are calculated at ports"
+    annotation(Dialog(tab = "Advanced", group = "General"));
+
   parameter Boolean steadyStateContinuity = true
     "Handling of the continuity equation"
     annotation(Dialog(tab = "Advanced", group = "Numerics"));
@@ -105,31 +109,63 @@ public
     TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
     constrainedby TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
     "Tube side heat transfer model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model TubeSideHeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+                         "Liquid heat exchanger | Constant alpha for each cell"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+                         "Liquid heat exchanger | Constant alphaA for entire tube"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.SiederTate
+                         "Liquid heat exchanger | Sieder-Tate correlation"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.Schmidt
+                         "Liquid heat exchanger | Schmidt-Korrelation")));
 
   replaceable model HeatTransferModel_NS =
     TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby TransportPhenomena.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction of wall"
-    annotation(choicesAllMatching=true,
-               Dialog(tab = "General", group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_NS =
+                         TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_NS =
+            TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_NS =
+            TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model HeatTransferModel_WE =
     TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby TransportPhenomena.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction of wall"
-    annotation(choicesAllMatching=true,
-               Dialog(tab = "General", group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_WE =
+                         TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_WE =
+            TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_WE =
+            TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model PressureDropModel =
     TransportPhenomena.PressureDrop.ZeroPressureDrop
     constrainedby TransportPhenomena.BaseClasses.PartialPressureDrop
     "Pressure drop model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model PressureDropModel =
+                         TransportPhenomena.PressureDrop.ZeroPressureDrop
+                         "Liquid heat exchanger | Zero pressure drop (e.g. 0 Pa)"),
+                       choice(redeclare model PressureDropModel =
+                         TransportPhenomena.PressureDrop.ConstantPressureDrop
+                         "Liquid heat exchanger | Constant pressure drop for entire tube")));
 
   TransHeat.Components.Cells.Wall.WallCell[nCells_wall] wallCell(
     redeclare each final model WallMaterial = WallMaterial,
@@ -173,7 +209,8 @@ public
     final xi=noEvent(actualStream(portA.xi_outflow)),
     final liquidType=liquidType,
     T(final start=TInitial_liquidCell1),
-    final computeTransportProperties=false)
+    final computeTransportProperties=false) if
+      calc_fluidProperties
     "Fluid properties at fluid port A"
   annotation (Placement(transformation(extent={{-50,-14},{-30,6}},rotation=0)));
 
@@ -183,7 +220,8 @@ public
     final xi=noEvent(actualStream(portB.xi_outflow)),
     final liquidType=liquidType,
     T(final start=TInitial_liquidCellN),
-    final computeTransportProperties=false)
+    final computeTransportProperties=false) if
+      calc_fluidProperties
     "Fluid properties at fluid port B"
     annotation (Placement(transformation(extent={{30,-12},{50,8}}, rotation=0)));
 

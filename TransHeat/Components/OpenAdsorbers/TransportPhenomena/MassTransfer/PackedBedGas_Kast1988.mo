@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.MassTransfer;
 model PackedBedGas_Kast1988
-  "Mass transfer between packed bed and gas according to Kast (1988)"
+  "Open adsorber | Mass transfer between packed bed and gas according to Kast (1988)"
   extends BaseClasses.partialMassTransferOpenAdsorber_dp(
     final computeTransportProperties = true);
 

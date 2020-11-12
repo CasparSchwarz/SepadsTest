@@ -1,5 +1,6 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid;
-model ConstantAlphaAPlugFlow "Constant alphaA"
+model ConstantAlphaAPlugFlow
+  "Liquid heat exchanger plug flow | Constant alphaA"
   extends BaseClasses.PartiaPlugFlowHeatTransfer(
       final computeTransportProperties = false,
       final useAlphaAState = false);

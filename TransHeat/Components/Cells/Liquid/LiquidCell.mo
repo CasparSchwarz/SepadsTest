@@ -67,18 +67,25 @@ public
     constrainedby
     TransportPhenomena.HeatTransfer.BaseClasses.PartialLiquidHeatTransfer
     "Liquid heat transfer model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+                         "Liquid Cell | Constant alpha for one fluid cell"),
+                       choice(redeclare model HeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+                         "Liquid Cell | Constant alphaA for one fluid cell")));
 
   replaceable model PressureDropModel =
     TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
     constrainedby
     TransportPhenomena.PressureDrop.BaseClasses.PartialLiquidPressureDrop
     "Liquid pressure drop model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model PressureDropModel =
+            TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+                         "Liquid Cell | Zero pressure drop (e.g. 0 Pa)")));
 
   //
   // Instantiation of models

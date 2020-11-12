@@ -4,7 +4,7 @@ model Test_H2O_AQSOAZ02_Goldsworthy
   extends partialTester(redeclare final model WorkingPair =
         SingleComponent.H2O_AQSOAZ02_Goldsworthy, workingPair(
     use_pInitial=false,
-    use_stateLimiter=true,
+      use_stateLimiter=true,
     type_isotherm=Internals.Types.Isotherm.Inverse,
     type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.ClausiusClapeyron,
       use_state_pT=true,

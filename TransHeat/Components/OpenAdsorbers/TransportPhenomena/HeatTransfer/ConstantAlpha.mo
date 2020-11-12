@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer;
 model ConstantAlpha
-  "Constant alpha for one gas cell"
+  "Open adsorber | Constant alpha for one gas cell"
   extends BaseClasses.PartiaOpenAdsorberHeatTransfer(
     final computeTransportProperties = false,
     final useAlphaAState = false);

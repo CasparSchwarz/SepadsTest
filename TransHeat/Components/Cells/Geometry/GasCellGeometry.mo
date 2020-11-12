@@ -20,7 +20,7 @@ record GasCellGeometry
 
   parameter Modelica.SIunits.Volume volume=
     hydraulicCrossSectionalArea * length * psi
-    "Volume of gas cell (e.g. used for calculation of mass)";
+    "Volume of gas cell (e.g., used for calculation of mass)";
 
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)));

@@ -1,6 +1,6 @@
 within TransHeat.Components.MassTransfers.MassTransferPhenomena;
 model dp_LaminarFlow
-  "Mass transfer coefficient of laminar flows for pressure-driven mass transfer"
+  "Mass Transfer | Mass transfer coefficient of laminar flows for pressure-driven mass transfer"
   extends MassTransferPhenomena.BaseClasses.partialMassTransfer_dp(
     final calculate_FluidProperties = true);
 

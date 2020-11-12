@@ -1,5 +1,5 @@
 within TransHeat.Components.SplitterJunctions.BaseClasses;
-model partialSplitterJunction
+partial model partialSplitterJunction
   "Spliter and junction model for VLE fluids"
 
   //

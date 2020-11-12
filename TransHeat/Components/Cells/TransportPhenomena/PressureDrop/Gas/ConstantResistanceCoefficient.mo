@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas;
 model ConstantResistanceCoefficient
-  "Constant resistance coefficient for pressure drop calculation"
+  "Gas cell | Constant resistance coefficient for pressure drop calculation"
   extends BaseClasses.PartialGasPressureDrop(
     final computeTransportProperties=false);
 

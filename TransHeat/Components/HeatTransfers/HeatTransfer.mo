@@ -12,6 +12,10 @@ model HeatTransfer
     "Number of heat ports B"
     annotation(Dialog(tab = "General", group = "Discretisation"));
 
+  parameter Boolean use_alphaA_input = false
+    "= true, if alphaA is given by input; otherwise, "
+    annotation(Dialog(tab = "General", group = "Heat transfer"));
+
   //
   // Definition of models
   //
@@ -19,22 +23,46 @@ model HeatTransfer
     HeatTransferPhenomena.ConstantAlpha
     constrainedby HeatTransferPhenomena.PartialHeatTransfer
     "Heat transfer model"
-    annotation(Dialog(tab = "General", group = "Heat transfer"),
-      choicesAllMatching = true);
+    annotation(Dialog(tab = "General", group = "Heat transfer",
+               enable = not use_alphaA_input),
+               choices(choice(redeclare model HeatTransfer =
+                         HeatTransferPhenomena.ConstantAlpha
+                         "Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
+                       choice(redeclare model HeatTransfer =
+                         HeatTransferPhenomena.ConstantAlphaA
+                         "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
 
-  HeatTransfer heatTransfer
+
+  HeatTransfer heatTransfer if not use_alphaA_input
     "Overall Heat transfer resistance"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
   //
   // Definition of connectors
   //
+  Modelica.Blocks.Interfaces.RealInput alphaA_input(final unit="W/K") if
+    use_alphaA_input
+    "AlphaA given by input"
+    annotation (Placement(transformation(extent={{-20,-20},{20,20}},
+        rotation=270,
+        origin={0,40}),
+      iconTransformation(extent={{-10,-10},{10,10}},
+        rotation=270,
+        origin={0,40})));
+
   TIL.Connectors.HeatPort heatPortA[n_A]
     "Heat port A"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
   TIL.Connectors.HeatPort heatPortB[n_B]
     "Heat port B"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
+
+protected
+  Modelica.Blocks.Interfaces.RealInput alphaA_model(final unit="W/K")=
+    heatTransfer.alphaA if not use_alphaA_input
+    "AlphaA calculated by heat transfer model";
+  Modelica.Blocks.Interfaces.RealOutput alphaA_internal(final unit="W/K")
+    "AlphaA used for calculations";
 
 equation
   //
@@ -69,7 +97,7 @@ equation
 
     for i in 1:n_A loop
       for j in 1:integer(n_B/n_A) loop
-        heatPortB[j+(i-1)*integer(n_B/n_A)].Q_flow = heatTransfer.alphaA/n_B *
+        heatPortB[j+(i-1)*integer(n_B/n_A)].Q_flow = alphaA_internal/n_B *
           (heatPortB[j+(i-1)*integer(n_B/n_A)].T - heatPortA[i].T)
           "Heat flow calculation depending on discretisation";
       end for;
@@ -78,7 +106,7 @@ equation
   elseif n_A > n_B then
     //
     // Number of heat ports A is greater than number of heat ports B:
-    // Connect multiple heat ports A with one heat port A!
+    // Connect multiple heat ports A with one heat port B!
     //
     0 = sum(heatPortA.Q_flow) + sum(heatPortB.Q_flow)
       "Overall energy balance";
@@ -91,7 +119,7 @@ equation
 
     for i in 1:n_B loop
       for j in 1:integer(n_A/n_B) loop
-        heatPortA[j+(i-1)*integer(n_A/n_B)].Q_flow = heatTransfer.alphaA/n_A *
+        heatPortA[j+(i-1)*integer(n_A/n_B)].Q_flow = alphaA_internal/n_A *
           (heatPortA[j+(i-1)*integer(n_A/n_B)].T - heatPortB[i].T)
           "Heat flow calculation depending on discretisation";
       end for;
@@ -110,12 +138,18 @@ equation
     end for;
 
     for i in 1:n_A loop
-      heatPortB[i].Q_flow = heatTransfer.alphaA/n_A *
+      heatPortB[i].Q_flow = alphaA_internal/n_A *
         (heatPortB[i].T - heatPortA[i].T)
         "Heat flow calculation depending on discretisation";
     end for;
 
   end if;
+
+  //
+  // Connections
+  //
+  connect(alphaA_internal, alphaA_input);
+  connect(alphaA_internal, alphaA_model);
 
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,
             -40},{100,40}}),

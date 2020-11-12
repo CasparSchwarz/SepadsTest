@@ -1,6 +1,6 @@
 ﻿within TransHeat.Components.MassTransfers.MassTransferPhenomena;
 model dx_Glueckauf
-  "Glückauf-approach for loading-driven mass transfer"
+  "Mass Transfer | Glückauf-approach for loading-driven mass transfer"
   extends MassTransferPhenomena.BaseClasses.partialMassTransfer_dx(
     final calculate_FluidProperties = false);
 

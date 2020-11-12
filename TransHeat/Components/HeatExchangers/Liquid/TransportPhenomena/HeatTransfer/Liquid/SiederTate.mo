@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid;
 model SiederTate
-  "Sieder-Tate correlation"
+  "Liquid heat exchanger | Sieder-Tate correlation"
   extends BaseClasses.PartialLiquidHeatTransfer(
       final computeTransportProperties = true,
       final useAlphaAState = false);

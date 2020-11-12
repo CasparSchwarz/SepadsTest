@@ -9,14 +9,20 @@ model test_HeatTransfer_constantAlpha
   HeatTransfer heatTransfer(
     n_A=1,
     n_B=1,
+    use_alphaA_input=true,
     redeclare model HeatTransfer = HeatTransferPhenomena.ConstantAlpha)
     "Model of heat transfer resistance"
     annotation (Placement(transformation(extent={{-10,-6},{10,6}})));
 
+protected
+  Modelica.Blocks.Sources.RealExpression alphaA(y=25) "Input for alphaA"
+    annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=270,
+        origin={0,30})));
   //
   // Definition of boundaries
   //
-protected
   TIL.OtherComponents.Thermal.MultiPortHeatBoundary multiPortHeatBoundaryA(
     nPorts=1,
     TFixed=363.15)
@@ -42,5 +48,7 @@ equation
     points={{10,0},{40,0}},
     color={204,0,0},
     thickness=0.5));
+  connect(alphaA.y, heatTransfer.alphaA_input)
+    annotation (Line(points={{0,19},{0,6}}, color={0,0,127}));
 
 end test_HeatTransfer_constantAlpha;

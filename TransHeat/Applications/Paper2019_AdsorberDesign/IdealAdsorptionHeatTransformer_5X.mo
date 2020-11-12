@@ -57,7 +57,8 @@ model IdealAdsorptionHeatTransformer_5X
   //
   // Definition of models
   //
-  Components.Controller.PhaseTimeController.IdealAdsorptionHeatTransformer_X phaseTimeController(
+  Components.Controller.PhaseTimeController.IdealAdsorptionHeatTransformer_CycleCount
+    phaseTimeController(
     final T_low=T_low,
     final T_medium=T_medium,
     final T_hot=T_hot,
@@ -69,7 +70,8 @@ model IdealAdsorptionHeatTransformer_5X
     final t_des=t_des) "Phase time controller for adsorption heat transformer"
     annotation (Placement(transformation(extent={{-70,-30},{-10,30}})));
 
-  IdealAdsorptionHeatTransformer_MUSCOD_5X idealAdsorptionHeatTransformer(
+  MUSCOD.IdealAdsorptionHeatTransformer_MUSCOD_5X
+    idealAdsorptionHeatTransformer(
     final openEvaporator=phaseTimeController.openEvaporator,
     final openCondenser=phaseTimeController.openCondenser,
     final T_low=T_low,
@@ -82,7 +84,7 @@ model IdealAdsorptionHeatTransformer_5X
     final cycle=phaseTimeController.cycle,
     nCells_sorbent=nCells_sorbent,
     nCells_wall=nCells_wall,
-    nCells_liquid=nCells_liquid)         "Adsorption heat transformer"
+    nCells_liquid=nCells_liquid) "Adsorption heat transformer"
     annotation (Placement(transformation(extent={{10,-30},{70,30}})));
 
   //

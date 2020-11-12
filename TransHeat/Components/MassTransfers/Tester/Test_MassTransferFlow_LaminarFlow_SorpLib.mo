@@ -14,14 +14,12 @@ model Test_MassTransferFlow_LaminarFlow_SorpLib
   //
   // Definition of models
   //
-
 public
-  MassTransferFlow_Closable massTransferDiffusion_ClosableExtern(redeclare
-      model MassTransfer_dp = MassTransferPhenomena.dp_LaminarFlow (
+  MassTransfers.MassTransferFlow massTransferFlow(is_activelyCloseable=true,
+      redeclare model MassTransfer_dp = MassTransferPhenomena.dp_LaminarFlow (
         zeta_lam=20,
         length=0.4,
-        inner_diameter=0.03))
-   "Mass transfer model"
+        inner_diameter=0.03)) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   SorpLib.Components.MassTransfer.MassTransferFlow
@@ -36,7 +34,7 @@ public
         L=0.4,
         d=0.03))
     "Model for mass transport"
-    annotation (Placement(transformation(extent={{-12,-56},{8,-44}})));
+    annotation (Placement(transformation(extent={{-10,-44},{10,-56}})));
 
   //
   // Definition of boundaries
@@ -52,12 +50,9 @@ protected
     "Inputsignal for pressure at port A"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
 
-  Modelica.Blocks.Sources.Step integerStep(startTime=250)
-    "Indicator for status of mass transport"
-    annotation (Placement(transformation(extent={{-30,10},{-10,30}})));
   Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=250, startValue=false)
     "Indicator for status of mass transport"
-    annotation (Placement(transformation(extent={{-30,-90},{-10,-70}})));
+    annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
 
   TIL.VLEFluidComponents.Boundaries.Boundary vleBoundaryInlet1(
     boundaryType="p",
@@ -93,50 +88,49 @@ protected
   // Definition of variables
   //
 public
-  Modelica.SIunits.Pressure diff_dp = massTransferDiffusion_ClosableExtern.dp
-    - SorpLibMassTransportDiffusion.dp
-    "Difference of pressure drop";
-  Modelica.SIunits.MassFlowRate diff_m_flow_A=
-      massTransferDiffusion_ClosableExtern.vlePortA.m_flow -
-    SorpLibMassTransportDiffusion.vlePortA.m_flow
+  Modelica.SIunits.Pressure diff_dp=massTransferFlow.dp -
+      SorpLibMassTransportDiffusion.dp "Difference of pressure drop";
+  Modelica.SIunits.MassFlowRate diff_m_flow_A=massTransferFlow.vlePortA.m_flow -
+      SorpLibMassTransportDiffusion.vlePortA.m_flow
     "Difference of mass flow rate at port A";
 
 equation
   //
   // Connections
   //
-  connect(vleBoundaryInlet1.port,massTransferDiffusion_ClosableExtern. vlePortA)
-    annotation (Line(
+  connect(vleBoundaryInlet1.port, massTransferFlow.vlePortA) annotation (Line(
       points={{-40,50},{-10,50}},
       color={153,204,0},
       thickness=0.5));
-  connect(massTransferDiffusion_ClosableExtern.vlePortB, vleBoundaryOutlet1.port)
-    annotation (Line(
+  connect(massTransferFlow.vlePortB, vleBoundaryOutlet1.port) annotation (Line(
       points={{10,50},{40,50}},
       color={153,204,0},
       thickness=0.5));
   connect(vleBoundaryInlet2.port, SorpLibMassTransportDiffusion.vlePortA)
     annotation (Line(
-      points={{-40,-50},{-11.1,-50}},
+      points={{-40,-50},{-9.1,-50}},
       color={153,204,0},
       thickness=0.5));
   connect(SorpLibMassTransportDiffusion.vlePortB, vleBoundaryOutlet2.port)
     annotation (Line(
-      points={{7.2,-50},{40,-50}},
+      points={{9.2,-50},{40,-50}},
       color={153,204,0},
       thickness=0.5));
   connect(sine.y, vleBoundaryInlet1.p_in) annotation (Line(points={{-59,0},{-50,
           0},{-50,56},{-44,56}}, color={0,0,127}));
   connect(sine.y, vleBoundaryInlet2.p_in) annotation (Line(points={{-59,0},{-50,
           0},{-50,-44},{-44,-44}}, color={0,0,127}));
-  connect(integerStep.y,massTransferDiffusion_ClosableExtern. open)
-    annotation (Line(points={{-9,20},{0,20},{0,40}}, color={255,127,0}));
   connect(booleanStep.y, SorpLibMassTransportDiffusion.open) annotation (Line(
-        points={{-9,-80},{-2,-80},{-2,-56.1}}, color={255,0,255}));
+        points={{-9,0},{0,0},{0,-43.9}},       color={255,0,255}));
   connect(specificEnthalpy.y, vleBoundaryOutlet1.h_in)
     annotation (Line(points={{59,0},{50,0},{50,48},{44,48}}, color={0,0,127}));
   connect(specificEnthalpy.y, vleBoundaryOutlet2.h_in) annotation (Line(points={
           {59,0},{50,0},{50,-52},{44,-52}}, color={0,0,127}));
+  connect(booleanStep.y, massTransferFlow.open_input)
+    annotation (Line(points={{-9,0},{0,0},{0,40}}, color={255,0,255}));
 
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500));
 end Test_MassTransferFlow_LaminarFlow_SorpLib;

@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer;
 model PackedBedGas_HougenMarshall1947
-  "Heat transfer between packed bed and gas according to Hougen and Marshall (1947)"
+  "Open adsorber | Heat transfer between packed bed and gas according to Hougen and Marshall (1947)"
   extends BaseClasses.PartiaOpenAdsorberHeatTransfer(
     final computeTransportProperties=true,
     final useAlphaAState=false);

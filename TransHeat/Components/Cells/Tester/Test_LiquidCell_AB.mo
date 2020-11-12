@@ -41,6 +41,10 @@ model Test_LiquidCell_AB
     "Model of a liquid cell using finite volume approach for balancing: Steady-state balances"
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
 
+  //
+  // Definition of boundaries
+  //
+protected
   TIL.LiquidComponents.Boundaries.Boundary boundary_inlet1(
     boundaryType="m_flow",
      m_flowFixed=-0.001)

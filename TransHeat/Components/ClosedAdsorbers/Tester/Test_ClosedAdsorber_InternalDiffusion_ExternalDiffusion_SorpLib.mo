@@ -35,6 +35,7 @@ model Test_ClosedAdsorber_InternalDiffusion_ExternalDiffusion_SorpLib
     redeclare model WallHeatTransferModel_NS =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
           constantR=100),
+    is_activelyCloseable=true,
     redeclare model MassTransfer =
         MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
     nCells_sorbent=1,
@@ -133,7 +134,7 @@ protected
   //
   // Definition of boundaries
   //
-  Modelica.Blocks.Sources.RealExpression valveStatus1(y=1)
+  Modelica.Blocks.Sources.BooleanExpression valveStatus1(y=true)
     "Indicator for valves"
     annotation (Placement(transformation(extent={{-100,-10},{-80,10}})));
   Modelica.Blocks.Sources.BooleanExpression valveStatus2(y=true)
@@ -209,8 +210,8 @@ public
   Modelica.SIunits.Pressure diff_p=
     closedAdsorber.workingPairCell[1].p - adsorber.adsorbent.p
     "Difference of equilibrium pressure";
-  Modelica.SIunits.Temperature diff_T=
-    closedAdsorber.workingPairCell[1].T - (adsorber.adsorbent.T-273.15)
+  Modelica.SIunits.TemperatureDifference diff_T=
+    closedAdsorber.workingPairCell[1].T - (adsorber.adsorbent.T)
     "Difference of equilibrium temperature";
   Real diff_x(unit="kg/kg")=
     closedAdsorber.workingPairCell[1].x - adsorber.adsorbent.x
@@ -276,13 +277,16 @@ equation
   connect(valveStatus2.y, massTransferDiffusion_A1.open) annotation (Line(
         points={{79,0},{70,0},{70,-30},{60.1667,-30}}, color={255,0,255}));
 
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500), Diagram(graphics={Text(
           extent={{-100,-60},{100,-100}},
           lineColor={0,0,0},
           fillColor={255,153,0},
           fillPattern=FillPattern.Solid,
           textString="Reason for differences: Closed adsorber gets correct temperature as input 
-(i.e. calculated by energy balance of adsorbate). SorpLib closed adsorber
-gets wrong temperature (i.e. calculated by media model 
+(i.e., calculated by energy balance of adsorbate). SorpLib closed adsorber
+gets wrong temperature (i.e., calculated by media model 
 VLE_ph with h calculated by VLE_dT with d = d_liquid(T)).")}));
 end Test_ClosedAdsorber_InternalDiffusion_ExternalDiffusion_SorpLib;

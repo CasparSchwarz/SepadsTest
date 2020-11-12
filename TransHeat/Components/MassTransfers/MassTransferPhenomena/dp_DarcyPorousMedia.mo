@@ -1,6 +1,6 @@
 within TransHeat.Components.MassTransfers.MassTransferPhenomena;
 model dp_DarcyPorousMedia
-  "Mass transfer in porous nedua following Darcy's law for pressure-driven mass transfer"
+  "Mass Transfer | Mass transfer in porous media following Darcy's law for pressure-driven mass transfer"
   extends MassTransferPhenomena.BaseClasses.partialMassTransfer_dp(
     final calculate_FluidProperties = true);
 

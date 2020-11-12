@@ -1,6 +1,3 @@
 partialMassTransfer
-partialMassTransfer_Gas
-partialMassTransferFlow
-partialMassTransferFlow_Gas
-partialMassTransferDiffusion
-partialMassTransferDiffusion_Gas
+partialMassTransferVLE
+partialMassTransferGas

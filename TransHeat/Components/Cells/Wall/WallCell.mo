@@ -50,16 +50,32 @@ model WallCell "Model of a wall element"
     constrainedby
     TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction"
-    annotation(choicesAllMatching=true,
-               Dialog(tab = "General", group = "Heat Transfer"));
+    annotation(Dialog(tab = "General", group = "Heat Transfer"),
+               choices(choice(redeclare model HeatTransferModel_NS =
+                         TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Wall cell | Constant heat transfer resistance of cell"),
+                       choice(redeclare model HeatTransferModel_NS =
+            TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_NS =
+            TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model HeatTransferModel_WE =
     TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby
     TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction"
-    annotation(choicesAllMatching=true,
-               Dialog(tab = "General", group = "Heat Transfer"));
+    annotation(Dialog(tab = "General", group = "Heat Transfer"),
+               choices(choice(redeclare model HeatTransferModel_WE =
+                         TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Wall cell | Constant heat transfer resistance of cell"),
+                       choice(redeclare model HeatTransferModel_WE =
+            TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_WE =
+            TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")));
 
   //
   // Instantiation of models

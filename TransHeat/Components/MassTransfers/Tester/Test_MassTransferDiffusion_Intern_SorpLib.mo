@@ -16,15 +16,15 @@ model Test_MassTransferDiffusion_Intern_SorpLib
   //
 
 public
-  MassTransferDiffusion massTransferDiffusion_Extern(
-    redeclare model MassTransfer = MassTransferPhenomena.dx_Glueckauf (
+  MassTransferDiffusion massTransferDiffusion(
+    calculate_equilibriumPropertiesInternally=true,
+    redeclare model MassTransfer_dx = MassTransferPhenomena.dx_Glueckauf (
         m_sorbent=2,
         r_sorbent=0.0007,
         D=1.8e-8),
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy,
-    calculate_EquilibriumProperties_intern=true)
-                                               "Mass transfer model"
+        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy)
+    "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   SorpLib.Components.MassTransfer.MassTransferDiffusion
@@ -89,24 +89,23 @@ protected
     annotation (Placement(transformation(extent={{44,-60},{36,-40}})));
 
 public
-  Modelica.SIunits.Pressure diff_dp= massTransferDiffusion_Extern.dp -
+  Modelica.SIunits.Pressure diff_dp=massTransferDiffusion.dp -
       SorpLibMassTransportDiffusion.dp "Difference of pressure drop";
-  Modelica.SIunits.MassFlowRate diff_m_flow_A=
-    massTransferDiffusion_Extern.vlePortA.m_flow -
-    SorpLibMassTransportDiffusion.vlePortA.m_flow
+  Modelica.SIunits.MassFlowRate diff_m_flow_A=massTransferDiffusion.vlePortA.m_flow
+       - SorpLibMassTransportDiffusion.vlePortA.m_flow
     "Difference of mass flow rate at port A";
 
 equation
   //
   // Connections
   //
-  connect(vleBoundaryInlet1.port, massTransferDiffusion_Extern.vlePortA)
-    annotation (Line(
+  connect(vleBoundaryInlet1.port, massTransferDiffusion.vlePortA) annotation (
+      Line(
       points={{-40,50},{-10,50}},
       color={153,204,0},
       thickness=0.5));
-  connect(massTransferDiffusion_Extern.vlePortB, vleBoundaryOutlet1.port)
-    annotation (Line(
+  connect(massTransferDiffusion.vlePortB, vleBoundaryOutlet1.port) annotation (
+      Line(
       points={{10,50},{40,50}},
       color={153,204,0},
       thickness=0.5));
@@ -129,5 +128,8 @@ equation
   connect(specificEnthalpy.y, vleBoundaryOutlet2.h_in) annotation (Line(points={
           {59,0},{50,0},{50,-52},{44,-52}}, color={0,0,127}));
 
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500));
 end Test_MassTransferDiffusion_Intern_SorpLib;

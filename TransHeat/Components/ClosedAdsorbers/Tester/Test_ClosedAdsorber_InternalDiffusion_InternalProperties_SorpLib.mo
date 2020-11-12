@@ -35,6 +35,7 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
     redeclare model WallHeatTransferModel_NS =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
           constantR=100),
+    is_activelyCloseable=true,
     redeclare model MassTransfer =
         MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
     nCells_sorbent=1,
@@ -43,7 +44,7 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
           type_isotherm=TransHeat.Internals.Types.Isotherm.Classical,
           calculate_caloric_properties=false),
     use_state_pT=false,
-    calculate_EquilibriumProperties_intern=true,
+    calculate_equilibriumPropertiesInternally=true,
     TInitial=303.15,
     TInitial_wallCell1=293.15,
     TInitial_wallCellN=293.15,
@@ -134,7 +135,7 @@ protected
   //
   // Definition of boundaries
   //
-  Modelica.Blocks.Sources.RealExpression valveStatus1(y=1)
+  Modelica.Blocks.Sources.BooleanExpression valveStatus1(y=true)
     "Indicator for valves"
     annotation (Placement(transformation(extent={{-100,-10},{-80,10}})));
   Modelica.Blocks.Sources.BooleanExpression valveStatus2(y=true)
@@ -277,5 +278,8 @@ equation
   connect(valveStatus2.y, massTransferDiffusion_A1.open) annotation (Line(
         points={{79,0},{70,0},{70,-30},{60.1667,-30}}, color={255,0,255}));
 
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500));
 end Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib;

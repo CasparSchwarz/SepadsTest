@@ -44,19 +44,6 @@ model IdealAdsorptionHeatTransformer
      "Desorption 1500"
      annotation (Dialog(tab="General", group="Control"));
 
-//    parameter Modelica.SIunits.Time t_ph = 5.48712459
-//      "Adsorption-based pre-heating time "
-//      annotation (Dialog(tab="General", group="Control"));
-//    parameter Modelica.SIunits.Time t_use = 81.32969789
-//      "Use time "
-//      annotation (Dialog(tab="General", group="Control"));
-//    parameter Modelica.SIunits.Time t_pc = 5.973011144
-//      "Use time "
-//      annotation (Dialog(tab="General", group="Control"));
-//    parameter Modelica.SIunits.Time t_des = 102.4231319
-//      "Desorption "
-//      annotation (Dialog(tab="General", group="Control"));
-
   parameter Real n_fin_outer=642.6882821
     "Number of fins"
     annotation (Dialog(tab="General", group="Geometry"));
@@ -71,6 +58,8 @@ model IdealAdsorptionHeatTransformer
   //
   // Mittelwerte für Transheat-Paper
   //
+  Integer integrate(start=0);
+
   Real dx_ads(start=0);
   Real dx_des(start=0);
   Real dx_ads_mean = dx_ads / (t_ph+t_use);
@@ -104,7 +93,8 @@ model IdealAdsorptionHeatTransformer
   //
   // Definition of models
   //
-  Components.Controller.PhaseTimeController.IdealAdsorptionHeatTransformer_X phaseTimeController(
+  Components.Controller.PhaseTimeController.IdealAdsorptionHeatTransformer_CycleCount
+    phaseTimeController(
     final T_low=T_low,
     final T_medium=T_medium,
     final T_hot=T_hot,
@@ -116,11 +106,12 @@ model IdealAdsorptionHeatTransformer
     final t_des=t_des) "Phase time controller for adsorption heat transformer"
     annotation (Placement(transformation(extent={{-70,-30},{-10,30}})));
 
-  Paper2019_AdsorberDesign.IdealAdsorptionHeatTransformer_MUSCOD idealAdsorptionHeatTransformer(
+  MUSCOD.IdealAdsorptionHeatTransformer_MUSCOD idealAdsorptionHeatTransformer(
     final openEvaporator=phaseTimeController.openEvaporator,
     final openCondenser=phaseTimeController.openCondenser,
     final T_low=T_low,
     final T_medium=T_medium,
+    T_hot=T_hot,
     final n_fin_outer=n_fin_outer,
     final t_fin_outer=t_fin_outer,
     final h_fin_outer=h_fin_outer,
@@ -131,7 +122,6 @@ model IdealAdsorptionHeatTransformer
     nCells_liquid=nCells_liquid) "Adsorption heat transformer"
     annotation (Placement(transformation(extent={{10,-30},{70,30}})));
 
-  Integer integrate(start=0);
 algorithm
 
   when (phaseTimeController.cou==100) then

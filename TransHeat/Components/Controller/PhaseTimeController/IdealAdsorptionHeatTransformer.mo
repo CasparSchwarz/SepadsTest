@@ -48,10 +48,10 @@ model IdealAdsorptionHeatTransformer
   //
   // Definition of outputs
   //
-  output Real openEvaporator
+  output Boolean openEvaporator
     "Status of valve between evaporator and adsorber"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
-  output Real openCondenser
+  output Boolean openCondenser
     "Status of valve between adsorber and condenser"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
   output Real m_flow_A
@@ -95,8 +95,8 @@ equation
     //
     // Pre-heating
     //
-    openEvaporator = 1;
-    openCondenser = 0;
+    openEvaporator = true;
+    openCondenser = false;
     m_flow_A = -0;
     T_A = T_medium;
 
@@ -104,8 +104,8 @@ equation
     //
     // Use phase
     //
-    openEvaporator = 1;
-    openCondenser = 0;
+    openEvaporator = true;
+    openCondenser = false;
     m_flow_A = -m_flow_ads;
     T_A = T_hot;
 
@@ -113,8 +113,8 @@ equation
     //
     // Pre-cooling
     //
-    openEvaporator = 0;
-    openCondenser = 1;
+    openEvaporator = false;
+    openCondenser = true;
     m_flow_A = -0;
     T_A = T_medium;
 
@@ -122,8 +122,8 @@ equation
     //
     // Desorption
     //
-    openEvaporator = 0;
-    openCondenser = 1;
+    openEvaporator = false;
+    openCondenser = true;
     m_flow_A = -m_flow_des;
     T_A = T_medium;
 

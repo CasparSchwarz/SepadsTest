@@ -14,13 +14,15 @@ model Test_MassTransferFlow_DarcyPackedBedSphere_Gas
   //
   // Definition of models
   //
-
 public
-  MassTransferFlow_Gas massTransferDiffusion_ClosableExtern(redeclare model
-      MassTransfer_dp =       MassTransferPhenomena.dp_DarcyPorousMedia (
-        k=0.5,
-        thickness=0.32))
-   "Mass transfer model"
+  MassTransfers.MassTransferFlow_Gas massTransferFlow(
+    is_flapValve=true,
+    is_flowAB=false,
+    is_pressureFlapValve=false,
+    is_temperature_AB=false,
+    calc_temperaturesInternally=true,
+    redeclare model MassTransfer_dp = MassTransferPhenomena.dp_DarcyPorousMedia
+        (k=0.5, thickness=0.32)) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,-8},{10,12}})));
 
   //
@@ -64,13 +66,11 @@ equation
 
   connect(sine.y, vleBoundaryInlet1.p_in) annotation (Line(points={{-59,0},{-50,
           0},{-50,8},{-44,8}},   color={0,0,127}));
-  connect(vleBoundaryInlet1.port, massTransferDiffusion_ClosableExtern.gasPortA)
-    annotation (Line(
+  connect(vleBoundaryInlet1.port, massTransferFlow.gasPortA) annotation (Line(
       points={{-40,2},{-10,2}},
       color={255,153,0},
       thickness=0.5));
-  connect(massTransferDiffusion_ClosableExtern.gasPortB, vleBoundaryOutlet1.port)
-    annotation (Line(
+  connect(massTransferFlow.gasPortB, vleBoundaryOutlet1.port) annotation (Line(
       points={{10,2},{40,2}},
       color={255,153,0},
       thickness=0.5));

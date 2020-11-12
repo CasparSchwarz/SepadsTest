@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid;
 model ConstantAlphaA
-  "Constant alphaA for one fluid cell"
+  "Liquid Cell | Constant alphaA for one fluid cell"
   extends BaseClasses.PartialLiquidHeatTransfer(
     final computeTransportProperties = false,
     final useAlphaAState = false);

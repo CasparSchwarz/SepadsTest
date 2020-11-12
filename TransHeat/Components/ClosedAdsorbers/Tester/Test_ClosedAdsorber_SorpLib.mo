@@ -156,8 +156,8 @@ public
   Modelica.SIunits.Pressure diff_p=
     closedAdsorber.workingPairCell[1].p - adsorber.adsorbent.p
     "Difference of equilibrium pressure";
-  Modelica.SIunits.Temperature diff_T=
-    closedAdsorber.workingPairCell[1].T - (adsorber.adsorbent.T-273.15)
+  Modelica.SIunits.TemperatureDifference diff_T=
+    closedAdsorber.workingPairCell[1].T - (adsorber.adsorbent.T)
     "Difference of equilibrium temperature";
   Real diff_x(unit="kg/kg")=
     closedAdsorber.workingPairCell[1].x - adsorber.adsorbent.x
@@ -210,5 +210,8 @@ equation
   connect(stepVLEBounday_liquid1.y, vleBoundaryB2.m_flow_in) annotation (Line(
         points={{0,-39},{0,-32},{52,-32},{52,-28}}, color={0,0,127}));
 
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500));
 end Test_ClosedAdsorber_SorpLib;

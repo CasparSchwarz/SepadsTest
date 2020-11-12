@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas;
 model ZeroPressureDrop
-  "Zero pressure drop (e.g. 0 Pa)"
+  "Gas cell | Zero pressure drop (e.g. 0 Pa)"
   extends BaseClasses.PartialGasPressureDrop(
     final computeTransportProperties=false);
 

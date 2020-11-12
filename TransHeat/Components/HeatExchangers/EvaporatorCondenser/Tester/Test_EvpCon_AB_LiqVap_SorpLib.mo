@@ -172,10 +172,6 @@ equation
       points={{10,-51},{24,-51},{24,-50},{40,-50}},
       color={0,170,238},
       thickness=0.5));
-
-  //
-  // Annotations
-  //
   connect(stepVLEBounday_liquid2.y, boundaryA2.m_flow_in) annotation (Line(
         points={{0,-83.4},{0,-78},{-2,-78},{-2,-74}}, color={0,0,127}));
   connect(boundaryB2.m_flow_in, stepVLEBounday_vapour2.y) annotation (Line(
@@ -200,5 +196,9 @@ equation
       points={{0,-53.8},{0,-70}},
       color={153,204,0},
       thickness=0.5));
+
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500));
 end Test_EvpCon_AB_LiqVap_SorpLib;

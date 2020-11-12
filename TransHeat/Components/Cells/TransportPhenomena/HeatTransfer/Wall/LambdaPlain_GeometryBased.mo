@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall;
 model LambdaPlain_GeometryBased
-  "Geometry-based heat transfer coefficient for plain heat flow"
+  "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"
   extends BaseClasses.PartialWallHeatTransfer(
     final usekState = false);
 

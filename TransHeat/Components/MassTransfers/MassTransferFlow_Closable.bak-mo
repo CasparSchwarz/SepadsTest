@@ -3,14 +3,6 @@ model MassTransferFlow_Closable
   "Mass transfer caused by flow that can be turned on/off"
   extends BaseClasses.partialMassTransferFlow;
 
-  //
-  // Definition of models
-  //
-  Modelica.Blocks.Interfaces.RealInput open
-    ">= 1, if mass transport is activated otherwise deactivated"
-    annotation(Placement(transformation(extent={{-20,-20},{20,20}},
-        rotation=90,origin={0,-100})));
-
 equation
   //
   // Calculate mass transport

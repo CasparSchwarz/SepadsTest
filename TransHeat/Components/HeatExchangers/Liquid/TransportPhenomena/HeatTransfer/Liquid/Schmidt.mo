@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid;
 model Schmidt
-  "Schmidt-Korrelation"
+  "Liquid heat exchanger | Schmidt-Korrelation"
   extends BaseClasses.PartialLiquidHeatTransfer(
       final computeTransportProperties = true,
       final useAlphaAState = false);

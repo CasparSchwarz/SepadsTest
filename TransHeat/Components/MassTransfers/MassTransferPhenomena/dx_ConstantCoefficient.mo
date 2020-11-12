@@ -1,6 +1,6 @@
 within TransHeat.Components.MassTransfers.MassTransferPhenomena;
 model dx_ConstantCoefficient
-  "Constant mass transfer coefficient for loading-driven mass transfer"
+  "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"
   extends MassTransferPhenomena.BaseClasses.partialMassTransfer_dx(
     final calculate_FluidProperties = false);
 

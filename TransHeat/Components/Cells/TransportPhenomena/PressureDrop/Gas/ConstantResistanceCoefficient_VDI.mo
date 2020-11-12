@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas;
 model ConstantResistanceCoefficient_VDI
-  "Constant resistance coefficient for pressure drop calculation according to VDI heat atlas"
+  "Gas cell | Constant resistance coefficient for pressure drop calculation according to VDI heat atlas"
   extends BaseClasses.PartialGasPressureDrop(
     final computeTransportProperties=false);
 

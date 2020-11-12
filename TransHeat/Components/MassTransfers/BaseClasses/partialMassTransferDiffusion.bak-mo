@@ -1,7 +1,8 @@
 within TransHeat.Components.MassTransfers.BaseClasses;
 partial model partialMassTransferDiffusion
   "Base model for diffusion mass transfer models"
-  extends partialMassTransfer;
+  extends partialMassTransferVLE1(
+    redeclare final model MassTransfer = MassTransfer_dx);
 
   //
   // Definition of parameters
@@ -27,6 +28,13 @@ partial model partialMassTransferDiffusion
   //
   // Definition of models
   //
+  replaceable model MassTransfer_dx =
+    MassTransferPhenomena.dx_ConstantCoefficient
+    constrainedby MassTransferPhenomena.BaseClasses.partialMassTransfer_dx
+    "Mass transfer model"
+    annotation(Dialog(tab="General",group="Mass Transfer"),
+      choicesAllMatching = true);
+
   replaceable model WorkingPair =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
     constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(

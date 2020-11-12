@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer;
 model PackedBedGas_Kast1988
-  "Heat transfer between packed bed and gas according to Kast (1988)"
+  "Open adsorber | Heat transfer between packed bed and gas according to Kast (1988)"
   extends BaseClasses.PartiaOpenAdsorberHeatTransfer(
     final computeTransportProperties=true,
     final useAlphaAState=false);

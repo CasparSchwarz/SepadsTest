@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall;
 model LambdaCircular_GeometryBased
-  "Geometry-based heat transfer coefficient for circular heat flow"
+  "Wall cell | Geometry-based heat transfer coefficient for circular heat flow"
   extends BaseClasses.PartialWallHeatTransfer(
     final usekState = false);
 

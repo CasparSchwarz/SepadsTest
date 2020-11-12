@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid;
 model ZeroPressureDrop
-  "Zero pressure drop (e.g. 0 Pa)"
+  "Liquid Cell | Zero pressure drop (e.g. 0 Pa)"
   extends BaseClasses.PartialLiquidPressureDrop(
     final computeTransportProperties=false);
 

@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall;
 model ConstantR
-  "Constant heat transfer resistance of entire wall"
+  "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"
   extends BaseClasses.PartialWallHeatTransfer(
       final usekState = false);
 

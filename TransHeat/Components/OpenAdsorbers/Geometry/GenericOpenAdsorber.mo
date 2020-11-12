@@ -22,10 +22,10 @@ record GenericOpenAdsorber
 
   parameter Modelica.SIunits.Volume singleParticleVolume_sorbent=
     (Modelica.Constants.pi/6)*(particleDiameter_sorbent)^3
-    "Volume of one particle (e.g. calculated by spheric particle diameter)";
+    "Volume of one particle (e.g., calculated by spheric particle diameter)";
 
   parameter Modelica.SIunits.Mass mass_sorbent=
-    bedVolume_adsorber * bulkDensity_sorbent
+    innerVolume_adsorber * bulkDensity_sorbent
     "Mass of sorbent";
 
   //
@@ -35,26 +35,26 @@ record GenericOpenAdsorber
     "Void percentage of packed bed (1 = free channel)";
 
   parameter Modelica.SIunits.Diameter d_inner_adsorber = 0.250
-    "Inner diameter of adsorber (e.g. cylindric adsorber)";
+    "Inner diameter of adsorber (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Diameter d_outer_adsorber = 0.260
-    "Outer diameter of adsorber (e.g. cylindric adsorber)";
+    "Outer diameter of adsorber (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Diameter d_hydraulic_adsorber = d_inner_adsorber
-    "Hydraulic diameter of adsorber (e.g. cylindric adsorber)";
+    "Hydraulic diameter of adsorber (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Length wallThickness_adsorber=
     (d_outer_adsorber-d_inner_adsorber)/2
-    "Thickness of adsorber wall (e.g. cylindric adsorber)";
+    "Thickness of adsorber wall (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Length length_adsorber = 0.088
     "Length of adsorber";
 
   parameter Modelica.SIunits.Area innerCrossSectionalArea_adsorber=
     (Modelica.Constants.pi/4 * d_inner_adsorber^2)
-    "Inner cross sectional area of adsorber (e.g. cylindric adsorber)";
+    "Inner cross sectional area of adsorber (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Area outerCrossSectionalArea_adsorber=
     (Modelica.Constants.pi/4 * d_outer_adsorber^2)
-    "Outer cross sectional area of adsorber (e.g. cylindric adsorber)";
+    "Outer cross sectional area of adsorber (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Area wallCrossSectionalArea_adsorber=
     outerCrossSectionalArea_adsorber-innerCrossSectionalArea_adsorber
-    "Cross-sectional area of adsorber wall (e.g. cylindric adsorber)";
+    "Cross-sectional area of adsorber wall (e.g., cylindric adsorber)";
 
   parameter Modelica.SIunits.Volume innerVolume_adsorber=
     innerCrossSectionalArea_adsorber * length_adsorber
@@ -67,18 +67,18 @@ record GenericOpenAdsorber
     "Overall wall volume of adsorber";
   parameter Modelica.SIunits.Volume gasVolume_adsorber=
     innerVolume_adsorber*psi_bed
-    "Overall free gas volume (i.e. depends on overall inner volume and void
+    "Overall free gas volume (i.e., depends on overall inner volume and void
     percentage)";
   parameter Modelica.SIunits.Volume bedVolume_adsorber=
     innerVolume_adsorber*(1-psi_bed)
-    "Overall bed volume (i.e. volume that is blocked by particles)";
+    "Overall bed volume (i.e., volume that is blocked by particles)";
 
   parameter Modelica.SIunits.Area innerHeatTransferArea_adsorber=
     (Modelica.Constants.pi * d_inner_adsorber * length_adsorber)
-    "Heat transfer area between gas and wall (e.g. cylindric adsorber)";
+    "Heat transfer area between gas and wall (e.g., cylindric adsorber)";
   parameter Modelica.SIunits.Area outerHeatTransferArea_adsorber=
     (Modelica.Constants.pi * d_outer_adsorber * length_adsorber)
-    "Heat transfer area between wall and ambient (e.g. cylindric adsorber)";
+    "Heat transfer area between wall and ambient (e.g., cylindric adsorber)";
 
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false)));

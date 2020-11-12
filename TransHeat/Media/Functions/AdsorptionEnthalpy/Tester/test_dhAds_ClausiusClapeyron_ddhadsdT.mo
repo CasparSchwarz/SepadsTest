@@ -19,8 +19,8 @@ model test_dhAds_ClausiusClapeyron_ddhadsdT
   Modelica.SIunits.Pressure p_adsorpt
     "Equilibrium pressure";
 
-  Modelica.SIunits.Temperature T_adsorpt = if (time<=50) then 273.15 + time
-    else 273.15+100 - time
+  Modelica.SIunits.Temperature T_adsorpt = if (time<=50) then 273.15 + 1*time
+    else 273.15+100 - 1*time
     "Equilibrium temperature";
   Modelica.SIunits.Temperature T_adsorpt_pdT = T_adsorpt + 1e-3
     "Equilibrium temperature + dT";

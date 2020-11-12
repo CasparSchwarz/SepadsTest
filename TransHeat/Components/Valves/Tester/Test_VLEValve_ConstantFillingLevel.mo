@@ -16,19 +16,24 @@ model Test_VLEValve_ConstantFillingLevel
   //
   PhaseSeperators.IdealVLEPhaseSeparator condenser(
     volume=0.002,
-    dInitial=200)
+    dInitial=200,
+    nPorts_Vapour=1,
+    nPorts_Liquid=1)
     "Dummy model for condenser"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   VLEValve_ConstantFillingLevel vLEValve_ConstantFillingLevel(
     setPoint_fillingLevel=0.1,
+    restrictFlow_BA=true,
     fillingLevel=condenser.l_relative)
     "Ideal return valve"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=90,origin={0,0})));
 
   PhaseSeperators.IdealVLEPhaseSeparator evaporator(
-    dInitial=300)
+    dInitial=300,
+    nPorts_Liquid=1,
+    nPorts_Vapour=1)
     "Dummy model for evaporator"
     annotation (Placement(transformation(extent={{-10,-40},{10,-60}})));
 
@@ -50,6 +55,8 @@ protected
   // Definition of boundaries
   //
   TIL.VLEFluidComponents.Boundaries.Boundary boundaryCondenser(
+    boundaryType="m_flow",
+    pFixed=10000,
     use_massFlowRateInput=true,
     streamVariablesInputType="h",
     hFixed=2.5e6)
@@ -57,6 +64,8 @@ protected
     annotation (Placement(transformation(extent={{-4,10},{4,-10}},
         rotation=270,origin={0,70})));
   TIL.VLEFluidComponents.Boundaries.Boundary boundaryEvaporator(
+    boundaryType="m_flow",
+    pFixed(displayUnit="kPa") = 3000,
     use_massFlowRateInput=true,
     streamVariablesInputType="T",
     TFixed=333.15)
@@ -80,7 +89,7 @@ protected
         rotation=0,origin={50,-50})));
 
   Modelica.Blocks.Sources.Sine condenser_input(
-    amplitude=-0.001,
+    amplitude=-0.0005,
     offset=0,
     freqHz=1/1000)
      "Input for condenser"
@@ -99,7 +108,7 @@ equation
   connect(condenser_input.y, boundaryCondenser.m_flow_in)
     annotation (Line(points={{-19,80},{-2,80},{-2,74}}, color={0,0,127}));
   connect(boundaryCondenser.port, condenser.vlePortVapour[1]) annotation (Line(
-      points={{0,70},{0,64},{0,59},{0,59}},
+      points={{0,70},{0,59}},
       color={153,204,0},
       thickness=0.5));
   connect(condenser.vlePortLiquid[1], vLEValve_ConstantFillingLevel.vlePortB)
@@ -112,31 +121,35 @@ equation
       points={{0,-10},{0,-41}},
       color={153,204,0},
       thickness=0.5));
-  connect(evaporator.vlePortVapour[1], boundaryEvaporator.port) annotation (
-      Line(
-      points={{0,-59},{0,-64.5},{0,-64.5},{0,-70}},
+  connect(evaporator.vlePortVapour[1], boundaryEvaporator.port) annotation (Line(
+      points={{0,-59},{0,-70}},
       color={153,204,0},
       thickness=0.5));
   connect(boundaryEvaporator.m_flow_in, evaporator_input.y)
     annotation (Line(points={{2,-74},{2,-80},{-19,-80}}, color={0,0,127}));
-  connect(heatBoundary_condenser.heatPort, heatTransfer_condenser.heatPortA[1])
-    annotation (Line(
-      points={{50,50},{40,50}},
-      color={204,0,0},
-      thickness=0.5));
-  connect(heatTransfer_condenser.heatPortB[1], condenser.heatPort) annotation (
+  connect(condenser.heatPort, heatTransfer_condenser.heatPortB[1]) annotation (
       Line(
-      points={{20,50},{6,50}},
+      points={{6,50},{20,50}},
       color={204,0,0},
       thickness=0.5));
-  connect(heatBoundary_evaporator.heatPort, heatTransfer_evaporator.heatPortA[1])
+  connect(heatTransfer_condenser.heatPortA[1], heatBoundary_condenser.heatPort)
     annotation (Line(
-      points={{50,-50},{40,-50}},
+      points={{40,50},{50,50}},
       color={204,0,0},
       thickness=0.5));
-  connect(heatTransfer_evaporator.heatPortB[1], evaporator.heatPort)
+  connect(evaporator.heatPort, heatTransfer_evaporator.heatPortB[1]) annotation (
+     Line(
+      points={{6,-50},{20,-50}},
+      color={204,0,0},
+      thickness=0.5));
+  connect(heatTransfer_evaporator.heatPortA[1], heatBoundary_evaporator.heatPort)
     annotation (Line(
-      points={{20,-50},{6,-50}},
+      points={{40,-50},{50,-50}},
       color={204,0,0},
       thickness=0.5));
+
+  //
+  // Annotations
+  //
+  annotation (experiment(StopTime=1500));
 end Test_VLEValve_ConstantFillingLevel;

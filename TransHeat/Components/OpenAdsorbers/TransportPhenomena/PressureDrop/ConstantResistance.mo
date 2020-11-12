@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop;
 model ConstantResistance
-  "Pressure drop calculated by constant resistance factor"
+  "Open adsorber | Pressure drop calculated by constant resistance factor"
   extends BaseClasses.PartialOpenAdsorberPressureDrop(
      final computeTransportProperties=true);
 

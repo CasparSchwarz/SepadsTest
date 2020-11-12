@@ -21,23 +21,23 @@ record TubeGeometry
 
   parameter Modelica.SIunits.Area innerCrossSectionalArea=
     Modelica.Constants.pi/4 * d_inner^2
-    "Inner cross sectional area (e.g. used for pressure drop calculation)";
+    "Inner cross sectional area (e.g., used for pressure drop calculation)";
   parameter Modelica.SIunits.Area outerCrossSectionalArea=
     Modelica.Constants.pi/4 * d_outer^2
     "Outer cross sectional area";
   parameter Modelica.SIunits.Area wallCrossSectionalArea=
     outerCrossSectionalArea-innerCrossSectionalArea
-    "Cross sectional area of wall (e.g. used for W-E heat transfer calculation)";
+    "Cross sectional area of wall (e.g., used for W-E heat transfer calculation)";
 
   parameter Modelica.SIunits.Volume innerVolume=
     innerCrossSectionalArea * length
-    "Total inner tube volume (e.g. used for mass calculation of liquid)";
+    "Total inner tube volume (e.g., used for mass calculation of liquid)";
   parameter Modelica.SIunits.Volume outerVolume=
     outerCrossSectionalArea * length
     "Total outer tube volume";
   parameter Modelica.SIunits.Volume wallVolume=
     wallCrossSectionalArea * length
-    "Wall volume (e.g. used for mass calculation of wall)";
+    "Wall volume (e.g., used for mass calculation of wall)";
 
   parameter Modelica.SIunits.Area innerHeatTransferArea=
     Modelica.Constants.pi * d_inner * length_heatTransfer

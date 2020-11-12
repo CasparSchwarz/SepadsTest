@@ -40,13 +40,14 @@ model Test_GasCell_SorpLib "Model to test gas cells"
     "Gas cell as implemented in SorpLib library"
     annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
 
+protected
   Modelica.Blocks.Sources.Step stepGasBoundary1(
     height=-0.003,
     startTime=200,
     offset=0.006)
+    "Step for mass flow rate"
     annotation (Placement(transformation(extent={{-75,-5},{-65,5}})));
 
-protected
   SorpLib.Components.HeatTransfer.HeatTransfer heatTransfer2(redeclare model
       HeatTransfer =
         SorpLib.Components.HeatTransfer.HeatTransferPhenomena.ConstantAlphaA (

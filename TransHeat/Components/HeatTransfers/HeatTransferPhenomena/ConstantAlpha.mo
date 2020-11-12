@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatTransfers.HeatTransferPhenomena;
 model ConstantAlpha
-  "Heat transfer model with constant heat transfer coefficient alpha"
+  "Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"
   extends PartialHeatTransfer(
     final computeTransportProperties = false,
     final useAlphaAState = false);

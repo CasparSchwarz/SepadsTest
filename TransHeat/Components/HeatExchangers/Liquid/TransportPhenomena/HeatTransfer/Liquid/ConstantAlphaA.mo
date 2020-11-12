@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid;
 model ConstantAlphaA
-  "Constant alphaA for entire tube"
+  "Liquid heat exchanger | Constant alphaA for entire tube"
   extends BaseClasses.PartialLiquidHeatTransfer(
       final computeTransportProperties = false,
       final useAlphaAState = false);

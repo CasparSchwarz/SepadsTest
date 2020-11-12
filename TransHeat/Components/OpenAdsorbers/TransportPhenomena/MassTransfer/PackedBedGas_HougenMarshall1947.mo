@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.MassTransfer;
 model PackedBedGas_HougenMarshall1947
-  "Mass transfer between packed bed and gas according to Hougen and Marshall (1947)"
+  "Open adsorber | Mass transfer between packed bed and gas according to Hougen and Marshall (1947)"
   extends BaseClasses.partialMassTransferOpenAdsorber_dp(
     final computeTransportProperties = true);
 

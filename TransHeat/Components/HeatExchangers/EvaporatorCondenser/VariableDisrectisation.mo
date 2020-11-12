@@ -29,7 +29,7 @@ model VariableDisrectisation
  parameter Internals.Types.BalancingWallElement balancingWallElement=
    Internals.Types.BalancingWallElement.NS
    "Balancing method for wall cell"
-    annotation(Dialog(tab = "General", group = "Heat Transfer"));
+    annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"));
 
   parameter TILMedia.LiquidTypes.BaseLiquid liquidType = sim.liquidType1
     "Liquid type"
@@ -125,44 +125,84 @@ public
     HeatTransfers.HeatTransferPhenomena.ConstantAlpha
     constrainedby HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
     "Heat transfer model"
-    annotation(Dialog(tab = "General", group = "Heat transfer"),
-      choicesAllMatching = true);
+    annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model VLESideHeatTransferModel =
+                         HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+                         "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
+                       choice(redeclare model VLESideHeatTransferModel =
+                         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                         "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
 
   replaceable model TubeSideHeatTransferModel =
     Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
     constrainedby
     Liquid.TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
     "Tube side heat transfer model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model TubeSideHeatTransferModel =
+            Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+                         "Liquid heat exchanger | Constant alpha for each cell"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+            Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+                         "Liquid heat exchanger | Constant alphaA for entire tube"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+            Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+                         "Liquid heat exchanger | Sieder-Tate correlation"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+                         Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+                         "Liquid heat exchanger | Schmidt-Korrelation")));
 
   replaceable model HeatTransferModel_NS =
     Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction of wall"
-    annotation(choicesAllMatching=true,
-               Dialog(tab = "General", group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_NS =
+                         Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_NS =
+            Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_NS =
+            Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+
 
   replaceable model HeatTransferModel_WE =
     Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction of wall"
-    annotation(choicesAllMatching=true,
-               Dialog(tab = "General", group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_WE =
+                         Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_WE =
+            Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_WE =
+            Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model PressureDropModel =
     Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
     constrainedby Liquid.TransportPhenomena.BaseClasses.PartialPressureDrop
     "Pressure drop model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model PressureDropModel =
+
+            Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+                         "Liquid heat exchanger | Zero pressure drop (e.g. 0 Pa)"),
+                       choice(redeclare model PressureDropModel =
+            Liquid.TransportPhenomena.PressureDrop.ConstantPressureDrop
+                         "Liquid heat exchanger | Constant pressure drop for entire tube")));
 
   Liquid.VariableDisrectisation tube(
     final nCells_wall=nCells_wall,
     final nCells_liquid=nCells_liquid,
     final balancingWallElement=balancingWallElement,
+    final calc_fluidProperties=true,
     final tubeGeometry(
       d_inner=evpConGeometry.d_inner,
       d_outer=evpConGeometry.d_outer,
@@ -197,7 +237,7 @@ public
     "Heat exchanger tube including fluid and wall cells"
     annotation (Placement(transformation(extent={{30,-6},{50,6}})));
 
-  PhaseSeperators.IdealVLEPhaseSeparator idealVLEPhaseSeparator(
+  PhaseSeperators.IdealVLEPhaseSeparator phaseSeparator(
     final volume=volumeVLE,
     final area=areaVLE,
     final fixed_startValues=fixed_startValues,
@@ -206,11 +246,12 @@ public
     final use_stateLimiter=use_stateLimiter,
     dh=dh_VLE,
     nPorts_Vapour=nPorts_Vapour,
-    nPorts_Liquid=nPorts_Liquid)
+    nPorts_Liquid=nPorts_Liquid) "Phase seperator model"
     annotation (Placement(transformation(extent={{-10,10},{10,30}})));
 
   HeatTransfers.HeatTransfer heatTransfer_TubeVLE(final n_A=1, final n_B=
         nCells_wall,
+    final use_alphaA_input=false,
     redeclare final model HeatTransfer = VLESideHeatTransferModel)
                      "Heat transfer between tube and VLE volume"
     annotation (Placement(transformation(extent={{10,16},{30,24}})));
@@ -269,11 +310,11 @@ equation
       points={{50,0},{80,0}},
       color={0,170,238},
       thickness=0.5));
-  connect(vlePortLiquid, idealVLEPhaseSeparator.vlePortLiquid) annotation (Line(
+  connect(vlePortLiquid, phaseSeparator.vlePortLiquid) annotation (Line(
       points={{0,-40},{0,11}},
       color={153,204,0},
       thickness=0.5));
-  connect(idealVLEPhaseSeparator.vlePortVapour, vlePortVapour) annotation (Line(
+  connect(phaseSeparator.vlePortVapour, vlePortVapour) annotation (Line(
       points={{0,29},{0,40}},
       color={153,204,0},
       thickness=0.5));
@@ -281,7 +322,7 @@ equation
   //
   // Connection of heat ports
   //
-  connect(idealVLEPhaseSeparator.heatPort, heatTransfer_TubeVLE.heatPortA[1])
+  connect(phaseSeparator.heatPort, heatTransfer_TubeVLE.heatPortA[1])
     annotation (Line(
       points={{6,20},{10,20}},
       color={204,0,0},

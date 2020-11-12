@@ -1,7 +1,7 @@
 within TransHeat.Components.MassTransfers.BaseClasses;
 partial model partialMassTransferFlow
   "Base model for flow mass transfer models"
-  extends partialMassTransfer(
+  extends partialMassTransferVLE1(
     redeclare final model MassTransfer = MassTransfer_dp);
 
   //

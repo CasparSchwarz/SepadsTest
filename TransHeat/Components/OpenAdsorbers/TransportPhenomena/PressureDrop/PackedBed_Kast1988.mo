@@ -1,6 +1,6 @@
 within TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop;
 model PackedBed_Kast1988
-  "Pressure drop correlation for packed beds according to Kast (1988)"
+  "Open adsorber | Pressure drop correlation for packed beds according to Kast (1988)"
   extends BaseClasses.PartialOpenAdsorberPressureDrop(
      final computeTransportProperties=true);
 

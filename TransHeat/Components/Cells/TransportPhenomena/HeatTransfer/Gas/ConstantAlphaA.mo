@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas;
 model ConstantAlphaA
-  "Constant alphaA for one gas cell"
+  "Gas cell | Constant alphaA for one gas cell"
   extends BaseClasses.PartiaGasHeatTransfer(
     final computeTransportProperties = false,
     final useAlphaAState = false);

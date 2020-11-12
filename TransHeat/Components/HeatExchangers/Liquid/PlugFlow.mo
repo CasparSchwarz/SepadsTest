@@ -87,17 +87,40 @@ public
     TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow
     constrainedby TransportPhenomena.BaseClasses.PartiaPlugFlowHeatTransfer
     "Tube side heat transfer model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model TubeSideHeatTransferModel =
+            TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaPlugFlow
+                         "Liquid heat exchanger plug flow | Constant alpha for each cell"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+            TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow
+                         "Liquid heat exchanger plug flow | Constant alphaA for entire tube"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+            TransportPhenomena.HeatTransfer.Liquid.SiederTatePlugFlow
+                         "Liquid heat exchanger plug flow | Sieder-Tate correlation"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.SchmidtPlugFlow
+                         "Liquid heat exchanger plug flow | Schmidt-Korrelation")));
 
   replaceable model SorbentSideHeatTransferModel =
     TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow
     constrainedby TransportPhenomena.BaseClasses.PartiaPlugFlowHeatTransfer
-    "Tube side heat transfer model"
-    annotation(choicesAllMatching,
-               Dialog(tab = "General",
-                      group = "Heat transfer and pressure drop"));
+    "Sorbent side heat transfer model"
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model SorbentSideHeatTransferModel =
+            TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaPlugFlow
+                         "Liquid heat exchanger plug flow | Constant alpha for each cell"),
+                       choice(redeclare model SorbentSideHeatTransferModel =
+            TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow
+                         "Liquid heat exchanger plug flow | Constant alphaA for entire tube"),
+                       choice(redeclare model SorbentSideHeatTransferModel =
+            TransportPhenomena.HeatTransfer.Liquid.SiederTatePlugFlow
+                         "Liquid heat exchanger plug flow | Sieder-Tate correlation"),
+                       choice(redeclare model SorbentSideHeatTransferModel =
+                         TransportPhenomena.HeatTransfer.Liquid.SchmidtPlugFlow
+                         "Liquid heat exchanger plug flow | Schmidt-Korrelation")));
+
 
   //
   // Instantiation of models

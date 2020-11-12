@@ -38,7 +38,7 @@ equation
   //
   // Change equilibrium properties
   //
-  x = 1e-12 + 0.01*time;
+  x = 1e-3 + 0.01*time;
   T = (273.15 + 30) + 0.25*time^2;
 
 end partialTester_gas;

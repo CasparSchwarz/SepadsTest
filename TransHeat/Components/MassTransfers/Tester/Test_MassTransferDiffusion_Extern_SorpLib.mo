@@ -35,13 +35,13 @@ protected
 
 public
   MassTransferDiffusion massTransferDiffusion_Extern(
-    redeclare model MassTransfer = MassTransferPhenomena.dx_Glueckauf (
+    redeclare model MassTransfer_dx = MassTransferPhenomena.dx_Glueckauf (
         m_sorbent=2,
         r_sorbent=0.0007,
         D=1.8e-8),
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy,
-    T_equ=h2O_AQSOAZ02_Goldsworthy.T_adsorpt,
+    T_Bequ=h2O_AQSOAZ02_Goldsworthy.T_adsorpt,
     x_Bequ=h2O_AQSOAZ02_Goldsworthy.x_adsorpt) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
@@ -153,5 +153,8 @@ equation
   connect(specificEnthalpy.y, vleBoundaryOutlet2.h_in) annotation (Line(points={
           {59,0},{50,0},{50,-52},{44,-52}}, color={0,0,127}));
 
+  //
+  // Annotations
+  //
   annotation (experiment(StopTime=500));
 end Test_MassTransferDiffusion_Extern_SorpLib;

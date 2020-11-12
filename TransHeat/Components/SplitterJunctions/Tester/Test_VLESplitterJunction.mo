@@ -33,7 +33,7 @@ protected
     annotation (Placement(transformation(extent={{-50,40},{-30,60}})));
   Boundaries.VLEBoundary vLeBoundary_AB_B[5](each boundaryType=Internals.Types.Boundary.MassFlow,
       each m_flow=0.001) "Boundar B for flow direction A->B"
-    annotation (Placement(transformation(extent={{30,40},{50,60}})));
+    annotation (Placement(transformation(extent={{50,40},{30,60}})));
   Boundaries.VLEBoundary vLeBoundary_BA_B(
     p=1e5)
     "Boundar B for flow direction B->A"
@@ -72,6 +72,5 @@ equation
   //
   // Annotations
   //
-
   annotation (experiment(StopTime=500));
 end Test_VLESplitterJunction;

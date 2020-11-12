@@ -6,5 +6,5 @@ model test_N2_Zeolite13X_Dantas_Gas
         type_isotherm=Internals.Types.Isotherm.Inverse),
     sim(redeclare TILMediaDefinitions.Gases.TILMedia_N2 gasType1));
 
-  annotation (experiment(StopTime=10));
+  annotation (experiment(StopTime=0.5));
 end test_N2_Zeolite13X_Dantas_Gas;

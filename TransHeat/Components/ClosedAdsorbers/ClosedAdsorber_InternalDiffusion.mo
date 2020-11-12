@@ -1,4 +1,4 @@
-within TransHeat.Components.ClosedAdsorbers;
+﻿within TransHeat.Components.ClosedAdsorbers;
 model ClosedAdsorber_InternalDiffusion
   "Closed adsorber with internal diffusion resistances"
   extends BaseClasses.partialAdsorber;
@@ -6,10 +6,37 @@ model ClosedAdsorber_InternalDiffusion
   //
   // Definition of parameters
   //
+  parameter Boolean is_activelyCloseable = false
+    "= true, if valve is actively closeable; otherwise, valve cannot be closed"
+    annotation(Dialog(tab="General",group="Mass Transfer"));
+
+  parameter Boolean is_flapValve = false
+    "= true, if valve is flap valve; otherwise, valve is no flap valve"
+    annotation(Dialog(tab="General",group="Mass Transfer"));
+  parameter Boolean is_flowAB = true
+    "= true, if flow direction is A->B; otherwise, flow direction is B->A"
+    annotation(Dialog(tab="General",group="Mass Transfer",
+               enable = is_flapValve));
+
+  parameter Boolean is_pressureFlapValve = true
+    "= true, if flap valve depends on pressure difference;
+    otherwise, flap valve depends on temperature diference"
+    annotation(Dialog(tab="General",group="Mass Transfer",
+               enable = is_flapValve));
+  parameter Boolean is_temperature_AB = false
+    "= true, if temperature at port A must be greater than at port B for mass
+    flow rate; otherwise, vice versa"
+    annotation(Dialog(tab="General",group="Mass Transfer",
+               enable = is_flapValve and not is_pressureFlapValve));
+  parameter Boolean calc_temperaturesInternally = true
+    "= true, if instreaming temperatures at ports are calculated internally"
+    annotation(Dialog(tab="General",group="Mass Transfer",
+               enable = is_flapValve and not is_pressureFlapValve));
+
   parameter Boolean calculate_FluidProperties = false
     "= true, if fluid properties at port A and B are needed"
     annotation(Dialog(tab="General", group="Mass Transfer"));
-  parameter Boolean calculate_EquilibriumProperties_intern = false
+  parameter Boolean calculate_equilibriumPropertiesInternally = false
     "= true, if equilibrium properties at port B are calculated internally"
     annotation(Dialog(tab="General",group="Mass Transfer"));
 
@@ -29,35 +56,61 @@ model ClosedAdsorber_InternalDiffusion
     MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model"
     annotation(Dialog(tab="General",group="Mass Transfer"),
-      choicesAllMatching = true);
+               choices(choice(redeclare model MassTransfer =
+            MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer =
+            MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer =
+                         MassTransfers.MassTransferPhenomena.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer =
+            MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
-  MassTransfers.MassTransferDiffusion_Closable[nCells_sorbent]
+  MassTransfers.MassTransferDiffusion[nCells_sorbent]
     massTransferDiffusion_A(
-      final T_equ=workingPairCell.T,
+      each final is_activelyCloseable=is_activelyCloseable,
+      each final is_flapValve=is_flapValve,
+      each final is_flowAB=is_flowAB,
+      each final is_pressureFlapValve=is_pressureFlapValve,
+      each final is_temperature_AB=is_temperature_AB,
+      each final calc_temperaturesInternally=calc_temperaturesInternally,
+      final T_B_input = workingPairCell.T,
+      final T_Bequ=workingPairCell.T,
       final x_Bequ=workingPairCell.x,
       redeclare each final model WorkingPair = WorkingPair_diffusion,
       each final vleType=vleType,
       each final m_flowInitial=m_flowInitial,
       each final pInitial=pInitial,
       each final calculate_FluidProperties=calculate_FluidProperties,
-      redeclare each final model MassTransfer = MassTransfer,
-      each final calculate_EquilibriumProperties_intern=
-        calculate_EquilibriumProperties_intern)
+      redeclare each final model MassTransfer_dx = MassTransfer,
+      each final calculate_equilibriumPropertiesInternally=
+        calculate_equilibriumPropertiesInternally)
     "Mass transfer due to diffusion at port A"
     annotation (Placement(transformation(extent={{20,20},{-20,-20}},
       rotation=90,origin={0,42})));
-  MassTransfers.MassTransferDiffusion_Closable[nCells_sorbent]
+
+  MassTransfers.MassTransferDiffusion[nCells_sorbent]
     massTransferDiffusion_B(
-      final T_equ=workingPairCell.T,
+      each final is_activelyCloseable=is_activelyCloseable,
+      each final is_flapValve=is_flapValve,
+      each final is_flowAB=is_flowAB,
+      each final is_pressureFlapValve=is_pressureFlapValve,
+      each final is_temperature_AB=is_temperature_AB,
+      each final calc_temperaturesInternally=calc_temperaturesInternally,
+      final T_B_input = workingPairCell.T,
+      final T_Bequ=workingPairCell.T,
       final x_Bequ=workingPairCell.x,
       redeclare each final model WorkingPair = WorkingPair_diffusion,
       each final vleType=vleType,
       each final m_flowInitial=m_flowInitial,
       each final pInitial=pInitial,
       each final calculate_FluidProperties=calculate_FluidProperties,
-      redeclare each final model MassTransfer = MassTransfer,
-      each final calculate_EquilibriumProperties_intern=
-        calculate_EquilibriumProperties_intern)
+      redeclare each final model MassTransfer_dx = MassTransfer,
+      each final calculate_equilibriumPropertiesInternally=
+        calculate_equilibriumPropertiesInternally)
     "Mass transfer due to diffusion at port B"
     annotation (Placement(transformation(extent={{-20,20},{20,-20}},
       rotation=90,origin={0,-42})));
@@ -65,10 +118,12 @@ model ClosedAdsorber_InternalDiffusion
   //
   // Definition of connectors
   //
-  Modelica.Blocks.Interfaces.RealInput activateMassTransfer_A
+  Modelica.Blocks.Interfaces.BooleanInput activateMassTransfer_A if
+    is_activelyCloseable
     "Input defining state of mass transfer at port A"
     annotation (Placement(transformation(extent={{-110,70},{-90,90}})));
-  Modelica.Blocks.Interfaces.RealInput activateMassTransfer_B
+  Modelica.Blocks.Interfaces.BooleanInput activateMassTransfer_B if
+    is_activelyCloseable
     "Input defining state of mass transfer at port B"
     annotation (Placement(transformation(extent={{-110,-70},{-90,-90}})));
 
@@ -87,13 +142,15 @@ equation
   connect(massTransferDiffusion_B.vlePortA, vLeSplitterJunction_B.vLeFluidPortB)
     annotation (Line(points={{0,-62},{0,-70}},color={153,204,0},thickness=0.5));
 
-  for i in 1:nCells_sorbent loop
-    connect(activateMassTransfer_B, massTransferDiffusion_B[i].open)
-      annotation (Line(points={{-100,-80},{-40,-80},{-40,-42},{-20,-42}},
-      color={0,0,127}));
-    connect(activateMassTransfer_A, massTransferDiffusion_A[i].open)
-      annotation (Line(points={{-100,80},{-40,80},{-40,42},{-20,42}},
-      color={0,0,127}));
-  end for;
+  if is_activelyCloseable then
+    for i in 1:nCells_sorbent loop
+      connect(activateMassTransfer_B, massTransferDiffusion_B[i].open_input)
+        annotation (Line(points={{-100,-80},{-40,-80},{-40,-42},{-20,-42}},
+        color={0,0,127}));
+      connect(activateMassTransfer_A, massTransferDiffusion_A[i].open_input)
+        annotation (Line(points={{-100,80},{-40,80},{-40,42},{-20,42}},
+        color={0,0,127}));
+    end for;
+  end if;
 
 end ClosedAdsorber_InternalDiffusion;

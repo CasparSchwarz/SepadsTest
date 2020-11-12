@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop;
 model ConstantPressureDrop
-  "Constant pressure drop for entire tube"
+  "Liquid heat exchanger | Constant pressure drop for entire tube"
   extends BaseClasses.PartialPressureDrop(
     final computeTransportProperties=false);
 

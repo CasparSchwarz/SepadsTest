@@ -17,7 +17,8 @@ model Test_IdealPhaseSeparator_SorpLib
   IdealVLEPhaseSeparator idealVLEPhaseSeparator(
     nPorts_Vapour=2,
     volume=0.005,
-    area=0.03)
+    area=0.03,
+    nPorts_Liquid=1)
     "Ideal phase separator"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=90,origin={0,50})));
@@ -113,19 +114,14 @@ equation
       points={{0,80},{0,56}},
       color={204,0,0},
       thickness=0.5));
-  connect(boundaryB1.port, idealVLEPhaseSeparator.vlePortLiquid[1]) annotation (
-     Line(
-      points={{40,50},{9,50}},
-      color={153,204,0},
-      thickness=0.5));
   connect(boundaryA1_1.port, idealVLEPhaseSeparator.vlePortVapour[1])
     annotation (Line(
-      points={{-40,60},{-20,60},{-20,50.2},{-8.5,50.2}},
+      points={{-40,60},{-20,60},{-20,50},{-8.5,50}},
       color={153,204,0},
       thickness=0.5));
   connect(boundaryA1_2.port, idealVLEPhaseSeparator.vlePortVapour[2])
     annotation (Line(
-      points={{-40,40},{-20,40},{-20,50.2},{-9.5,50.2}},
+      points={{-40,40},{-20,40},{-20,50},{-9.5,50}},
       color={153,204,0},
       thickness=0.5));
   connect(heatBoundary2.heatPort, idealPhaseSeparator_SorpLib.heatPort)
@@ -152,6 +148,11 @@ equation
           -74.5,10},{-60,10},{-60,58},{-44,58}}, color={0,0,127}));
   connect(stepVLEBoundary1.y, boundaryA2_1.m_flow_in) annotation (Line(points={{
           -74.5,10},{-60,10},{-60,-58},{-44,-58}}, color={0,0,127}));
+  connect(idealVLEPhaseSeparator.vlePortLiquid[1], boundaryB1.port) annotation (
+      Line(
+      points={{9,50},{40,50}},
+      color={153,204,0},
+      thickness=0.5));
 
   //
   // Annotations

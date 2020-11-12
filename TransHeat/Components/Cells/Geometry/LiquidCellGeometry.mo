@@ -7,7 +7,7 @@ record LiquidCellGeometry
     "Length of liquid cell";
   parameter Modelica.SIunits.Volume volume=
     hydraulicCrossSectionalArea * length
-    "Volume of liquid cell (e.g. used for calculation of mass)";
+    "Volume of liquid cell (e.g., used for calculation of mass)";
   parameter Modelica.SIunits.Area heatTransferArea=
     Modelica.Constants.pi * 0.01 * length
     "Area for heat transfer of liquid cell";

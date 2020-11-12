@@ -1,6 +1,6 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall;
 model ConstantR
-  "Constant heat transfer resistance of cell"
+  "Wall cell | Constant heat transfer resistance of cell"
   extends BaseClasses.PartialWallHeatTransfer(
     final usekState = false);
 
