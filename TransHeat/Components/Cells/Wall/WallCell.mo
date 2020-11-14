@@ -46,35 +46,35 @@ model WallCell "Model of a wall element"
                Dialog(tab = "General", group = "Geometry"));
 
   replaceable model HeatTransferModel_NS =
-    TransportPhenomena.HeatTransfer.Wall.ConstantR
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction"
     annotation(Dialog(tab = "General", group = "Heat Transfer"),
                choices(choice(redeclare model HeatTransferModel_NS =
-                         TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model HeatTransferModel_WE =
-    TransportPhenomena.HeatTransfer.Wall.ConstantR
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction"
     annotation(Dialog(tab = "General", group = "Heat Transfer"),
                choices(choice(redeclare model HeatTransferModel_WE =
-                         TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")));
 
   //

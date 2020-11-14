@@ -9,24 +9,25 @@ model MassTransferFlow_Gas "Pressure driven mass transfer"
   //
 public
   replaceable model MassTransfer_dp =
-    MassTransferPhenomena.dp_ConstantCoefficient
-    constrainedby MassTransferPhenomena.BaseClasses.partialMassTransfer_dp
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_ConstantCoefficient
+    constrainedby
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer_dp
     "Mass transfer model"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_dp =
-                         MassTransferPhenomena.dp_ConstantCoefficient
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-                         MassTransferPhenomena.dp_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-                         MassTransferPhenomena.dp_LaminarFlow
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_LaminarFlow
                          "Mass Transfer | Mass transfer coefficient of laminar flows for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-                         MassTransferPhenomena.dp_DarcyPorousMedia
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_DarcyPorousMedia
                          "Mass Transfer | Mass transfer in porous media following Darcy's law for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-                         MassTransferPhenomena.dp_DarcyPackedBedSphere
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_DarcyPackedBedSphere
                          "Mass Transfer | Mass transfer in packed beds with spheres following Darcy's law for pressure-driven mass transfer")));
 
 equation

@@ -138,8 +138,8 @@ equation
   //
   // Determine mass flow
   //
-  gasPortA.m_flow = smooth(2, if noEvent(open) then
-    massTransfer.beta*drivingForce else 0)
+  gasPortA.m_flow = if noEvent(open > 0.5) then
+    massTransfer.beta*drivingForce else 0
     "Mass flow depends on status of driving force (i.e., open or closed)";
 
   //

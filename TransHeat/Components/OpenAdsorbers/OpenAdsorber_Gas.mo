@@ -132,108 +132,110 @@ public
       choicesAllMatching = true);
 
   replaceable model HeatTransferModel_BedGas =
-    TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartiaOpenAdsorberHeatTransfer
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.BaseClasses.PartiaOpenAdsorberHeatTransfer
     "Gas heat transfer model for calculating heat transfer between bed and gas"
     annotation(Dialog(tab = "Heat and mass transfer and pressure drop",
                       group = "Heat transfer"),
                choices(choice(redeclare model HeatTransferModel_BedGas =
-                         TransportPhenomena.HeatTransfer.ConstantAlpha
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.ConstantAlpha
                          "Open adsorber | Constant alpha for one gas cell"),
                        choice(redeclare model HeatTransferModel_BedGas =
-                         TransportPhenomena.HeatTransfer.ConstantAlphaA
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.ConstantAlphaA
                          "Open adsorber | Constant alphaA for one gas cell"),
                        choice(redeclare model HeatTransferModel_BedGas =
-                         TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988
                          "Open adsorber | Heat transfer between packed bed and gas according to Kast (1988)"),
                        choice(redeclare model HeatTransferModel_BedGas =
-            TransportPhenomena.HeatTransfer.PackedBedGas_HougenMarshall1947
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.PackedBedGas_HougenMarshall1947
                          "Open adsorber | Heat transfer between packed bed and gas according to Hougen and Marshall (1947)")));
   replaceable model HeatTransferModel_GasWall =
-    TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartiaOpenAdsorberHeatTransfer
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.BaseClasses.PartiaOpenAdsorberHeatTransfer
     "Gas heat transfer model for calculating heat transfer between gas and wall"
     annotation(Dialog(tab = "Heat and mass transfer and pressure drop",
                       group = "Heat transfer"),
                choices(choice(redeclare model HeatTransferModel_GasWall =
-                         TransportPhenomena.HeatTransfer.ConstantAlpha
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.ConstantAlpha
                          "Open adsorber | Constant alpha for one gas cell"),
                        choice(redeclare model HeatTransferModel_GasWall =
-                         TransportPhenomena.HeatTransfer.ConstantAlphaA
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.ConstantAlphaA
                          "Open adsorber | Constant alphaA for one gas cell"),
                        choice(redeclare model HeatTransferModel_GasWall =
-                         TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988
                          "Open adsorber | Heat transfer between gas and wall according to Kast (1988)")));
 
   replaceable model HeatTransferModel_NS_wall =
-    Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased (
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+      (
       d_inner=adsorberGeometry.d_inner_adsorber,
       d_outer=adsorberGeometry.d_outer_adsorber)
     constrainedby
-    Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction"
     annotation(Dialog(tab = "Heat and mass transfer and pressure drop",
                       group = "Heat transfer"),
                choices(choice(redeclare model HeatTransferModel_NS_wall =
-                         Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Adsorber wall | Constant heat transfer resistance of entire wall"),
                        choice(redeclare model HeatTransferModel_NS_wall =
-            Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Adsorber wall | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_NS_wall =
-            Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Adsorber wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model HeatTransferModel_WE_wall =
-    Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
     constrainedby
-    Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction"
     annotation(Dialog(tab = "Heat and mass transfer and pressure drop",
                       group = "Heat transfer"),
                choices(choice(redeclare model HeatTransferModel_WE_wall =
-                         Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Adsorber wall | Constant heat transfer resistance of entire wall"),
                        choice(redeclare model HeatTransferModel_WE_wall =
-            Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Adsorber wall | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_WE_wall =
-            Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Adsorber wall | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model MassTransfer_dp =
-    TransportPhenomena.MassTransfer.PackedBedGas_HougenMarshall1947
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.MassTransfer.PackedBedGas_HougenMarshall1947
     constrainedby
-    TransportPhenomena.MassTransfer.BaseClasses.partialMassTransferOpenAdsorber_dp(
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.MassTransfer.BaseClasses.partialMassTransferOpenAdsorber_dp(
       final M_sorptive=M_sorptive,
       final M_carrier=M_carrier)
     "Mass transfer model"
     annotation(Dialog(tab = "Heat and mass transfer and pressure drop",
                       group = "Mass transfer"),
                choices(choice(redeclare model MassTransfer_dp =
-                         TransportPhenomena.MassTransfer.PackedBedGas_Kast1988
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.MassTransfer.PackedBedGas_Kast1988
                          "Open adsorber | Mass transfer between packed bed and gas according to Kast (1988)"),
                        choice(redeclare model MassTransfer_dp =
-            TransportPhenomena.MassTransfer.PackedBedGas_HougenMarshall1947
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.MassTransfer.PackedBedGas_HougenMarshall1947
                          "Open adsorber | Mass transfer between packed bed and gas according to Hougen and Marshall (1947)")));
 
   replaceable model PressureDropModel_Gas =
-    TransportPhenomena.PressureDrop.PackedBed_Kast1988
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop.PackedBed_Kast1988
     constrainedby
-    TransportPhenomena.PressureDrop.BaseClasses.PartialOpenAdsorberPressureDrop
+    TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop.BaseClasses.PartialOpenAdsorberPressureDrop
     "Pressure drop model for gas stream"
     annotation(Dialog(tab = "Heat and mass transfer and pressure drop",
                       group = "Pressure drop"),
                choices(choice(redeclare model PressureDropModel_Gas =
-                         TransportPhenomena.PressureDrop.ZeroPressureDrop
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop.ZeroPressureDrop
                          "Open adsorber | Zero pressure drop (e.g. 0 Pa)"),
                        choice(redeclare model PressureDropModel_Gas =
-                         TransportPhenomena.PressureDrop.ConstantResistance
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop.ConstantResistance
                          "Open adsorber | Pressure drop calculated by constant resistance factor"),
                        choice(redeclare model PressureDropModel_Gas =
-                         TransportPhenomena.PressureDrop.PackedBed_Kast1988
+            TransHeat.Components.OpenAdsorbers.TransportPhenomena.PressureDrop.PackedBed_Kast1988
                          "Open adsorber | Pressure drop correlation for packed beds according to Kast (1988)")));
+
   replaceable model WallMaterial =
     TILMedia.SolidTypes.TILMedia_Aluminum
     constrainedby TILMedia.SolidTypes.BaseSolid

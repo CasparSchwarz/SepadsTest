@@ -30,8 +30,8 @@ model Test_WorkingPairCell_Gas
     xInitial=0.25,
     steadyStateContinuity=false,
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang_Gas (type_isotherm
-          =TransHeat.Internals.Types.Isotherm.Inverse))
+        Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang_Gas (type_isotherm=
+           TransHeat.Internals.Types.Isotherm.Inverse))
     "Working pair cell"
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
 

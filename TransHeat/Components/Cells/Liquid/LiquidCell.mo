@@ -63,28 +63,28 @@ protected
   //
 public
   replaceable model HeatTransferModel =
-    TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartialLiquidHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialLiquidHeatTransfer
     "Liquid heat transfer model"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel =
-                         TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
                          "Liquid Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel =
-                         TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
                          "Liquid Cell | Constant alphaA for one fluid cell")));
 
   replaceable model PressureDropModel =
-    TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
     constrainedby
-    TransportPhenomena.PressureDrop.BaseClasses.PartialLiquidPressureDrop
+    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.BaseClasses.PartialLiquidPressureDrop
     "Liquid pressure drop model"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model PressureDropModel =
-            TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
                          "Liquid Cell | Zero pressure drop (e.g. 0 Pa)")));
 
   //

@@ -90,8 +90,9 @@ protected
   //
 public
   replaceable model MassTransfer =
-    MassTransferPhenomena.BaseClasses.partialMassTransfer
-    constrainedby MassTransferPhenomena.BaseClasses.partialMassTransfer
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
+    constrainedby
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model"
     annotation(Dialog(tab="General",group="Mass Transfer"),
       choicesAllMatching = true);
@@ -106,7 +107,7 @@ public
   //
   // Definition of connectors
   //
-  Modelica.Blocks.Interfaces.BooleanInput open_input if is_activelyCloseable
+  Modelica.Blocks.Interfaces.RealInput open_input if is_activelyCloseable
     "= true, if valve is open; otherwise, valve is actively closed"
     annotation(Placement(transformation(extent={{-20,-20},{20,20}},
         rotation=90,origin={0,-100})));
@@ -122,9 +123,9 @@ public
 
   Real drivingForce
     "Driving force for mass transfer depending on kind of valve";
-  Boolean drivingForce_status
+  Real drivingForce_status
     "Status of driving force for mass transfer required for current status of valve";
-  Boolean open = open_internal and drivingForce_status
+  Real open = open_internal * drivingForce_status
     "Current status of valve: True, if valve is open; otherwise, valve is closed";
 
 protected
@@ -154,10 +155,10 @@ protected
   Modelica.Blocks.Interfaces.RealOutput T_B_internal(final unit="K")
     "Input temperature at port B";
 
-  Modelica.Blocks.Interfaces.BooleanInput open_fixed = true if
+  Modelica.Blocks.Interfaces.RealInput open_fixed = 1 if
     not is_activelyCloseable
     "If valve is not actively closeable, set its status to 'open'";
-  Modelica.Blocks.Interfaces.BooleanOutput open_internal
+  Modelica.Blocks.Interfaces.RealOutput open_internal
     "Status of valve: = true, if valve is open; otherwise, valve is closed";
 
 equation
@@ -174,16 +175,17 @@ equation
     //
     // Flap valve: Driving force depends on flow direction
     //
-    drivingForce = smooth(2, if is_flowAB
-      then noEvent(max(drivingForce_internal, 0)) else
-        noEvent(min(drivingForce_internal, 0)))
+    drivingForce = if is_flowAB then max(drivingForce_internal, 0)
+      else min(drivingForce_internal, 0)
       "A->B: Values at port A must be greater than at port B; B->A: vice versa";
 
     drivingForce_status = if is_flowAB then
-      (if is_pressureFlapValve then dp >= 0 else
-        (if is_temperature_AB then dT > 0 else dT < 0)) else
-      (if is_pressureFlapValve then dp <= 0 else
-        (if is_temperature_AB then dT > 0 else dT < 0))
+      (if is_pressureFlapValve then (if dp >= 0 then 1 else 0) else
+        (if is_temperature_AB then (if dT >= 0 then 1 else 0) else
+          (if dT <= 0 then 1 else 0))) else
+      (if is_pressureFlapValve then (if dp <= 0 then 1 else 0) else
+        (if is_temperature_AB then (if dT >= 0 then 1 else 0) else
+          (if dT <= 0 then 1 else 0)))
       "A->B: Values at port A must be greater than at port B; B->A: vice versa.
        If temperature-dependent valve, status only depends on temperature.";
 
@@ -191,7 +193,7 @@ equation
     //
     // No flap valve: Use driving force as given
     //
-    drivingForce_status = true
+    drivingForce_status = 1
       "No flap valve: Valve is always open w.r.t. driving force";
     drivingForce = drivingForce_internal
       "Driving force depends on kind of valve: Pressure- or loading-driven valve";

@@ -5,10 +5,10 @@ model IdealAdsorptionHeatTransformer_MUSCOD
   //
   // Definition of inputs
   //
-  input Boolean openEvaporator(start=true)
+  input Integer openEvaporator(start=1)
     "Status of valve between evaporator and adsorber"
     annotation(Dialog(tab="General",group="Inputs"));
-  input Boolean openCondenser(start=true)
+  input Integer openCondenser(start=0)
     "Status of valve between adsorber and condenser"
     annotation(Dialog(tab="General",group="Inputs"));
   input Real m_flow_ads(start=-0)
@@ -337,12 +337,12 @@ protected
   //
   // Definition of boundaries
   //
-  Modelica.Blocks.Sources.BooleanExpression indicator_valveEvaporatorAdsorber(
-    y=openEvaporator)
+  Modelica.Blocks.Sources.BooleanExpression indicator_valveEvaporatorAdsorber(y=noEvent(
+         openEvaporator >= 0.5))
     "Input for status of evaporator-adsorber valve"
     annotation (Placement(transformation(extent={{-60,-26},{-40,-6}})));
-  Modelica.Blocks.Sources.BooleanExpression indicator_valveAdsorberCondenser(
-    y=openCondenser)
+  Modelica.Blocks.Sources.BooleanExpression indicator_valveAdsorberCondenser(y=noEvent(
+         openCondenser >= 0.5))
     "Input for status of adsorber-condenser valve"
     annotation (Placement(transformation(extent={{-60,6},{-40,26}})));
   Modelica.Blocks.Sources.RealExpression indicator_T_ads(
@@ -444,12 +444,12 @@ public
 
   output Modelica.SIunits.HeatFlowRate Q_flow_A_use=if
     noEvent((adsorber.heatExchanger.liquidB.h>adsorber.heatExchanger.liquidA.h)
-    and (openEvaporator)) then Q_flow_A else 0
+    and noEvent(openEvaporator >= 0.5)) then Q_flow_A else 0
     "Adsorber heat flow rate is assumed to be differential enthalpy flow rate"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
   output Modelica.SIunits.HeatFlowRate Q_flow_A_input=if
     noEvent((adsorber.heatExchanger.liquidB.h<adsorber.heatExchanger.liquidA.h)
-    and (openCondenser)) then Q_flow_A else 0
+    and noEvent(openCondenser >= 0.5)) then Q_flow_A else 0
     "Adsorber heat flow rate is assumed to be differential enthalpy flow rate"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
   output Modelica.SIunits.Length finDistance = (l_tube_wFins-n_fin_outer*t_fin_outer)/n_fin_outer

@@ -36,7 +36,9 @@ model Test_ClosedAdsorber_InternalDiffusion_ExternalDiffusion_SorpLib
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
           constantR=100),
     is_activelyCloseable=true,
-    redeclare model MassTransfer =
+    redeclare model MassTransfer_portA =
+        MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
+    redeclare model MassTransfer_portB =
         MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
     nCells_sorbent=1,
     redeclare model WorkingPair_diffusion =
@@ -134,7 +136,7 @@ protected
   //
   // Definition of boundaries
   //
-  Modelica.Blocks.Sources.BooleanExpression valveStatus1(y=true)
+  Modelica.Blocks.Sources.RealExpression valveStatus1(y=1)
     "Indicator for valves"
     annotation (Placement(transformation(extent={{-100,-10},{-80,10}})));
   Modelica.Blocks.Sources.BooleanExpression valveStatus2(y=true)

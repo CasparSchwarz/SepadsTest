@@ -43,8 +43,7 @@ model Test_ClosedAdsorber_SorpLib
     TInitial_wallCell1=293.15,
     TInitial_wallCellN=293.15,
     TInitial_liquidCell1=293.15,
-    TInitial_liquidCellN=293.15)
-    "Model of closed adsorber"
+    TInitial_liquidCellN=293.15) "Model of closed adsorber"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
 
   SorpLib.Components.ClosedAdsorber.Adsorber adsorber(

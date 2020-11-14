@@ -46,7 +46,7 @@ protected
     "Inputsignal for pressure at port A"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
 
-  Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=250, startValue=false)
+  Modelica.Blocks.Sources.Step step(startTime=250)
     "Indicator for status of mass transport"
     annotation (Placement(transformation(extent={{-36,-60},{-16,-40}})));
 
@@ -84,8 +84,8 @@ equation
           {-50,6},{-44,6}},      color={0,0,127}));
   connect(specificEnthalpy.y, vleBoundaryOutlet1.h_in)
     annotation (Line(points={{59,0},{52,0},{52,-2},{44,-2}}, color={0,0,127}));
-  connect(booleanStep.y, massTransferDiffusion.open_input)
-    annotation (Line(points={{-15,-50},{0,-50},{0,-10}}, color={255,0,255}));
+  connect(step.y, massTransferDiffusion.open_input)
+    annotation (Line(points={{-15,-50},{0,-50},{0,-10}}, color={0,0,127}));
 
   //
   // Annotations

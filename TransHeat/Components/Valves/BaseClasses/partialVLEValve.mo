@@ -9,9 +9,9 @@ partial model partialVLEValve
     vleType = sim.vleFluidType1
     "VLE type"
     annotation(Dialog(tab = "SIM", group = "SIM"),choices(
-               choice = sim.liquidType1 "Liquid 1 as defined in SIM",
-               choice = sim.liquidType2 "Liquid 2 as defined in SIM",
-               choice = sim.liquidType3 "Liquid 3 as defined in SIM"));
+               choice = sim.vleFluidType1 "VLE 1 as defined in SIM",
+               choice = sim.vleFluidType2 "VLE 2 as defined in SIM",
+               choice = sim.vleFluidType3 "VLE 3 as defined in SIM"));
 
   //
   // Definition of system information manager

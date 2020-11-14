@@ -61,6 +61,11 @@ protected
   Modelica.Blocks.Sources.BooleanStep booleanStep(startTime=250, startValue=false)
     "Indicator for status of mass transport"
     annotation (Placement(transformation(extent={{-36,-10},{-16,10}})));
+  Modelica.Blocks.Math.BooleanToReal booleanToReal "Convert input signal"
+    annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={0,24})));
 
   TIL.VLEFluidComponents.Boundaries.Boundary vleBoundaryInlet1(
     boundaryType="p",
@@ -136,8 +141,11 @@ equation
     annotation (Line(points={{59,0},{50,0},{50,48},{44,48}}, color={0,0,127}));
   connect(specificEnthalpy.y, vleBoundaryOutlet2.h_in) annotation (Line(points={
           {59,0},{50,0},{50,-52},{44,-52}}, color={0,0,127}));
-  connect(booleanStep.y, massTransferDiffusion.open_input)
-    annotation (Line(points={{-15,0},{0,0},{0,40}}, color={255,0,255}));
+  connect(booleanStep.y, booleanToReal.u) annotation (Line(points={{-15,0},{0,0},
+          {-6.66134e-016,12}}, color={255,0,255}));
+  connect(booleanToReal.y, massTransferDiffusion.open_input) annotation (Line(
+        points={{7.21645e-016,35},{7.21645e-016,37.5},{0,37.5},{0,40}}, color={0,
+          0,127}));
 
   //
   // Annotations

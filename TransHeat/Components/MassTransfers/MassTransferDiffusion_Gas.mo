@@ -29,21 +29,22 @@ model MassTransferDiffusion_Gas "Diffusion driven mass transfer"
   // Definition of models
   //
   replaceable model MassTransfer_dx =
-    MassTransferPhenomena.dx_ConstantCoefficient
-    constrainedby MassTransferPhenomena.BaseClasses.partialMassTransfer_dx
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+    constrainedby
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer_dx
     "Mass transfer model"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_dx =
-                         MassTransferPhenomena.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_dx =
-                         MassTransferPhenomena.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_dx =
-                         MassTransferPhenomena.dx_Glueckauf
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_dx =
-                         MassTransferPhenomena.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   replaceable model WorkingPair =

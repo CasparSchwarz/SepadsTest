@@ -91,46 +91,46 @@ protected
   //
 public
   replaceable model HeatTransferModel_HeatPortA =
-    TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartiaGasHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartiaGasHeatTransfer
     "Gas heat transfer model for calculating heat transfer between gas and heat port A"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel_HeatPortA =
-                         TransportPhenomena.HeatTransfer.Gas.ConstantAlpha
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlpha
                          "Gas Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel_HeatPortA =
-                         TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
                          "Gas Cell | Constant alphaA for one fluid cell")));
   replaceable model HeatTransferModel_HeatPortB =
-    TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
     constrainedby
-    TransportPhenomena.HeatTransfer.BaseClasses.PartiaGasHeatTransfer
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartiaGasHeatTransfer
     "Gas heat transfer model for calculating heat transfer between gas and heat port B"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel_HeatPortB =
-                         TransportPhenomena.HeatTransfer.Gas.ConstantAlpha
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlpha
                          "Gas Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel_HeatPortB =
-                         TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
                          "Gas Cell | Constant alphaA for one fluid cell")));
   replaceable model PressureDropModel =
-    TransportPhenomena.PressureDrop.Gas.ZeroPressureDrop
+    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ZeroPressureDrop
     constrainedby
-    TransportPhenomena.PressureDrop.BaseClasses.PartialGasPressureDrop
+    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.BaseClasses.PartialGasPressureDrop
     "Pressure drop model for gas stream"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model PressureDropModel =
-                         TransportPhenomena.PressureDrop.Gas.ZeroPressureDrop
+            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ZeroPressureDrop
                          "Gas cell | Zero pressure drop (e.g. 0 Pa"),
                        choice(redeclare model PressureDropModel =
-            TransportPhenomena.PressureDrop.Gas.ConstantResistanceCoefficient
+            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ConstantResistanceCoefficient
                          "Gas cell | Constant resistance coefficient for pressure drop calculation"),
                        choice(redeclare model PressureDropModel =
-            TransportPhenomena.PressureDrop.Gas.ConstantResistanceCoefficient_VDI
+            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ConstantResistanceCoefficient_VDI
                          "Gas cell | Constant resistance coefficient for pressure drop calculation according to VDI heat atlas")));
 
   //

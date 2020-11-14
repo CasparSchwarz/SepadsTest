@@ -13,7 +13,11 @@ model ClosedAdsorber_InternalDiffusion
   parameter Boolean is_flapValve = false
     "= true, if valve is flap valve; otherwise, valve is no flap valve"
     annotation(Dialog(tab="General",group="Mass Transfer"));
-  parameter Boolean is_flowAB = true
+  parameter Boolean is_flowAB_portA = false
+    "= true, if flow direction is A->B; otherwise, flow direction is B->A"
+    annotation(Dialog(tab="General",group="Mass Transfer",
+               enable = is_flapValve));
+  parameter Boolean is_flowAB_portB= true
     "= true, if flow direction is A->B; otherwise, flow direction is B->A"
     annotation(Dialog(tab="General",group="Mass Transfer",
                enable = is_flapValve));
@@ -23,7 +27,12 @@ model ClosedAdsorber_InternalDiffusion
     otherwise, flap valve depends on temperature diference"
     annotation(Dialog(tab="General",group="Mass Transfer",
                enable = is_flapValve));
-  parameter Boolean is_temperature_AB = false
+  parameter Boolean is_temperature_AB_portA = false
+    "= true, if temperature at port A must be greater than at port B for mass
+    flow rate; otherwise, vice versa"
+    annotation(Dialog(tab="General",group="Mass Transfer",
+               enable = is_flapValve and not is_pressureFlapValve));
+  parameter Boolean is_temperature_AB_portB = false
     "= true, if temperature at port A must be greater than at port B for mass
     flow rate; otherwise, vice versa"
     annotation(Dialog(tab="General",group="Mass Transfer",
@@ -50,32 +59,48 @@ model ClosedAdsorber_InternalDiffusion
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
 
-  replaceable model MassTransfer =
-    MassTransfers.MassTransferPhenomena.dx_Glueckauf
+  replaceable model MassTransfer_portA =
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
     constrainedby
-    MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model"
     annotation(Dialog(tab="General",group="Mass Transfer"),
-               choices(choice(redeclare model MassTransfer =
-            MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+               choices(choice(redeclare model MassTransfer_portA =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer =
-            MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+                       choice(redeclare model MassTransfer_portA =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
-                       choice(redeclare model MassTransfer =
-                         MassTransfers.MassTransferPhenomena.dx_Glueckauf
+                       choice(redeclare model MassTransfer_portA =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer =
-            MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+                       choice(redeclare model MassTransfer_portA =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
+  replaceable model MassTransfer_portB =
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+    constrainedby
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
+    "Mass transfer model"
+    annotation(Dialog(tab="General",group="Mass Transfer"),
+               choices(choice(redeclare model MassTransfer_portB =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_portB =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer_portB =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_portB =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   MassTransfers.MassTransferDiffusion[nCells_sorbent]
     massTransferDiffusion_A(
       each final is_activelyCloseable=is_activelyCloseable,
       each final is_flapValve=is_flapValve,
-      each final is_flowAB=is_flowAB,
       each final is_pressureFlapValve=is_pressureFlapValve,
-      each final is_temperature_AB=is_temperature_AB,
       each final calc_temperaturesInternally=calc_temperaturesInternally,
       final T_B_input = workingPairCell.T,
       final T_Bequ=workingPairCell.T,
@@ -85,9 +110,11 @@ model ClosedAdsorber_InternalDiffusion
       each final m_flowInitial=m_flowInitial,
       each final pInitial=pInitial,
       each final calculate_FluidProperties=calculate_FluidProperties,
-      redeclare each final model MassTransfer_dx = MassTransfer,
       each final calculate_equilibriumPropertiesInternally=
-        calculate_equilibriumPropertiesInternally)
+        calculate_equilibriumPropertiesInternally,
+    each final is_flowAB=is_flowAB_portA,
+    each final is_temperature_AB=is_temperature_AB_portA,
+    redeclare each final model MassTransfer_dx = MassTransfer_portA)
     "Mass transfer due to diffusion at port A"
     annotation (Placement(transformation(extent={{20,20},{-20,-20}},
       rotation=90,origin={0,42})));
@@ -96,9 +123,7 @@ model ClosedAdsorber_InternalDiffusion
     massTransferDiffusion_B(
       each final is_activelyCloseable=is_activelyCloseable,
       each final is_flapValve=is_flapValve,
-      each final is_flowAB=is_flowAB,
       each final is_pressureFlapValve=is_pressureFlapValve,
-      each final is_temperature_AB=is_temperature_AB,
       each final calc_temperaturesInternally=calc_temperaturesInternally,
       final T_B_input = workingPairCell.T,
       final T_Bequ=workingPairCell.T,
@@ -108,9 +133,11 @@ model ClosedAdsorber_InternalDiffusion
       each final m_flowInitial=m_flowInitial,
       each final pInitial=pInitial,
       each final calculate_FluidProperties=calculate_FluidProperties,
-      redeclare each final model MassTransfer_dx = MassTransfer,
       each final calculate_equilibriumPropertiesInternally=
-        calculate_equilibriumPropertiesInternally)
+        calculate_equilibriumPropertiesInternally,
+    each final is_flowAB=is_flowAB_portB,
+    each final is_temperature_AB=is_temperature_AB_portB,
+    redeclare each final model MassTransfer_dx = MassTransfer_portB)
     "Mass transfer due to diffusion at port B"
     annotation (Placement(transformation(extent={{-20,20},{20,-20}},
       rotation=90,origin={0,-42})));
@@ -118,11 +145,11 @@ model ClosedAdsorber_InternalDiffusion
   //
   // Definition of connectors
   //
-  Modelica.Blocks.Interfaces.BooleanInput activateMassTransfer_A if
+  Modelica.Blocks.Interfaces.RealInput activateMassTransfer_A if
     is_activelyCloseable
     "Input defining state of mass transfer at port A"
     annotation (Placement(transformation(extent={{-110,70},{-90,90}})));
-  Modelica.Blocks.Interfaces.BooleanInput activateMassTransfer_B if
+  Modelica.Blocks.Interfaces.RealInput activateMassTransfer_B if
     is_activelyCloseable
     "Input defining state of mass transfer at port B"
     annotation (Placement(transformation(extent={{-110,-70},{-90,-90}})));
