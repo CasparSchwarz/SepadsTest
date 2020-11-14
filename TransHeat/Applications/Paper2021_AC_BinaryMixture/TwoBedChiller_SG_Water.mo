@@ -20,13 +20,12 @@ model TwoBedChiller_SG_Water
   //
   // Definition of models
   //
-  MUSCOD.TwoBedChiller_SG_Water_MUSCOD chiller(
+  MUSCOD.TwoBedChiller_MUSCOD chiller(
     T_input_ads1=cycleController.T_input_ads1,
     T_input_ads2=cycleController.T_input_ads2,
     T_low=T_low,
     T_med=T_med,
-    T_hot=T_hot)
-    "Model of the two-bed adsorption chiller"
+    T_hot=T_hot) "Model of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
   Components.Controller.PhaseTimeController.TwoBedAdsorptionChiller_CycleCount
@@ -51,18 +50,18 @@ model TwoBedChiller_SG_Water
   Modelica.SIunits.Energy Q_A2_input(start=0)
     "Provided energy to adsorber 2 for isosteric heating and desorption";
 
-  Real COP(unit="J/J", start=0) = Q_E /
+  Real COP(unit="J/J", start=0) = -Q_E /
     (Q_A1_input+Q_A2_input+Modelica.Constants.small)
     "Coefficient of performance";
-  Real SCP_sor(unit="W/kg", start=0) = Q_E /
+  Real SCP_sor(unit="W/kg", start=0) = -Q_E /
     ((Modelica.Constants.small + t_firstHalfe + t_secondHalfe) * (chiller.m_sorbent))
     "Specific cooling power";
-  Real SCP_sor_ads(unit="W/kg", start=0) = Q_E /
+  Real SCP_sor_ads(unit="W/kg", start=0) = -Q_E /
     ((Modelica.Constants.small + t_firstHalfe + t_secondHalfe) * (chiller.m_sorbent +
     sum(chiller.twoBedAdsorptionChiller.adsorberBed1.heatExchanger.wallCell.mass) +
     sum(chiller.twoBedAdsorptionChiller.adsorberBed2.heatExchanger.wallCell.mass)))
     "Specific cooling power";
-  Real SCP_sor_ads_evp_cond(unit="W/kg", start=0) = Q_E /
+  Real SCP_sor_ads_evp_cond(unit="W/kg", start=0) = -Q_E /
     ((Modelica.Constants.small + t_firstHalfe + t_secondHalfe) * (chiller.m_sorbent +
     sum(chiller.twoBedAdsorptionChiller.adsorberBed1.heatExchanger.wallCell.mass) +
     sum(chiller.twoBedAdsorptionChiller.adsorberBed2.heatExchanger.wallCell.mass) +
