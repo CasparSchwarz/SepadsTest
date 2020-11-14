@@ -22,6 +22,9 @@ model Test_twoBedAdsorptionChiller_SorpLib
         TILMedia.SolidTypes.TILMedia_Aluminum,
     redeclare model WallMaterial_evap = TILMedia.SolidTypes.TILMedia_Copper,
     redeclare model WallMaterial_cond = TILMedia.SolidTypes.TILMedia_Copper,
+    redeclare model HeatTransferModel_NS_evap =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+        (constantR=3.31745e-5),
     xInitial=0.1,
     volumeVLE_evap(displayUnit="l") = 0.003,
     redeclare model VLESideHeatTransferModel_evap =
@@ -42,7 +45,8 @@ model Test_twoBedAdsorptionChiller_SorpLib
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=3000),
     redeclare model HeatTransferModel_NS_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+        (constantR=2.64835e-05),
     redeclare model HeatTransferModel_WE_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
         (constantR=1e12),
@@ -158,6 +162,51 @@ protected
   //
   // Definition of variables
   //
+public
+  Modelica.SIunits.Pressure dp_ads1=
+    twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].p -
+    twoBedChiller_SorpLib.adsorber1.summary.p_ad
+    "Pressure difference of adsorbate in adsorber 1";
+  Modelica.SIunits.Pressure dp_ads2=
+    twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].p -
+    twoBedChiller_SorpLib.adsorber2.summary.p_ad
+    "Pressure difference of adsorbate in adsorber 2";
+
+  Modelica.SIunits.TemperatureDifference dT_ads1=
+    twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].T -
+    twoBedChiller_SorpLib.adsorber1.summary.T_ad
+    "Temperature difference of adsorbate in adsorber 1";
+  Modelica.SIunits.TemperatureDifference dT_ads2=
+    twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].T -
+    twoBedChiller_SorpLib.adsorber2.summary.T_ad
+    "Temperature difference of adsorbate in adsorber 2";
+
+  Real dx_ads1=
+    twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].x -
+    twoBedChiller_SorpLib.adsorber1.summary.x_ad
+    "Loading difference of adsorbate in adsorber 1";
+  Real dx_ads2=
+    twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].x -
+    twoBedChiller_SorpLib.adsorber2.summary.x_ad
+    "Loading difference of adsorbate in adsorber 2";
+
+  Modelica.SIunits.HeatFlowRate dQ_flow_evap=
+    twoBedAdsorptionChiller.evaporator.heatTransfer_TubeVLE.heatPortA[1].Q_flow -
+    twoBedChiller_SorpLib.evaporator.heatTransfer_tube_VLE.heatPortA.Q_flow
+    "Heat flow rate difference in evaporator";
+  Modelica.SIunits.HeatFlowRate dQ_flow_cond=
+    twoBedAdsorptionChiller.condenser.heatTransfer_TubeVLE.heatPortA[1].Q_flow -
+    twoBedChiller_SorpLib.condenser.heatTransfer_tube_VLE.heatPortA.Q_flow
+    "Heat flow rate difference in condenser";
+
+  Modelica.SIunits.HeatFlowRate dQ_flow_ads1=
+    twoBedAdsorptionChiller.adsorberBed1.heatTransfer.heatPortA[1].Q_flow -
+    twoBedChiller_SorpLib.adsorber1.heatTransfer_1_n_HX.heatPortA.Q_flow
+    "Heat flow rate difference in adsorber 1";
+  Modelica.SIunits.HeatFlowRate dQ_flow_ads2=
+    twoBedAdsorptionChiller.adsorberBed2.heatTransfer.heatPortA[1].Q_flow -
+    twoBedChiller_SorpLib.adsorber2.heatTransfer_1_n_HX.heatPortA.Q_flow
+    "Heat flow rate difference in adsorber 2";
 
 equation
   //
@@ -165,22 +214,22 @@ equation
   //
   connect(liquidBoundaryInlet_evap.port, twoBedAdsorptionChiller.portA_evap)
     annotation (Line(
-      points={{-40,20},{-30,20},{-30,26},{-18,26}},
+      points={{-40,20},{-30,20},{-30,26},{-17.6,26}},
       color={0,170,238},
       thickness=0.5));
   connect(twoBedAdsorptionChiller.portB_evap, liquidBoundaryOutlet_evap.port)
     annotation (Line(
-      points={{18,26},{30,26},{30,20},{40,20}},
+      points={{17.6,26},{30,26},{30,20},{40,20}},
       color={0,170,238},
       thickness=0.5));
   connect(liquidBoundaryInlet_cond.port, twoBedAdsorptionChiller.portA_cond)
     annotation (Line(
-      points={{-40,60},{-30,60},{-30,54},{-18,54}},
+      points={{-40,60},{-30,60},{-30,54},{-17.6,54}},
       color={0,170,238},
       thickness=0.5));
   connect(twoBedAdsorptionChiller.portB_cond, liquidBoundaryOutlet_cond.port)
     annotation (Line(
-      points={{18,54},{32,54},{32,60},{40,60}},
+      points={{17.6,54},{32,54},{32,60},{40,60}},
       color={0,170,238},
       thickness=0.5));
   connect(inletTemperatureAdsorber1.y, liquidBoundaryInlet_ads1.T_in)
@@ -213,5 +262,8 @@ equation
   //
   // Annotations
   //
-  annotation (experiment(StopTime=10000));
+  annotation (experiment(StopTime=10000), Diagram(graphics={Text(
+          extent={{-20,-60},{20,-80}},
+          lineColor={0,0,0},
+          textString="SorpLib model")}));
 end Test_twoBedAdsorptionChiller_SorpLib;

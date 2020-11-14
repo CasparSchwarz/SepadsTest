@@ -98,7 +98,7 @@ model twoBedChiller_SorpLib "Model of a two-bed chiller from the SorpPropLib"
         SorpLib.Media.AdsorbentAdsorbate.SilgelGrace123WaterSchawe,
     enableCasing=false,
     abortion=SorpLib.Internals.Types.Abortion.Off,
-    characteristicCurve=SorpLib.Internals.Types.CharacteristicCurve.Inverse,
+    characteristicCurve=SorpLib.Internals.Types.CharacteristicCurve.Classical,
     TInitial=303.15,
     hx_TInitialCell1=303.15,
     hx_TInitialCelln=303.15,
@@ -126,13 +126,12 @@ model twoBedChiller_SorpLib "Model of a two-bed chiller from the SorpPropLib"
           constantAlphaA=6),
     redeclare model AdsorbentAdsorbateModel =
         SorpLib.Media.AdsorbentAdsorbate.SilgelGrace123WaterSchawe,
-    characteristicCurve=SorpLib.Internals.Types.CharacteristicCurve.Inverse,
+    characteristicCurve=SorpLib.Internals.Types.CharacteristicCurve.Classical,
     redeclare model HeatTransferModel_HX =
         SorpLib.Components.HeatTransfer.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=150),
     redeclare model TubeSideHeatTransferModel =
         SorpLib.Internals.AdditionalTransferPhenomena.HeatTransfer_insideTube.SiederTate,
-
     enableCasing=false,
     abortion=SorpLib.Internals.Types.Abortion.Off,
     TInitial=303.15,
@@ -236,7 +235,7 @@ model twoBedChiller_SorpLib "Model of a two-bed chiller from the SorpPropLib"
     boundaryType="V_flow",
     use_massFlowRateInput=false,
     V_flowFixed(displayUnit="l/min") = -0.00016666666666667,
-    TFixed=293.15)
+    TFixed=303.15)
     annotation (Placement(transformation(extent={{-34,62},{-26,82}})));
   TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryCondB(boundaryType="p")
     annotation (Placement(transformation(extent={{25,62},{33,82}})));

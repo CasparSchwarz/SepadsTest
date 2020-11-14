@@ -251,11 +251,11 @@ model TwoBedAdsorptionChiller
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
     "Heat transfer model between working pair and heat exchanger"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber =
-            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber
+          = TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
                          "WP heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
-                       choice(redeclare model WorkingPairHeatTransfer_adsorber =
-            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                       choice(redeclare model WorkingPairHeatTransfer_adsorber
+          = TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
                          "WP heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
   replaceable model WallHeatTransferModel_NS_adsorber =
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
@@ -263,14 +263,14 @@ model TwoBedAdsorptionChiller
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction of adsorber wall"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber
+          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
-                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber
+          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
-                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber
+          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model WallHeatTransferModel_WE_adsorber =
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR(constantR=1e12)
@@ -278,14 +278,14 @@ model TwoBedAdsorptionChiller
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction of adsorber wall"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber
+          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
-                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber
+          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
-                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber
+          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model TubeSideHeatTransferModel_adsorber =
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
@@ -666,21 +666,21 @@ protected
 public
   TIL.Connectors.LiquidPort portA_evap(final liquidType=liquidType_evap)
     "Port A of evaporator"
-    annotation (Placement(transformation(extent={{-100,-80},{-80,-60}}),
-        iconTransformation(extent={{-100,-80},{-80,-60}})));
+    annotation (Placement(transformation(extent={{-98,-80},{-78,-60}}),
+        iconTransformation(extent={{-98,-80},{-78,-60}})));
   TIL.Connectors.LiquidPort portB_evap(final liquidType=liquidType_evap)
     "Port B of evaporator"
-    annotation (Placement(transformation(extent={{80,-80},{100,-60}}),
-        iconTransformation(extent={{80,-80},{100,-60}})));
+    annotation (Placement(transformation(extent={{78,-80},{98,-60}}),
+        iconTransformation(extent={{78,-80},{98,-60}})));
 
   TIL.Connectors.LiquidPort portA_cond(final liquidType=liquidType_cond)
     "Port A of condenser"
-    annotation (Placement(transformation(extent={{-100,60},{-80,80}}),
-        iconTransformation(extent={{-100,60},{-80,80}})));
+    annotation (Placement(transformation(extent={{-98,60},{-78,80}}),
+        iconTransformation(extent={{-98,60},{-78,80}})));
   TIL.Connectors.LiquidPort portB_cond(final liquidType=liquidType_cond)
     "Port B of condenser"
-    annotation (Placement(transformation(extent={{80,60},{100,80}}),
-        iconTransformation(extent={{80,60},{100,80}})));
+    annotation (Placement(transformation(extent={{78,60},{98,80}}),
+        iconTransformation(extent={{78,60},{98,80}})));
 
   TIL.Connectors.LiquidPort portA_bed1(final liquidType=liquidType_adsorber)
     "Port A of adsorber bed 1"
@@ -705,19 +705,19 @@ equation
   // Connections of peripherial components
   //
   connect(portA_evap, evaporator.portA) annotation (Line(
-      points={{-90,-70},{-16,-70}},
+      points={{-88,-70},{-16,-70}},
       color={0,170,238},
       thickness=0.5));
   connect(evaporator.portB, portB_evap) annotation (Line(
-      points={{16,-70},{90,-70}},
+      points={{16,-70},{88,-70}},
       color={0,170,238},
       thickness=0.5));
   connect(portA_cond, condenser.portA) annotation (Line(
-      points={{-90,70},{-16,70}},
+      points={{-88,70},{-16,70}},
       color={0,170,238},
       thickness=0.5));
   connect(condenser.portB, portB_cond) annotation (Line(
-      points={{16,70},{90,70}},
+      points={{16,70},{88,70}},
       color={0,170,238},
       thickness=0.5));
   connect(portA_bed1, adsorberBed1.liquidPortA) annotation (Line(
@@ -778,19 +778,19 @@ equation
           color={0,0,0},
           thickness=1),
         Ellipse(
-          extent={{52,6},{46,12}},
+          extent={{54,6},{48,12}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-44,-12},{-50,-6}},
+          extent={{-48,-14},{-54,-8}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-30,2},{-36,8}},
+          extent={{-28,4},{-34,10}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -814,31 +814,31 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{78,12},{72,18}},
+          extent={{80,10},{74,16}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-38,18},{-44,24}},
+          extent={{-40,16},{-46,22}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-48,16},{-54,22}},
+          extent={{-50,14},{-56,20}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-70,-8},{-76,-2}},
+          extent={{-74,-10},{-80,-4}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-56,-12},{-62,-6}},
+          extent={{-64,-10},{-70,-4}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -850,7 +850,7 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{32,6},{26,12}},
+          extent={{28,6},{22,12}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -862,19 +862,19 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{72,-18},{66,-12}},
+          extent={{72,-20},{66,-14}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-72,-20},{-78,-14}},
+          extent={{-74,-18},{-80,-12}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-60,-24},{-66,-18}},
+          extent={{-60,-20},{-66,-14}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -892,13 +892,13 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{62,-20},{56,-14}},
+          extent={{64,-20},{58,-14}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{44,2},{38,8}},
+          extent={{46,0},{40,6}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -922,43 +922,43 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-16,20},{-22,26}},
+          extent={{-22,18},{-28,24}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-40,-4},{-46,2}},
+          extent={{-40,-6},{-46,0}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-46,6},{-52,12}},
+          extent={{-56,4},{-62,10}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-28,20},{-34,26}},
+          extent={{-30,18},{-36,24}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-60,16},{-66,22}},
+          extent={{-60,12},{-66,18}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-70,2},{-76,8}},
+          extent={{-74,2},{-80,8}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{52,-14},{46,-8}},
+          extent={{60,-10},{54,-4}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -976,49 +976,49 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-12,-24},{-18,-18}},
+          extent={{-10,-26},{-16,-20}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-72,14},{-78,20}},
+          extent={{-74,10},{-80,16}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{64,-12},{58,-6}},
+          extent={{68,-12},{62,-6}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{72,-10},{66,-4}},
+          extent={{76,-10},{70,-4}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{14,12},{8,18}},
+          extent={{10,12},{4,18}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-18,-12},{-24,-6}},
+          extent={{-20,-12},{-26,-6}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-28,-8},{-34,-2}},
+          extent={{-30,-8},{-36,-2}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-60,4},{-66,10}},
+          extent={{-64,4},{-70,10}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -1210,13 +1210,13 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{14,-24},{8,-18}},
+          extent={{16,-26},{10,-20}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{42,-16},{36,-10}},
+          extent={{44,-14},{38,-8}},
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
@@ -1226,20 +1226,400 @@ equation
           lineColor={0,0,0},
           textString="Chiller"),
         Line(
-          points={{-40,-46},{-40,-26}},
+          points={{-40,-46},{-40,-34}},
           color={28,108,200},
           arrow={Arrow.None,Arrow.Filled}),
         Line(
-          points={{-40,26},{-40,46}},
+          points={{-40,32},{-40,46}},
           color={28,108,200},
           arrow={Arrow.None,Arrow.Filled}),
         Line(
-          points={{40,-46},{40,-26}},
+          points={{40,-46},{40,-34}},
           color={28,108,200},
           arrow={Arrow.None,Arrow.Filled}),
         Line(
-          points={{40,26},{40,46}},
+          points={{40,32},{40,46}},
           color={28,108,200},
-          arrow={Arrow.None,Arrow.Filled})}),                    Diagram(
+          arrow={Arrow.None,Arrow.Filled}),
+        Rectangle(
+          extent={{-82,30},{0,-32}},
+          lineColor={0,0,0},
+          lineThickness=1),
+        Rectangle(
+          extent={{0,30},{82,-32}},
+          lineColor={0,0,0},
+          lineThickness=1),
+        Ellipse(
+          extent={{-68,16},{-74,22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,20},{-66,26}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,22},{-80,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-50,22},{-56,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-36,22},{-42,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-14,20},{-20,26}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-68,-22},{-74,-16}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,-28},{-80,-22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-66,-30},{-72,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-4,-16},{-10,-10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-42,-30},{-48,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-30,-30},{-36,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-18,-30},{-24,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-2,-30},{-8,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-68,-4},{-74,2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-56,-12},{-62,-6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-58,-28},{-64,-22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-48,6},{-54,12}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,-14},{-46,-8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-46,-2},{-52,4}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-36,0},{-42,6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-24,-4},{-30,2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-32,-16},{-38,-10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,8},{-46,14}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-12,-14},{-18,-8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-14,-4},{-20,2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-12,4},{-18,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-6,10},{-12,16}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-4,2},{-10,8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-4,-6},{-10,0}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{78,18},{72,24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{68,22},{62,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{58,22},{52,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{44,22},{38,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{36,22},{30,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{24,22},{18,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{10,22},{4,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{80,0},{74,6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{72,-2},{66,4}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{80,-18},{74,-12}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{78,-26},{72,-20}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{72,-30},{66,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{64,-30},{58,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{52,-12},{46,-6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{58,-22},{52,-16}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{56,-30},{50,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{46,-30},{40,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{34,-30},{28,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{24,-30},{18,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{10,-30},{4,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{38,2},{32,8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{44,-6},{38,0}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{30,-2},{24,4}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{20,-14},{14,-8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{12,-16},{6,-10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{20,8},{14,14}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{14,6},{8,12}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{22,0},{16,6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{22,-8},{16,-2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{12,-8},{6,-2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{10,0},{4,6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{44,8},{38,14}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid)}),                      Diagram(
         coordinateSystem(preserveAspectRatio=false)));
 end TwoBedAdsorptionChiller;
