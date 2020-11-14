@@ -180,12 +180,12 @@ equation
       "A->B: Values at port A must be greater than at port B; B->A: vice versa";
 
     drivingForce_status = if is_flowAB then
-      (if is_pressureFlapValve then (if dp >= 0 then 1 else 0) else
-        (if is_temperature_AB then (if dT >= 0 then 1 else 0) else
-          (if dT <= 0 then 1 else 0))) else
-      (if is_pressureFlapValve then (if dp <= 0 then 1 else 0) else
-        (if is_temperature_AB then (if dT >= 0 then 1 else 0) else
-          (if dT <= 0 then 1 else 0)))
+      (if is_pressureFlapValve then (if noEvent(dp >= 0) then 1 else 0) else
+        (if is_temperature_AB then (if noEvent(dT >= 0) then 1 else 0) else
+          (if noEvent(dT <= 0) then 1 else 0))) else
+      (if is_pressureFlapValve then (if noEvent(dp <= 0) then 1 else 0) else
+        (if is_temperature_AB then (if noEvent(dT >= 0) then 1 else 0) else
+          (if noEvent(dT <= 0) then 1 else 0)))
       "A->B: Values at port A must be greater than at port B; B->A: vice versa.
        If temperature-dependent valve, status only depends on temperature.";
 

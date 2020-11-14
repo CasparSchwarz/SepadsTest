@@ -357,8 +357,7 @@ package Paper2019_AdHT_AdsorberDesign
         "Input for status of adsorber-condenser valve"
         annotation (Placement(transformation(extent={{-60,6},{-40,26}})));
       Modelica.Blocks.Sources.RealExpression indicator_T_ads(
-        y=T_ads)
-        "Input for inlet temperature of adsorber heat exchanger"
+        y=T_ads) "Input for inlet temperature of adsorber heat exchanger"
         annotation (Placement(transformation(extent={{80,-6},{60,-26}})));
       Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads(y=m_flow_ads)
         "Input for molume flow of adsorber heat exchanger"
