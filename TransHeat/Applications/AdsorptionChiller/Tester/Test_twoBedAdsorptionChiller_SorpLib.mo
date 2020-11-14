@@ -89,6 +89,9 @@ model Test_twoBedAdsorptionChiller_SorpLib
     "Model of a two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,20},{20,60}})));
 
+  Internal.twoBedChiller_SorpLib twoBedChiller_SorpLib "SorpLib model"
+    annotation (Placement(transformation(extent={{-20,-60},{20,-20}})));
+
   //
   // Definition of boundaries
   //
@@ -156,9 +159,6 @@ protected
   // Definition of variables
   //
 
-public
-  Internal.twoBedChiller_SorpLib twoBedChiller_SorpLib "SorpLib model"
-    annotation (Placement(transformation(extent={{-20,-60},{20,-20}})));
 equation
   //
   // Connections
