@@ -20,15 +20,12 @@ model TwoBedChiller_SG_EtOH
   //
   // Definition of models
   //
-  MUSCOD.TwoBedChiller_MUSCOD chiller(
+  MUSCOD.TwoBedChiller_SG_EtOH_MUSCOD chiller(
     T_input_ads1=cycleController.T_input_ads1,
     T_input_ads2=cycleController.T_input_ads2,
     T_low=T_low,
     T_med=T_med,
-    T_hot=T_hot,
-    redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl,
-    sim(redeclare TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType1))
+    T_hot=T_hot)
     "Model of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 

@@ -567,8 +567,7 @@ public
     redeclare final model MassTransfer_portA =
         MassTransfer_portA_adsorber,
     redeclare final model MassTransfer_portB =
-        MassTransfer_portB_adsorber)
-    "Model of first adsorber bed"
+        MassTransfer_portB_adsorber) "Model of first adsorber bed"
     annotation (Placement(transformation(extent={{-20,-20},{-60,20}})));
 
   Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion adsorberBed2(

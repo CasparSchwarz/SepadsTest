@@ -1,0 +1,1158 @@
+﻿within TransHeat.Applications.AdsorptionChiller;
+model OneBedAdsorptionChiller_Test
+  "Model of a one-bed adsorption chiller using flap-valves"
+
+  //
+  // Definition of parameters describing TIL media objects
+  //
+  parameter TILMedia.VLEFluidTypes.BaseVLEFluid
+    vleType = sim.vleFluidType1
+    "Refrigerant within the adsorption chiller"
+    annotation(Dialog(tab = "SIM", group = "Adsorber"),choices(
+               choice = sim.vleFluidType1 "VLE 1 as defined in SIM",
+               choice = sim.vleFluidType2 "VLE 2 as defined in SIM",
+               choice = sim.vleFluidType3 "VLE 3 as defined in SIM"));
+  parameter TILMedia.LiquidTypes.BaseLiquid liquidType_adsorber = sim.liquidType2
+    "Liquid in secondary circuits of both adsorber beds"
+    annotation (Dialog(tab = "SIM",group = "Adsorber"),choices(
+                choice=sim.liquidType1 "Liquid 1 as defined in SIM",
+                choice=sim.liquidType2 "Liquid 2 as defined in SIM",
+                choice=sim.liquidType3 "Liquid 3 as defined in SIM"));
+  replaceable model WallMaterial_adsorber =
+    TILMedia.SolidTypes.TILMedia_Steel
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Wall material of the adsorbers"
+    annotation(Dialog(tab = "SIM", group = "Adsorber"),
+               choicesAllMatching=true);
+
+  parameter TILMedia.LiquidTypes.BaseLiquid liquidType_evap = sim.liquidType1
+    "Liquid in secondary circuit of the evaporator"
+    annotation (Dialog(tab = "SIM",group = "Evaporator"),choices(
+                choice=sim.liquidType1 "Liquid 1 as defined in SIM",
+                choice=sim.liquidType2 "Liquid 2 as defined in SIM",
+                choice=sim.liquidType3 "Liquid 3 as defined in SIM"));
+  replaceable model WallMaterial_evap =
+    TILMedia.SolidTypes.TILMedia_Steel
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Wall material of the evaporator"
+    annotation(Dialog(tab = "SIM", group = "Evaporator"),
+               choicesAllMatching=true);
+
+  parameter TILMedia.LiquidTypes.BaseLiquid liquidType_cond = sim.liquidType3
+    "Liquid in secondary circuit of the condenser"
+    annotation (Dialog(tab = "SIM",group = "Condenser"),choices(
+                choice=sim.liquidType1 "Liquid 1 as defined in SIM",
+                choice=sim.liquidType2 "Liquid 2 as defined in SIM",
+                choice=sim.liquidType3 "Liquid 3 as defined in SIM"));
+  replaceable model WallMaterial_cond =
+    TILMedia.SolidTypes.TILMedia_Steel
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Wall material of the condenser"
+    annotation(Dialog(tab = "SIM", group = "Condenser"),
+               choicesAllMatching=true);
+
+  //
+  // Definition of parameters describing the evaporator
+  //
+  parameter Integer nCells_wall_evap(min=1)=nCells_liquid_evap
+    "Discretization number of wall cells (must be a facotr of nCells_liquid"
+    annotation(Dialog(tab = "Evaporator", group = "Discretisation"));
+  parameter Integer nCells_liquid_evap(min=2)=10
+    "Discretization number of liquid cells"
+    annotation(Dialog(tab = "Evaporator", group = "Discretisation"));
+
+  parameter Modelica.SIunits.Volume volumeVLE_evap = 0.005
+    "Fluid volume of VLE (i.e., volume of component)"
+    annotation(Dialog(group = "Geometry", tab = "Evaporator"));
+  parameter Modelica.SIunits.Area areaVLE_evap = 0.03
+    "Base area of VLE component"
+    annotation(Dialog(group = "Geometry", tab = "Evaporator"));
+  replaceable parameter
+    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry evpGeometry
+    constrainedby
+    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry
+    "Evaporator geometry"
+    annotation(Dialog(tab = "Evaporator", group = "Geometry"),
+               choicesAllMatching=true);
+
+  replaceable model VLESideHeatTransferModel_evap =
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
+    constrainedby
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    "Heat transfer model between VLE and evaporator wall"
+    annotation(Dialog(tab = "Evaporator", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model VLESideHeatTransferModel_evap =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+                         "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
+                       choice(redeclare model VLESideHeatTransferModel_evap =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                         "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
+ parameter Internals.Types.BalancingWallElement balancingWallElement_evap=
+   Internals.Types.BalancingWallElement.NS
+   "Balancing method for wall cell of evaporator"
+    annotation(Dialog(tab = "Evaporator", group = "Heat transfer and pressure drop"));
+  replaceable model HeatTransferModel_NS_evap =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+    "Heat transfer model for north-south direction of evaporator wall"
+    annotation(Dialog(tab = "Evaporator", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_NS_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_NS_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_NS_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+  replaceable model HeatTransferModel_WE_evap =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR(constantR=1e12)
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+     "Heat transder model for west-east direction of evaporator wall"
+    annotation(Dialog(tab = "Evaporator", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_WE_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_WE_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_WE_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+  replaceable model TubeSideHeatTransferModel_evap =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
+    "Tube side heat transfer model in the evaporator"
+    annotation(Dialog(tab = "Evaporator",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model TubeSideHeatTransferModel_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+                         "Liquid heat exchanger | Constant alpha for each cell"),
+                       choice(redeclare model TubeSideHeatTransferModel_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+                         "Liquid heat exchanger | Constant alphaA for entire tube"),
+                       choice(redeclare model TubeSideHeatTransferModel_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+                         "Liquid heat exchanger | Side-Tate correlation"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+                         "Liquid heat exchanger | Schmidt-Korrelation")));
+  replaceable model PressureDropModel_evap =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialPressureDrop
+    "Pressure drop model in the evaproator heat exchanger"
+    annotation(Dialog(tab = "Evaporator",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model PressureDropModel_evap =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+                         "Liquid heat exchanger | Zero pressure drop (e.g. 0 Pa)"),
+                       choice(redeclare model PressureDropModel_evap =
+           TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ConstantPressureDrop
+                         "Liquid heat exchanger | Constant pressure drop for entire tube")));
+
+  parameter Modelica.SIunits.Temperature TInitial_VLE_evap = 288.15
+    "Initial value for equilibrium temperature of VLE"
+    annotation(Dialog(group = "Initialisation", tab = "Evaporator"));
+  parameter Modelica.SIunits.Density dInitial_VLE_evap = 500
+    "Initial value for equilibrium density of VLE"
+    annotation(Dialog(group = "Initialisation", tab = "Evaporator"));
+  parameter Modelica.SIunits.Temperature TInitial_wallCell1_evap = 283.15
+    "Initial value for wall temperature of cell 1"
+    annotation(Dialog(group = "Initialisation", tab = "Evaporator"));
+  parameter Modelica.SIunits.Temperature TInitial_wallCellN_evap = 283.15
+    "Initial value for wall temperature of cell N"
+    annotation(Dialog(group = "Initialisation", tab = "Evaporator"));
+  parameter Modelica.SIunits.Temperature TInitial_liquidCell1_evap=283.15
+    "Initial value for liquid temperature of cell 1"
+    annotation(Dialog(group = "Initialisation", tab = "Evaporator"));
+  parameter Modelica.SIunits.Temperature TInitial_liquidCellN_evap=283.15
+    "Initial value for liquid temperature of cell n"
+    annotation(Dialog(group = "Initialisation", tab = "Evaporator"));
+
+  //
+  // Definition of parameters describing the adsorbers
+  //
+  parameter Integer nCells_sorbent_adsorber(min=1)=1
+    "Discretization number of working pair cells (must be a facotr of nCells_wall)"
+    annotation(Dialog(tab = "Adsorber", group = "Discretisation"));
+  parameter Integer nCells_wall_adsorber(min=1)=20
+    "Discretization number of wall cells (must be a facotr of nCells_liquid)"
+    annotation(Dialog(tab = "Adsorber", group = "Discretisation"));
+  parameter Integer nCells_liquid_adsorber(min=2)=20
+    "Discretization number of liquid cells"
+    annotation(Dialog(tab = "Adsorber", group = "Discretisation"));
+
+  replaceable parameter
+    TransHeat.Components.ClosedAdsorbers.Geometry.AdsorberGeometry adsorberGeometry
+    constrainedby
+    TransHeat.Components.ClosedAdsorbers.Geometry.AdsorberGeometry
+    "Adsorber geometry"
+    annotation(Dialog(tab = "Adsorber", group = "Geometry"),
+               choicesAllMatching=true);
+
+  parameter Modelica.SIunits.Mass m_sorbent = 2.5
+    "Mass of dry sorbent"
+    annotation(Dialog(tab="Adsorber",group="Working Pair"));
+  parameter Modelica.SIunits.SpecificHeatCapacity c_sorbent = 1000
+    "Constant heat capacity of sorbent"
+    annotation(Dialog(tab="Adsorber",group="Working Pair"));
+  replaceable model WorkingPair =
+    Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
+    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    "Working pair model"
+    annotation(Dialog(tab="Adsorber",group="Working Pair"),
+      choicesAllMatching = true);
+  replaceable model MassTransfer_portA_adsorber =
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+    constrainedby
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
+    "Mass transfer model"
+    annotation(Dialog(tab="Adsorber",group="Working Pair"),
+               choices(choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
+  replaceable model MassTransfer_portB_adsorber =
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+    constrainedby
+    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
+    "Mass transfer model"
+    annotation(Dialog(tab="Adsorber",group="Working Pair"),
+               choices(choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_adsorber =
+            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
+
+ parameter Internals.Types.BalancingWallElement balancingWallElement_adsorber=
+   Internals.Types.BalancingWallElement.NS
+   "Balancing method for wall of adsorber cell"
+    annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"));
+  replaceable model WorkingPairHeatTransfer_adsorber =
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=150)
+    constrainedby
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    "Heat transfer model between working pair and heat exchanger"
+    annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+                         "WP heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
+                       choice(redeclare model WorkingPairHeatTransfer_adsorber =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                         "WP heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
+  replaceable model WallHeatTransferModel_NS_adsorber =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+    "Heat transfer model for north-south direction of adsorber wall"
+    annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+  replaceable model WallHeatTransferModel_WE_adsorber =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR(constantR=1e12)
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+     "Heat transder model for west-east direction of adsorber wall"
+    annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+  replaceable model TubeSideHeatTransferModel_adsorber =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
+    "Tube side heat transfer model in the adsorber"
+    annotation(Dialog(tab = "Adsorber",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model
+          TubeSideHeatTransferModel_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+                         "Liquid heat transfer | Constant alpha for each cell"),
+                       choice(redeclare model
+          TubeSideHeatTransferModel_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+                         "Liquid heat transfer | Constant alphaA for entire tube"),
+                       choice(redeclare model
+          TubeSideHeatTransferModel_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+                         "Liquid heat transfer | Sieder-Tate correlation"),
+                       choice(redeclare model
+          TubeSideHeatTransferModel_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+                         "Liquid heat transfer | Schmidt-Korrelation")));
+  replaceable model PressureDropModel_adsorber =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialPressureDrop
+    "Pressure drop model in the secondary circuit of the adsorbers"
+    annotation(Dialog(tab = "Adsorber",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model PressureDropModel_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+                         "Liquid pressure drop | Zero pressure drop (e.g. 0 Pa)"),
+                       choice(redeclare model PressureDropModel_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ConstantPressureDrop
+                         "Liquid pressure drop | Constant pressure drop for entire tube")));
+
+  parameter Modelica.SIunits.Temperature TInitial_adsorber = 303.15
+    "Initial value for equilibrium temperature"
+    annotation(Dialog(group = "Initialisation", tab = "Adsorber"));
+  parameter Real xInitial(unit="kg/kg") = 0.2
+    "Initial value for equilibrium loading"
+    annotation(Dialog(group = "Initialisation", tab = "Adsorber"));
+  parameter Modelica.SIunits.Temperature TInitial_wallCell1_adsorber = 303.15
+    "Initial value for wall temperature of cell 1"
+    annotation(Dialog(group = "Initialisation", tab = "Adsorber"));
+  parameter Modelica.SIunits.Temperature TInitial_wallCellN_adsorber = 303.15
+    "Initial value for wall temperature of cell N"
+    annotation(Dialog(group = "Initialisation", tab = "Adsorber"));
+  parameter Modelica.SIunits.Temperature TInitial_liquidCell1_adsorber=303.15
+    "Initial value for liquid temperature of cell 1"
+    annotation(Dialog(group = "Initialisation", tab = "Adsorber"));
+  parameter Modelica.SIunits.Temperature TInitial_liquidCellN_adsorber=303.15
+    "Initial value for liquid temperature of cell n"
+    annotation(Dialog(group = "Initialisation", tab = "Adsorber"));
+
+  parameter Boolean use_state_pT_adsorber = false
+    "= true, if sorptive is calculated by p and T (may be numerically difficult)"
+    annotation(Dialog(tab="Adsorber",group="Advanced"));
+  parameter Boolean use_stateLimiter_adsorber = true
+    "= true, if limiter is used for pressure of media object *_pT"
+    annotation(Dialog(group = "Advanced", tab = "Adsorber",
+      enable = use_state_pT));
+  parameter Modelica.SIunits.Pressure p_min_adsorber = 10
+    "Minimal pressure used as state variable for *_pT media models"
+    annotation(Dialog(tab = "Adsorber", group = "Advanced",
+      enable = use_state_pT_adsorber and use_stateLimiter_adsorber));
+
+  //
+  // Definition of parameters describing the condenser
+  //
+  parameter Integer nCells_wall_cond(min=1)=nCells_liquid_cond
+    "Discretization number of wall cells (must be a facotr of nCells_liquid"
+    annotation(Dialog(tab = "Condenser", group = "Discretisation"));
+  parameter Integer nCells_liquid_cond(min=2)=10
+    "Discretization number of liquid cells"
+    annotation(Dialog(tab = "Condenser", group = "Discretisation"));
+
+  parameter Modelica.SIunits.Volume volumeVLE_cond = 0.005
+    "Fluid volume of VLE (i.e., volume of component)"
+    annotation(Dialog(group = "Geometry", tab = "Condenser"));
+  parameter Modelica.SIunits.Area areaVLE_cond = 0.03
+    "Base area of VLE component"
+    annotation(Dialog(group = "Geometry", tab = "Condenser"));
+  replaceable parameter
+    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry condGeometry
+    constrainedby
+    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry
+    "Condenser geometry"
+    annotation(Dialog(tab = "Condenser", group = "Geometry"),
+               choicesAllMatching=true);
+
+  replaceable model VLESideHeatTransferModel_cond =
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
+    constrainedby
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    "Heat transfer model between VLE and condenser wall"
+    annotation(Dialog(tab = "Condenser", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model VLESideHeatTransferModel_cond =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+                         "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
+                       choice(redeclare model VLESideHeatTransferModel_cond =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                         "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
+ parameter Internals.Types.BalancingWallElement balancingWallElement_cond=
+   Internals.Types.BalancingWallElement.NS
+   "Balancing method for wall cell of condenser"
+    annotation(Dialog(tab = "Condenser", group = "Heat transfer and pressure drop"));
+  replaceable model HeatTransferModel_NS_cond =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+    "Heat transfer model for north-south direction of condenser wall"
+    annotation(Dialog(tab = "Condenser", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_NS_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_NS_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_NS_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+  replaceable model HeatTransferModel_WE_cond =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR(constantR=1e12)
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+     "Heat transder model for west-east direction of condenser wall"
+    annotation(Dialog(tab = "Condenser", group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model HeatTransferModel_WE_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+                         "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
+                       choice(redeclare model HeatTransferModel_WE_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
+                       choice(redeclare model HeatTransferModel_WE_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                         "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
+  replaceable model TubeSideHeatTransferModel_cond =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
+    "Tube side heat transfer model in the condenser"
+    annotation(Dialog(tab = "Condenser",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model TubeSideHeatTransferModel_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+                         "Liquid heat exchanger | Constant alpha for each cell"),
+                       choice(redeclare model TubeSideHeatTransferModel_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+                         "Liquid heat exchanger | Constant alphaA for entire tube"),
+                       choice(redeclare model TubeSideHeatTransferModel_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+                         "Liquid heat exchanger | Side-Tate correlation"),
+                       choice(redeclare model TubeSideHeatTransferModel =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+                         "Liquid heat exchanger | Schmidt-Korrelation")));
+  replaceable model PressureDropModel_cond =
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+    constrainedby
+    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialPressureDrop
+    "Pressure drop model in the evaproator heat exchanger"
+    annotation(Dialog(tab = "Condenser",
+                      group = "Heat transfer and pressure drop"),
+               choices(choice(redeclare model PressureDropModel_cond =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+                         "Liquid heat exchanger | Zero pressure drop (e.g. 0 Pa)"),
+                       choice(redeclare model PressureDropModel_cond =
+           TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ConstantPressureDrop
+                         "Liquid heat exchanger | Constant pressure drop for entire tube")));
+
+  parameter Modelica.SIunits.Temperature TInitial_VLE_cond = 308.15
+    "Initial value for equilibrium temperature of VLE"
+    annotation(Dialog(group = "Initialisation", tab = "Condenser"));
+  parameter Modelica.SIunits.Density dInitial_VLE_cond = 400
+    "Initial value for equilibrium density of VLE"
+    annotation(Dialog(group = "Initialisation", tab = "Condenser"));
+  parameter Modelica.SIunits.Temperature TInitial_wallCell1_cond = 303.15
+    "Initial value for wall temperature of cell 1"
+    annotation(Dialog(group = "Initialisation", tab = "Condenser"));
+  parameter Modelica.SIunits.Temperature TInitial_wallCellN_cond = 303.15
+    "Initial value for wall temperature of cell N"
+    annotation(Dialog(group = "Initialisation", tab = "Condenser"));
+  parameter Modelica.SIunits.Temperature TInitial_liquidCell1_cond=303.15
+    "Initial value for liquid temperature of cell 1"
+    annotation(Dialog(group = "Initialisation", tab = "Condenser"));
+  parameter Modelica.SIunits.Temperature TInitial_liquidCellN_cond=303.15
+    "Initial value for liquid temperature of cell n"
+    annotation(Dialog(group = "Initialisation", tab = "Condenser"));
+
+  //
+  // Definition of system information manager
+  //
+protected
+  outer TIL.SystemInformationManager sim
+    "System information manager"
+     annotation(Placement(transformation(extent={{80,80},{100,100}},
+                                                                  rotation=0)));
+
+  //
+  // Definition of models
+  //
+public
+  Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
+    condenser(
+      redeclare final model VLESideHeatTransferModel =
+          VLESideHeatTransferModel_cond,
+      final nCells_wall=nCells_wall_cond,
+      final nCells_liquid=nCells_liquid_cond,
+      final volumeVLE=volumeVLE_cond,
+      final areaVLE=areaVLE_cond,
+      final balancingWallElement=balancingWallElement_cond,
+      final TInitial_VLE=TInitial_VLE_cond,
+      final TInitial_wallCell1=TInitial_wallCell1_cond,
+      final TInitial_wallCellN=TInitial_wallCellN_cond,
+      final TInitial_liquidCell1=TInitial_liquidCell1_cond,
+      final TInitial_liquidCellN=TInitial_liquidCellN_cond,
+      final dInitial_VLE=dInitial_VLE_cond,
+      final evpConGeometry=condGeometry,
+      redeclare final model WallMaterial = WallMaterial_cond,
+      redeclare final model TubeSideHeatTransferModel =
+          TubeSideHeatTransferModel_cond,
+      redeclare final model HeatTransferModel_NS =
+          HeatTransferModel_NS_cond,
+      redeclare final model HeatTransferModel_WE =
+          HeatTransferModel_WE_cond,
+      redeclare final model PressureDropModel =
+          PressureDropModel_cond,
+      final liquidType=liquidType_cond,
+      final vleType=vleType)
+              "Model of the condenser"
+    annotation (Placement(transformation(extent={{-16,78},{16,62}})));
+
+  Components.ClosedAdsorbers.ClosedAdsorber adsorberBed(
+    final liquidType=liquidType_adsorber,
+    final vleType=vleType,
+    redeclare model WallMaterial = WallMaterial_adsorber,
+    final adsorberGeometry=adsorberGeometry,
+    final nCells_sorbent=nCells_sorbent_adsorber,
+    final nCells_wall=nCells_wall_adsorber,
+    final nCells_liquid=nCells_liquid_adsorber,
+    final m_sorbent=m_sorbent,
+    final c_sorbent=c_sorbent,
+    final balancingWallElement=balancingWallElement_adsorber,
+    final TInitial=TInitial_adsorber,
+    final xInitial=xInitial,
+    final TInitial_wallCell1=TInitial_wallCell1_adsorber,
+    final TInitial_wallCellN=TInitial_wallCellN_adsorber,
+    final TInitial_liquidCell1=TInitial_liquidCell1_adsorber,
+    final TInitial_liquidCellN=TInitial_liquidCellN_adsorber,
+    final use_state_pT=use_state_pT_adsorber,
+    final use_stateLimiter=use_stateLimiter_adsorber,
+    final p_min=p_min_adsorber,
+    redeclare final model WorkingPair = WorkingPair (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+
+    redeclare final model WorkingPairHeatTransfer =
+        WorkingPairHeatTransfer_adsorber,
+    redeclare final model WallHeatTransferModel_NS =
+        WallHeatTransferModel_NS_adsorber,
+    redeclare final model WallHeatTransferModel_WE =
+        WallHeatTransferModel_WE_adsorber,
+    redeclare final model TubeSideHeatTransferModel =
+        TubeSideHeatTransferModel_adsorber,
+    redeclare final model PressureDropModel = PressureDropModel_adsorber)
+    "Model of first adsorber bed"
+    annotation (Placement(transformation(extent={{-20,-20},{-60,20}})));
+
+  Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
+    evaporator(
+      redeclare final model VLESideHeatTransferModel =
+          VLESideHeatTransferModel_evap,
+      final nCells_wall=nCells_wall_evap,
+      final nCells_liquid=nCells_liquid_evap,
+      final volumeVLE=volumeVLE_evap,
+      final areaVLE=areaVLE_evap,
+      final balancingWallElement=balancingWallElement_evap,
+      final TInitial_VLE=TInitial_VLE_evap,
+      final TInitial_wallCell1=TInitial_wallCell1_evap,
+      final TInitial_wallCellN=TInitial_wallCellN_evap,
+      final TInitial_liquidCell1=TInitial_liquidCell1_evap,
+      final TInitial_liquidCellN=TInitial_liquidCellN_evap,
+      final dInitial_VLE=dInitial_VLE_evap,
+      final evpConGeometry=evpGeometry,
+      redeclare final model WallMaterial = WallMaterial_evap,
+      redeclare final model TubeSideHeatTransferModel =
+          TubeSideHeatTransferModel_evap,
+      redeclare final model HeatTransferModel_NS =
+          HeatTransferModel_NS_evap,
+      redeclare final model HeatTransferModel_WE =
+          HeatTransferModel_WE_evap,
+      redeclare final model PressureDropModel =
+          PressureDropModel_evap,
+      final liquidType=liquidType_evap,
+      final vleType=vleType)
+    "Model of the evaporator"
+    annotation (Placement(transformation(extent={{-16,-78},{16,-62}})));
+
+  //
+  // Definition of connectors
+  //
+public
+  TIL.Connectors.LiquidPort portA_evap(final liquidType=liquidType_evap)
+    "Port A of evaporator"
+    annotation (Placement(transformation(extent={{-98,-80},{-78,-60}}),
+        iconTransformation(extent={{-98,-80},{-78,-60}})));
+  TIL.Connectors.LiquidPort portB_evap(final liquidType=liquidType_evap)
+    "Port B of evaporator"
+    annotation (Placement(transformation(extent={{78,-80},{98,-60}}),
+        iconTransformation(extent={{78,-80},{98,-60}})));
+
+  TIL.Connectors.LiquidPort portA_cond(final liquidType=liquidType_cond)
+    "Port A of condenser"
+    annotation (Placement(transformation(extent={{-98,60},{-78,80}}),
+        iconTransformation(extent={{-98,60},{-78,80}})));
+  TIL.Connectors.LiquidPort portB_cond(final liquidType=liquidType_cond)
+    "Port B of condenser"
+    annotation (Placement(transformation(extent={{78,60},{98,80}}),
+        iconTransformation(extent={{78,60},{98,80}})));
+
+  TIL.Connectors.LiquidPort portA_bed1(final liquidType=liquidType_adsorber)
+    "Port A of adsorber bed 1"
+    annotation (Placement(transformation(extent={{-100,-20},{-80,0}}),
+        iconTransformation(extent={{-100,-20},{-80,0}})));
+  TIL.Connectors.LiquidPort portB_bed1(final liquidType=liquidType_adsorber)
+    "Port B of adsorber bed 1"
+    annotation (Placement(transformation(extent={{-100,0},{-80,20}}),
+        iconTransformation(extent={{-100,0},{-80,20}})));
+
+  Modelica.Blocks.Sources.RealExpression realExpression
+    annotation (Placement(transformation(extent={{40,-10},{20,10}})));
+equation
+  //
+  // Connections of peripherial components
+  //
+  connect(portA_evap, evaporator.portA) annotation (Line(
+      points={{-88,-70},{-16,-70}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(evaporator.portB, portB_evap) annotation (Line(
+      points={{16,-70},{88,-70}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(portA_cond, condenser.portA) annotation (Line(
+      points={{-88,70},{-16,70}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(condenser.portB, portB_cond) annotation (Line(
+      points={{16,70},{88,70}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(portA_bed1, adsorberBed.liquidPortA) annotation (Line(
+      points={{-90,-10},{-80,-10},{-80,-8},{-60,-8}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(adsorberBed.liquidPortB, portB_bed1) annotation (Line(
+      points={{-60,8},{-80,8},{-80,10},{-90,10}},
+      color={0,170,238},
+      thickness=0.5));
+
+  //
+  // Connections of main components
+  //
+
+  //
+  // Annotations
+  //
+  annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
+        Line(
+          points={{-86,8},{-4,20},{-64,0},{-4,-20},{-86,-10}},
+          color={0,0,0},
+          thickness=1),
+        Ellipse(
+          extent={{-48,-14},{-54,-8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-28,4},{-34,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-24,-24},{-30,-18}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-6,22},{-12,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,16},{-46,22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-50,14},{-56,20}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,-10},{-80,-4}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-64,-10},{-70,-4}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-48,-24},{-54,-18}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,-18},{-80,-12}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,-20},{-66,-14}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-18,8},{-24,14}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-22,18},{-28,24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,-6},{-46,0}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-56,4},{-62,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-30,18},{-36,24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,12},{-66,18}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,2},{-80,8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-10,-26},{-16,-20}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,10},{-80,16}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-20,-12},{-26,-6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-30,-8},{-36,-2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-64,4},{-70,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-36,-24},{-42,-18}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Rectangle(
+          extent={{-80,-76},{80,-92}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Polygon(
+          points={{-80,-86},{-80,-66},{-52,-76},{-34,-74},{-4,-68},{16,-76},{44,
+              -70},{76,-70},{82,-82},{-80,-86}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          smooth=Smooth.Bezier,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Polygon(
+          points={{-26,-74},{-26,-74},{-38,-60},{-14,-60},{-26,-74}},
+          lineColor={0,0,0},
+          lineThickness=0.5),
+        Ellipse(
+          extent={{-64,-50},{-76,-62}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{22,-60},{10,-72}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-2,-52},{-14,-64}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{12,-50},{0,-62}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{40,-54},{28,-66}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,-52},{-52,-64}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-54,-60},{-66,-72}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{58,-56},{46,-68}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{72,-54},{60,-66}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Polygon(
+          points={{-80,84},{-80,64},{-52,74},{-34,72},{-4,66},{16,74},{44,68},{78,
+              68},{82,82},{-80,84}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          smooth=Smooth.Bezier,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Rectangle(
+          extent={{-80,92},{80,76}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Rectangle(
+          extent={{-80,92},{80,48}},
+          lineColor={0,0,0},
+          lineThickness=1),
+        Rectangle(
+          extent={{-80,-48},{80,-92}},
+          lineColor={0,0,0},
+          lineThickness=1),
+        Polygon(
+          points={{-44,76},{-44,76},{-56,62},{-32,62},{-44,76}},
+          lineColor={0,0,0},
+          lineThickness=0.5),
+        Ellipse(
+          extent={{-62,64},{-74,52}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-20,62},{-32,50}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{4,66},{-8,54}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{24,64},{12,52}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{46,66},{34,54}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{72,66},{60,54}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Rectangle(
+          extent={{-100,100},{100,-100}},
+          lineColor={0,0,0},
+          lineThickness=1),
+        Text(
+          extent={{-100,140},{100,100}},
+          lineColor={0,0,0},
+          textString="Chiller"),
+        Line(
+          points={{-40,-46},{-40,-34}},
+          color={28,108,200},
+          arrow={Arrow.None,Arrow.Filled}),
+        Line(
+          points={{-40,32},{-40,46}},
+          color={28,108,200},
+          arrow={Arrow.None,Arrow.Filled}),
+        Line(
+          points={{40,-20},{40,-40}},
+          color={28,108,200},
+          arrow={Arrow.None,Arrow.Filled}),
+        Line(
+          points={{40,40},{40,20}},
+          color={28,108,200},
+          arrow={Arrow.None,Arrow.Filled}),
+        Rectangle(
+          extent={{-82,30},{0,-32}},
+          lineColor={0,0,0},
+          lineThickness=1),
+        Ellipse(
+          extent={{-68,16},{-74,22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,20},{-66,26}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,22},{-80,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-50,22},{-56,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-36,22},{-42,28}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-14,20},{-20,26}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-68,-22},{-74,-16}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,-28},{-80,-22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-66,-30},{-72,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-4,-16},{-10,-10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-42,-30},{-48,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-30,-30},{-36,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-18,-30},{-24,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-2,-30},{-8,-24}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-68,-4},{-74,2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-56,-12},{-62,-6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-58,-28},{-64,-22}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-48,6},{-54,12}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,-14},{-46,-8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-46,-2},{-52,4}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-36,0},{-42,6}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-24,-4},{-30,2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-32,-16},{-38,-10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,8},{-46,14}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-12,-14},{-18,-8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-14,-4},{-20,2}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-12,4},{-18,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-6,10},{-12,16}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-4,2},{-10,8}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-4,-6},{-10,0}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={244,125,35},
+          fillPattern=FillPattern.Solid),
+        Polygon(
+          points={{40,0},{40,0},{28,-14},{52,-14},{40,0}},
+          lineColor={0,0,0},
+          lineThickness=0.5),
+        Polygon(
+          points={{40,0},{40,0},{28,14},{52,14},{40,0}},
+          lineColor={0,0,0},
+          lineThickness=0.5)}),                                  Diagram(
+        coordinateSystem(preserveAspectRatio=false)));
+end OneBedAdsorptionChiller_Test;

@@ -12,15 +12,15 @@ model TwoBedChiller_SG_Water
   parameter Modelica.SIunits.Temperature T_hot=363.15
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.Time t_firstHalfe=500
+  parameter Modelica.SIunits.Time t_firstHalfe=150
     "Cycle time of first half cycle";
-  parameter Modelica.SIunits.Time t_secondHalfe=500
+  parameter Modelica.SIunits.Time t_secondHalfe=150
     "Cycle time of second half cycle";
 
   //
   // Definition of models
   //
-  MUSCOD.TwoBedChiller_MUSCOD chiller(
+  MUSCOD.TwoBedChiller_SG_Water_MUSCOD chiller(
     T_input_ads1=cycleController.T_input_ads1,
     T_input_ads2=cycleController.T_input_ads2,
     T_low=T_low,
