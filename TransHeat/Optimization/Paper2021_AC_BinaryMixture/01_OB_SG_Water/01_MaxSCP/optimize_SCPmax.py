@@ -16,7 +16,7 @@ import numpy as np
 
 #%% Basic variables
 #
-T_low = 273.15 + 10
+T_low = 273.15 + 15
 T_med = 273.15 + 30
 T_high = 273.15 + 90
 
@@ -211,8 +211,8 @@ xLB[63] = 0.025         # Beladung Adsorber 1
 
 xLB[67:74] = max(T_low-15,274.15)   # Wandtemperatur Verdampfer
 xLB[74:84] = max(T_low-15,274.15)   # Fluidtemperatur Verdampfer
-xLB[84] = max(T_low-15,275.15)      # VLE-Temperatur Verdampfer
-xLB[85] = 50           # VLE-Dichte Verdampfer
+xLB[84] = max(T_low-15,275)      # VLE-Temperatur Verdampfer
+xLB[85] = 25            # VLE-Dichte Verdampfer
 
 xLB[86:93] = -1e20      # Energien
      
@@ -302,7 +302,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=0)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=0)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=500, uScale=uScale, stageIndex=0)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale, stageIndex=0)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
                    hlbound=25, hubound=5000,
@@ -323,7 +323,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=1)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=1)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=500, uScale=uScale1, stageIndex=1)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale1, stageIndex=1)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
                    hlbound=25, hubound=5000,
@@ -379,6 +379,6 @@ ocp.setCostFunction(mval  = '-x90 / *ts', stageIndex=1) # SCP_sor Modelica
 ocp.config.libqps='qps_qpopt'
 ocp.config.itmax = 150
 #ocp.config.libhessian = 'hess_update'
-#ocp.config.libhessian = 'hess_gaussnewton'
-#ocp.config.libsolve = 'solve_fullstep'
+ocp.config.libhessian = 'hess_gaussnewton'
+ocp.config.libsolve = 'solve_fullstep'
 results=ocp.solve(writeDAT=True, writeCPP=True, compileCPP=True)

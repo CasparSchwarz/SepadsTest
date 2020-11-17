@@ -1,0 +1,461 @@
+within TransHeat.Applications.HPC2021_AdHT_RecoverySchemes.MUSCOD;
+model OneBedAdHT_SG_Water_MUSCOD
+  "One-bed adsorption heat transformer with 4 phases using working pair silica gel / water for MUSCOD"
+
+  //
+  // Definition of inputs
+  //
+  input Real openEvaporator(start=1)
+    "Status of valve between evaporator and adsorber"
+    annotation(Dialog(tab="General",group="Inputs"));
+  input Real openCondenser(start=0)
+    "Status of valve between adsorber and condenser"
+    annotation(Dialog(tab="General",group="Inputs"));
+  input Modelica.SIunits.Temperature T_input_ads(start=303.15)
+    "Input temperature of adsorber"
+    annotation(Dialog(tab="General",group="Inputs"));
+  input Modelica.SIunits.VolumeFlowRate V_input_ads(start=0)
+    "Input volume flow rate of adsorber"
+    annotation(Dialog(tab="General",group="Inputs"));
+
+  //
+  // Definition of parameters
+  //
+  parameter Modelica.SIunits.Temperature T_low=298.15
+    "Start value for low-temperature level";
+  parameter Modelica.SIunits.Temperature T_med=363.15
+    "Start value for medium-temperature level";
+  parameter Modelica.SIunits.Temperature T_hot=383.15
+    "Start value for hot-temperature level";
+
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 11.5/60/1000
+    "Volume flow rate of evaporator";
+  final parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
+    "Volume flow rate of adsorbers";
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_cond = 6.7/60/1000
+    "Volume flow rate of condenser";
+
+  parameter Modelica.SIunits.Mass m_sorbent=2.236
+    "Mass of dry sorbent per adsorber";
+  replaceable model WorkingPair =
+      Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe
+      constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    annotation(choicesAllMatching = true);
+
+  parameter Modelica.SIunits.ThermalConductance alphaA_evp=176
+    "Constant value for alphaA at VLE-side in evaporator";
+  parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=331
+    "Constant value for alphaA at sorbent-side in adsorbers";
+  parameter Modelica.SIunits.ThermalConductance alphaA_cond=3174
+    "Constant value for alphaA at VLE-side in condenser";
+
+  parameter Real D_des=1.8e-10 "Diffusion coefficient during desorption";
+  parameter Real D_ads=1.8e-10 "Diffusion coefficient during adsorption";
+
+  parameter Modelica.SIunits.Temperature T_low_start=T_low
+    "Start value for low-temperature level";
+  parameter Modelica.SIunits.Temperature T_med_start=T_med
+    "Start value for low-temperature level";
+
+  parameter Real COP_min(unit="J/J") = 0.1
+    "Minimum coefficient of performance"
+    annotation (Dialog(tab="General", group="Evaluation"));
+
+  //
+  // Definition of system information manager
+  //
+  inner TIL.SystemInformationManager sim(redeclare
+    TILMedia.LiquidTypes.TILMedia_Water liquidType1, redeclare
+      TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType2,
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3)
+    "System Information Manager"
+    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+
+  //
+  // Definition of model
+  //
+  AdsorptionHeatTransformer.OneBedAdsorptionHeatTransformer oneBedAdHT(
+    final vleType=sim.vleFluidType1,
+    liquidType_adsorber=sim.liquidType2,
+    redeclare final model WallMaterial_adsorber =
+        TILMedia.SolidTypes.TILMedia_Aluminum,
+    final liquidType_evap=sim.liquidType1,
+    redeclare final model WallMaterial_evap =
+        TILMedia.SolidTypes.TILMedia_Copper,
+    final liquidType_cond=sim.liquidType3,
+    redeclare final model WallMaterial_cond =
+        TILMedia.SolidTypes.TILMedia_Copper,
+    final nCells_wall_evap=oneBedAdHT.nCells_liquid_evap,
+    final nCells_liquid_evap=10,
+    final volumeVLE_evap(displayUnit="l") = 0.003,
+    final areaVLE_evap=0.051,
+    redeclare final Paper2021_AC_BinaryMixture.Geometry.PhDThesis_Lanzerath_evp
+      evpGeometry,
+    redeclare final model VLESideHeatTransferModel_evap =
+        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
+          constantAlphaA=alphaA_evp),
+    final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
+    redeclare final model HeatTransferModel_NS_evap =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare final model HeatTransferModel_WE_evap =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+        (final constantR=1e12),
+    redeclare final model TubeSideHeatTransferModel_evap =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        (final SiederTateConstant=0.05),
+    redeclare final model PressureDropModel_evap =
+        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+    final nCells_sorbent_adsorber=1,
+    final nCells_wall_adsorber=20,
+    final nCells_liquid_adsorber=20,
+    redeclare final Paper2021_AC_BinaryMixture.Geometry.PhDThesis_Lanzerath_ads
+      adsorberGeometry,
+    m_sorbent=m_sorbent,
+    final c_sorbent=1000,
+    redeclare final model WorkingPair = WorkingPair,
+    redeclare final model MassTransfer_portA_adsorber =
+        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        final m_sorbent=m_sorbent,
+        final r_sorbent(displayUnit="mm") = 0.00045,
+        final D=D_des),
+    redeclare final model MassTransfer_portB_adsorber =
+        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        final m_sorbent=m_sorbent,
+        final r_sorbent(displayUnit="mm") = 0.00045,
+        final D=D_ads),
+    final balancingWallElement_adsorber=TransHeat.Internals.Types.BalancingWallElement.NS,
+    redeclare final model WorkingPairHeatTransfer_adsorber =
+        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
+          constantAlphaA=alphaA_adsorber),
+    redeclare final model WallHeatTransferModel_NS_adsorber =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare final model WallHeatTransferModel_WE_adsorber =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+        (final constantR=1e12),
+    redeclare final model TubeSideHeatTransferModel_adsorber =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        (final SiederTateConstant=0.033885),
+    redeclare final model PressureDropModel_adsorber =
+        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+    TInitial_adsorber=T_med_start,
+    xInitial=0.1,
+    TInitial_wallCell1_adsorber=T_med_start,
+    TInitial_wallCellN_adsorber=T_med_start,
+    TInitial_liquidCell1_adsorber=T_med_start,
+    TInitial_liquidCellN_adsorber=T_med_start,
+    final nCells_wall_cond=oneBedAdHT.nCells_liquid_cond,
+    final nCells_liquid_cond=10,
+    final volumeVLE_cond(displayUnit="l") = 0.003373677811,
+    final areaVLE_cond=9.503317777e-3,
+    redeclare final
+      Paper2021_AC_BinaryMixture.Geometry.PhDThesis_Lanzerath_cond condGeometry,
+    redeclare final model VLESideHeatTransferModel_cond =
+        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
+          constantAlphaA=alphaA_cond),
+    final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
+    redeclare final model HeatTransferModel_NS_cond =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare final model HeatTransferModel_WE_cond =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+        (final constantR=1e12),
+    redeclare final model TubeSideHeatTransferModel_cond =
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
+    redeclare final model PressureDropModel_cond =
+        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+    TInitial_VLE_evap=T_med_start,
+    TInitial_wallCell1_evap=T_med_start,
+    TInitial_wallCellN_evap=T_med_start,
+    TInitial_liquidCell1_evap=T_med_start,
+    TInitial_liquidCellN_evap=T_med_start,
+    TInitial_VLE_cond=T_low_start,
+    TInitial_wallCell1_cond=T_low_start,
+    TInitial_wallCellN_cond=T_low_start,
+    TInitial_liquidCell1_cond=T_low_start,
+    TInitial_liquidCellN_cond=T_low_start)
+    "Model of the one-bed adsorption heat transformer"
+    annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
+
+  //
+  // Definition of boundaries
+  //
+
+protected
+  Modelica.Blocks.Sources.RealExpression indicator_valveEvap(y=openEvaporator)
+    "Input for status of evaporator-adsorber valve" annotation (Placement(
+        transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={-10,-50})));
+  Modelica.Blocks.Sources.RealExpression indicator_valveCond(y=openCondenser)
+    "Input for status of adsorber-condenser valve" annotation (Placement(
+        transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=90,
+        origin={10,-50})));
+  Modelica.Blocks.Sources.RealExpression indicator_T_ads(y=T_input_ads)
+    "Input for inlet temperature of adsorber"
+    annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
+  Modelica.Blocks.Sources.RealExpression indicator_V_ads(y=V_input_ads)
+    "Input for inlet volume flow rate of adsorber"
+    annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
+
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_evap(
+      boundaryType="p") "Fluid properties at outlet port of evaporator"
+    annotation (Placement(transformation(extent={{36,-30},{44,-10}})));
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_evap(
+    boundaryType="V_flow",
+    V_flowFixed(displayUnit="l/min") = -V_flow_evp,
+    final TFixed=T_med)
+                   "Fluid properties at inlet port of evaporator"
+    annotation (Placement(transformation(extent={{-44,-30},{-36,-10}})));
+
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_cond(
+    boundaryType="V_flow",
+    V_flowFixed(displayUnit="l/min") = -V_flow_cond,
+    liquidType=sim.liquidType3,
+    TFixed=T_low)  "Fluid properties at inlet port of condenser"
+    annotation (Placement(transformation(extent={{-44,30},{-36,10}})));
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_cond(
+      boundaryType="p", liquidType=sim.liquidType3)
+                        "Fluid properties at outlet port of condenser"
+    annotation (Placement(transformation(extent={{36,30},{44,10}})));
+
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_ads(
+    boundaryType="V_flow",
+    V_flowFixed(displayUnit="l/min") = -V_flow_ads,
+    use_temperatureInput=true,
+    liquidType=sim.liquidType2,
+    use_volumeFlowRateInput=true,
+    TFixed=283.15) "Fluid properties at inlet port of adsorber"
+    annotation (Placement(transformation(extent={{-64,-20},{-56,0}})));
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads(
+    boundaryType="p",
+    liquidType=sim.liquidType2,
+    pFixed=1000000) "Fluid properties at outlet port of adsorber"
+    annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
+
+  //
+  // Definition of variables
+  //
+public
+  Real aux = Q_flow_E * COP_min
+    "Auxillary variable to see COP_min and fin_pich in MoBA MUSCOD";
+
+  Modelica.SIunits.Energy Q_E(start=0)
+    "Integrated heat flow of evaporator";
+  Modelica.SIunits.Energy Q_A(start=0)
+    "Integrated heat flow of adsorber";
+  Modelica.SIunits.Energy Q_C(start=0)
+    "Integrated heat flow of condenser";
+
+  Modelica.SIunits.Energy Q_A_input(start=0)
+    "Provided energy to adsorber for desorption";
+  Modelica.SIunits.Energy Q_A_use(start=0)
+    "Useful energy provided by adsorber during adsorption";
+
+  Real Q_A_SHP_sor(unit="J/kg", start=0)
+    "Integrated useful heat flow of adsorber for SHP_sor";
+  Real Q_A_SHP_sor_ads(unit="J/kg", start=0)
+    "Integrated useful heat flow of adsorber for SHP_sor_ads";
+  Real Q_A_SHP_sor_ads_evp_cond(unit="J/kg", start=0)
+    "Integrated useful heat flow of adsorber for SHP_sor_ads_evp_cond";
+
+  Real COP(unit="J/J") = Q_A_use /
+    (Q_A_input+Q_E+Modelica.Constants.small)
+    "Coefficient of performance";
+  Real SCP_sor(unit="W/kg") = Q_A_use /
+    ((Modelica.Constants.small + time) * (m_sorbent))
+    "Specific heating power";
+  Real SCP_sor_ads(unit="W/kg") = Q_A_use/
+    ((Modelica.Constants.small + time)*(m_sorbent +
+    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass)))
+    "Specific heating power";
+  Real SCP_sor_ads_evp_cond(unit="W/kg") = Q_A_use/
+    ((Modelica.Constants.small + time)*(m_sorbent +
+    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass) +
+    sum(oneBedAdHT.evaporator.tube.wallCell.mass) +
+    sum(oneBedAdHT.condenser.tube.wallCell.mass)))
+    "Specific heating power";
+
+  Real SHP_sor_state(unit="W/kg") = Q_A_SHP_sor /
+    (Modelica.Constants.small + time)
+    "Specific cooling power";
+  Real SHP_sor_ads_state(unit="W/kg") = Q_A_SHP_sor_ads/
+    (Modelica.Constants.small + time)
+    "Specific heating power";
+  Real SHP_sor_ads_evp_cond_state(unit="W/kg") = Q_A_SHP_sor_ads_evp_cond/
+    (Modelica.Constants.small + time)
+    "Specific heating power";
+
+  //
+  // Definition of outputs
+  //
+  output Modelica.SIunits.HeatFlowRate Q_flow_E=
+    oneBedAdHT.evaporator.tube.portA.m_flow*(
+    oneBedAdHT.evaporator.tube.liquidA.h -
+    oneBedAdHT.evaporator.tube.liquidB.h)
+    "Evaporator heat flow rate: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_A=
+    oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow*(
+    oneBedAdHT.adsorberBed.heatExchanger.liquidA.h -
+    oneBedAdHT.adsorberBed.heatExchanger.liquidB.h)
+    "Heat flow rate of adsorber: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_C=
+    oneBedAdHT.condenser.tube.portA.m_flow*(
+    oneBedAdHT.condenser.tube.liquidB.h -
+    oneBedAdHT.condenser.tube.liquidA.h)
+    "Condenser heat flow rate: Positive value = From wall into liquid"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_A_input=
+    if noEvent((oneBedAdHT.adsorberBed.heatExchanger.liquidB.h
+     < oneBedAdHT.adsorberBed.heatExchanger.liquidA.h) and
+     (openCondenser >= 0.5))
+     then Q_flow_A else 0
+    "Heat flow rate of adsorber: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_A_use=
+    if noEvent((oneBedAdHT.adsorberBed.heatExchanger.liquidB.h
+     > oneBedAdHT.adsorberBed.heatExchanger.liquidA.h) and
+     (openEvaporator >= 0.5))
+     then -Q_flow_A else 0
+    "Heat flow rate of adsorber: Positive value = From wall into liquid"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+equation
+  //
+  // Calculation of energies
+  //
+  der(Q_E) = Q_flow_E;
+  der(Q_A) = Q_flow_A;
+  der(Q_C) = Q_flow_C;
+
+  der(Q_A_input) = Q_flow_A_input;
+  der(Q_A_use) = Q_flow_A_use;
+
+  der(Q_A_SHP_sor) = Q_flow_A_use/m_sorbent;
+  der(Q_A_SHP_sor_ads) =Q_flow_A_use/(m_sorbent +
+    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass));
+  der(Q_A_SHP_sor_ads_evp_cond) =Q_flow_A_use/(m_sorbent +
+    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass) +
+    sum(oneBedAdHT.evaporator.tube.wallCell.mass) +
+    sum(oneBedAdHT.condenser.tube.wallCell.mass));
+
+  //
+  // Connections
+  //
+  connect(liquidBoundaryInlet_evap.port, oneBedAdHT.portA_evap) annotation (
+      Line(
+      points={{-40,-20},{-30,-20},{-30,-14},{-17.6,-14}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(oneBedAdHT.portB_evap, liquidBoundaryOutlet_evap.port) annotation (
+      Line(
+      points={{17.6,-14},{30,-14},{30,-20},{40,-20}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(liquidBoundaryInlet_cond.port, oneBedAdHT.portA_cond) annotation (
+      Line(
+      points={{-40,20},{-30,20},{-30,14},{-17.6,14}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(oneBedAdHT.portB_cond, liquidBoundaryOutlet_cond.port) annotation (
+      Line(
+      points={{17.6,14},{30,14},{30,20},{40,20}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(liquidBoundaryInlet_ads.port, oneBedAdHT.portA_bed1) annotation (Line(
+      points={{-60,-10},{-40,-10},{-40,-2},{-18,-2}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(oneBedAdHT.portB_bed1, liquidBoundaryOutlet_ads.port) annotation (
+      Line(
+      points={{-18,2},{-40,2},{-40,10},{-60,10}},
+      color={0,170,238},
+      thickness=0.5));
+
+  connect(indicator_T_ads.y, liquidBoundaryInlet_ads.T_in) annotation (Line(
+        points={{-79,-16},{-72,-16},{-72,-12},{-64,-12}}, color={0,0,127}));
+  connect(indicator_V_ads.y, liquidBoundaryInlet_ads.V_flow_in) annotation (
+      Line(points={{-79,-4},{-72,-4},{-72,-8},{-64,-8}}, color={0,0,127}));
+  connect(indicator_valveEvap.y, oneBedAdHT.adsorber_evap) annotation (Line(
+        points={{-10,-39},{-10,-34},{-4,-34},{-4,-22}}, color={0,0,127}));
+  connect(indicator_valveCond.y, oneBedAdHT.adsorber_cond) annotation (Line(
+        points={{10,-39},{10,-34},{4,-34},{4,-22}}, color={0,0,127}));
+
+  //
+  // Annotations
+  //
+  annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
+        Rectangle(
+          extent={{-60,60},{60,-60}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Text(
+          extent={{-50,50},{50,-50}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.None,
+          textString="Adsorption
+Heat
+Transforner"),
+        Line(
+          points={{-110,0},{-70,0}},
+          color={244,125,35},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1),
+        Line(
+          points={{0,70},{0,110}},
+          color={238,46,47},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1),
+        Line(
+          points={{0,-70},{0,-110}},
+          color={28,108,200},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1),
+        Text(
+          extent={{-120,30},{-60,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="T_m"),
+        Text(
+          extent={{0,-80},{60,-100}},
+          lineColor={28,108,200},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="T_l"),
+        Text(
+          extent={{0,100},{60,80}},
+          lineColor={238,46,47},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="T_h")}),                                   Diagram(
+        coordinateSystem(preserveAspectRatio=false)));
+end OneBedAdHT_SG_Water_MUSCOD;

@@ -12,9 +12,9 @@ model TwoBedChiller_SG_Water
   parameter Modelica.SIunits.Temperature T_hot=363.15
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.Time t_firstHalfe=150
+  parameter Modelica.SIunits.Time t_firstHalfe=189.526752264889
     "Cycle time of first half cycle";
-  parameter Modelica.SIunits.Time t_secondHalfe=150
+  parameter Modelica.SIunits.Time t_secondHalfe=189.968109467329
     "Cycle time of second half cycle";
 
   //
@@ -25,7 +25,15 @@ model TwoBedChiller_SG_Water
     T_input_ads2=cycleController.T_input_ads2,
     T_low=T_low,
     T_med=T_med,
-    T_hot=T_hot) "Model of the two-bed adsorption chiller"
+    T_hot=T_hot,
+    V_flow_evp=0.000191666666666667,
+    V_flow_ads=0.000166666666666667,
+    V_flow_cond=0.00067,
+    COP_min=0.1,
+    twoBedAdsorptionChiller(dInitial_VLE_cond=660.300830291391,
+                            dInitial_VLE_evap = 250.837992687029,
+                            xInitial = 0.07289732233))
+                 "Model of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
   Components.Controller.PhaseTimeController.TwoBedAdsorptionChiller_CycleCount
@@ -140,5 +148,5 @@ Chiller"),
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid,
           textString="T_h")}), Diagram(coordinateSystem(preserveAspectRatio=false)),
-    experiment(StopTime=10000));
+    experiment(StopTime=20000, Interval=1));
 end TwoBedChiller_SG_Water;

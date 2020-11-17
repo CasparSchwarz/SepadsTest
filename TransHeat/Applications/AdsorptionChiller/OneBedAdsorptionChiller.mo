@@ -253,11 +253,11 @@ model OneBedAdsorptionChiller
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
     "Heat transfer model between working pair and heat exchanger"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber
-          = TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
                          "WP heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
-                       choice(redeclare model WorkingPairHeatTransfer_adsorber
-          = TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                       choice(redeclare model WorkingPairHeatTransfer_adsorber =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
                          "WP heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
   replaceable model WallHeatTransferModel_NS_adsorber =
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
@@ -265,14 +265,14 @@ model OneBedAdsorptionChiller
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction of adsorber wall"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber
-          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
-                       choice(redeclare model WallHeatTransferModel_NS_adsorber
-          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
-                       choice(redeclare model WallHeatTransferModel_NS_adsorber
-          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model WallHeatTransferModel_WE_adsorber =
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR(constantR=1e12)
@@ -280,14 +280,14 @@ model OneBedAdsorptionChiller
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction of adsorber wall"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber
-          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
                          "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
-                       choice(redeclare model WallHeatTransferModel_WE_adsorber
-          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
-                       choice(redeclare model WallHeatTransferModel_WE_adsorber
-          = TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model TubeSideHeatTransferModel_adsorber =
     TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
@@ -550,7 +550,6 @@ public
     final use_stateLimiter=use_stateLimiter_adsorber,
     final p_min=p_min_adsorber,
     redeclare final model WorkingPair = WorkingPair (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
-
     redeclare final model WorkingPairHeatTransfer =
         WorkingPairHeatTransfer_adsorber,
     redeclare final model WallHeatTransferModel_NS =
@@ -562,7 +561,6 @@ public
     redeclare final model PressureDropModel = PressureDropModel_adsorber,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false, type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
-
     redeclare final model MassTransfer_portA = MassTransfer_portA_adsorber,
     redeclare final model MassTransfer_portB = MassTransfer_portB_adsorber)
     "Model of adsorber bed"

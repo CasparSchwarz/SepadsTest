@@ -1,0 +1,37 @@
+within TransHeat.Components.Valves;
+model LiquidValve "Liquid valve that is either open or closed"
+  extends BaseClasses.partialLiquidValve;
+
+  //
+  // Connectors
+  //
+  Modelica.Blocks.Interfaces.RealInput adsorber_evap
+    "Input defining status of evaporator valve of adsorber" annotation (
+      Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={0,-40}),    iconTransformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={0,-100})));
+equation
+  //
+  // Mass balance
+  //
+  1 =liquidPortA.m_flow;
+
+  annotation (Icon(graphics={
+        Line(
+          points={{0,0},{0,-50}},
+          color={85,85,255},
+          thickness=0.5),
+        Ellipse(
+          extent={{-20,-50},{20,-90}},
+          lineColor={85,85,255},
+          lineThickness=0.5),
+        Text(
+          extent={{-20,-50},{20,-90}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          textString="M")}));
+end LiquidValve;

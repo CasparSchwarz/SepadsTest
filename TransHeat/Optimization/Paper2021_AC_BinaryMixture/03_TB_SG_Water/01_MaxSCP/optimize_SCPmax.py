@@ -217,10 +217,9 @@ ocp.loadFMU('FMU/TransHeat_Applications_Paper2021_0AC_0BinaryMixture_MUSCOD_TwoB
 #x131:  Q_C
 #x132:  Q_A1_input
 #x133:  Q_A2_input
-#x134:  COP_num
-#x135:  SCP_sor_num
-#x136:  SCP_sor_ads_num
-#x137:  SCP_sor_ads_evp_cond_num
+#x134:  Q_E_SCP_sor
+#x135:  Q_E_SCP_sor_ads
+#x136:  Q_E_SCP_sor_ads_evp_cond
 #
 #Found output variables:
 #
@@ -234,7 +233,7 @@ ocp.loadFMU('FMU/TransHeat_Applications_Paper2021_0AC_0BinaryMixture_MUSCOD_TwoB
 
 # %% State variables
 #
-x0=np.ones(138)
+x0=np.ones(137)
 
 x0[0:10] = T_med        # Wandtemperatur Kondensator
 x0[10:20] = T_med       # Fluidtemperatur Kondensator
@@ -256,13 +255,10 @@ x0[116:126] = T_low     # Fluidtemperatur Verdampfer
 x0[126] = T_low         # VLE-Temperatur Verdampfer
 x0[127] = 500           # VLE-Dichte Verdampfer
 
-x0[128:134] = 0         # Energien
-x0[134] = 0             # COP
-x0[135:138] = 0         # SCPs
-     
+x0[128:137] = 0         # Energien     
 
 
-xLB=np.ones(138)
+xLB=np.ones(137)
 
 xLB[0:10] = T_med-15    # Wandtemperatur Kondensator
 xLB[10:20] = T_med-15   # Fluidtemperatur Kondensator
@@ -279,23 +275,20 @@ xLB[84:104] = T_med-15  # Fluidtemperatur Adsorber 2
 xLB[104] = T_med-15     # Sorbenstemperatur Adsorber 2
 xLB[105] = 0.025        # Beladung Adsorber 2
 
-xLB[106:116] = T_low-10 # Wandtemperatur Verdampfer
-xLB[116:126] = T_low-10 # Fluidtemperatur Verdampfer
-xLB[126] = T_low-10     # VLE-Temperatur Verdampfer
+xLB[106:116] = max(T_low-15,275.15) # Wandtemperatur Verdampfer
+xLB[116:126] =max(T_low-15,275.15)  # Fluidtemperatur Verdampfer
+xLB[126] = max(T_low-15,275.15)     # VLE-Temperatur Verdampfer
 xLB[127] = 50           # VLE-Dichte Verdampfer
 
-xLB[128:134] = -1e20    # Energien
-xLB[134] = -1e20        # COP
-xLB[135:138] = -1e4     # SCPs
-     
+xLB[128:137] = -1e20    # Energien     
 
 
-xUB=np.ones(138)
+xUB=np.ones(137)
 
 xUB[0:10] = T_med+30    # Wandtemperatur Kondensator
 xUB[10:20] = T_med+30   # Fluidtemperatur Kondensator
 xUB[20] = T_med+30      # VLE-Temperatur Kondensator
-xUB[21] = 900           # VLE-Dichte Kondensator
+xUB[21] = 1000          # VLE-Dichte Kondensator
 
 xUB[22:42] = T_high+30  # Wandtemperatur Adsorber 1
 xUB[42:62] = T_high+30  # Fluidtemperatur Adsorber 1
@@ -310,15 +303,12 @@ xUB[105] = 0.4          # Beladung Adsorber 2
 xUB[106:116] = T_low+30 # Wandtemperatur Verdampfer
 xUB[116:126] = T_low+30 # Fluidtemperatur Verdampfer
 xUB[126] = T_low+30     # VLE-Temperatur Verdampfer
-xUB[127] = 900          # VLE-Dichte Verdampfer
+xUB[127] = 1000         # VLE-Dichte Verdampfer
 
-xUB[128:134] = 1e20     # Energien
-xUB[134] = 1e20         # COP
-xUB[135:138] = 1e4      # SCPs
+xUB[128:137] = 1e20     # Energien
      
 
-
-xScale=np.ones(138)
+xScale=np.ones(137)
 
 xScale[0:10] = T_med                # Wandtemperatur Kondensator
 xScale[10:20] = T_med               # Fluidtemperatur Kondensator
@@ -340,17 +330,12 @@ xScale[116:126] = T_low             # Fluidtemperatur Verdampfer
 xScale[126] = T_low                 # VLE-Temperatur Verdampfer
 xScale[127] = 500                   # VLE-Dichte Verdampfer
 
-xScale[128:134] = 2e5               # Energien
-xScale[134] = 0.5                   # COP
-xScale[135:138] = 1500              # SCPs
-     
+xScale[128:137] = 2e5               # Energien     
  
 
-xFixed=np.zeros(138,dtype=bool)
-xFixed[0:138] = 1
-#xFixed[128:134] = 1          # Energien
-#xFixed[134] = 1              # COP
-#xFixed[135:138] = 1          # SCPs
+xFixed=np.zeros(137,dtype=bool)
+#xFixed[0:137] = 1
+xFixed[128:137] = 1          # Energien
 
 
 # %% Parameters - Not used yet
@@ -395,8 +380,8 @@ ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=0)
 ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=500, uScale=uScale, stageIndex=0)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
-                   hlbound=5, hubound=2500,
-                   hscale=500, hFixed=True, stageIndex=0)
+                   hlbound=5, hubound=5000,
+                   hscale=500, hFixed=False, stageIndex=0)
 
 
 # %% Stage 2 - Adsorber 1 desorbiert und Adsorber 2 adsorbiert
@@ -405,7 +390,7 @@ ocp.addStage()
 
 u1 = np.array([T_high, T_med])
 uScale1 = np.array([T_high, T_med])
-xFixed1=np.zeros(138,dtype=bool)
+xFixed1=np.zeros(137,dtype=bool)
 
 ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
                      pInit=p0, pFixed=pFixed,
@@ -416,8 +401,8 @@ ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=1)
 ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=500, uScale=uScale1, stageIndex=1)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
-                   hlbound=5, hubound=2500,
-                   hscale=500, hFixed=True, stageIndex=1)
+                   hlbound=5, hubound=5000,
+                   hscale=500, hFixed=False, stageIndex=1)
 
 	   
 # %% Set up constrains for optimisation problem
@@ -437,9 +422,9 @@ ocp.setTimeHorizon(nmsi=1, hstart=150,
 #
 # Cycle steady state
 #
-#css=np.zeros([128],dtype=int)
-#css[0:128]=np.linspace(0,127,num=128,dtype=int)
-#ocp.addCyclicSteadyStateConstraints(css)
+css=np.zeros([128],dtype=int)
+css[0:128]=np.linspace(0,127,num=128,dtype=int)
+ocp.addCyclicSteadyStateConstraints(css)
 
 # Pareto-Kurve: Mindest-COP, der erreicht werden muss
 #
@@ -448,8 +433,8 @@ ocp.setTimeHorizon(nmsi=1, hstart=150,
 
 # Cost function: Maximiere Nutzleistung
 #
-ocp.setCostFunction(mval  = '-x135', stageIndex=1) # SCP_sor Modelica
-#ocp.setCostFunction(mval  = '-x134', stageIndex=1) # COP Modelica
+ocp.setCostFunction(mval  = '-x134 / *ts', stageIndex=1) # SCP_sor Modelica
+#ocp.setCostFunction(mval  = '-x128/(x132+x133)', stageIndex=1) # COP Modelica
 
 
 #%% Estimate start values

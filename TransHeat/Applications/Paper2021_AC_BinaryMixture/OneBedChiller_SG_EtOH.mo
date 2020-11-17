@@ -1,6 +1,6 @@
 within TransHeat.Applications.Paper2021_AC_BinaryMixture;
 model OneBedChiller_SG_EtOH
-  "Two-bed adsorption chiller using working pair silica gel / ethanol"
+  "One-bed adsorption chiller using working pair silica gel / ethanol"
 
   //
   // Definition of parameters
@@ -25,7 +25,7 @@ model OneBedChiller_SG_EtOH
     T_med=T_med,
     T_hot=T_hot,
     T_input_ads=cycleController.T_input_ads1)
-                 "Model of the two-bed adsorption chiller"
+    "Model of the onr-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
   Components.Controller.PhaseTimeController.TwoBedAdsorptionChiller_CycleCount

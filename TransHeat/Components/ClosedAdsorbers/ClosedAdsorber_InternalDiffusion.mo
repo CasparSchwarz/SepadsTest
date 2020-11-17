@@ -146,8 +146,7 @@ model ClosedAdsorber_InternalDiffusion
   // Definition of connectors
   //
   Modelica.Blocks.Interfaces.RealInput activateMassTransfer_A if
-    is_activelyCloseable
-    "Input defining state of mass transfer at port A"
+    is_activelyCloseable "Input defining state of mass transfer at port A"
     annotation (Placement(transformation(extent={{-110,70},{-90,90}})));
   Modelica.Blocks.Interfaces.RealInput activateMassTransfer_B if
     is_activelyCloseable

@@ -1630,7 +1630,7 @@ package Paper2019_AdHT_AdsorberDesign
       final openEvaporator=if noEvent(phaseTimeController.openEvaporator) then
           1 else 0,
       final openCondenser=if noEvent(phaseTimeController.openCondenser) then 1
-           else 0)                 "Adsorption heat transformer"
+           else 0) "Adsorption heat transformer"
       annotation (Placement(transformation(extent={{10,-30},{70,30}})));
 
   algorithm
