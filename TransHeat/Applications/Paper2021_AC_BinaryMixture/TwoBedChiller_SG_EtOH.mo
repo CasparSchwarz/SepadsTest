@@ -25,7 +25,10 @@ model TwoBedChiller_SG_EtOH
     T_input_ads2=cycleController.T_input_ads2,
     T_low=T_low,
     T_med=T_med,
-    T_hot=T_hot)
+    T_hot=T_hot,
+    V_flow_evp=0.000191666666666667,
+    V_flow_ads=0.000166666666666667,
+    V_flow_cond=0.00067)
     "Model of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 

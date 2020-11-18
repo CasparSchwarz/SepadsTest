@@ -3,10 +3,10 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   fmiVersion="2.0"
   modelName="TransHeat.Applications.Paper2021_AC_BinaryMixture.MUSCOD.TwoBedChiller_SG_Water_MUSCOD"
-  guid="{e68fb3ea-0849-409c-805b-e3f38fc9dfa9}"
+  guid="{218fb499-c152-4e21-b030-d61ee707285e}"
   description="Two-bed adsorption chiller using working pair silica gel / water for MUSCOD"
   generationTool="Dymola Version 2018 (64-bit), 2017-04-10 (requires license to execute)"
-  generationDateAndTime="2020-11-16T17:29:05Z"
+  generationDateAndTime="2020-11-18T16:25:54Z"
   variableNamingConvention="structured"
   numberOfEventIndicators="0">
   <ModelExchange
@@ -484,7 +484,7 @@
     </SimpleType>
   </TypeDefinitions>
   <DefaultExperiment startTime="0.0"
-    stopTime="500000.0"
+    stopTime="500.0"
     tolerance="0.0001"/>
   <ModelVariables>
     <!-- Index for next variable = 1 -->

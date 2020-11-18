@@ -645,10 +645,11 @@ public
 
 protected
   Components.Valves.VLEValve_ConstantFillingLevel returnValve(
-    final restrictFlow_BA=true,
     final fillingLevel=condenser.phaseSeparator.l_relative,
     final vleType=vleType,
-    setPoint_fillingLevel=0.25)
+    kp=0.1,
+    setPoint_fillingLevel=0.1,
+    final restrictFlow_BA=false)
     "Model of the valve returning the condensed refrigerant to the evaporator"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},

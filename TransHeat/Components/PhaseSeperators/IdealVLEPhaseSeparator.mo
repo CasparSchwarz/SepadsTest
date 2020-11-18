@@ -119,7 +119,7 @@ equation
   // Momentum balance
   //
   for i in 1:nPorts_Vapour loop
-    vleFluid.p = vlePortVapour[i].p
+    vlePortVapour[i].p = vleFluid.p
       "Identical pressure for all ports";
     vlePortVapour[i].h_outflow = if use_stateLimiter then
       vleFluid.VLE.h_v + dh else vleFluid.VLE.h_v
@@ -127,7 +127,7 @@ equation
   end for;
 
   for i in 1:nPorts_Liquid loop
-    vleFluid.p = vlePortLiquid[i].p
+    vlePortLiquid[i].p = vleFluid.p
       "Identical pressure for all ports";
     vlePortLiquid[i].h_outflow = if use_stateLimiter then
       vleFluid.VLE.h_l - dh else vleFluid.VLE.h_l

@@ -12,6 +12,10 @@ model OneBedChiller_SG_Water_MUSCOD
   //
   // Definition of parameters
   //
+  parameter Real COP_min(unit="J/J") = 0.1
+    "Minimum coefficient of performance"
+    annotation (Dialog(tab="General", group="Evaluation"));
+
   parameter Modelica.SIunits.Temperature T_low=288.15
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=303.15
@@ -48,10 +52,6 @@ model OneBedChiller_SG_Water_MUSCOD
   parameter Modelica.SIunits.Temperature T_med_start=T_med
     "Start value for low-temperature level";
 
-  parameter Real COP_min(unit="J/J") = 0.1
-    "Minimum coefficient of performance"
-    annotation (Dialog(tab="General", group="Evaluation"));
-
   //
   // Definition of system information manager
   //
@@ -79,7 +79,6 @@ model OneBedChiller_SG_Water_MUSCOD
         TILMedia.SolidTypes.TILMedia_Copper,
     final nCells_wall_evap=oneBedAdsorptionChiller.nCells_liquid_evap,
     final nCells_liquid_evap=10,
-    final volumeVLE_evap(displayUnit="l") = 0.003,
     final areaVLE_evap=0.051,
     redeclare final Geometry.PhDThesis_Lanzerath_evp evpGeometry,
     redeclare final model VLESideHeatTransferModel_evap =
@@ -102,8 +101,6 @@ model OneBedChiller_SG_Water_MUSCOD
     TInitial_liquidCell1_evap=T_low_start,
     TInitial_liquidCellN_evap=T_low_start,
     final nCells_sorbent_adsorber=1,
-    final nCells_wall_adsorber=20,
-    final nCells_liquid_adsorber=20,
     redeclare final Geometry.PhDThesis_Lanzerath_ads adsorberGeometry,
     m_sorbent=m_sorbent,
     final c_sorbent=1000,
@@ -160,7 +157,10 @@ model OneBedChiller_SG_Water_MUSCOD
     TInitial_wallCell1_cond=T_med_start,
     TInitial_wallCellN_cond=T_med_start,
     TInitial_liquidCell1_cond=T_med_start,
-    TInitial_liquidCellN_cond=T_med_start)
+    TInitial_liquidCellN_cond=T_med_start,
+    final volumeVLE_evap(displayUnit="l") = 0.003,
+    final nCells_wall_adsorber=20,
+    final nCells_liquid_adsorber=20)
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

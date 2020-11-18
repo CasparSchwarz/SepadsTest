@@ -34,7 +34,7 @@ equation
     tubeGeometry.innerCrossSectionalArea*tubeGeometry.d_inner /
     properties.transp.eta;
   Nu = (zeta/8*Re*properties.transp.Pr) /
-    (1 + 12.7*sqrt(zeta/8)*(properties.transp.Pr^(2/3) - 1));
+    (1 + 12.7*sqrt(abs(zeta/8))*(properties.transp.Pr^(2/3) - 1));
   zeta = 0.3164/Re^0.25+0.03 *
     (tubeGeometry.d_inner/coilDiameter)^0.5;
 

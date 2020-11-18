@@ -249,7 +249,8 @@ public
     final use_stateLimiter=use_stateLimiter,
     dh=dh_VLE,
     nPorts_Vapour=nPorts_Vapour,
-    nPorts_Liquid=nPorts_Liquid) "Phase seperator model"
+    nPorts_Liquid=nPorts_Liquid,
+    final vleType=vleType)       "Phase seperator model"
     annotation (Placement(transformation(extent={{-10,10},{10,30}})));
 
   HeatTransfers.HeatTransfer heatTransfer_TubeVLE(final n_A=1, final n_B=

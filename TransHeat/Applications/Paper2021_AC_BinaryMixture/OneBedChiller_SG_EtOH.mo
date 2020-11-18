@@ -5,7 +5,7 @@ model OneBedChiller_SG_EtOH
   //
   // Definition of parameters
   //
-  parameter Modelica.SIunits.Temperature T_low=288.15
+  parameter Modelica.SIunits.Temperature T_low=283.15
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=303.15
     "Start value for medium-temperature level";
@@ -24,6 +24,9 @@ model OneBedChiller_SG_EtOH
     T_low=T_low,
     T_med=T_med,
     T_hot=T_hot,
+    V_flow_evp=0.000191666666666667,
+    V_flow_ads=0.000166666666666667,
+    V_flow_cond=0.00067,
     T_input_ads=cycleController.T_input_ads1)
     "Model of the onr-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));

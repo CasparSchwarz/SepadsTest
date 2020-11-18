@@ -4,6 +4,10 @@ model OneBedChiller_SG_EtOH_MUSCOD
   extends OneBedChiller_SG_Water_MUSCOD(
     redeclare final model WorkingPair =
       Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl,
-      sim(redeclare TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType1));
+      sim(redeclare final TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType1),
+    oneBedAdsorptionChiller(
+      dInitial_VLE_evap=100,
+      xInitial=0.05,
+      dInitial_VLE_cond=100));
 
 end OneBedChiller_SG_EtOH_MUSCOD;

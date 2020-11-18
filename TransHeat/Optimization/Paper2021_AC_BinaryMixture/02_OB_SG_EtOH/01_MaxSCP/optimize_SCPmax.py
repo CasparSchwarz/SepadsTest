@@ -182,17 +182,18 @@ x0=np.ones(93)
 x0[0:10] = T_med        # Wandtemperatur Kondensator
 x0[10:20] = T_med       # Fluidtemperatur Kondensator
 x0[20] = T_med          # VLE-Temperatur Kondensator
-x0[21] = 500            # VLE-Dichte Kondensator
+#x0[21] = 125            # VLE-Dichte Kondensator
+x0[21] = 200            # VLE-Dichte Kondensator
 
 x0[22:42] = T_med       # Wandtemperatur Adsorber 1
 x0[42:62] = T_med       # Fluidtemperatur Adsorber 1
 x0[62] = T_med          # Sorbenstemperatur Adsorber 1
-x0[63] = 0.1            # Beladung Adsorber 1
+x0[63] = 0.05           # Beladung Adsorber 1
 
 x0[64:74] = T_low       # Wandtemperatur Verdampfer
 x0[74:84] = T_low       # Fluidtemperatur Verdampfer
 x0[84] = T_low          # VLE-Temperatur Verdampfer
-x0[85] = 500            # VLE-Dichte Verdampfer
+x0[85] = 100            # VLE-Dichte Verdampfer
 
 x0[86:93] = 0           # Energien
      
@@ -202,17 +203,18 @@ xLB=np.ones(93)
 xLB[0:10] = T_med-15    # Wandtemperatur Kondensator
 xLB[10:20] = T_med-15   # Fluidtemperatur Kondensator
 xLB[20] = T_med-15      # VLE-Temperatur Kondensator
-xLB[21] = 100           # VLE-Dichte Kondensator
+#xLB[21] = 5             # VLE-Dichte Kondensator
+xLB[21] = 50             # VLE-Dichte Kondensator
 
 xLB[22:42] = T_med-15   # Wandtemperatur Adsorber 1
 xLB[42:62] = T_med-15   # Fluidtemperatur Adsorber 1
 xLB[62] = T_med-15      # Sorbenstemperatur Adsorber 1
 xLB[63] = 0.025         # Beladung Adsorber 1
 
-xLB[67:74] = max(T_low-15,274.15)   # Wandtemperatur Verdampfer
-xLB[74:84] = max(T_low-15,274.15)   # Fluidtemperatur Verdampfer
-xLB[84] = max(T_low-15,275)      # VLE-Temperatur Verdampfer
-xLB[85] = 25            # VLE-Dichte Verdampfer
+xLB[67:74] = max(T_low-30,160.15)   # Wandtemperatur Verdampfer
+xLB[74:84] = max(T_low-30,160.15)   # Fluidtemperatur Verdampfer
+xLB[84] = max(T_low-30,160.15)      # VLE-Temperatur Verdampfer
+xLB[85] = 15           # VLE-Dichte Verdampfer
 
 xLB[86:93] = -1e20      # Energien
      
@@ -222,7 +224,7 @@ xUB=np.ones(93)
 xUB[0:10] = T_med+30    # Wandtemperatur Kondensator
 xUB[10:20] = T_med+30   # Fluidtemperatur Kondensator
 xUB[20] = T_med+30      # VLE-Temperatur Kondensator
-xUB[21] = 1000          # VLE-Dichte Kondensator
+xUB[21] = 400           # VLE-Dichte Kondensator
 
 xUB[22:42] = T_high+30  # Wandtemperatur Adsorber 1
 xUB[42:62] = T_high+30  # Fluidtemperatur Adsorber 1
@@ -232,7 +234,7 @@ xUB[63] = 0.4           # Beladung Adsorber 1
 xUB[64:74] = T_low+30   # Wandtemperatur Verdampfer
 xUB[74:84] = T_low+30   # Fluidtemperatur Verdampfer
 xUB[84] = T_low+30      # VLE-Temperatur Verdampfer
-xUB[85] = 1000          # VLE-Dichte Verdampfer
+xUB[85] = 300           # VLE-Dichte Verdampfer
 
 xUB[86:93] = 1e20       # Energien
      
@@ -242,7 +244,7 @@ xScale=np.ones(93)
 xScale[0:10] = T_med                # Wandtemperatur Kondensator
 xScale[10:20] = T_med               # Fluidtemperatur Kondensator
 xScale[20] = T_med                  # VLE-Temperatur Kondensator
-xScale[21] = 300                    # VLE-Dichte Kondensator
+xScale[21] = 200                    # VLE-Dichte Kondensator
 
 xScale[22:42] = (T_med+T_high)/2    # Wandtemperatur Adsorber 1
 xScale[42:62] = (T_med+T_high)/2    # Fluidtemperatur Adsorber 1
@@ -252,7 +254,7 @@ xScale[63] = 0.15                   # Beladung Adsorber 1
 xScale[64:74] = T_low               # Wandtemperatur Verdampfer
 xScale[74:84] = T_low               # Fluidtemperatur Verdampfer
 xScale[84] = T_low                  # VLE-Temperatur Verdampfer
-xScale[85] = 500                    # VLE-Dichte Verdampfer
+xScale[85] = 150                    # VLE-Dichte Verdampfer
 
 xScale[86:93] = 2e5                 # Energien
      
@@ -265,19 +267,19 @@ xFixed[86:93] = 1                   # Energien
 
 # %% Parameters - Not used yet
 #
-ocp.selectParameters(['T_low',
+ocp.selectParameters(['COP_min',
+                      'T_low',
                       'T_med',
                       'V_flow_evp',
                       'V_flow_ads',
-                      'V_flow_cond',
-                      'COP_min'])
+                      'V_flow_cond'])
 
 cop_min = 0.1
 
-p0=np.array([T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000, cop_min])
-pLB=np.array([T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000, cop_min])
-pUB=np.array([T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000, cop_min])
-pScale=np.array([T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000, cop_min])
+p0=np.array([cop_min, T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000])
+pLB=np.array([0, T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000])
+pUB=np.array([1, T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000])
+pScale=np.array([0.5, T_low, T_med, 11.5/60/1000, 10/60/1000, 6.7/10/1000])
 
 pFixed=np.zeros(6,dtype=bool)
 pFixed[0:6] = 1
@@ -302,7 +304,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=0)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=0)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=500, uScale=uScale, stageIndex=0)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale, stageIndex=0)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
                    hlbound=25, hubound=5000,
@@ -314,7 +316,7 @@ ocp.setTimeHorizon(nmsi=1, hstart=150,
 ocp.addStage()
 
 u1 = np.array([T_high])
-uScale1 = np.array([T_high,])
+uScale1 = np.array([T_high])
 xFixed1=np.zeros(93,dtype=bool)
 
 ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
@@ -323,7 +325,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=1)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=1)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=500, uScale=uScale1, stageIndex=1)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale1, stageIndex=1)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
                    hlbound=25, hubound=5000,
@@ -350,11 +352,6 @@ ocp.setTimeHorizon(nmsi=1, hstart=150,
 css=np.zeros([86],dtype=int)
 css[0:86]=np.linspace(0,85,num=86,dtype=int)
 ocp.addCyclicSteadyStateConstraints(css)
-
-# Pareto-Kurve: Mindest-COP, der erreicht werden muss
-#
-#ocp.addConstraint(constr='-x86/x89>=p11', shootingNode='e', stageIndex=1)
-
 
 # Cost function: Maximiere Nutzleistung
 #

@@ -16,7 +16,7 @@ import numpy as np
 
 #%% Basic variables
 #
-T_low = 273.15 + 15
+T_low = 273.15 + 10
 T_med = 273.15 + 30
 T_high = 273.15 + 90
 
@@ -182,17 +182,17 @@ x0=np.ones(93)
 x0[0:10] = T_med        # Wandtemperatur Kondensator
 x0[10:20] = T_med       # Fluidtemperatur Kondensator
 x0[20] = T_med          # VLE-Temperatur Kondensator
-x0[21] = 500            # VLE-Dichte Kondensator
+x0[21] = 150            # VLE-Dichte Kondensator
 
 x0[22:42] = T_med       # Wandtemperatur Adsorber 1
 x0[42:62] = T_med       # Fluidtemperatur Adsorber 1
 x0[62] = T_med          # Sorbenstemperatur Adsorber 1
-x0[63] = 0.1            # Beladung Adsorber 1
+x0[63] = 0.05           # Beladung Adsorber 1
 
 x0[64:74] = T_low       # Wandtemperatur Verdampfer
 x0[74:84] = T_low       # Fluidtemperatur Verdampfer
 x0[84] = T_low          # VLE-Temperatur Verdampfer
-x0[85] = 500            # VLE-Dichte Verdampfer
+x0[85] = 300            # VLE-Dichte Verdampfer
 
 x0[86:93] = 0           # Energien
      
@@ -202,7 +202,7 @@ xLB=np.ones(93)
 xLB[0:10] = T_med-15    # Wandtemperatur Kondensator
 xLB[10:20] = T_med-15   # Fluidtemperatur Kondensator
 xLB[20] = T_med-15      # VLE-Temperatur Kondensator
-xLB[21] = 100           # VLE-Dichte Kondensator
+xLB[21] = 75            # VLE-Dichte Kondensator
 
 xLB[22:42] = T_med-15   # Wandtemperatur Adsorber 1
 xLB[42:62] = T_med-15   # Fluidtemperatur Adsorber 1
@@ -212,7 +212,7 @@ xLB[63] = 0.025         # Beladung Adsorber 1
 xLB[67:74] = max(T_low-15,274.15)   # Wandtemperatur Verdampfer
 xLB[74:84] = max(T_low-15,274.15)   # Fluidtemperatur Verdampfer
 xLB[84] = max(T_low-15,275)      # VLE-Temperatur Verdampfer
-xLB[85] = 25            # VLE-Dichte Verdampfer
+xLB[85] = 75            # VLE-Dichte Verdampfer
 
 xLB[86:93] = -1e20      # Energien
      
@@ -222,17 +222,17 @@ xUB=np.ones(93)
 xUB[0:10] = T_med+30    # Wandtemperatur Kondensator
 xUB[10:20] = T_med+30   # Fluidtemperatur Kondensator
 xUB[20] = T_med+30      # VLE-Temperatur Kondensator
-xUB[21] = 1000          # VLE-Dichte Kondensator
+xUB[21] = 500           # VLE-Dichte Kondensator
 
 xUB[22:42] = T_high+30  # Wandtemperatur Adsorber 1
 xUB[42:62] = T_high+30  # Fluidtemperatur Adsorber 1
 xUB[62] = T_high+30     # Sorbenstemperatur Adsorber 1
-xUB[63] = 0.4           # Beladung Adsorber 1
+xUB[63] = 0.8           # Beladung Adsorber 1
 
 xUB[64:74] = T_low+30   # Wandtemperatur Verdampfer
 xUB[74:84] = T_low+30   # Fluidtemperatur Verdampfer
 xUB[84] = T_low+30      # VLE-Temperatur Verdampfer
-xUB[85] = 1000          # VLE-Dichte Verdampfer
+xUB[85] = 800          # VLE-Dichte Verdampfer
 
 xUB[86:93] = 1e20       # Energien
      
@@ -314,7 +314,7 @@ ocp.setTimeHorizon(nmsi=1, hstart=150,
 ocp.addStage()
 
 u1 = np.array([T_high])
-uScale1 = np.array([T_high,])
+uScale1 = np.array([T_high])
 xFixed1=np.zeros(93,dtype=bool)
 
 ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
@@ -351,10 +351,6 @@ css=np.zeros([86],dtype=int)
 css[0:86]=np.linspace(0,85,num=86,dtype=int)
 ocp.addCyclicSteadyStateConstraints(css)
 
-# Pareto-Kurve: Mindest-COP, der erreicht werden muss
-#
-#ocp.addConstraint(constr='-x86/x89>=p11', shootingNode='e', stageIndex=1)
-
 
 # Cost function: Maximiere Nutzleistung
 #
@@ -379,6 +375,6 @@ ocp.setCostFunction(mval  = '-x90 / *ts', stageIndex=1) # SCP_sor Modelica
 ocp.config.libqps='qps_qpopt'
 ocp.config.itmax = 150
 #ocp.config.libhessian = 'hess_update'
-ocp.config.libhessian = 'hess_gaussnewton'
-ocp.config.libsolve = 'solve_fullstep'
+#ocp.config.libhessian = 'hess_gaussnewton'
+#ocp.config.libsolve = 'solve_fullstep'
 results=ocp.solve(writeDAT=True, writeCPP=True, compileCPP=True)
