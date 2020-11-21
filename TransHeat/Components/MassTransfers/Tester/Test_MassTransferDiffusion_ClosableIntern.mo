@@ -61,8 +61,7 @@ protected
     boundaryType="p",
     pFixed(displayUnit="kPa") = 1900,
     use_specificEnthalpyInput=true,
-    hFixed=2.8e6)
-    "Outlet conditions"
+    hFixed=2.8e6) "Outlet conditions"
     annotation (Placement(transformation(extent={{44,-10},{36,10}})));
 
 

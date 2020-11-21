@@ -1,7 +1,7 @@
 within TransHeat.Components.MassTransfers;
 model MassTransferFlow
   "Pressure driven mass transfer"
-  extends BaseClasses.partialMassTransferVLE(
+  extends BaseClasses.partialSingleMassTransferVLE(
     redeclare final model MassTransfer = MassTransfer_dp,
     final calc_temperaturesInternally_B = false);
 

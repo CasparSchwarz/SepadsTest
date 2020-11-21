@@ -40,17 +40,7 @@ partial model partialAdsorber
     annotation(Dialog(group = "Working Pair Cell", tab = "Initialisation"),
       choices(choice=true "Use loading (x) as initilization parameter",
       choice=false "Use pressure (p) as initilization parameter"));
-  parameter Modelica.SIunits.Pressure pInitial = 100
-    "Initial value for equilibrium pressure"
-    annotation(Dialog(group = "Working Pair Cell", tab = "Initialisation",
-      enable = not type_initial));
-  parameter Modelica.SIunits.Temperature TInitial = 298.15
-    "Initial value for equilibrium temperature"
-    annotation(Dialog(group = "Working Pair Cell", tab = "Initialisation"));
-  parameter Real xInitial(unit="kg/kg") = 0.2
-    "Initial value for equilibrium loading"
-    annotation(Dialog(group = "Working Pair Cell", tab = "Initialisation"),
-      enable = type_initial);
+
 
   parameter Boolean fixed_startValues = true
     "= true, if fixed start values are assumed for state variables"
@@ -106,13 +96,6 @@ partial model partialAdsorber
                choice = sim.liquidType1 "Liquid 1 as defined in SIM",
                choice = sim.liquidType2 "Liquid 2 as defined in SIM",
                choice = sim.liquidType3 "Liquid 3 as defined in SIM"));
-  parameter TILMedia.VLEFluidTypes.BaseVLEFluid
-    vleType = sim.vleFluidType1
-    "VLE type"
-    annotation(Dialog(tab = "SIM", group = "SIM"),choices(
-               choice = sim.liquidType1 "Liquid 1 as defined in SIM",
-               choice = sim.liquidType2 "Liquid 2 as defined in SIM",
-               choice = sim.liquidType3 "Liquid 3 as defined in SIM"));
 
   //
   // Definition of system information manager
@@ -127,13 +110,6 @@ protected
   // Definition of models
   //
 public
-  replaceable model WorkingPair =
-    Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
-    "Working pair model"
-    annotation(Dialog(tab="General",group="Working Pair"),
-      choicesAllMatching = true);
-
   replaceable model WallMaterial =
     TILMedia.SolidTypes.TILMedia_Steel
     constrainedby TILMedia.SolidTypes.BaseSolid
@@ -260,23 +236,6 @@ public
         rotation=90,
         origin={70,0})));
 
-  Cells.WorkingPair.WorkingPairCell[nCells_sorbent] workingPairCell(
-    each final m_sorbent=m_sorbent/nCells_sorbent,
-    each final type_initial=type_initial,
-    each final pInitial=pInitial,
-    each final TInitial=TInitial,
-    each final xInitial=xInitial,
-    each final vleType=vleType,
-    redeclare each final model WorkingPair = WorkingPair,
-    each final use_state_pT=use_state_pT,
-    each final use_stateLimiter=use_stateLimiter,
-    each final steadyStateContinuity=steadyStateContinuity_WP,
-    each final p_min=p_min,
-    each final c_sorbent=c_sorbent) "Working pair cell" annotation (Placement(
-        transformation(
-        extent={{20,20},{-20,-20}},
-        rotation=90,
-        origin={0,0})));
 
   HeatTransfers.HeatTransfer heatTransfer(
     final n_A=nCells_sorbent,
@@ -285,18 +244,6 @@ public
     "Heat transfer between working pair cell and heat exchanger"
     annotation (Placement(transformation(extent={{30,-6},{50,6}})));
 
-  SplitterJunctions.VLESplitterJunction vLeSplitterJunction_A(
-    final n=nCells_sorbent,
-    final vleType=vleType)
-    "VLE splitter and junction model: Used for numerical reasons"
-    annotation (Placement(transformation(extent={{-10,-20},{10,20}},
-      rotation=90, origin={0,80})));
-  SplitterJunctions.VLESplitterJunction vLeSplitterJunction_B(
-    final n=nCells_sorbent,
-    final vleType=vleType)
-    "VLE splitter and junction model: Used for numerical reasons"
-    annotation (Placement(transformation(extent={{-10,-20},{10,20}},
-      rotation=270,origin={0,-80})));
 
   //
   // Definition of connectors
@@ -304,14 +251,7 @@ public
   TIL.Connectors.HeatPort heatPort if enableHeatPort
   "Heat port to environment"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  TIL.Connectors.VLEFluidPort vlePortB(
-    final vleFluidType=vleType)
-    "VLE port B"
-    annotation (Placement(transformation(extent={{-10,-90},{10,-110}})));
-  TIL.Connectors.VLEFluidPort vlePortA(
-    final vleFluidType=vleType)
-    "VLE port A"
-    annotation (Placement(transformation(extent={{-10,90},{10,110}})));
+
   TIL.Connectors.LiquidPort liquidPortA(
     final liquidType=liquidType) "Liquid port A"
     annotation (Placement(transformation(extent={{90,-50},{110,-30}})));
@@ -324,14 +264,6 @@ equation
   //
   // Connections
   //
-  connect(vlePortA, vLeSplitterJunction_A.vLeFluidPortA) annotation (Line(
-      points={{0,100},{0,90}},
-      color={153,204,0},
-      thickness=0.5));
-  connect(vLeSplitterJunction_B.vLeFluidPortA, vlePortB) annotation (Line(
-      points={{0,-90},{0,-100}},
-      color={153,204,0},
-      thickness=0.5));
   connect(liquidPortA, heatExchanger.portA) annotation (Line(
       points={{100,-40},{70,-40},{70,-20}},
       color={0,170,238},
@@ -342,10 +274,6 @@ equation
       thickness=0.5));
   connect(heatExchanger.heatPort, heatTransfer.heatPortB) annotation (Line(
       points={{65,0},{50,0}},
-      color={204,0,0},
-      thickness=0.5));
-  connect(heatTransfer.heatPortA, workingPairCell.heatPortB) annotation (Line(
-      points={{30,0},{22,0},{22,-7.77156e-016},{12,-7.77156e-016}},
       color={204,0,0},
       thickness=0.5));
 

@@ -1,6 +1,7 @@
 BaseClasses
 MassTransferFlow
 MassTransferDiffusion
+MassTransferDiffusion_BinaryAdsorption_Superposition
 MassTransferFlow_Gas
 MassTransferDiffusion_Gas
 MassTransferPhenomena

@@ -1,6 +1,6 @@
 ﻿within TransHeat.Components.MassTransfers;
 model MassTransferDiffusion_Gas "Diffusion driven mass transfer"
-  extends BaseClasses.partialMassTransferGas(
+  extends BaseClasses.partialSingleMassTransferGas(
     redeclare final model MassTransfer = MassTransfer_dx,
     final calc_temperaturesInternally_B = calculate_equilibriumPropertiesInternally);
 

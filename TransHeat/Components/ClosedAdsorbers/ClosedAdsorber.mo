@@ -1,7 +1,7 @@
 within TransHeat.Components.ClosedAdsorbers;
 model ClosedAdsorber
   "Closed adsorber model"
-  extends BaseClasses.partialAdsorber;
+  extends BaseClasses.partialAdsorber_SingleComponent;
 
 equation
   //

@@ -14,12 +14,11 @@ model Test_VLEValve_ConstantFillingLevel
   //
   // Definition of models
   //
-  PhaseSeperators.IdealVLEPhaseSeparator condenser(
+  PhaseSeperators.Seperators.PureFluid condenser(
     volume=0.002,
     dInitial=200,
     nPorts_Vapour=1,
-    nPorts_Liquid=1)
-    "Dummy model for condenser"
+    nPorts_Liquid=1) "Dummy model for condenser"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   VLEValve_ConstantFillingLevel vLEValve_ConstantFillingLevel(
@@ -30,11 +29,10 @@ model Test_VLEValve_ConstantFillingLevel
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=90,origin={0,0})));
 
-  PhaseSeperators.IdealVLEPhaseSeparator evaporator(
+  PhaseSeperators.Seperators.PureFluid evaporator(
     dInitial=300,
     nPorts_Liquid=1,
-    nPorts_Vapour=1)
-    "Dummy model for evaporator"
+    nPorts_Vapour=1) "Dummy model for evaporator"
     annotation (Placement(transformation(extent={{-10,-40},{10,-60}})));
 
 protected

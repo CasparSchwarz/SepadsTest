@@ -8,6 +8,6 @@ model TwoBedChiller_SG_EtOH_MUSCOD
     twoBedAdsorptionChiller(
       dInitial_VLE_evap=100,
       xInitial=0.05,
-      dInitial_VLE_cond=100));
+      dInitial_VLE_cond=200));
 
 end TwoBedChiller_SG_EtOH_MUSCOD;

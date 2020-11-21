@@ -5,7 +5,7 @@ model WorkingPairCell "Model for working pair cell"
   // Definition of parameters
   //
   parameter Modelica.SIunits.Mass m_sorbent = 2.5
-    "MAss of dry sorbent"
+    "Mass of dry sorbent"
     annotation(Dialog(tab="General",group="Working Pair"));
   parameter Modelica.SIunits.SpecificHeatCapacity c_sorbent = 1000
     "Constant heat capacity of sorbent"

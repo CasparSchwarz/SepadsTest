@@ -1,5 +1,5 @@
 within TransHeat.Components.PhaseSeperators.Tester;
-model Test_IdealPhaseSeparator_SorpLib
+model Test_PureFluidPhaseSeperator_SorpLib
   "Model to test ideal phase separator"
   extends Modelica.Icons.Example;
 
@@ -14,14 +14,15 @@ model Test_IdealPhaseSeparator_SorpLib
   //
   // Definition of models
   //
-  IdealVLEPhaseSeparator idealVLEPhaseSeparator(
+  Seperators.PureFluid idealVLEPhaseSeparator(
     nPorts_Vapour=2,
     volume=0.005,
     area=0.03,
-    nPorts_Liquid=1)
-    "Ideal phase separator"
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}},
-        rotation=90,origin={0,50})));
+    nPorts_Liquid=1) "Ideal phase separator" annotation (Placement(
+        transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={0,50})));
 
   SorpLib.Components.Cells.VLEPhaseSeparator.VLEPhaseSeparator
     idealPhaseSeparator_SorpLib(
@@ -158,4 +159,4 @@ equation
   // Annotations
   //
   annotation (experiment(StopTime=1000));
-end Test_IdealPhaseSeparator_SorpLib;
+end Test_PureFluidPhaseSeperator_SorpLib;

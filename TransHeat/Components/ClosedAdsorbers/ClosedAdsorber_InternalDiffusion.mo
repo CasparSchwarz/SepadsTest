@@ -1,12 +1,12 @@
 ﻿within TransHeat.Components.ClosedAdsorbers;
 model ClosedAdsorber_InternalDiffusion
   "Closed adsorber with internal diffusion resistances"
-  extends BaseClasses.partialAdsorber;
+  extends BaseClasses.partialAdsorber_SingleComponent;
 
   //
   // Definition of parameters
   //
-  parameter Boolean is_activelyCloseable = false
+  parameter Boolean is_activelyCloseable = true
     "= true, if valve is actively closeable; otherwise, valve cannot be closed"
     annotation(Dialog(tab="General",group="Mass Transfer"));
 
