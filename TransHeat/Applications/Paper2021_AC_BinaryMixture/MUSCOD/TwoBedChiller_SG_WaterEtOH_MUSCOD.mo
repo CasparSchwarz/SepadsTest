@@ -67,11 +67,11 @@ model TwoBedChiller_SG_WaterEtOH_MUSCOD
   //
   inner TIL.SystemInformationManager sim(
     redeclare TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType2,
-                                         redeclare
-    TILMedia.LiquidTypes.TILMedia_Water liquidType1, redeclare
+                                                     redeclare
       TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
     redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType2,
-    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3)
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3,
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType1)
     "System Information Manager"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 

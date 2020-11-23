@@ -1,5 +1,6 @@
 within TransHeat.Components.PhaseSeperators.Tester;
-model CompareWAspen_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_inflowing
+model
+  CompareWAspen_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_inflowing
   "Model to compare results for inflowing vapor of phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m"
   extends Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_inflowing(
     v_m_start=0.000100255, u_m_start=5003);

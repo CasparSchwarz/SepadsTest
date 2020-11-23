@@ -9,7 +9,7 @@ model OneBedChiller_SG_Water
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=303.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=363.15
+  parameter Modelica.SIunits.Temperature T_hot=353.15
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.Time t_firstHalfe=150
@@ -136,5 +136,5 @@ Chiller"),
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid,
           textString="T_h")}), Diagram(coordinateSystem(preserveAspectRatio=false)),
-    experiment(StopTime=10000));
+    experiment(StopTime=20000));
 end OneBedChiller_SG_Water;

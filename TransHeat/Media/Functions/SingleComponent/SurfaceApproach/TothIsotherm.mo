@@ -23,7 +23,7 @@ function TothIsotherm "Toth isotherm"
   // Definition of variables
   //
 protected
-  Modelica.SIunits.Pressure p_adsorpt_eff = noEvent(max(p_adsorpt,p_adsorpt))
+  Modelica.SIunits.Pressure p_adsorpt_eff = noEvent(max(p_adsorpt,Modelica.Constants.small))
     "Effective pressure to avoid errors";
 
 algorithm

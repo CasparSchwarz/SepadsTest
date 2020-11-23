@@ -1,7 +1,8 @@
 within TransHeat.Media.WorkingPair.SingleComponent.Tester;
 model Test_EtOH_Silicagel_LambertEtAl
   "Test model for working pair H2O / Silicagel 123, measured by Henninger (2020)"
-  extends partialTester(redeclare final model WorkingPair =
+  extends BaseClasses.partialTester(
+                        redeclare final model WorkingPair =
         SingleComponent.EtOH_Silicagel_LambertEtAl, workingPair(
     use_pInitial=false,
       use_stateLimiter=true,

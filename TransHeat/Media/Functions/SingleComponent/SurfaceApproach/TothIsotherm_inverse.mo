@@ -24,7 +24,7 @@ function TothIsotherm_inverse
   // Definition of variables
   //
 protected
-  Real x_adsorpt_eff(min=0, unit="1") = noEvent(max(x_adsorpt,x_adsorpt))
+  Real x_adsorpt_eff(min=0, unit="1") = noEvent(max(x_adsorpt,Modelica.Constants.small))
     "Effective loading to avoid errors";
 
 algorithm
