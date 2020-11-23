@@ -5,7 +5,7 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
   //
   // Definition of inputs
   //
-  input Modelica.SIunits.Temperature T_input_ads(start=303.15)
+  input Modelica.SIunits.Temperature T_input_ads(start=293.15)
     "Input temperature of adsorber"
     annotation(Dialog(tab="General",group="Inputs"));
 
@@ -16,11 +16,11 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     "Minimum coefficient of performance"
     annotation (Dialog(tab="General", group="Evaluation"));
 
-  parameter Modelica.SIunits.Temperature T_low=288.15
+  parameter Modelica.SIunits.Temperature T_low=283.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=303.15
+  parameter Modelica.SIunits.Temperature T_med=293.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=363.15
+  parameter Modelica.SIunits.Temperature T_hot=358.15
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 11.5/60/1000
@@ -64,11 +64,11 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
   //
   inner TIL.SystemInformationManager sim(
     redeclare TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType2,
-                                         redeclare
-    TILMedia.LiquidTypes.TILMedia_Water liquidType1, redeclare
+                                                     redeclare
       TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
     redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType2,
-    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3)
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3,
+    redeclare TILMedia.LiquidTypes.TILMedia_Propylenglykol_40 liquidType1)
     "System Information Manager"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 
@@ -138,10 +138,6 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     redeclare final Geometry.PhDThesis_Lanzerath_ads adsorberGeometry,
     m_sorbent=m_sorbent,
     final c_sorbent=1000,
-    redeclare model WorkingPair_comp1 =
-        Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe,
-    redeclare model WorkingPair_comp2 =
-        Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl,
     final balancingWallElement_adsorber=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model WorkingPairHeatTransfer_adsorber =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
@@ -186,7 +182,11 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     final volumeVLE_evap(displayUnit="l") = 0.003,
     final nCells_wall_adsorber=20,
     final nCells_liquid_adsorber=20,
-    T_guess_cond=T_med_start)
+    T_guess_cond=T_med_start,
+    redeclare model WorkingPair_comp1 =
+        Media.WorkingPair.SingleComponent.H2O_Silicagel_LambertEtAl_Toth,
+    redeclare model WorkingPair_comp2 =
+        Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl_Toth)
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

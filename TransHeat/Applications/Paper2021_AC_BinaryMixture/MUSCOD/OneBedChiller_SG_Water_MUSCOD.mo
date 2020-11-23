@@ -5,7 +5,7 @@ model OneBedChiller_SG_Water_MUSCOD
   //
   // Definition of inputs
   //
-  input Modelica.SIunits.Temperature T_input_ads(start=303.15)
+  input Modelica.SIunits.Temperature T_input_ads(start=293.15)
     "Input temperature of adsorber"
     annotation(Dialog(tab="General",group="Inputs"));
 
@@ -16,11 +16,11 @@ model OneBedChiller_SG_Water_MUSCOD
     "Minimum coefficient of performance"
     annotation (Dialog(tab="General", group="Evaluation"));
 
-  parameter Modelica.SIunits.Temperature T_low=288.15
+  parameter Modelica.SIunits.Temperature T_low=283.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=303.15
+  parameter Modelica.SIunits.Temperature T_med=293.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=363.15
+  parameter Modelica.SIunits.Temperature T_hot=358.15
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 11.5/60/1000
@@ -33,7 +33,7 @@ model OneBedChiller_SG_Water_MUSCOD
   parameter Modelica.SIunits.Mass m_sorbent=2.236
     "Mass of dry sorbent per adsorber";
   replaceable model WorkingPair =
-      Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe
+      Media.WorkingPair.SingleComponent.H2O_Silicagel_LambertEtAl_Toth
       constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
     annotation(choicesAllMatching = true);
 
@@ -55,11 +55,11 @@ model OneBedChiller_SG_Water_MUSCOD
   //
   // Definition of system information manager
   //
-  inner TIL.SystemInformationManager sim(redeclare
-    TILMedia.LiquidTypes.TILMedia_Water liquidType1, redeclare
+  inner TIL.SystemInformationManager sim(            redeclare
       TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
     redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType2,
-    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3)
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3,
+    redeclare TILMedia.LiquidTypes.TILMedia_Propylenglykol_40 liquidType1)
     "System Information Manager"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 

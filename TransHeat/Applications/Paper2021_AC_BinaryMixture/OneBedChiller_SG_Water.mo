@@ -7,14 +7,14 @@ model OneBedChiller_SG_Water
   //
   parameter Modelica.SIunits.Temperature T_low=283.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=303.15
+  parameter Modelica.SIunits.Temperature T_med=293.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=353.15
+  parameter Modelica.SIunits.Temperature T_hot=358.15
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.Time t_firstHalfe=150
+  parameter Modelica.SIunits.Time t_firstHalfe=5000
     "Cycle time of first half cycle";
-  parameter Modelica.SIunits.Time t_secondHalfe=150
+  parameter Modelica.SIunits.Time t_secondHalfe=5000
     "Cycle time of second half cycle";
 
   //
