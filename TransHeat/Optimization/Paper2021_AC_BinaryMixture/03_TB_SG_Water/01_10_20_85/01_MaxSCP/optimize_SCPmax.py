@@ -272,7 +272,7 @@ xLB[105] = 0.001        # Beladung Adsorber 2
 xLB[106:116] = max(T_low-15,275.15) # Wandtemperatur Verdampfer
 xLB[116:126] =max(T_low-15,275.15)  # Fluidtemperatur Verdampfer
 xLB[126] = max(T_low-15,275.15)     # VLE-Temperatur Verdampfer
-xLB[127] = 75           # VLE-Dichte Verdampfer
+xLB[127] = 25           # VLE-Dichte Verdampfer
 
 xLB[128:137] = -1e20    # Energien     
 

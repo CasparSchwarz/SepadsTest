@@ -16,9 +16,9 @@ import numpy as np
 
 #%% Basic variables
 #
-T_low = 273.15 + 15
-T_med = 273.15 + 30
-T_high = 273.15 + 90
+T_low = 273.15 + 10
+T_med = 273.15 + 20
+T_high = 273.15 + 85
 
 
 #%% Setup
@@ -48,38 +48,32 @@ ocp.loadFMU('FMU/TransHeat_Applications_Paper2021_0AC_0BinaryMixture_MUSCOD_TwoB
 #p12:  twoBedAdsorptionChiller.evpGeometry.length
 #p13:  twoBedAdsorptionChiller.adsorberGeometry.length_hx
 #p14:  twoBedAdsorptionChiller.condGeometry.length
-#p15:  twoBedAdsorptionChiller.condenser.use_stateLimiter
-#p16:  twoBedAdsorptionChiller.condenser.dh_VLE
-#p17:  twoBedAdsorptionChiller.condenser.tube.liquidCell[1].heatTransfer.coilDiameter
-#p18:  twoBedAdsorptionChiller.condenser.tube.liquidCell[2].heatTransfer.coilDiameter
-#p19:  twoBedAdsorptionChiller.condenser.tube.liquidCell[3].heatTransfer.coilDiameter
-#p20:  twoBedAdsorptionChiller.condenser.tube.liquidCell[4].heatTransfer.coilDiameter
-#p21:  twoBedAdsorptionChiller.condenser.tube.liquidCell[5].heatTransfer.coilDiameter
-#p22:  twoBedAdsorptionChiller.condenser.tube.liquidCell[6].heatTransfer.coilDiameter
-#p23:  twoBedAdsorptionChiller.condenser.tube.liquidCell[7].heatTransfer.coilDiameter
-#p24:  twoBedAdsorptionChiller.condenser.tube.liquidCell[8].heatTransfer.coilDiameter
-#p25:  twoBedAdsorptionChiller.condenser.tube.liquidCell[9].heatTransfer.coilDiameter
-#p26:  twoBedAdsorptionChiller.condenser.tube.liquidCell[10].heatTransfer.coilDiameter
-#p27:  twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
-#p28:  twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].workingPair.use_CharCurveLimiter
-#p29:  twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].workingPair.A_min
+#p15:  twoBedAdsorptionChiller.condenser.tube.liquidCell[1].heatTransfer.coilDiameter
+#p16:  twoBedAdsorptionChiller.condenser.tube.liquidCell[2].heatTransfer.coilDiameter
+#p17:  twoBedAdsorptionChiller.condenser.tube.liquidCell[3].heatTransfer.coilDiameter
+#p18:  twoBedAdsorptionChiller.condenser.tube.liquidCell[4].heatTransfer.coilDiameter
+#p19:  twoBedAdsorptionChiller.condenser.tube.liquidCell[5].heatTransfer.coilDiameter
+#p20:  twoBedAdsorptionChiller.condenser.tube.liquidCell[6].heatTransfer.coilDiameter
+#p21:  twoBedAdsorptionChiller.condenser.tube.liquidCell[7].heatTransfer.coilDiameter
+#p22:  twoBedAdsorptionChiller.condenser.tube.liquidCell[8].heatTransfer.coilDiameter
+#p23:  twoBedAdsorptionChiller.condenser.tube.liquidCell[9].heatTransfer.coilDiameter
+#p24:  twoBedAdsorptionChiller.condenser.tube.liquidCell[10].heatTransfer.coilDiameter
+#p25:  twoBedAdsorptionChiller.condenser.use_stateLimiter
+#p26:  twoBedAdsorptionChiller.condenser.dh_VLE
+#p27:  twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].workingPair.dT
+#p28:  twoBedAdsorptionChiller.adsorberBed1.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
+#p29:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_A[1].workingPair_AEqu.dT
 #p30:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_A[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p31:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_A[1].workingPair_AEqu.use_CharCurveLimiter
-#p32:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_A[1].workingPair_AEqu.A_min
-#p33:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p34:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_B[1].workingPair_AEqu.use_CharCurveLimiter
-#p35:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_B[1].workingPair_AEqu.A_min
-#p36:  twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
-#p37:  twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].workingPair.use_CharCurveLimiter
-#p38:  twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].workingPair.A_min
-#p39:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_A[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p40:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_A[1].workingPair_AEqu.use_CharCurveLimiter
-#p41:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_A[1].workingPair_AEqu.A_min
-#p42:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p43:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_B[1].workingPair_AEqu.use_CharCurveLimiter
-#p44:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_B[1].workingPair_AEqu.A_min
-#p45:  twoBedAdsorptionChiller.evaporator.use_stateLimiter
-#p46:  twoBedAdsorptionChiller.evaporator.dh_VLE
+#p31:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_B[1].workingPair_AEqu.dT
+#p32:  twoBedAdsorptionChiller.adsorberBed1.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
+#p33:  twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].workingPair.dT
+#p34:  twoBedAdsorptionChiller.adsorberBed2.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
+#p35:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_A[1].workingPair_AEqu.dT
+#p36:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_A[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
+#p37:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_B[1].workingPair_AEqu.dT
+#p38:  twoBedAdsorptionChiller.adsorberBed2.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
+#p39:  twoBedAdsorptionChiller.evaporator.use_stateLimiter
+#p40:  twoBedAdsorptionChiller.evaporator.dh_VLE
 #
 #Found differential states:
 #
@@ -268,12 +262,12 @@ xLB[21] = 50            # VLE-Dichte Kondensator
 xLB[22:42] = T_med-15   # Wandtemperatur Adsorber 1
 xLB[42:62] = T_med-15   # Fluidtemperatur Adsorber 1
 xLB[62] = T_med-15      # Sorbenstemperatur Adsorber 1
-xLB[63] = 0.025         # Beladung Adsorber 1
+xLB[63] = 0.001         # Beladung Adsorber 1
 
 xLB[64:84] = T_med-15   # Wandtemperatur Adsorber 2
 xLB[84:104] = T_med-15  # Fluidtemperatur Adsorber 2
 xLB[104] = T_med-15     # Sorbenstemperatur Adsorber 2
-xLB[105] = 0.025        # Beladung Adsorber 2
+xLB[105] = 0.001        # Beladung Adsorber 2
 
 xLB[106:116] = max(T_low-30,160.15) # Wandtemperatur Verdampfer
 xLB[116:126] =max(T_low-30,160.15)  # Fluidtemperatur Verdampfer

@@ -1,4 +1,4 @@
-within TransHeat.Applications.Paper2021_AC_BinaryMixture.MUSCOD;
+﻿within TransHeat.Applications.Paper2021_AC_BinaryMixture.MUSCOD;
 model OneBedChiller_SG_WaterEtOH_MUSCOD
   "One-bed adsorption chiller using working pair silica gel / water & ethanol for MUSCOD"
 
@@ -13,8 +13,16 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
   // Definition of parameters
   //
   parameter Real COP_min(unit="J/J") = 0.1
-    "Minimum coefficient of performance"
-    annotation (Dialog(tab="General", group="Evaluation"));
+    "Minimum coefficient of performance";
+
+  parameter Modelica.SIunits.MoleFraction x_error = 1e-4
+    "Error that is allowed for setpoint";
+  parameter Modelica.SIunits.MoleFraction x_comp2_set = 0.14
+    "Overall set mole fraction of second component";
+  parameter Modelica.SIunits.MoleFraction x_comp2_min = 0.08375
+    "Minimum mole fraction of second component in liquid phases to ensure antifreeze:
+    0.023925 @ -2.5 °C | 0.04807 @ -5 °C | 0.0661 @ -7.5 °C | 0.08375 @ -10 °C |
+    0.10424 @ -12.5 °C | 0.11363 @ -15 °C | 0.12951 @ -17.5 °C | 0.14354 @ -20 °C";
 
   parameter Modelica.SIunits.Temperature T_low=283.15
     "Start value for low-temperature level";
@@ -32,10 +40,6 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
 
   parameter Modelica.SIunits.Mass m_sorbent=2.236
     "Mass of dry sorbent per adsorber";
-  replaceable model WorkingPair =
-      Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe
-      constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
-    annotation(choicesAllMatching = true);
 
   parameter Modelica.SIunits.ThermalConductance alphaA_evp=176
     "Constant value for alphaA at VLE-side in evaporator";
@@ -234,11 +238,10 @@ protected
     annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
 
   //
-  // Definition of variables
+  // Definition of variables to calculate performance indicators
   //
-
 public
-  Real aux = Q_flow_E * COP_min
+  Real aux = Q_flow_E * COP_min * x_comp2_set * x_comp2_min * x_error
     "Auxillary variable to see COP_min and fin_pich in MoBA MUSCOD";
 
   Modelica.SIunits.Energy Q_E(start=0)
@@ -288,6 +291,79 @@ public
     unit="W/kg",
     start=0) = Q_E_SCP_sor_ads_evp_cond/(Modelica.Constants.small + time)
     "Specific cooling power";
+
+  //
+  // Definition of variables to evaluate system composition
+  //
+  Modelica.SIunits.Mass m_comp1=m_evap_comp1+m_ads_comp1+m_cond_comp1
+    "Mass of component 1 in system";
+  Modelica.SIunits.Mass m_comp2=m_evap_comp2+m_ads_comp2+m_cond_comp2
+    "Mass of component 2 in system";
+
+  Modelica.SIunits.Mass m_evap_comp1=
+    oneBedAdsorptionChiller.evaporator.phaseSeperator.m_comp[1]
+    "Mass of component 1 in evaporator";
+  Modelica.SIunits.Mass m_evap_comp2=
+    oneBedAdsorptionChiller.evaporator.phaseSeperator.m_comp[2]
+    "Mass of component 2 in evaporator";
+  Modelica.SIunits.Mass m_ads_comp1=
+    m_sorbent*oneBedAdsorptionChiller.adsorberBed.workingPairCell[1].x[1]
+    "Mass of component 1 in adsorber";
+  Modelica.SIunits.Mass m_ads_comp2=
+    m_sorbent*oneBedAdsorptionChiller.adsorberBed.workingPairCell[1].x[2]
+    "Mass of component 2 in adsorber";
+  Modelica.SIunits.Mass m_cond_comp1=
+    oneBedAdsorptionChiller.condenser.phaseSeperator.m_comp[1]
+    "Mass of component 1 in condenser";
+  Modelica.SIunits.Mass m_cond_comp2=
+    oneBedAdsorptionChiller.condenser.phaseSeperator.m_comp[2]
+    "Mass of component 2 in condenser";
+
+  Modelica.SIunits.MassFraction w_comp_1 = m_comp1 /
+    (m_comp1+m_comp2)
+    "Mass fraction of component 1";
+  Modelica.SIunits.MassFraction w_comp_2 = m_comp2 /
+    (m_comp1+m_comp2)
+    "Mass fraction of component 2";
+  Modelica.SIunits.MoleFraction x_comp_1 = m_comp1*0.01801528 /
+    (m_comp1*0.01801528+m_comp2*0.04607)
+    "Mole fraction of component 1";
+  Modelica.SIunits.MoleFraction x_comp_2 = m_comp2*0.04607 /
+    (m_comp1*0.01801528+m_comp2*0.04607)
+    "Mole fraction of component 2";
+
+  Modelica.SIunits.MoleFraction x_comp_2_num(start=0) = der_x_comp_2_num /
+    ((Modelica.Constants.small + time))
+    "Mole fraction of component 2 calculated numerically";
+  Real der_x_comp_2_num
+    "Fictional derivative of mole fraction of component 2 w.r.t. time";
+
+  Modelica.SIunits.MoleFraction x_comp_2_evap_avg(start=0) = der_x_comp_2_evap_num /
+    ((Modelica.Constants.small + time))
+    "Mole fraction of component 2 in liquid phase of evaporator calculated numerically";
+  Real der_x_comp_2_evap_num
+    "Fictional derivative of mole fraction of component 2 in liquid phase of evaporator w.r.t. time";
+
+  Modelica.SIunits.MoleFraction x_comp_2_cond_avg(start=0) = der_x_comp_2_cond_num /
+    ((Modelica.Constants.small + time))
+    "Mole fraction of component 2 in liquid phase of condenser calculated numerically";
+  Real der_x_comp_2_cond_num
+    "Fictional derivative of mole fraction of component 2 in liquid phase of condenser w.r.t. time";
+
+  Real der_x_comp_2_flag_num
+    "Flag to check if overall molar fraction of component 2 is always equal to setpoint";
+  Real der_x_comp_2_evap_flag_num
+    "Flag to check if molar fraction of component 2 in liiquid phase of evaporator is always greater/equal that setpoint";
+  Real der_x_comp_2_cond_flag_num
+    "Flag to check if molar fraction of component 2 in liiquid phase of condenser is always greater/equal that setpoint";
+
+  //
+  // Definition of variables to evaluate system composition
+  //
+  Modelica.SIunits.MassFlowRate m_vap_comp1 = 1
+    "Mass flow rate of vaporized component 1";
+  Modelica.SIunits.MassFlowRate m_vap_comp2 = 1
+    "Mass flow rate of vaporized component 2";
 
   //
   // Definition of outputs
@@ -343,6 +419,21 @@ equation
     oneBedAdsorptionChiller.adsorberBed.heatExchanger.wallCell.mass) + sum(
     oneBedAdsorptionChiller.evaporator.tube.wallCell.mass) + sum(
     oneBedAdsorptionChiller.condenser.tube.wallCell.mass));
+
+  der(der_x_comp_2_num) = x_comp_2
+    "Fictional derivative of mole fraction of component 2 w.r.t. time";
+  der(der_x_comp_2_evap_num) = oneBedAdsorptionChiller.evaporator.phaseSeperator.flash_calculation.x_m[2]
+    "Fictional derivative of mole fraction of component 2 in liquid phase of evaporator w.r.t. time";
+  der(der_x_comp_2_cond_num) = oneBedAdsorptionChiller.condenser.phaseSeperator.flash_calculation.x_m[2]
+    "Fictional derivative of mole fraction of component 2 in liquid phase of condenser w.r.t. time";
+
+  der(der_x_comp_2_evap_flag_num) = if noEvent(oneBedAdsorptionChiller.evaporator.phaseSeperator.flash_calculation.x_m[2]>=x_comp2_min) then 0 else 50
+    "Flag to check if molar fraction of component 2 in liiquid phase of evaporator is always greater/equal that setpoint";
+  der(der_x_comp_2_cond_flag_num) = if noEvent(oneBedAdsorptionChiller.condenser.phaseSeperator.flash_calculation.x_m[2]>=x_comp2_min) then 0 else 50
+    "Flag to check if molar fraction of component 2 in liiquid phase of condenser is always greater/equal that setpoint";
+
+  der(der_x_comp_2_flag_num) = if noEvent(abs(x_comp_2 - x_comp2_set) > x_error) then 50 else 0
+    "Flag to check if overall molar fraction of component 2 is always equal to setpoint";
 
   //
   // Connections

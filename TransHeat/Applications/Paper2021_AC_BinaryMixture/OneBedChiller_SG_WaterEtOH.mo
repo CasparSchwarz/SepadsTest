@@ -7,9 +7,9 @@ model OneBedChiller_SG_WaterEtOH
   //
   parameter Modelica.SIunits.Temperature T_low=283.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=303.15
+  parameter Modelica.SIunits.Temperature T_med=298.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=363.15
+  parameter Modelica.SIunits.Temperature T_hot=358.15
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.Time t_firstHalfe=150

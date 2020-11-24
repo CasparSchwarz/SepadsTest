@@ -513,7 +513,7 @@ extern "C" void def_model(void);
 /*********************** FMI *****************************************************************************************/
 
     // load DLL
-    HINSTANCE hInstLibrary = LoadLibrary("D:\\Engelpracht\\01-Modelica\\02-WD\\TransHeat\\TransHeat\\Optimization\\Paper2021_AC_BinaryMixture\\04_TB_SG_EtOH\\03_PF\\binaries\\win64\\TransHeat_Applications_Paper2021_0AC_0BinaryMixture_MUSCOD_TwoBedChiller_0SG_0EtOH_0MUSCOD.dll");    	
+    HINSTANCE hInstLibrary = LoadLibrary("D:\\Engelpracht\\01-Modelica\\01-Bib\\TransHeat\\TransHeat\\Optimization\\Paper2021_AC_BinaryMixture\\04_TB_SG_EtOH\\01_10_20_85\\03_PF\\binaries\\win64\\TransHeat_Applications_Paper2021_0AC_0BinaryMixture_MUSCOD_TwoBedChiller_0SG_0EtOH_0MUSCOD.dll");    	
     if (hInstLibrary)
     {
       printf(" .dll loaded. \n");
@@ -550,7 +550,7 @@ extern "C" void def_model(void);
 
 
     const char* instanceName = "fmu";
-    const char* GUID = "{72bc0afd-b41e-4c86-a940-d92b47b30b02}";
+    const char* GUID = "{2b1e3d89-802a-44d7-ad61-4c32861f41bd}";
     const char* resourceLocation = "";
 
     // Instantiate fmu
@@ -572,7 +572,7 @@ extern "C" void def_model(void);
     if (status > fmi2Warning) printf("Enter Initialization Mode failed!\n");   
 
     // Set inputs
-	const fmi2Real uInit_0[NU_0] = {303.15, 363.15};
+	const fmi2Real uInit_0[NU_0] = {293.15, 358.15};
 	status = fmi2SetReal(fmu, uRef_0, NU_0, uInit_0);
 	if (status > fmi2Warning) printf("Set inputs failed!\n");
 
