@@ -7,9 +7,9 @@ model OneBedAdHT_2Phases_SG_Water
   //
   parameter Modelica.SIunits.Temperature T_low=298.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=363.15
+  parameter Modelica.SIunits.Temperature T_med=358.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=383.15
+  parameter Modelica.SIunits.Temperature T_hot=388.15
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000

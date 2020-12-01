@@ -21,6 +21,10 @@ model OneBedAdHT_4Phases_SG_Water_MUSCOD
   //
   // Definition of parameters
   //
+  parameter Real COP_min(unit="J/J") = 0.1
+    "Minimum coefficient of performance"
+    annotation (Dialog(tab="General", group="Evaluation"));
+
   parameter Modelica.SIunits.Temperature T_low=298.15
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=363.15
@@ -56,10 +60,6 @@ model OneBedAdHT_4Phases_SG_Water_MUSCOD
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med_start=T_med
     "Start value for low-temperature level";
-
-  parameter Real COP_min(unit="J/J") = 0.1
-    "Minimum coefficient of performance"
-    annotation (Dialog(tab="General", group="Evaluation"));
 
   //
   // Definition of system information manager

@@ -18,13 +18,17 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
   //
   // Definition of parameters
   //
+  parameter Real COP_min(unit="J/J") = 0.1
+    "Minimum coefficient of performance"
+    annotation (Dialog(tab="General", group="Evaluation"));
+
   parameter Modelica.SIunits.Temperature T_low=298.15
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=363.15
     "Start value for medium-temperature level";
   parameter Modelica.SIunits.Temperature T_hot=383.15
     "Start value for hot-temperature level";
-  parameter Modelica.SIunits.Temperature DT_SHC=2
+  parameter Modelica.SIunits.Temperature DT_SHC=1
     "Superheating or -cooling determining adsorber mass flow rate";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 11.5/60/1000
@@ -55,10 +59,6 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med_start=T_med
     "Start value for low-temperature level";
-
-  parameter Real COP_min(unit="J/J") = 0.1
-    "Minimum coefficient of performance"
-    annotation (Dialog(tab="General", group="Evaluation"));
 
   //
   // Definition of system information manager

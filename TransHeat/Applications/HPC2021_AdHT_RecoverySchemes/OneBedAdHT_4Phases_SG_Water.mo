@@ -5,11 +5,11 @@ model OneBedAdHT_4Phases_SG_Water
   //
   // Definition of parameters
   //
-  parameter Modelica.SIunits.Temperature T_low=298.15
+  parameter Modelica.SIunits.Temperature T_low=273.15 + 25
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=363.15
+  parameter Modelica.SIunits.Temperature T_med=273.15 + 80
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=383.15
+  parameter Modelica.SIunits.Temperature T_hot=273.15 + 120
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
@@ -152,5 +152,5 @@ Chiller"),
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid,
           textString="T_h")}), Diagram(coordinateSystem(preserveAspectRatio=false)),
-    experiment(StopTime=10000));
+    experiment(StopTime=346800, __Dymola_Algorithm="Dassl"));
 end OneBedAdHT_4Phases_SG_Water;
