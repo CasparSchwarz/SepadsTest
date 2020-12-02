@@ -1,7 +1,8 @@
 within TransHeat.Components.PhaseSeperators.Tester;
 model Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_liquidPort_inflowing
   "Tester for phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m: Liquid Port"
-  extends Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_liquidPort_outflowing(
+  extends
+    Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_liquidPort_outflowing(
       liquidBoundary(
       use_hInput=true,
       m_flow=-5.06376e-05,

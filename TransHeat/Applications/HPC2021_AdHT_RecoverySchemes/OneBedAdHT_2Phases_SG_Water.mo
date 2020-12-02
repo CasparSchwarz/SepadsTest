@@ -32,7 +32,8 @@ model OneBedAdHT_2Phases_SG_Water
     T_input_ads=cycleController.T_A,
     openEvaporator=cycleController.openEvaporator,
     openCondenser=cycleController.openCondenser,
-    V_flow_ads=V_flow_ads)
+    V_flow_ads=V_flow_ads,
+    simulate_with_Dymola=true)
     "Model of the one-bed adsorption heat transformer"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
@@ -145,5 +146,5 @@ Chiller"),
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid,
           textString="T_h")}), Diagram(coordinateSystem(preserveAspectRatio=false)),
-    experiment(StopTime=10000));
+    experiment(StopTime=1000, __Dymola_Algorithm="Dassl"));
 end OneBedAdHT_2Phases_SG_Water;

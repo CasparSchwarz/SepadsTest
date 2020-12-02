@@ -1263,7 +1263,7 @@ equation
         Text(
           extent={{-100,140},{100,100}},
           lineColor={0,0,0},
-          textString="Chiller"),
+          textString="AdHT"),
         Line(
           points={{-40,-46},{-40,-34}},
           color={28,108,200},

@@ -232,7 +232,8 @@ protected
   TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads(
     boundaryType="p",
     liquidType=sim.liquidType2,
-    pFixed=1000000) "Fluid properties at outlet port of adsorber"
+    pFixed=1000000,
+    TFixed=T_med)   "Fluid properties at outlet port of adsorber"
     annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
 
   //

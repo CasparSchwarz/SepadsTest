@@ -24,11 +24,11 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
 
   parameter Modelica.SIunits.Temperature T_low=298.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med=363.15
+  parameter Modelica.SIunits.Temperature T_med=358.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=383.15
+  parameter Modelica.SIunits.Temperature T_hot=388.15
     "Start value for hot-temperature level";
-  parameter Modelica.SIunits.Temperature DT_SHC=1
+  parameter Modelica.SIunits.TemperatureDifference DT_SHC=2.5
     "Superheating or -cooling determining adsorber mass flow rate";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 11.5/60/1000
@@ -59,6 +59,9 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med_start=T_med
     "Start value for low-temperature level";
+
+  parameter Boolean simulate_with_Dymola = false
+    " = true, if simulated with Dymola; otherwise, simulated with MUSCOD";
 
   //
   // Definition of system information manager
@@ -138,7 +141,7 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     redeclare final model PressureDropModel_adsorber =
         Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
     TInitial_adsorber=T_med_start,
-    xInitial=0.1,
+    xInitial=0.05,
     TInitial_wallCell1_adsorber=T_med_start,
     TInitial_wallCellN_adsorber=T_med_start,
     TInitial_liquidCell1_adsorber=T_med_start,
@@ -178,7 +181,6 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
   //
   // Definition of boundaries
   //
-
 protected
   Modelica.Blocks.Sources.RealExpression indicator_valveEvap(y=openEvaporator)
     "Input for status of evaporator-adsorber valve" annotation (Placement(
@@ -195,26 +197,7 @@ protected
   Modelica.Blocks.Sources.RealExpression indicator_T_ads(y=T_input_ads)
     "Input for inlet temperature of adsorber"
     annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
-  Modelica.Blocks.Sources.RealExpression indicator_V_ads(y=
-    if noEvent(((openEvaporator >= 0.5) and
-                sum(oneBedAdHT.adsorberBed.workingPairCell.T)/
-                oneBedAdHT.nCells_sorbent_adsorber > T_hot+DT_SHC and
-                sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.T)/
-                oneBedAdHT.nCells_wall_adsorber > T_hot+DT_SHC) or
-               ((openEvaporator >= 0.5) and
-                sum(oneBedAdHT.adsorberBed.workingPairCell.T)/
-                oneBedAdHT.nCells_sorbent_adsorber > T_hot and
-                oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow > 0) or
-                ((openCondenser >= 0.5) and
-                sum(oneBedAdHT.adsorberBed.workingPairCell.T)/
-                oneBedAdHT.nCells_sorbent_adsorber < T_med-DT_SHC and
-                sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.T)/
-                oneBedAdHT.nCells_wall_adsorber < T_med-DT_SHC) or
-               ((openCondenser >= 0.5) and
-                sum(oneBedAdHT.adsorberBed.workingPairCell.T)/
-                oneBedAdHT.nCells_sorbent_adsorber < T_med and
-                oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow > 0)) then
-    -V_flow_ads else 0)
+  Modelica.Blocks.Sources.RealExpression indicator_V_ads(y=V_flow_ads_input)
     "Input for inlet volume flow rate of adsorber"
     annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
 
@@ -250,14 +233,27 @@ protected
   TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads(
     boundaryType="p",
     liquidType=sim.liquidType2,
-    pFixed=1000000) "Fluid properties at outlet port of adsorber"
+    pFixed=1000000,
+    TFixed=T_med)   "Fluid properties at outlet port of adsorber"
     annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
 
   //
   // Definition of variables
   //
+  Modelica.SIunits.VolumeFlowRate V_flow_ads_input(start=Modelica.Constants.small)
+    "Volume flow rate of adsorbers";
+
+  Real zflag_ads_der
+    "Internal value required to check volume flow of adsorber during adsorption";
+  Real zflag_ads(start=0, fixed=true)
+    "Internal value required to check volume flow of adsorber during adsorption";
+  Real zflag_des_der
+    "Internal value required to check volume flow of adsorber during desorption";
+  Real zflag_des(start=0, fixed=true)
+    "Internal value required to check volume flow of adsorber during desorption";
+
 public
-  Real aux = Q_flow_E * COP_min
+  Real aux = Q_flow_E * COP_min * T_low * T_med * T_hot * DT_SHC
     "Auxillary variable to see COP_min and fin_pich in MoBA MUSCOD";
 
   Modelica.SIunits.Energy Q_E(start=0)
@@ -362,6 +358,120 @@ public
       enable=false));
 
 equation
+  //
+  // Calculate inlet volume flow of adsorber
+  //
+  der(zflag_ads) = zflag_ads_der;
+  der(zflag_des) = zflag_des_der;
+
+  if noEvent((sum(oneBedAdHT.adsorberBed.workingPairCell.T) /
+               oneBedAdHT.nCells_sorbent_adsorber > T_hot + DT_SHC and
+             sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.T) /
+               oneBedAdHT.nCells_wall_adsorber > T_hot + DT_SHC)) then
+    zflag_ads_der = 1;
+
+  else
+    zflag_ads_der = 0;
+
+  end if;
+
+  if noEvent((sum(oneBedAdHT.adsorberBed.workingPairCell.T) /
+               oneBedAdHT.nCells_sorbent_adsorber < T_med - DT_SHC and
+             sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.T) /
+               oneBedAdHT.nCells_wall_adsorber < T_med - DT_SHC)) then
+    zflag_des_der = 1;
+
+  else
+    zflag_des_der = 0;
+
+  end if;
+
+  if simulate_with_Dymola then
+    //
+    // Without noEvent()-operator --> No system of nonlinear equations!
+    //
+    if openEvaporator >= 0.5 then
+      //
+      // Adsorption phases: Adsorption-based heating and use phases
+      //
+      if (sum(oneBedAdHT.adsorberBed.workingPairCell.T) /
+           oneBedAdHT.nCells_sorbent_adsorber > T_hot + DT_SHC and
+         sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.T) /
+           oneBedAdHT.nCells_wall_adsorber > T_hot + DT_SHC) or
+         (sum(oneBedAdHT.adsorberBed.workingPairCell.T) /
+           oneBedAdHT.nCells_sorbent_adsorber > T_hot and
+         oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow > 0) then
+        //
+        // Activate volume flow through adsorber once temperatures of sorbent and
+        // heat exchanger wall are higher than hot temperature level plus pinch
+        // temperature.
+        //
+        // For avoiding chattering, keep volume flow through adsorber activated as
+        // long as volume flow is already activated and sorbent temperature is
+        // higher than hot temperature level.
+        //
+        V_flow_ads_input = -V_flow_ads;
+
+      else
+        V_flow_ads_input = -0;
+
+      end if;
+
+    else
+      //
+      // Desorption phases: Pre-desorption and desorption phases
+      //
+      if (sum(oneBedAdHT.adsorberBed.workingPairCell.T) /
+           oneBedAdHT.nCells_sorbent_adsorber < T_med - DT_SHC and
+         sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.T) /
+           oneBedAdHT.nCells_wall_adsorber < T_med - DT_SHC) or
+         (sum(oneBedAdHT.adsorberBed.workingPairCell.T) /
+           oneBedAdHT.nCells_sorbent_adsorber < T_med and
+         oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow > 0) then
+        //
+        // Activate volume flow through adsorber once temperatures of sorbent and
+        // heat exchanger wall are lower than medium temperature level minus pinch
+        // temperature.
+        //
+        // For avoiding chattering, keep volume flow through adsorber activated as
+        // long as volume flow is already activated and sorbent temperature is
+        // lower than medium temperature level.
+        //
+        V_flow_ads_input = -V_flow_ads;
+
+      else
+        V_flow_ads_input = -0;
+
+      end if;
+
+    end if;
+
+  else
+    //
+    // With noEvent()-operator --> One volume flow flows through adsorber, it
+    // stays activated for that phase!
+    //
+    // Activate volume flow through adsorber once temperatures of sorbent and
+    // heat exchanger wall are higher than hot temperature level plus pinch
+    // temperature.
+    // Activate volume flow through adsorber once temperatures of sorbent and
+    // heat exchanger wall are lower than medium temperature level minus pinch
+    // temperature.
+    //
+    // For avoiding chattering, keep volume flow through adsorber activated as
+    // long as volume flow is already activated and sorbent temperature is
+    // higher than hot temperature level.
+    // For avoiding chattering, keep volume flow through adsorber activated as
+    // long as volume flow is already activated and sorbent temperature is
+    // lower than medium temperature level.
+    //
+    V_flow_ads_input = if noEvent((openEvaporator >= 0.5 and zflag_ads > 0) or
+                                  (openCondenser >= 0.5 and zflag_des > 0)) then
+      -V_flow_ads else -0;
+
+  end if;
+
+
   //
   // Calculation of energies
   //
