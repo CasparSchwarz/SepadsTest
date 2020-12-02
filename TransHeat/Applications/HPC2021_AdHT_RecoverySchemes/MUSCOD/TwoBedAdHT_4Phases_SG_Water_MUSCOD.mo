@@ -5,17 +5,30 @@ model TwoBedAdHT_4Phases_SG_Water_MUSCOD
   //
   // Definition of inputs
   //
-  input Real openEvaporator(start=1)
-    "Status of valve between evaporator and adsorber"
+  input Real openEvaporator_ads1(start=1)
+    "Status of valve between evaporator and adsorber 1"
     annotation(Dialog(tab="General",group="Inputs"));
-  input Real openCondenser(start=0)
-    "Status of valve between adsorber and condenser"
+  input Real openCondenser_ads1(start=0)
+    "Status of valve between adsorber 1 and condenser"
     annotation(Dialog(tab="General",group="Inputs"));
-  input Modelica.SIunits.Temperature T_input_ads(start=303.15)
-    "Input temperature of adsorber"
+  input Modelica.SIunits.Temperature T_input_ads1(start=388.15)
+    "Input temperature of adsorber 1"
     annotation(Dialog(tab="General",group="Inputs"));
-  input Modelica.SIunits.VolumeFlowRate V_input_ads(start=0)
-    "Input volume flow rate of adsorber"
+  input Modelica.SIunits.VolumeFlowRate V_input_ads1(start=0)
+    "Input volume flow rate of adsorber 1"
+    annotation(Dialog(tab="General",group="Inputs"));
+
+  input Real openEvaporator_ads2(start=0)
+    "Status of valve between evaporator and adsorber 2"
+    annotation(Dialog(tab="General",group="Inputs"));
+  input Real openCondenser_ads2(start=1)
+    "Status of valve between adsorber 2 and condenser"
+    annotation(Dialog(tab="General",group="Inputs"));
+  input Modelica.SIunits.Temperature T_input_ads2(start=358.15)
+    "Input temperature of adsorber 2"
+    annotation(Dialog(tab="General",group="Inputs"));
+  input Modelica.SIunits.VolumeFlowRate V_input_ads2(start=0)
+    "Input volume flow rate of adsorber 2"
     annotation(Dialog(tab="General",group="Inputs"));
 
   //
@@ -29,7 +42,7 @@ model TwoBedAdHT_4Phases_SG_Water_MUSCOD
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=363.15
     "Start value for medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot=383.15
+  parameter Modelica.SIunits.Temperature T_hot=388.15
     "Start value for hot-temperature level";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 11.5/60/1000
@@ -75,7 +88,7 @@ model TwoBedAdHT_4Phases_SG_Water_MUSCOD
   //
   // Definition of model
   //
-  AdsorptionHeatTransformer.TwoBedAdsorptionHeatTransformer oneBedAdHT(
+  AdsorptionHeatTransformer.TwoBedAdsorptionHeatTransformer twoBedAdHT(
     final vleType=sim.vleFluidType1,
     liquidType_adsorber=sim.liquidType2,
     redeclare final model WallMaterial_adsorber =
@@ -86,7 +99,7 @@ model TwoBedAdHT_4Phases_SG_Water_MUSCOD
     final liquidType_cond=sim.liquidType3,
     redeclare final model WallMaterial_cond =
         TILMedia.SolidTypes.TILMedia_Copper,
-    final nCells_wall_evap=oneBedAdHT.nCells_liquid_evap,
+    final nCells_wall_evap=twoBedAdHT.nCells_liquid_evap,
     final nCells_liquid_evap=10,
     final volumeVLE_evap(displayUnit="l") = 0.003,
     final areaVLE_evap=0.051,
@@ -144,7 +157,7 @@ model TwoBedAdHT_4Phases_SG_Water_MUSCOD
     TInitial_wallCellN_adsorber=T_med_start,
     TInitial_liquidCell1_adsorber=T_med_start,
     TInitial_liquidCellN_adsorber=T_med_start,
-    final nCells_wall_cond=oneBedAdHT.nCells_liquid_cond,
+    final nCells_wall_cond=twoBedAdHT.nCells_liquid_cond,
     final nCells_liquid_cond=10,
     final volumeVLE_cond(displayUnit="l") = 0.003373677811,
     final areaVLE_cond=9.503317777e-3,
@@ -173,32 +186,50 @@ model TwoBedAdHT_4Phases_SG_Water_MUSCOD
     TInitial_wallCellN_cond=T_low_start,
     TInitial_liquidCell1_cond=T_low_start,
     TInitial_liquidCellN_cond=T_low_start)
-    "Model of the one-bed adsorption heat transformer"
+    "Model of the two-bed adsorption heat transformer"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 
   //
   // Definition of boundaries
   //
-
 protected
-  Modelica.Blocks.Sources.RealExpression indicator_valveEvap(y=openEvaporator)
-    "Input for status of evaporator-adsorber valve" annotation (Placement(
-        transformation(
+  Modelica.Blocks.Sources.RealExpression indicator_valveEvap_ads1(y=
+        openEvaporator_ads1) "Input for status of evaporator-adsorber1 valve"
+    annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
-        origin={-10,-50})));
-  Modelica.Blocks.Sources.RealExpression indicator_valveCond(y=openCondenser)
-    "Input for status of adsorber-condenser valve" annotation (Placement(
-        transformation(
+        origin={-24,-50})));
+  Modelica.Blocks.Sources.RealExpression indicator_valveCond_ads1(y=
+        openCondenser_ads1) "Input for status of adsorber1-condenser valve"
+    annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=90,
-        origin={10,-50})));
-  Modelica.Blocks.Sources.RealExpression indicator_T_ads(y=T_input_ads)
-    "Input for inlet temperature of adsorber"
+        origin={-16,-50})));
+  Modelica.Blocks.Sources.RealExpression indicator_T_ads1(y=T_input_ads1)
+    "Input for inlet temperature of adsorber 1"
     annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
-  Modelica.Blocks.Sources.RealExpression indicator_V_ads(y=-V_input_ads)
-    "Input for inlet volume flow rate of adsorber"
+  Modelica.Blocks.Sources.RealExpression indicator_V_ads1(y=-V_input_ads1)
+    "Input for inlet volume flow rate of adsorber 1"
     annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
+
+  Modelica.Blocks.Sources.RealExpression indicator_valveEvap_ads2(y=
+        openEvaporator_ads2) "Input for status of evaporator-adsorber2 valve"
+    annotation (Placement(transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=90,
+        origin={24,-50})));
+  Modelica.Blocks.Sources.RealExpression indicator_valveCond_ads2(y=
+        openCondenser_ads2) "Input for status of adsorber2-condenser valve"
+    annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={16,-50})));
+  Modelica.Blocks.Sources.RealExpression indicator_T_ads2(y=T_input_ads2)
+    "Input for inlet temperature of adsorber 2"
+    annotation (Placement(transformation(extent={{100,-6},{80,-26}})));
+  Modelica.Blocks.Sources.RealExpression indicator_V_ads2(y=-V_input_ads2)
+    "Input for inlet volume flow rate of adsorber 2"
+    annotation (Placement(transformation(extent={{100,-14},{80,6}})));
 
   TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_evap(
       boundaryType="p") "Fluid properties at outlet port of evaporator"
@@ -221,20 +252,35 @@ protected
                         "Fluid properties at outlet port of condenser"
     annotation (Placement(transformation(extent={{36,30},{44,10}})));
 
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_ads(
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_ads1(
     boundaryType="V_flow",
     V_flowFixed(displayUnit="l/min") = -V_flow_ads,
     use_temperatureInput=true,
     liquidType=sim.liquidType2,
     use_volumeFlowRateInput=true,
-    TFixed=283.15) "Fluid properties at inlet port of adsorber"
+    TFixed=283.15) "Fluid properties at inlet port of adsorber 1"
     annotation (Placement(transformation(extent={{-64,-20},{-56,0}})));
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads(
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads1(
     boundaryType="p",
     liquidType=sim.liquidType2,
     pFixed=1000000,
-    TFixed=T_med)   "Fluid properties at outlet port of adsorber"
+    TFixed=T_med) "Fluid properties at outlet port of adsorber 1"
     annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
+
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_ads2(
+    boundaryType="V_flow",
+    V_flowFixed(displayUnit="l/min") = -V_flow_ads,
+    use_temperatureInput=true,
+    liquidType=sim.liquidType2,
+    use_volumeFlowRateInput=true,
+    TFixed=283.15) "Fluid properties at inlet port of adsorber 2"
+    annotation (Placement(transformation(extent={{64,-20},{56,0}})));
+  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads2(
+    boundaryType="p",
+    liquidType=sim.liquidType2,
+    pFixed=1000000,
+    TFixed=T_med) "Fluid properties at outlet port of adsorber 2"
+    annotation (Placement(transformation(extent={{64,20},{56,0}})));
 
   //
   // Definition of variables
@@ -245,15 +291,21 @@ public
 
   Modelica.SIunits.Energy Q_E(start=0)
     "Integrated heat flow of evaporator";
-  Modelica.SIunits.Energy Q_A(start=0)
-    "Integrated heat flow of adsorber";
+  Modelica.SIunits.Energy Q_A1(start=0)
+    "Integrated heat flow of adsorber 1";
+  Modelica.SIunits.Energy Q_A2(start=0)
+    "Integrated heat flow of adsorber 2";
   Modelica.SIunits.Energy Q_C(start=0)
     "Integrated heat flow of condenser";
 
-  Modelica.SIunits.Energy Q_A_input(start=0)
-    "Provided energy to adsorber for desorption";
-  Modelica.SIunits.Energy Q_A_use(start=0)
-    "Useful energy provided by adsorber during adsorption";
+  Modelica.SIunits.Energy Q_A1_input(start=0)
+    "Provided energy to adsorber 1 for desorption";
+  Modelica.SIunits.Energy Q_A2_input(start=0)
+    "Provided energy to adsorber 2 for desorption";
+  Modelica.SIunits.Energy Q_A1_use(start=0)
+    "Useful energy provided by adsorber 1 during adsorption";
+  Modelica.SIunits.Energy Q_A2_use(start=0)
+    "Useful energy provided by adsorber 2 during adsorption";
 
   Real Q_A_SHP_sor(unit="J/kg", start=0)
     "Integrated useful heat flow of adsorber for SHP_sor";
@@ -262,21 +314,23 @@ public
   Real Q_A_SHP_sor_ads_evp_cond(unit="J/kg", start=0)
     "Integrated useful heat flow of adsorber for SHP_sor_ads_evp_cond";
 
-  Real COP(unit="J/J") = Q_A_use /
-    (Q_A_input+Q_E+Modelica.Constants.small)
+  Real COP(unit="J/J") = (Q_A1_use + Q_A2_use) /
+    (Q_A1_input+Q_A2_input+Q_E+Modelica.Constants.small)
     "Coefficient of performance";
-  Real SCP_sor(unit="W/kg") = Q_A_use /
-    ((Modelica.Constants.small + time) * (m_sorbent))
+  Real SCP_sor(unit="W/kg") = (Q_A1_use + Q_A2_use) /
+    ((Modelica.Constants.small + time) * (2*m_sorbent))
     "Specific heating power";
-  Real SCP_sor_ads(unit="W/kg") = Q_A_use/
-    ((Modelica.Constants.small + time)*(m_sorbent +
-    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass)))
+  Real SCP_sor_ads(unit="W/kg") = (Q_A1_use + Q_A2_use)/
+    ((Modelica.Constants.small + time)*(2*m_sorbent +
+    sum(twoBedAdHT.adsorberBed1.heatExchanger.wallCell.mass) +
+    sum(twoBedAdHT.adsorberBed2.heatExchanger.wallCell.mass)))
     "Specific heating power";
-  Real SCP_sor_ads_evp_cond(unit="W/kg") = Q_A_use/
-    ((Modelica.Constants.small + time)*(m_sorbent +
-    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass) +
-    sum(oneBedAdHT.evaporator.tube.wallCell.mass) +
-    sum(oneBedAdHT.condenser.tube.wallCell.mass)))
+  Real SCP_sor_ads_evp_cond(unit="W/kg") = (Q_A1_use + Q_A2_use)/
+    ((Modelica.Constants.small + time)*(2*m_sorbent +
+    sum(twoBedAdHT.adsorberBed1.heatExchanger.wallCell.mass) +
+    sum(twoBedAdHT.adsorberBed2.heatExchanger.wallCell.mass) +
+    sum(twoBedAdHT.evaporator.tube.wallCell.mass) +
+    sum(twoBedAdHT.condenser.tube.wallCell.mass)))
     "Specific heating power";
 
   Real SHP_sor_state(unit="W/kg") = Q_A_SHP_sor /
@@ -293,52 +347,82 @@ public
   // Definition of outputs
   //
   output Modelica.SIunits.HeatFlowRate Q_flow_E=
-    oneBedAdHT.evaporator.tube.portA.m_flow*(
-    oneBedAdHT.evaporator.tube.liquidA.h -
-    oneBedAdHT.evaporator.tube.liquidB.h)
+    twoBedAdHT.evaporator.tube.portA.m_flow*(
+    twoBedAdHT.evaporator.tube.liquidA.h-twoBedAdHT.evaporator.tube.liquidB.h)
     "Evaporator heat flow rate: Positive value = From liquid into wall"
     annotation (Dialog(
       tab="General",
       group="Outputs",
       enable=false));
 
-  output Modelica.SIunits.HeatFlowRate Q_flow_A=
-    oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow*(
-    oneBedAdHT.adsorberBed.heatExchanger.liquidA.h -
-    oneBedAdHT.adsorberBed.heatExchanger.liquidB.h)
-    "Heat flow rate of adsorber: Positive value = From liquid into wall"
+  output Modelica.SIunits.HeatFlowRate Q_flow_A1=
+    twoBedAdHT.adsorberBed1.heatExchanger.portA.m_flow*(
+    twoBedAdHT.adsorberBed1.heatExchanger.liquidA.h-
+    twoBedAdHT.adsorberBed1.heatExchanger.liquidB.h)
+    "Heat flow rate of adsorber 1: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_A2=
+    twoBedAdHT.adsorberBed2.heatExchanger.portA.m_flow*(
+    twoBedAdHT.adsorberBed2.heatExchanger.liquidA.h-
+    twoBedAdHT.adsorberBed2.heatExchanger.liquidB.h)
+    "Heat flow rate of adsorber 2: Positive value = From liquid into wall"
     annotation (Dialog(
       tab="General",
       group="Outputs",
       enable=false));
 
   output Modelica.SIunits.HeatFlowRate Q_flow_C=
-    oneBedAdHT.condenser.tube.portA.m_flow*(
-    oneBedAdHT.condenser.tube.liquidB.h -
-    oneBedAdHT.condenser.tube.liquidA.h)
+    twoBedAdHT.condenser.tube.portA.m_flow*(
+    twoBedAdHT.condenser.tube.liquidB.h-twoBedAdHT.condenser.tube.liquidA.h)
     "Condenser heat flow rate: Positive value = From wall into liquid"
     annotation (Dialog(
       tab="General",
       group="Outputs",
       enable=false));
 
-  output Modelica.SIunits.HeatFlowRate Q_flow_A_input=
-    if noEvent((oneBedAdHT.adsorberBed.heatExchanger.liquidB.h
-     < oneBedAdHT.adsorberBed.heatExchanger.liquidA.h) and
-     (openCondenser >= 0.5))
-     then Q_flow_A else 0
-    "Heat flow rate of adsorber: Positive value = From liquid into wall"
+  output Modelica.SIunits.HeatFlowRate Q_flow_A1_input=
+    if noEvent((twoBedAdHT.adsorberBed1.heatExchanger.liquidB.h
+     <twoBedAdHT.adsorberBed1.heatExchanger.liquidA.h)  and
+     (openCondenser_ads1 >= 0.5))
+     then Q_flow_A1 else 0
+    "Heat flow rate of adsorber 1: Positive value = From liquid into wall"
     annotation (Dialog(
       tab="General",
       group="Outputs",
       enable=false));
 
-  output Modelica.SIunits.HeatFlowRate Q_flow_A_use=
-    if noEvent((oneBedAdHT.adsorberBed.heatExchanger.liquidB.h
-     > oneBedAdHT.adsorberBed.heatExchanger.liquidA.h) and
-     (openEvaporator >= 0.5))
-     then -Q_flow_A else 0
-    "Heat flow rate of adsorber: Positive value = From wall into liquid"
+  output Modelica.SIunits.HeatFlowRate Q_flow_A2_input=
+    if noEvent((twoBedAdHT.adsorberBed2.heatExchanger.liquidB.h
+     <twoBedAdHT.adsorberBed2.heatExchanger.liquidA.h)  and
+     (openCondenser_ads2 >= 0.5))
+     then Q_flow_A2 else 0
+    "Heat flow rate of adsorber 2: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_A1_use=
+    if noEvent((twoBedAdHT.adsorberBed1.heatExchanger.liquidB.h
+     >twoBedAdHT.adsorberBed1.heatExchanger.liquidA.h)  and
+     (openEvaporator_ads1 >= 0.5))
+     then -Q_flow_A1 else 0
+    "Heat flow rate of adsorber 1: Positive value = From wall into liquid"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate Q_flow_A2_use=
+    if noEvent((twoBedAdHT.adsorberBed2.heatExchanger.liquidB.h
+     >twoBedAdHT.adsorberBed2.heatExchanger.liquidA.h)  and
+     (openEvaporator_ads2 >= 0.5))
+     then -Q_flow_A2 else 0
+    "Heat flow rate of adsorber 2: Positive value = From wall into liquid"
     annotation (Dialog(
       tab="General",
       group="Outputs",
@@ -349,61 +433,86 @@ equation
   // Calculation of energies
   //
   der(Q_E) = Q_flow_E;
-  der(Q_A) = Q_flow_A;
+  der(Q_A1) = Q_flow_A1;
+  der(Q_A2) = Q_flow_A2;
   der(Q_C) = Q_flow_C;
 
-  der(Q_A_input) = Q_flow_A_input;
-  der(Q_A_use) = Q_flow_A_use;
+  der(Q_A1_input) = Q_flow_A1_input;
+  der(Q_A2_input) = Q_flow_A2_input;
+  der(Q_A1_use) = Q_flow_A1_use;
+  der(Q_A2_use) = Q_flow_A2_use;
 
-  der(Q_A_SHP_sor) = Q_flow_A_use/m_sorbent;
-  der(Q_A_SHP_sor_ads) =Q_flow_A_use/(m_sorbent +
-    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass));
-  der(Q_A_SHP_sor_ads_evp_cond) =Q_flow_A_use/(m_sorbent +
-    sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass) +
-    sum(oneBedAdHT.evaporator.tube.wallCell.mass) +
-    sum(oneBedAdHT.condenser.tube.wallCell.mass));
+  der(Q_A_SHP_sor) = (Q_flow_A1_use+Q_flow_A2_use)/(2*m_sorbent);
+  der(Q_A_SHP_sor_ads) =(Q_flow_A1_use+Q_flow_A2_use)/(2*m_sorbent +
+    sum(twoBedAdHT.adsorberBed1.heatExchanger.wallCell.mass) +
+    sum(twoBedAdHT.adsorberBed2.heatExchanger.wallCell.mass));
+  der(Q_A_SHP_sor_ads_evp_cond) =(Q_flow_A1_use+Q_flow_A2_use)/(2*m_sorbent +
+    sum(twoBedAdHT.adsorberBed1.heatExchanger.wallCell.mass) +
+    sum(twoBedAdHT.adsorberBed2.heatExchanger.wallCell.mass) +
+    sum(twoBedAdHT.evaporator.tube.wallCell.mass) +
+    sum(twoBedAdHT.condenser.tube.wallCell.mass));
 
   //
   // Connections
   //
-  connect(liquidBoundaryInlet_evap.port, oneBedAdHT.portA_evap) annotation (
+  connect(liquidBoundaryInlet_evap.port,twoBedAdHT. portA_evap) annotation (
       Line(
       points={{-40,-20},{-30,-20},{-30,-14},{-17.6,-14}},
       color={0,170,238},
       thickness=0.5));
-  connect(oneBedAdHT.portB_evap, liquidBoundaryOutlet_evap.port) annotation (
+  connect(twoBedAdHT.portB_evap, liquidBoundaryOutlet_evap.port) annotation (
       Line(
       points={{17.6,-14},{30,-14},{30,-20},{40,-20}},
       color={0,170,238},
       thickness=0.5));
-  connect(liquidBoundaryInlet_cond.port, oneBedAdHT.portA_cond) annotation (
+  connect(liquidBoundaryInlet_cond.port,twoBedAdHT. portA_cond) annotation (
       Line(
       points={{-40,20},{-30,20},{-30,14},{-17.6,14}},
       color={0,170,238},
       thickness=0.5));
-  connect(oneBedAdHT.portB_cond, liquidBoundaryOutlet_cond.port) annotation (
+  connect(twoBedAdHT.portB_cond, liquidBoundaryOutlet_cond.port) annotation (
       Line(
       points={{17.6,14},{30,14},{30,20},{40,20}},
       color={0,170,238},
       thickness=0.5));
-  connect(liquidBoundaryInlet_ads.port, oneBedAdHT.portA_bed1) annotation (Line(
+  connect(liquidBoundaryInlet_ads1.port, twoBedAdHT.portA_bed1) annotation (
+      Line(
       points={{-60,-10},{-40,-10},{-40,-2},{-18,-2}},
       color={0,170,238},
       thickness=0.5));
-  connect(oneBedAdHT.portB_bed1, liquidBoundaryOutlet_ads.port) annotation (
+  connect(twoBedAdHT.portB_bed1, liquidBoundaryOutlet_ads1.port) annotation (
       Line(
       points={{-18,2},{-40,2},{-40,10},{-60,10}},
       color={0,170,238},
       thickness=0.5));
+  connect(liquidBoundaryInlet_ads2.port, twoBedAdHT.portA_bed2) annotation (
+      Line(
+      points={{60,-10},{40,-10},{40,-2},{18,-2}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(twoBedAdHT.portB_bed2, liquidBoundaryOutlet_ads2.port) annotation (
+      Line(
+      points={{18,2},{40,2},{40,10},{60,10}},
+      color={0,170,238},
+      thickness=0.5));
 
-  connect(indicator_T_ads.y, liquidBoundaryInlet_ads.T_in) annotation (Line(
+  connect(indicator_T_ads1.y, liquidBoundaryInlet_ads1.T_in) annotation (Line(
         points={{-79,-16},{-72,-16},{-72,-12},{-64,-12}}, color={0,0,127}));
-  connect(indicator_V_ads.y, liquidBoundaryInlet_ads.V_flow_in) annotation (
+  connect(indicator_V_ads1.y, liquidBoundaryInlet_ads1.V_flow_in) annotation (
       Line(points={{-79,-4},{-72,-4},{-72,-8},{-64,-8}}, color={0,0,127}));
-  connect(indicator_valveEvap.y, oneBedAdHT.adsorber_evap) annotation (Line(
-        points={{-10,-39},{-10,-34},{-4,-34},{-4,-22}}, color={0,0,127}));
-  connect(indicator_valveCond.y, oneBedAdHT.adsorber_cond) annotation (Line(
-        points={{10,-39},{10,-34},{4,-34},{4,-22}}, color={0,0,127}));
+  connect(indicator_valveEvap_ads1.y, twoBedAdHT.adsorber1_evap) annotation (
+      Line(points={{-24,-39},{-24,-28},{-8,-28},{-8,-22}}, color={0,0,127}));
+  connect(indicator_valveCond_ads1.y, twoBedAdHT.adsorber1_cond) annotation (
+      Line(points={{-16,-39},{-16,-30},{-4,-30},{-4,-22}},
+                                                       color={0,0,127}));
+  connect(twoBedAdHT.adsorber2_cond, indicator_valveCond_ads2.y) annotation (
+      Line(points={{4,-22},{4,-30},{16,-30},{16,-39}}, color={0,0,127}));
+  connect(twoBedAdHT.adsorber2_evap, indicator_valveEvap_ads2.y) annotation (
+      Line(points={{8,-22},{8,-28},{24,-28},{24,-39}}, color={0,0,127}));
+  connect(indicator_V_ads2.y, liquidBoundaryInlet_ads2.V_flow_in) annotation (
+      Line(points={{79,-4},{72,-4},{72,-8},{64,-8}}, color={0,0,127}));
+  connect(indicator_T_ads2.y, liquidBoundaryInlet_ads2.T_in) annotation (Line(
+        points={{79,-16},{72,-16},{72,-12},{64,-12}}, color={0,0,127}));
 
   //
   // Annotations

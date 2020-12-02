@@ -440,7 +440,7 @@ equation
         V_flow_ads_input = -V_flow_ads;
 
       else
-        V_flow_ads_input = -0;
+        V_flow_ads_input = -Modelica.Constants.small;
 
       end if;
 
