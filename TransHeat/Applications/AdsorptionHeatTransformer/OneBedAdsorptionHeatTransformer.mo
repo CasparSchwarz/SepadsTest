@@ -554,6 +554,7 @@ public
     redeclare final model TubeSideHeatTransferModel =
         TubeSideHeatTransferModel_adsorber,
     redeclare final model PressureDropModel = PressureDropModel_adsorber,
+    final allow_MassRecovery=false,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false, type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
     redeclare final model MassTransfer_portA = MassTransfer_portA_adsorber,

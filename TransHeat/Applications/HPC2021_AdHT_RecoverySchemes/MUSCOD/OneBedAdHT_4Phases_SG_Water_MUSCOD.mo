@@ -6,24 +6,19 @@ model OneBedAdHT_4Phases_SG_Water_MUSCOD
   // Definition of inputs
   //
   input Real openEvaporator(start=1)
-    "Status of valve between evaporator and adsorber"
-    annotation(Dialog(tab="General",group="Inputs"));
+    "Status of valve between evaporator and adsorber";
   input Real openCondenser(start=0)
-    "Status of valve between adsorber and condenser"
-    annotation(Dialog(tab="General",group="Inputs"));
+    "Status of valve between adsorber and condenser";
   input Modelica.SIunits.Temperature T_input_ads(start=303.15)
-    "Input temperature of adsorber"
-    annotation(Dialog(tab="General",group="Inputs"));
+    "Input temperature of adsorber";
   input Modelica.SIunits.VolumeFlowRate V_input_ads(start=0)
-    "Input volume flow rate of adsorber"
-    annotation(Dialog(tab="General",group="Inputs"));
+    "Input volume flow rate of adsorber";
 
   //
   // Definition of parameters
   //
   parameter Real COP_min(unit="J/J") = 0.1
-    "Minimum coefficient of performance"
-    annotation (Dialog(tab="General", group="Evaluation"));
+    "Minimum coefficient of performance";
 
   parameter Modelica.SIunits.Temperature T_low=298.15
     "Start value for low-temperature level";
@@ -53,20 +48,35 @@ model OneBedAdHT_4Phases_SG_Water_MUSCOD
   parameter Modelica.SIunits.ThermalConductance alphaA_cond=3174
     "Constant value for alphaA at VLE-side in condenser";
 
-  parameter Real D_des=1.8e-10 "Diffusion coefficient during desorption";
-  parameter Real D_ads=1.8e-10 "Diffusion coefficient during adsorption";
+  parameter Real D_des=1.8e-10
+    "Diffusion coefficient during desorption";
+  parameter Real D_ads=1.8e-10
+    "Diffusion coefficient during adsorption";
 
   parameter Modelica.SIunits.Temperature T_low_start=T_low
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med_start=T_med
     "Start value for low-temperature level";
 
+  final parameter Modelica.SIunits.Density d_evap=
+    TILMedia.LiquidFunctions.density_Txi(sim.liquidType1, T_med)
+    "Fixed value for desnity of evaporator's heat transfer fluid at medium temperature";
+  final parameter Modelica.SIunits.Density d_ads_med=
+    TILMedia.LiquidFunctions.density_Txi(sim.liquidType2, T_med)
+    "Fixed value for desnity of adsorber's heat transfer fluid at medium temperature";
+  final parameter Modelica.SIunits.Density d_ads_hot=
+    TILMedia.LiquidFunctions.density_Txi(sim.liquidType2, T_hot)
+    "Fixed value for desnity of adsorber's heat transfer fluid at medium temperature";
+  final parameter Modelica.SIunits.Density d_cond=
+    TILMedia.LiquidFunctions.density_Txi(sim.liquidType3, T_low)
+    "Fixed value for desnity of condenser's heat transfer fluid at low temperature";
+
   //
   // Definition of system information manager
   //
-  inner TIL.SystemInformationManager sim(redeclare
-    TILMedia.LiquidTypes.TILMedia_Water liquidType1, redeclare
-      TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
+  inner TIL.SystemInformationManager sim(
+    redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType1,
+    redeclare TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
     redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType2,
     redeclare TILMedia.LiquidTypes.TILMedia_Water liquidType3)
     "System Information Manager"
@@ -179,7 +189,6 @@ model OneBedAdHT_4Phases_SG_Water_MUSCOD
   //
   // Definition of boundaries
   //
-
 protected
   Modelica.Blocks.Sources.RealExpression indicator_valveEvap(y=openEvaporator)
     "Input for status of evaporator-adsorber valve" annotation (Placement(
@@ -196,51 +205,66 @@ protected
   Modelica.Blocks.Sources.RealExpression indicator_T_ads(y=T_input_ads)
     "Input for inlet temperature of adsorber"
     annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
-  Modelica.Blocks.Sources.RealExpression indicator_V_ads(y=-V_input_ads)
-    "Input for inlet volume flow rate of adsorber"
+  Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads(y=if noEvent(
+        openEvaporator >= 0.5) then -V_input_ads*d_ads_hot else -V_input_ads*
+        d_ads_med) "Input for inlet mass flow rate of adsorber"
     annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
 
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_evap(
-      boundaryType="p") "Fluid properties at outlet port of evaporator"
-    annotation (Placement(transformation(extent={{36,-30},{44,-10}})));
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_evap(
-    boundaryType="V_flow",
-    V_flowFixed(displayUnit="l/min") = -V_flow_evp,
-    final TFixed=T_med)
-                   "Fluid properties at inlet port of evaporator"
+  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_evap(
+    boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
+    use_h=false,
+    T=T_med,
+    liquidType=sim.liquidType1)
+    "Fluid properties at outlet port of evaporator"
+    annotation (Placement(transformation(extent={{44,-30},{36,-10}})));
+  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_evap(
+    boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
+    use_h=false,
+    m_flow=-d_evap*V_flow_evp,
+    T=T_med,
+    liquidType=sim.liquidType1)
+    "Fluid properties at inlet port of evaporator"
     annotation (Placement(transformation(extent={{-44,-30},{-36,-10}})));
 
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_cond(
-    boundaryType="V_flow",
-    V_flowFixed(displayUnit="l/min") = -V_flow_cond,
-    liquidType=sim.liquidType3,
-    TFixed=T_low)  "Fluid properties at inlet port of condenser"
+  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_cond(
+    boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
+    use_h=false,
+    m_flow=-d_cond*V_flow_cond,
+    T=T_low,
+    liquidType=sim.liquidType3)
+    "Fluid properties at inlet port of condenser"
     annotation (Placement(transformation(extent={{-44,30},{-36,10}})));
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_cond(
-      boundaryType="p", liquidType=sim.liquidType3)
-                        "Fluid properties at outlet port of condenser"
-    annotation (Placement(transformation(extent={{36,30},{44,10}})));
+  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_cond(
+    boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
+    use_h=false,
+    T=T_low,
+    liquidType=sim.liquidType3)
+    "Fluid properties at outlet port of condenser"
+    annotation (Placement(transformation(extent={{44,30},{36,10}})));
 
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryInlet_ads(
-    boundaryType="V_flow",
-    V_flowFixed(displayUnit="l/min") = -V_flow_ads,
-    use_temperatureInput=true,
-    liquidType=sim.liquidType2,
-    use_volumeFlowRateInput=true,
-    TFixed=283.15) "Fluid properties at inlet port of adsorber"
+  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_ads(
+    boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
+    use_h=false,
+    use_mFlowInput=true,
+    use_TInput=true,
+    liquidType=sim.liquidType2)
+    "Fluid properties at inlet port of adsorber"
     annotation (Placement(transformation(extent={{-64,-20},{-56,0}})));
-  TIL.LiquidComponents.Boundaries.Boundary liquidBoundaryOutlet_ads(
-    boundaryType="p",
-    liquidType=sim.liquidType2,
-    pFixed=1000000,
-    TFixed=T_med)   "Fluid properties at outlet port of adsorber"
+  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_ads(
+    boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
+    use_h=false,
+    p=1000000,
+    use_TInput=false,
+    T=T_med,
+    liquidType=sim.liquidType2)
+    "Fluid properties at outlet port of adsorber"
     annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
 
   //
   // Definition of variables
   //
 public
-  Real aux = Q_flow_E * COP_min
+  Real aux = Q_flow_E * COP_min * T_low * T_med * T_hot
     "Auxillary variable to see COP_min and fin_pich in MoBA MUSCOD";
 
   Modelica.SIunits.Energy Q_E(start=0)
@@ -396,10 +420,12 @@ equation
       color={0,170,238},
       thickness=0.5));
 
-  connect(indicator_T_ads.y, liquidBoundaryInlet_ads.T_in) annotation (Line(
-        points={{-79,-16},{-72,-16},{-72,-12},{-64,-12}}, color={0,0,127}));
-  connect(indicator_V_ads.y, liquidBoundaryInlet_ads.V_flow_in) annotation (
-      Line(points={{-79,-4},{-72,-4},{-72,-8},{-64,-8}}, color={0,0,127}));
+  connect(indicator_T_ads.y, liquidBoundaryInlet_ads.T_input) annotation (Line(
+        points={{-79,-16},{-72,-16},{-72,-10},{-60.48,-10}},
+                                                          color={0,0,127}));
+  connect(indicator_m_flow_ads.y, liquidBoundaryInlet_ads.m_flow_input)
+    annotation (Line(points={{-79,-4},{-72,-4},{-72,-7},{-60.48,-7}},
+                                                                   color={0,0,127}));
   connect(indicator_valveEvap.y, oneBedAdHT.adsorber_evap) annotation (Line(
         points={{-10,-39},{-10,-34},{-4,-34},{-4,-22}}, color={0,0,127}));
   connect(indicator_valveCond.y, oneBedAdHT.adsorber_cond) annotation (Line(

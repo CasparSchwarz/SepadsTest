@@ -1,7 +1,8 @@
 within TransHeat.Components.ClosedAdsorbers;
 model ClosedAdsorber
   "Closed adsorber model"
-  extends BaseClasses.partialAdsorber_SingleComponent;
+  extends BaseClasses.partialAdsorber_SingleComponent(
+    workingPairCell(each final nPorts_B=1));
 
 equation
   //
@@ -16,9 +17,9 @@ equation
       points={{0,70},{0,14}},
       color={153,204,0},
       thickness=0.5));
-  connect(workingPairCell.vlePortB, vLeSplitterJunction_B.vLeFluidPortB)
+  connect(vLeSplitterJunction_B.vLeFluidPortB, workingPairCell.vlePortB[1])
     annotation (Line(
-      points={{0,-10},{0,-70}},
+      points={{0,-70},{0,-10}},
       color={153,204,0},
       thickness=0.5));
 end ClosedAdsorber;

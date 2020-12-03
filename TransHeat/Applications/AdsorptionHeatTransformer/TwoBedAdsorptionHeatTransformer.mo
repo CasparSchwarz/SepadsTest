@@ -556,6 +556,7 @@ public
         TubeSideHeatTransferModel_adsorber,
     redeclare final model PressureDropModel =
         PressureDropModel_adsorber,
+    final allow_MassRecovery=false,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false,
           type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
@@ -599,6 +600,7 @@ public
         TubeSideHeatTransferModel_adsorber,
     redeclare final model PressureDropModel =
         PressureDropModel_adsorber,
+    final allow_MassRecovery=false,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false,
           type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
@@ -678,6 +680,24 @@ public
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-20,-110})));
+  Modelica.Blocks.Interfaces.RealInput adsorber2_cond
+    "Input defining status of condenser valve of adsorber 2" annotation (
+      Placement(transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=90,
+        origin={20,-100}), iconTransformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={20,-110})));
+  Modelica.Blocks.Interfaces.RealInput adsorber2_evap
+    "Input defining status of evaporator valve of adsorber 2" annotation (
+      Placement(transformation(
+        extent={{-10,10},{10,-10}},
+        rotation=90,
+        origin={40,-100}), iconTransformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={40,-110})));
 
   TIL.Connectors.LiquidPort portA_evap(final liquidType=liquidType_evap)
     "Port A of evaporator"
@@ -715,25 +735,6 @@ public
     annotation (Placement(transformation(extent={{80,-20},{100,0}}),
         iconTransformation(extent={{80,-20},{100,0}})));
 
-  Modelica.Blocks.Interfaces.RealInput adsorber2_cond
-    "Input defining status of condenser valve of adsorber 2" annotation (
-      Placement(transformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={20,-100}), iconTransformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={20,-110})));
-public
-  Modelica.Blocks.Interfaces.RealInput adsorber2_evap
-    "Input defining status of evaporator valve of adsorber 2" annotation (
-      Placement(transformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={40,-100}), iconTransformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={40,-110})));
 equation
   //
   // Connections of peripherial components

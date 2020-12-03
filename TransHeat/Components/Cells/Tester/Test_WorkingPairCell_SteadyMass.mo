@@ -21,7 +21,8 @@ model Test_WorkingPairCell_SteadyMass "Model to test working pair cells"
         Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
           type_isotherm=Internals.Types.Isotherm.Classical,
           type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.Bonding),
-    steadyStateContinuity=true) "Working pair cell"
+    steadyStateContinuity=true,
+    nPorts_B=1) "Working pair cell"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
 protected
@@ -69,7 +70,7 @@ equation
       points={{-40,0},{-7,0}},
       color={153,204,0},
       thickness=0.5));
-  connect(boundaryB1.port, workingPairCell.vlePortB) annotation (Line(
+  connect(boundaryB1.port, workingPairCell.vlePortB[1]) annotation (Line(
       points={{40,0},{5,0}},
       color={153,204,0},
       thickness=0.5));

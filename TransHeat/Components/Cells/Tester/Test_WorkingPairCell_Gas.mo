@@ -21,7 +21,8 @@ model Test_WorkingPairCell_Gas
     steadyStateContinuity=false,
     use_state_pT=true,
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse))
+        Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+    nPorts_B=1)
     "Working pair cell"
     annotation (Placement(transformation(extent={{-10,30},{10,50}})));
 
@@ -110,7 +111,7 @@ equation
       points={{-40,40},{-7,40}},
       color={153,204,0},
       thickness=0.5));
-  connect(boundaryB1.port, workingPairCell.vlePortB) annotation (Line(
+  connect(boundaryB1.port, workingPairCell.vlePortB[1]) annotation (Line(
       points={{40,40},{5,40}},
       color={153,204,0},
       thickness=0.5));

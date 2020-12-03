@@ -22,13 +22,15 @@ T_low = 273.15 + 25
 T_med = 273.15 + 85
 T_high = 273.15 + 115
 
+c_scale = 50
 DT_pinch = 1
 
+name = 'OneBedAdHT_4Phases_SG_Water'
 
 #%% Setup
 #
 ocp = momu.OptimalControlProblem()
-ocp.loadFMU('FMU/OneBedAdHT_4Phases.fmu')
+ocp.loadFMU('FMU/'+name+'.fmu')
 
 #Found input variables:
 #
@@ -42,40 +44,41 @@ ocp.loadFMU('FMU/OneBedAdHT_4Phases.fmu')
 #p0:  COP_min
 #p1:  T_low
 #p2:  T_med
-#p3:  V_flow_evp
-#p4:  V_flow_cond
-#p5:  m_sorbent
-#p6:  alphaA_evp
-#p7:  alphaA_adsorber
-#p8:  alphaA_cond
-#p9:  D_des
-#p10:  D_ads
-#p11:  oneBedAdHT.evpGeometry.length
-#p12:  oneBedAdHT.adsorberGeometry.length_hx
-#p13:  oneBedAdHT.condGeometry.length
-#p14:  oneBedAdHT.condenser.tube.liquidCell[1].heatTransfer.coilDiameter
-#p15:  oneBedAdHT.condenser.tube.liquidCell[2].heatTransfer.coilDiameter
-#p16:  oneBedAdHT.condenser.tube.liquidCell[3].heatTransfer.coilDiameter
-#p17:  oneBedAdHT.condenser.tube.liquidCell[4].heatTransfer.coilDiameter
-#p18:  oneBedAdHT.condenser.tube.liquidCell[5].heatTransfer.coilDiameter
-#p19:  oneBedAdHT.condenser.tube.liquidCell[6].heatTransfer.coilDiameter
-#p20:  oneBedAdHT.condenser.tube.liquidCell[7].heatTransfer.coilDiameter
-#p21:  oneBedAdHT.condenser.tube.liquidCell[8].heatTransfer.coilDiameter
-#p22:  oneBedAdHT.condenser.tube.liquidCell[9].heatTransfer.coilDiameter
-#p23:  oneBedAdHT.condenser.tube.liquidCell[10].heatTransfer.coilDiameter
-#p24:  oneBedAdHT.condenser.use_stateLimiter
-#p25:  oneBedAdHT.condenser.dh_VLE
-#p26:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
-#p27:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.use_CharCurveLimiter
-#p28:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.A_min
-#p29:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p30:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.use_CharCurveLimiter
-#p31:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.A_min
-#p32:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p33:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.use_CharCurveLimiter
-#p34:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.A_min
-#p35:  oneBedAdHT.evaporator.use_stateLimiter
-#p36:  oneBedAdHT.evaporator.dh_VLE
+#p3:  T_hot
+#p4:  V_flow_evp
+#p5:  V_flow_cond
+#p6:  m_sorbent
+#p7:  alphaA_evp
+#p8:  alphaA_adsorber
+#p9:  alphaA_cond
+#p10:  D_des
+#p11:  D_ads
+#p12:  oneBedAdHT.evpGeometry.length
+#p13:  oneBedAdHT.adsorberGeometry.length_hx
+#p14:  oneBedAdHT.condGeometry.length
+#p15:  oneBedAdHT.condenser.tube.liquidCell[1].heatTransfer.coilDiameter
+#p16:  oneBedAdHT.condenser.tube.liquidCell[2].heatTransfer.coilDiameter
+#p17:  oneBedAdHT.condenser.tube.liquidCell[3].heatTransfer.coilDiameter
+#p18:  oneBedAdHT.condenser.tube.liquidCell[4].heatTransfer.coilDiameter
+#p19:  oneBedAdHT.condenser.tube.liquidCell[5].heatTransfer.coilDiameter
+#p20:  oneBedAdHT.condenser.tube.liquidCell[6].heatTransfer.coilDiameter
+#p21:  oneBedAdHT.condenser.tube.liquidCell[7].heatTransfer.coilDiameter
+#p22:  oneBedAdHT.condenser.tube.liquidCell[8].heatTransfer.coilDiameter
+#p23:  oneBedAdHT.condenser.tube.liquidCell[9].heatTransfer.coilDiameter
+#p24:  oneBedAdHT.condenser.tube.liquidCell[10].heatTransfer.coilDiameter
+#p25:  oneBedAdHT.condenser.use_stateLimiter
+#p26:  oneBedAdHT.condenser.dh_VLE
+#p27:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
+#p28:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.use_CharCurveLimiter
+#p29:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.A_min
+#p30:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
+#p31:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.use_CharCurveLimiter
+#p32:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.A_min
+#p33:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
+#p34:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.use_CharCurveLimiter
+#p35:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.A_min
+#p36:  oneBedAdHT.evaporator.use_stateLimiter
+#p37:  oneBedAdHT.evaporator.dh_VLE
 #
 #Found differential states:
 #
@@ -276,18 +279,19 @@ xFixed[86:94] = 1                   # Energien
 ocp.selectParameters(['COP_min',
                       'T_low',
                       'T_med',
+                      'T_hot',
                       'V_flow_evp',
                       'V_flow_cond'])
 
 cop_min = 0.1
 
-p0=np.array([cop_min, T_low, T_med, 11.5/60/1000, 6.7/10/1000])
-pLB=np.array([cop_min, T_low, T_med, 11.5/60/1000, 6.7/10/1000])
-pUB=np.array([cop_min, T_low, T_med, 11.5/60/1000, 6.7/10/1000])
-pScale=np.array([cop_min, T_low, T_med, 11.5/60/1000, 6.7/10/1000])
+p0=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
+pLB=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
+pUB=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
+pScale=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
 
-pFixed=np.zeros(5,dtype=bool)
-pFixed[0:5] = 1
+pFixed=np.zeros(6,dtype=bool)
+pFixed[0:6] = 1
 
 
 # %% Inputs: 
@@ -299,7 +303,7 @@ uUB=np.array([1, 1, T_high, 10/60/1000])
 uFixed=np.ones(4)
 
 
-# %% Stage 1 - Vordesorption
+# %% Stage 1 - Aufheizphase
 #
 u0 = np.array([1, 0, T_med, 0])
 uScale = np.array([1, 0, T_med, 0])
@@ -310,7 +314,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=0)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=0)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale, stageIndex=0)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=c_scale, uScale=uScale, stageIndex=0)
 
 ocp.setTimeHorizon(nmsi=1, hstart=25,
                    hlbound=5, hubound=5000,
@@ -331,7 +335,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=1)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=1)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale1, stageIndex=1)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=c_scale, uScale=uScale1, stageIndex=1)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
                    hlbound=25, hubound=5000,
@@ -352,7 +356,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed2,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=2)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=2)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale2, stageIndex=2)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=c_scale, uScale=uScale2, stageIndex=2)
 
 ocp.setTimeHorizon(nmsi=1, hstart=25,
                    hlbound=5, hubound=5000,
@@ -373,7 +377,7 @@ ocp.setInitialValues(xInit=x0, xFixed=xFixed3,
 
 ocp.setLowerBounds(xBounds=xLB, pBounds=pLB, uBounds=uLB, stageIndex=3)
 ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=3)
-ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=50, uScale=uScale3, stageIndex=3)
+ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=c_scale, uScale=uScale3, stageIndex=3)
 
 ocp.setTimeHorizon(nmsi=1, hstart=150,
                    hlbound=25, hubound=5000,
@@ -465,7 +469,6 @@ ocp.setCostFunction(mval  = '-x91 / *ts', stageIndex=3)         # SHP_sor Modeli
 
 #%% Optimisation
 #
-
 ocp.config.libqps='qps_qpopt'
 ocp.config.itmax = 150
 #ocp.config.libhessian = 'hess_update'
@@ -474,8 +477,8 @@ ocp.config.itmax = 150
 #results=ocp.solve(writeDAT=True, writeCPP=True, compileCPP=True)
 #results=ocp.solve(writeDAT=True, writeCPP=False, compileCPP=True)
 
-COP_min = 0.3150
-COP_max = 0.4250
+COP_min = 0.3200
+COP_max = 0.4200
 COP_RANGE = np.arange(COP_min, COP_max, 0.0050)
 
 Columns = ['T_low',
@@ -495,14 +498,41 @@ Columns = ['T_low',
 df_results = pd.DataFrame(index=np.arange(COP_RANGE.size), columns=Columns)
 df_results = df_results.fillna(0)
 
+
+# Correct CPP to allow optimizing Pareto frontier:
+# Remove double 'e'-constraint frome last stage
+#
+highestStageIndex = 3
+
+ocp.writeCPP()
+
+with open(name+'.cpp', 'r') as file:
+    filedate = file.read()
+    
+filedate = \
+    filedate.replace('def_mpc('+str(highestStageIndex)+', "e", 0, 0, 0, NULL, rcfcn1);', 
+                     '//def_mpc('+str(highestStageIndex)+', "e", 0, 0, 0, NULL, rcfcn1);')
+filedate = \
+    filedate.replace('def_mpc('+str(highestStageIndex)+', "e", NPR_'+str(highestStageIndex)+', NRD_E_'+str(highestStageIndex)+', NRDE_E_'+str(highestStageIndex)+', rdfcn_E_'+str(highestStageIndex)+', NULL);', 
+                     'def_mpc('+str(highestStageIndex)+', "e", NPR_'+str(highestStageIndex)+', NRD_E_'+str(highestStageIndex)+', NRDE_E_'+str(highestStageIndex)+', rdfcn_E_'+str(highestStageIndex)+', rcfcn1);')
+
+with open(name+'.cpp', 'w') as file:
+    file.write(filedate)
+
+
+# Optimize Pareto frontier using epsilon-constraint method
+#
 for ind, val in enumerate(COP_RANGE):
     # Optimise AdHT
     #
-    ocp.loadSettings(resultAsStart="all")
-    ocp.config.pstart[0] = val
-#    results = ocp.solve(writeDAT=True, writeCPP=True, compileCPP=True)
-#    results = ocp.solve(writeDAT=True, writeCPP=False, compileCPP=True)
-    results = ocp.solve(writeDAT=True, writeCPP=False, compileCPP=False)
+    if ind == 0:
+        ocp.config.pstart[0] = val
+        results = ocp.solve(writeDAT=True, writeCPP=False, compileCPP=True)
+        
+    else:
+        ocp.loadSettings(resultAsStart="all")
+        ocp.config.pstart[0] = val        
+        results = ocp.solve(writeDAT=True, writeCPP=False, compileCPP=False)
     
     tau_ph = results.time[1][0]
     tau_use = results.time[3][0] - results.time[1][0]

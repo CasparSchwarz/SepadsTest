@@ -21,7 +21,8 @@ model Test_WorkingPairCell_SorpLib
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
           type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.Bonding,
-          type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse))
+          type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+    nPorts_B=1)
     "Working pair cell"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
@@ -111,7 +112,7 @@ equation
       points={{-40,50},{-7,50}},
       color={153,204,0},
       thickness=0.5));
-  connect(boundaryB1.port, workingPairCell.vlePortB) annotation (Line(
+  connect(boundaryB1.port, workingPairCell.vlePortB[1]) annotation (Line(
       points={{40,50},{5,50}},
       color={153,204,0},
       thickness=0.5));

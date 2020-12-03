@@ -4,6 +4,10 @@ model WorkingPairCell "Model for working pair cell"
   //
   // Definition of parameters
   //
+  parameter Integer nPorts_B=0
+    "Number of VLE ports for B (e.g., 2 ports are required for MR in closed systems)"
+    annotation (Dialog(connectorSizing=true));
+
   parameter Modelica.SIunits.Mass m_sorbent = 2.5
     "Mass of dry sorbent"
     annotation(Dialog(tab="General",group="Working Pair"));
@@ -112,9 +116,9 @@ public
     final h_limit=-1e6)
     "VLE port A"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
-  TIL.Connectors.VLEFluidPort vlePortB(
-    final vleFluidType=vleType,
-    final h_limit=-1e6)
+  TIL.Connectors.VLEFluidPort[nPorts_B] vlePortB(
+    each final vleFluidType=vleType,
+    each final h_limit=-1e6)
     "VLE port B"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
   TIL.Connectors.HeatPort heatPortA
@@ -171,8 +175,10 @@ equation
 
   vlePortA.p = p
     "No pressure loss";
-  vlePortB.p = p
-    "No pressure loss";
+  for i in 1:nPorts_B loop
+    vlePortB[i].p = p
+      "No pressure loss";
+  end for;
 
   //
   // Energy balance
@@ -180,15 +186,17 @@ equation
   der(T) = 1 / (m_sorbent*workingPair.dudT_x) *
     (vlePortA.m_flow*noEvent(actualStream(vlePortA.h_outflow)) -
     vlePortA.m_flow*workingPair.u_adsorpt +
-    vlePortB.m_flow*noEvent(actualStream(vlePortB.h_outflow)) -
-    vlePortB.m_flow*workingPair.u_adsorpt +
+    sum(vlePortB.m_flow.*noEvent(actualStream(vlePortB.h_outflow))) -
+    (sum(vlePortB[:].m_flow))*workingPair.u_adsorpt +
     heatPortA.Q_flow + heatPortB.Q_flow)
     "Energy balance assuming adsorbate = sorbens + adsorpt";
 
   vlePortA.h_outflow = h_sorptive
     "Assuming homogeneous working pair properties";
-  vlePortB.h_outflow = h_sorptive
-    "Assuming homogeneous working pair properties";
+  for i in 1:nPorts_B loop
+    vlePortB[i].h_outflow = h_sorptive
+      "Assuming homogeneous working pair properties";
+  end for;
 
   //
   // Mass balance
@@ -197,7 +205,7 @@ equation
     der(x) = 0
       "Steady state balance";
   else
-    der(x) = 1/m_sorbent * (vlePortA.m_flow + vlePortB.m_flow)
+    der(x) = 1/m_sorbent * (vlePortA.m_flow + sum(vlePortB[:].m_flow))
       "Mass balance with loading as differential state";
   end if;
 

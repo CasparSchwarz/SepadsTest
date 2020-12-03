@@ -152,5 +152,5 @@ Chiller"),
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid,
           textString="T_h")}), Diagram(coordinateSystem(preserveAspectRatio=false)),
-    experiment(StopTime=346800, __Dymola_Algorithm="Dassl"));
+    experiment(StopTime=10000, __Dymola_Algorithm="Dassl"));
 end OneBedAdHT_4Phases_SG_Water;

@@ -76,8 +76,7 @@ protected
   //
 public
   TIL.Connectors.VLEFluidPort vlePortB(
-    final vleFluidType=vleType)
-    "VLE port B"
+    final vleFluidType=vleType) "VLE port B"
     annotation (Placement(transformation(extent={{-10,-90},{10,-110}})));
   TIL.Connectors.VLEFluidPort vlePortA(
     final vleFluidType=vleType)

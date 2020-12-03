@@ -36,7 +36,7 @@ model TwoBedAdHT_6Phases_PHgPD_SG_Water
   //
   // Definition of models
   //
-  MUSCOD.TwoBedAdHT_4Phases_SG_Water_MUSCOD AdHT(
+  MUSCOD.TwoBedAdHT_6Phases_SG_Water_MUSCOD AdHT(
     T_low=T_low,
     T_med=T_med,
     T_hot=T_hot,
