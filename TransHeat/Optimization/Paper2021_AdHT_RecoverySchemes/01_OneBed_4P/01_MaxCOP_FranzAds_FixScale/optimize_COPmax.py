@@ -12,6 +12,8 @@ Created on Thu Sep  5 16:32:43 2019
 #
 import moba_muscod as momu
 import numpy as np
+import pandas as pd
+import pickle
 
 
 #%% Basic variables
@@ -20,8 +22,26 @@ T_low = 273.15 + 25
 T_med = 273.15 + 85
 T_high = 273.15 + 115
 
-c_scale = 0.50
 DT_pinch = 1
+
+optimize_COP_min = False
+cop_min = 0.3
+
+optimize_volumeFlowRates = False
+optimize_scales = False
+optimize_adsorber = False
+
+optimize_pareto_frontier = False
+pareto_cop_min = 0.3000
+pareto_cop_max = 0.4000
+
+costFunction_COP = True
+costFunction_COP_ex = False
+costFunction_SHP_sor = False
+costFunction_SHP_sor_ads = False
+costFunction_SHP_sor_ads_evp_cond = False
+
+c_scale = 0.50
 
 name = 'OneBedAdHT_4Phases_SG_Water'
 
@@ -40,44 +60,27 @@ ocp.loadFMU('FMU/'+name+'.fmu')
 #
 #Found parameters:
 #
-#p0:  COP_min
-#p1:  T_low
-#p2:  T_med
-#p3:  T_hot
-#p4:  V_flow_evp
-#p5:  V_flow_cond
-#p6:  m_sorbent
-#p7:  alphaA_evp
-#p8:  alphaA_adsorber
-#p9:  alphaA_cond
-#p10:  D_des
-#p11:  D_ads
-#p12:  oneBedAdHT.evpGeometry.length
-#p13:  oneBedAdHT.adsorberGeometry.length_hx
-#p14:  oneBedAdHT.condGeometry.length
-#p15:  oneBedAdHT.condenser.tube.liquidCell[1].heatTransfer.coilDiameter
-#p16:  oneBedAdHT.condenser.tube.liquidCell[2].heatTransfer.coilDiameter
-#p17:  oneBedAdHT.condenser.tube.liquidCell[3].heatTransfer.coilDiameter
-#p18:  oneBedAdHT.condenser.tube.liquidCell[4].heatTransfer.coilDiameter
-#p19:  oneBedAdHT.condenser.tube.liquidCell[5].heatTransfer.coilDiameter
-#p20:  oneBedAdHT.condenser.tube.liquidCell[6].heatTransfer.coilDiameter
-#p21:  oneBedAdHT.condenser.tube.liquidCell[7].heatTransfer.coilDiameter
-#p22:  oneBedAdHT.condenser.tube.liquidCell[8].heatTransfer.coilDiameter
-#p23:  oneBedAdHT.condenser.tube.liquidCell[9].heatTransfer.coilDiameter
-#p24:  oneBedAdHT.condenser.tube.liquidCell[10].heatTransfer.coilDiameter
-#p25:  oneBedAdHT.condenser.use_stateLimiter
-#p26:  oneBedAdHT.condenser.dh_VLE
-#p27:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.adsorpt.interpolateTransportProperties
-#p28:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.use_CharCurveLimiter
-#p29:  oneBedAdHT.adsorberBed.workingPairCell[1].workingPair.A_min
-#p30:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p31:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.use_CharCurveLimiter
-#p32:  oneBedAdHT.adsorberBed.massTransferDiffusion_A[1].workingPair_AEqu.A_min
-#p33:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.adsorpt.interpolateTransportProperties
-#p34:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.use_CharCurveLimiter
-#p35:  oneBedAdHT.adsorberBed.massTransferDiffusion_B[1].workingPair_AEqu.A_min
-#p36:  oneBedAdHT.evaporator.use_stateLimiter
-#p37:  oneBedAdHT.evaporator.dh_VLE
+#p0:  use_LanzerathAdsorber
+#p1:  COP_min
+#p2:  T_low
+#p3:  T_med
+#p4:  T_hot
+#p5:  V_flow_evp
+#p6:  V_flow_cond
+#p7:  scale_cond
+#p8:  scale_evap
+#p9:  l_tube_wFins
+#p10:  n_fin_outer
+#p11:  t_fin_outer
+#p12:  h_fin_outer
+#p13:  adsorberGeometryLanzerath.length_hx
+#p14:  rho_bulk
+#p15:  d_sorbent
+#p16:  alpha
+#p17:  alphaA_evp
+#p18:  alphaA_cond
+#p19:  D_des
+#p20:  D_ads
 #
 #Found differential states:
 #
@@ -175,6 +178,11 @@ ocp.loadFMU('FMU/'+name+'.fmu')
 #x91:  Q_A_SHP_sor
 #x92:  Q_A_SHP_sor_ads
 #x93:  Q_A_SHP_sor_ads_evp_cond
+#x94:  E_E
+#x95:  E_A
+#x96:  E_C
+#x97:  E_A_input
+#x98:  E_A_use
 #
 #Found output variables:
 #
@@ -183,13 +191,18 @@ ocp.loadFMU('FMU/'+name+'.fmu')
 #y2:  Q_flow_C
 #y3:  Q_flow_A_input
 #y4:  Q_flow_A_use
-#y5:  CPUtime
-#y6:  EventCounter
+#y5:  E_flow_E
+#y6:  E_flow_A
+#y7:  E_flow_C
+#y8:  E_flow_A_input
+#y9:  E_flow_A_use
+#y10:  CPUtime
+#y11:  EventCounter
 
 
 # %% State variables
 #
-x0=np.ones(94)
+x0=np.ones(99)
 
 x0[0:10] = T_low        # Wandtemperatur Kondensator
 x0[10:20] = T_low       # Fluidtemperatur Kondensator
@@ -206,10 +219,10 @@ x0[74:84] = T_med       # Fluidtemperatur Verdampfer
 x0[84] = T_med          # VLE-Temperatur Verdampfer
 x0[85] = 500            # VLE-Dichte Verdampfer
 
-x0[86:94] = 0           # Energien
+x0[86:99] = 0           # Energien
      
 
-xLB=np.ones(94)
+xLB=np.ones(99)
 
 xLB[0:10] = max(T_low-50,274.15)    # Wandtemperatur Kondensator
 xLB[10:20] = max(T_low-50,274.15)   # Fluidtemperatur Kondensator
@@ -226,10 +239,10 @@ xLB[74:84] = max(T_med-50,274.15)   # Fluidtemperatur Verdampfer
 xLB[84] = max(T_med-50,274.15)      # VLE-Temperatur Verdampfer
 xLB[85] = 50                        # VLE-Dichte Verdampfer
 
-xLB[86:94] = -1e20                  # Energien
+xLB[86:99] = -1e20                  # Energien
      
 
-xUB=np.ones(94)
+xUB=np.ones(99)
 
 xUB[0:10] = T_low+50    # Wandtemperatur Kondensator
 xUB[10:20] = T_low+50   # Fluidtemperatur Kondensator
@@ -246,10 +259,10 @@ xUB[74:84] = T_med+50   # Fluidtemperatur Verdampfer
 xUB[84] = T_med+50      # VLE-Temperatur Verdampfer
 xUB[85] = 950           # VLE-Dichte Verdampfer
 
-xUB[86:94] = 1e20       # Energien
+xUB[86:99] = 1e20       # Energien
      
 
-xScale=np.ones(94)
+xScale=np.ones(99)
 
 xScale[0:10] = T_low                # Wandtemperatur Kondensator
 xScale[10:20] = T_low               # Fluidtemperatur Kondensator
@@ -266,31 +279,54 @@ xScale[74:84] = T_med               # Fluidtemperatur Verdampfer
 xScale[84] = T_med                  # VLE-Temperatur Verdampfer
 xScale[85] = 500                    # VLE-Dichte Verdampfer
 
-xScale[86:94] = 2e5                 # Energien
+xScale[86:99] = 2e5                 # Energien
       
 
-xFixed=np.zeros(94,dtype=bool)
-xFixed[86:94] = 1                   # Energien
+xFixed=np.zeros(99,dtype=bool)
+xFixed[86:99] = 1                   # Energien
 
 
-# %% Parameters - Not used yet
+# %% Parameters
 #
-ocp.selectParameters(['COP_min',
+ocp.selectParameters(['use_LanzerathAdsorber',
+                      'COP_min',
                       'T_low',
                       'T_med',
                       'T_hot',
                       'V_flow_evp',
-                      'V_flow_cond'])
+                      'V_flow_cond',
+                      'scale_cond',
+                      'scale_evap',
+                      'l_tube_wFins',
+                      'n_fin_outer',
+                      't_fin_outer',
+                      'h_fin_outer',
+                      'd_sorbent'])
 
-cop_min = 0.1
+p0=np.array([1, cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000, 1, 1, 0.475, 300, 0.12/1000, 5/1000, 0.9/1000])
+pLB=np.array([0, cop_min, T_low, T_med, T_high, 1/60/1000, 1/10/1000, 0.1, 0.1, 0.475, 25, 0.12/1000, 1/1000, 0.9/1000])
+pUB=np.array([1, cop_min, T_low, T_med, T_high, 20/60/1000, 20/10/1000, 25, 25, 0.475, 700, 2.5/1000, 25/1000, 0.9/1000])
+pScale=np.array([1, cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000, 1, 1, 0.475, 400, 0.25/1000, 5/1000, 0.9/1000])
 
-p0=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
-pLB=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
-pUB=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
-pScale=np.array([cop_min, T_low, T_med, T_high, 11.5/60/1000, 6.7/10/1000])
+pFixed=np.zeros(14,dtype=bool)
+pFixed[0:14] = 1
 
-pFixed=np.zeros(6,dtype=bool)
-pFixed[0:6] = 1
+# Check kind of optimization problem
+#
+if optimize_volumeFlowRates:
+    pFixed[5] = 0
+    pFixed[6] = 0
+
+if optimize_scales:
+    pFixed[7] = 0
+    pFixed[8] = 0
+    
+if optimize_adsorber:
+    p0[0] = 0
+    
+    pFixed[10] = 0
+    pFixed[11] = 0
+    pFixed[12] = 0
 
 
 # %% Inputs: 
@@ -298,7 +334,7 @@ pFixed[0:6] = 1
 #             Adsorbereintrittstemperatur, Adsorbervolumenstrom
 #
 uLB=np.array([0, 0, T_med, 0])
-uUB=np.array([1, 1, T_high, 10/60/1000])
+uUB=np.array([1, 1, T_high, 20/60/1000])
 uFixed=np.ones(4)
 
 
@@ -316,7 +352,7 @@ ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=0)
 ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=c_scale, uScale=uScale, stageIndex=0)
 
 ocp.setTimeHorizon(nmsi=1, hstart=25,
-                   hlbound=5, hubound=5000,
+                   hlbound=5, hubound=2500,
                    hscale=500, hFixed=False, stageIndex=0)
 
 
@@ -326,7 +362,7 @@ ocp.addStage()
 
 u1 = np.array([1, 0, T_high, 10/60/1000])
 uScale1 = np.array([1, 0, T_high, 10/60/1000])
-xFixed1=np.zeros(94,dtype=bool)
+xFixed1=np.zeros(99,dtype=bool)
 
 ocp.setInitialValues(xInit=x0, xFixed=xFixed1,
                      pInit=p0, pFixed=pFixed,
@@ -347,7 +383,7 @@ ocp.addStage()
 
 u2 = np.array([0, 1, T_med, 0])
 uScale2 = np.array([0, 1, T_med, 0])
-xFixed2=np.zeros(94,dtype=bool)
+xFixed2=np.zeros(99,dtype=bool)
 
 ocp.setInitialValues(xInit=x0, xFixed=xFixed2,
                      pInit=p0, pFixed=pFixed,
@@ -358,7 +394,7 @@ ocp.setUpperBounds(xBounds=xUB, pBounds=pUB, uBounds=uUB, stageIndex=2)
 ocp.setScaleValues(xScale=xScale, pScale=pScale, cScale=c_scale, uScale=uScale2, stageIndex=2)
 
 ocp.setTimeHorizon(nmsi=1, hstart=25,
-                   hlbound=5, hubound=5000,
+                   hlbound=5, hubound=2500,
                    hscale=500, hFixed=False, stageIndex=2)
 
 
@@ -368,7 +404,7 @@ ocp.addStage()
 
 u3 = np.array([0, 1, T_med, 10/60/1000])
 uScale3 = np.array([0, 1, T_med, 10/60/1000])
-xFixed3=np.zeros(94,dtype=bool)
+xFixed3=np.zeros(99,dtype=bool)
 
 ocp.setInitialValues(xInit=x0, xFixed=xFixed3,
                      pInit=p0, pFixed=pFixed,
@@ -405,6 +441,15 @@ ocp.setTimeHorizon(nmsi=1, hstart=150,
 css=np.zeros([86],dtype=int)
 css[0:86]=np.linspace(0,85,num=86,dtype=int)
 ocp.addCyclicSteadyStateConstraints(css)
+
+#####################
+# Adsorbergeometrie #
+#####################
+#
+# Sorptionsmittel muss zwischen die Finnen passen
+#
+if optimize_adsorber:
+    ocp.addConstraint(constr='((p9-p10*p11)/(p10-1))>=p13', shootingNode='s', stageIndex=0)
 
 ################
 # Aufheizphase #
@@ -450,40 +495,239 @@ ocp.addConstraint(constr='x62<='+str(T_med-DT_pinch), shootingNode='s', stageInd
 #
 #ocp.addConstraint(constr='x62<='+str(T_med-DT_pinch), shootingNode='e', stageIndex=3)  # Letzte Sorbenszelle
 
+######################
+# Mindest-COP/COP_ex #
+######################
+#
+# Mindest-COP, der erreicht werden muss (epsilon-constraint method)
+#
+if (optimize_COP_min or optimize_pareto_frontier) and costFunction_COP:
+    ocp.addConstraint(constr='x90/(x89+x86)>p1', shootingNode='e', stageIndex=3)
+
+# Mindest-COP_ex, der erreicht werden muss (epsilon-constraint method)
+#
+if (optimize_COP_min or optimize_pareto_frontier) and costFunction_COP_ex:
+    ocp.addConstraint(constr='x98/(x97+x94)>p1', shootingNode='e', stageIndex=3)
+
 #################
 # Cost function #
 #################
 #
-#ocp.setCostFunction(mval  = '-x91 / *ts', stageIndex=3)         # SHP_sor Modelica
-ocp.setCostFunction(mval  = '-x90/(x89+x86)', stageIndex=3)    # COP Modelica
+if costFunction_COP and not optimize_pareto_frontier:
+    ocp.setCostFunction(mval  = '-x90/(x89+x86)', stageIndex=3)     # COP Modelica
+if costFunction_COP_ex and not optimize_pareto_frontier:
+    ocp.setCostFunction(mval  = '-x98/(x97+x94)', stageIndex=3)     # COP_ex Modelica
+if costFunction_SHP_sor:
+    ocp.setCostFunction(mval  = '-x91 / *ts', stageIndex=3)         # SHP_sor Modelica
+if costFunction_SHP_sor_ads:
+    ocp.setCostFunction(mval  = '-x92 / *ts', stageIndex=3)         # SHP_sor_ads Modelica
+if costFunction_SHP_sor_ads_evp_cond:
+    ocp.setCostFunction(mval  = '-x93 / *ts', stageIndex=3)         # SHP_sor_ads_evp_cond Modelica
 
 
 #%% Optimisation
 #
 ocp.config.libqps='qps_qpopt'
-ocp.config.itmax = 150
+ocp.config.itmax = 250
 #ocp.config.libhessian = 'hess_update'
 #ocp.config.libhessian = 'hess_gaussnewton'
 #ocp.config.libsolve = 'solve_fullstep'
-results=ocp.solve(writeDAT=True, writeCPP=True, compileCPP=True)
 
-# Print some results
+# Correct CPP-file if necessary
 #
-tau_ph = results.time[1][0]
-tau_use = results.time[3][0] - results.time[1][0]
-tau_predes = results.time[5][0] - results.time[3][0]
-tau_des = results.time[7][0] - results.time[5][0]
-tau = tau_ph + tau_use + tau_predes + tau_des   
-    
-print('\nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
-print('Aufheizzeit: ' + str(tau_ph) + ' s.')
-print('Nutzzeit: ' + str(tau_use) + ' s.')
-print('Vordesorptionszeit: ' + str(tau_predes) + ' s.')
-print('Desorptionszeit: ' + str(tau_des) + ' s.')
-print('Zykluszeit: ' + str(tau) + ' s.')
+highestStageIndex = 3
+ocp.writeCPP()
 
-print('\nCOP: ' + str(results.sd[-1][90] / (results.sd[-1][89] + results.sd[-1][86])) + ' J/J.')
-print('SHP_sor: ' + str(results.sd[-1][91] / tau) + ' W/kg.')
-print('SHP_sor_ads: ' + str(results.sd[-1][92] / tau) + ' W/kg.')
-print('SHP_sor_ads_evp_cond: ' + str(results.sd[-1][93] / tau) + ' W/kg.')
-print('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n')
+if ((optimize_COP_min or optimize_pareto_frontier) and costFunction_COP) or \
+    ((optimize_COP_min or optimize_pareto_frontier) and costFunction_COP_ex):    
+    with open(name+'.cpp', 'r') as file:
+        filedate = file.read()
+        
+    filedate = \
+        filedate.replace('def_mpc('+str(highestStageIndex)+\
+                                  ', "e", 0, 0, 0, NULL, rcfcn1);', 
+                         '//def_mpc('+str(highestStageIndex)+\
+                         ', "e", 0, 0, 0, NULL, rcfcn1);')
+    filedate = \
+        filedate.replace('def_mpc('+str(highestStageIndex)+\
+                                  ', "e", NPR_'+str(highestStageIndex)+\
+                                  ', NRD_E_'+str(highestStageIndex)+\
+                                  ', NRDE_E_'+str(highestStageIndex)+\
+                                  ', rdfcn_E_'+str(highestStageIndex)+\
+                                  ', NULL);', 
+                         'def_mpc('+str(highestStageIndex)+\
+                         ', "e", NPR_'+str(highestStageIndex)+\
+                         ', NRD_E_'+str(highestStageIndex)+\
+                         ', NRDE_E_'+str(highestStageIndex)+\
+                         ', rdfcn_E_'+str(highestStageIndex)+\
+                         ', rcfcn1);')
+    
+    with open(name+'.cpp', 'w') as file:
+        file.write(filedate)
+    
+if not optimize_pareto_frontier:
+    # Solve problem
+    #
+    results=ocp.solve(writeDAT=True, writeCPP=False, compileCPP=True)
+    
+    # Print some results
+    #
+    tau_ph = results.time[1][0]
+    tau_use = results.time[3][0] - results.time[1][0]
+    tau_predes = results.time[5][0] - results.time[3][0]
+    tau_des = results.time[7][0] - results.time[5][0]
+    tau = tau_ph + tau_use + tau_predes + tau_des   
+        
+    print('\nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
+    print('Tiefe Temperatur: ' + str(T_low-273.15) + ' °C.')
+    print('Mittlere Temperatur: ' + str(T_med-273.15) + ' °C.')
+    print('Hohe Temperatur: ' + str(T_high-273.15) + ' °C.')
+        
+    print('\nVolumenstrom Kondensator: ' + str(results.p[6]*60*1000) + ' l/min.')
+    print('Volumenstrom Adsorber: ' + str(10) + ' l/min.')
+    print('Volumenstrom Verdampfer: ' + str(results.p[5]*60*1000) + ' l/min.')
+    
+    if optimize_adsorber:
+        print('\nFinnenanzahl: ' + str(results.p[10]))
+        print('Finnendicke: ' + str(results.p[11]*1000) + ' mm.')
+        print('Finnenlänge: ' + str(results.p[12]*1000) + ' mm.')
+    
+    print('\nSkalierung Kondensator: ' + str(results.p[7]))
+    print('\Skalierung Verdampfer: ' + str(results.p[8]))
+        
+    print('\nAufheizzeit: ' + str(tau_ph) + ' s.')
+    print('Nutzzeit: ' + str(tau_use) + ' s.')
+    print('Vordesorptionszeit: ' + str(tau_predes) + ' s.')
+    print('Desorptionszeit: ' + str(tau_des) + ' s.')
+    print('Zykluszeit: ' + str(tau) + ' s.')   
+    
+    print('\nCOP: ' + str(results.sd[-1][90] / (results.sd[-1][89] + results.sd[-1][86])) + ' J/J.')
+    print('COP_ex: ' + str(results.sd[-1][98] / (results.sd[-1][97] + results.sd[-1][94])) + ' J/J.')
+    print('SHP_sor: ' + str(results.sd[-1][91] / tau) + ' W/kg.')
+    print('SHP_sor_ads: ' + str(results.sd[-1][92] / tau) + ' W/kg.')
+    print('SHP_sor_ads_evp_cond: ' + str(results.sd[-1][93] / tau) + ' W/kg.')
+    print('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n')
+
+else:
+    # Data frame to store results
+    #
+    COP_min = pareto_cop_min
+    COP_max = pareto_cop_max
+    COP_RANGE = np.arange(COP_min, COP_max, 0.0050)
+    
+    Columns = ['T_low',
+               'T_med',
+               'T_high',
+               'V_flow_cond',
+               'V_flow_ads',
+               'V_flow_evp',
+               'n_fin',
+               't_fin',
+               'h_fin',
+               'scale_cond',
+               'scale_evp',
+               'tau',
+               'tau_ph',
+               'tau_use',
+               'tau_predes',
+               'tau_des',
+               'COP_min',
+               'COP',
+               'COP_ex',
+               'SHP_sor',
+               'SHP_sor_ads',
+               'SHP_sor_ads_evp_cond']
+    
+    df_results = pd.DataFrame(index=np.arange(COP_RANGE.size), columns=Columns)
+    df_results = df_results.fillna(0)
+    
+    # Optimize Pareto frontier using epsilon-constraint method
+    #
+    for ind, val in enumerate(COP_RANGE):
+        # Optimize AdHT
+        #
+        if ind == 0:
+            ocp.config.pstart[1] = val
+            results = ocp.solve(writeDAT=True, writeCPP=False, compileCPP=True)
+            
+        else:
+            ocp.loadSettings(resultAsStart="all")
+            ocp.config.pstart[1] = val        
+            results = ocp.solve(writeDAT=True, writeCPP=False, compileCPP=False)
+        
+        tau_ph = results.time[1][0]
+        tau_use = results.time[3][0] - results.time[1][0]
+        tau_predes = results.time[5][0] - results.time[3][0]
+        tau_des = results.time[7][0] - results.time[5][0]
+        tau = tau_ph + tau_use + tau_predes + tau_des   
+        
+        COP_min = val
+        
+        COP = results.sd[-1][90] / (results.sd[-1][89] + results.sd[-1][86])
+        COP_ex = results.sd[-1][98] / (results.sd[-1][97] + results.sd[-1][94])
+        SHP_sor = results.sd[-1][91] / tau
+        SHP_sor_ads = results.sd[-1][92] / tau
+        SHP_sor_ads_evp_cond = results.sd[-1][93] / tau
+        
+        # Stora data in data frame
+        #
+        df_results.loc[ind, 'T_low'] = T_low
+        df_results.loc[ind, 'T_med'] = T_med
+        df_results.loc[ind, 'T_high'] = T_high
+        df_results.loc[ind, 'V_flow_cond'] = results.p[6]
+        df_results.loc[ind, 'V_flow_ads'] = 10/60/1000
+        df_results.loc[ind, 'V_flow_evp'] = results.p[5]
+        df_results.loc[ind, 'n_fin'] = results.p[10] if optimize_adsorber else -1
+        df_results.loc[ind, 't_fin'] = results.p[11] if optimize_adsorber else -1
+        df_results.loc[ind, 'h_fin'] = results.p[12] if optimize_adsorber else -1
+        df_results.loc[ind, 'scale_cond'] = results.p[7]
+        df_results.loc[ind, 'scale_evp'] = results.p[8]
+        df_results.loc[ind, 'tau'] = tau
+        df_results.loc[ind, 'tau_ph'] = tau_ph
+        df_results.loc[ind, 'tau_use'] = tau_use
+        df_results.loc[ind, 'tau_predes'] = tau_predes
+        df_results.loc[ind, 'tau_des'] = tau_des
+        df_results.loc[ind, 'COP_min'] = COP_min
+        df_results.loc[ind, 'COP'] = COP
+        df_results.loc[ind, 'COP_ex'] = COP_ex
+        df_results.loc[ind, 'SHP_sor'] = SHP_sor
+        df_results.loc[ind, 'SHP_sor_ads'] = SHP_sor_ads
+        df_results.loc[ind, 'SHP_sor_ads_evp_cond'] = SHP_sor_ads_evp_cond
+        
+        # Save data
+        #
+        pickle.dump(df_results, open("ParetoFrontier.pkl", "wb"))
+        tmp_name = 'ParetoFrontier__' + str(round(val,4)) + '.mat'
+        ocp.exportResultToMatlab(tmp_name)
+        
+        # Print some results
+        #
+        print('\nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
+        print('Tiefe Temperatur: ' + str(T_low-273.15) + ' °C.')
+        print('Mittlere Temperatur: ' + str(T_med-273.15) + ' °C.')
+        print('Hohe Temperatur: ' + str(T_high-273.15) + ' °C.')
+            
+        print('\nVolumenstrom Kondensator: ' + str(results.p[6]*60*1000) + ' l/min.')
+        print('Volumenstrom Adsorber: ' + str(10) + ' l/min.')
+        print('Volumenstrom Verdampfer: ' + str(results.p[5]*60*1000) + ' l/min.')
+        
+        if optimize_adsorber:
+            print('\nFinnenanzahl: ' + str(results.p[10]))
+            print('Finnendicke: ' + str(results.p[11]*1000) + ' mm.')
+            print('Finnenlänge: ' + str(results.p[12]*1000) + ' mm.')
+        
+        print('\nSkalierung Kondensator: ' + str(results.p[7]))
+        print('\Skalierung Verdampfer: ' + str(results.p[8]))
+            
+        print('\nAufheizzeit: ' + str(tau_ph) + ' s.')
+        print('Nutzzeit: ' + str(tau_use) + ' s.')
+        print('Vordesorptionszeit: ' + str(tau_predes) + ' s.')
+        print('Desorptionszeit: ' + str(tau_des) + ' s.')
+        print('Zykluszeit: ' + str(tau) + ' s.')   
+        
+        print('\nCOP: ' + str(results.sd[-1][90] / (results.sd[-1][89] + results.sd[-1][86])) + ' J/J.')
+        print('COP_ex: ' + str(results.sd[-1][98] / (results.sd[-1][97] + results.sd[-1][94])) + ' J/J.')
+        print('SHP_sor: ' + str(results.sd[-1][91] / tau) + ' W/kg.')
+        print('SHP_sor_ads: ' + str(results.sd[-1][92] / tau) + ' W/kg.')
+        print('SHP_sor_ads_evp_cond: ' + str(results.sd[-1][93] / tau) + ' W/kg.')
+        print('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n')
