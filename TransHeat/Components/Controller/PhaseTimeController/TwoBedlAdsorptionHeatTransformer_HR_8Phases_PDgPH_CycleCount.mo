@@ -135,7 +135,7 @@ algorithm
 
   when time > cou*t_cycle + t_ph_pc + t_use_pc + t_use_des + t_HR_A1tA2 + t_pc_ph + t_pc_use + t_des_use then
     phase := 7
-      "Desorption & use";
+      "HR from adsorber 2 to adsorber 1";
     cou := cou+1
       "Increase cycle number";
   end when;

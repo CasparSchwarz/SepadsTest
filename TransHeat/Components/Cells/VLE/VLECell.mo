@@ -4,6 +4,18 @@ model VLECell "Model for VLE cell"
   //
   // Definition of parameters
   //
+  parameter String m_flow_hydraulic_position = "Center"
+    "Position of hydraulic mass flow of VLE cell"
+    annotation(Dialog(tab = "General",
+                      group = "Heat transfer and pressure drop"), choices(
+               choice="Center" "Average hydraulic mass flow",
+               choice="VLE port A" "Hydraulic mass flow at VLE port A",
+               choice="VLE port B" "Hydraulic mass flow at VLE port B"));
+
+  parameter Boolean computeVLEAdditionalProperties=false
+    "Compute detailed vapor liquid equilibrium properties"
+    annotation (Dialog(tab="SIM", group="SIM"));
+
   parameter Boolean fixed_startValues = true
     "= true, if fixed start values are assumed for state variables"
     annotation(Dialog(group = "General", tab = "Initialisation"));
@@ -11,33 +23,41 @@ model VLECell "Model for VLE cell"
   parameter Modelica.SIunits.MassFlowRate m_flowInitial = 1e-4
     "Start value for mass flow rate"
     annotation(Dialog(group = "Initialisation", tab = "Initialisation"));
-  parameter Modelica.SIunits.Temperature TInitial = 283.15
-    "Initial value for fluid temperature"
+  parameter Modelica.SIunits.Pressure pInitial = 0.5e5
+    "Initial value for fluid pressure"
     annotation(Dialog(group = "Initialisation", tab = "Initialisation"));
-  parameter Modelica.SIunits.MassFraction[liquidType.nc-1] xiInitial=
-    liquidType.xi_default
+  parameter Modelica.SIunits.SpecificEnthalpy hInitial=
+    TILMedia.VLEFluidFunctions.vapourSpecificEnthalpy_phxi(p=pInitial, h=3e6,
+    vleFluidType=vleType)+250
+    "Initial value for fluid specific enthalpy: Start slightly overheated!"
+    annotation(Dialog(group = "Initialisation", tab = "Initialisation"));
+  parameter Modelica.SIunits.MassFraction[vleType.nc-1] xiInitial=
+    vleType.xi_default
     "Initial value for mass fraction"
     annotation(Dialog(group = "Initialisation", tab = "Initialisation"));
 
-  parameter Boolean steadyStateContinuity = true
+  parameter Boolean steadyStateContinuity = false
     "Handling of the continuity equation"
     annotation(Dialog(tab = "Advanced", group = "Numerics"));
   parameter Boolean steadyStateEnergy = false
     "Handling of the energy equation"
     annotation(Dialog(tab = "Advanced", group = "Numerics"));
+  parameter Boolean neglectVdpdt = false
+    "Neglect term V*der(p) in the energy equation"
+    annotation(Dialog(tab = "Advanced", group = "Numerics"));
 
   //
   // Definition of inner parameters
   //
-  inner parameter TILMedia.LiquidTypes.BaseLiquid
-    liquidType = sim.liquidType1
+  inner parameter TILMedia.VLEFluidTypes.BaseVLEFluid
+    vleType = sim.vleFluidType1
     "Liquid type"
     annotation(Dialog(tab = "SIM", group = "SIM"),choices(
-               choice = sim.liquidType1 "Liquid 1 as defined in SIM",
-               choice = sim.liquidType2 "Liquid 2 as defined in SIM",
-               choice = sim.liquidType3 "Liquid 3 as defined in SIM"));
+               choice = sim.vleFluidType1 "VLE 1 as defined in SIM",
+               choice = sim.vleFluidType2 "VLE 2 as defined in SIM",
+               choice = sim.vleFluidType3 "VLE 3 as defined in SIM"));
 
-  inner parameter Geometry.LiquidCellGeometry
+  inner parameter Geometry.VLECellGeometry
     cellGeometry
     "Cell geometry"
     annotation (Dialog(tab="General", group="Geometry"));
@@ -49,6 +69,8 @@ model VLECell "Model for VLE cell"
     heatTransfer.computeTransportProperties or
     pressureDrop.computeTransportProperties
     "Compute transport propertiers of heat transfer fluid";
+  final parameter Boolean computeVLETransportProperties=computeTransportProperties
+    "Compute detailed vapor liquid equilibrium transport properties";
 
   //
   // Definition of system information manager
@@ -63,29 +85,29 @@ protected
   //
 public
   replaceable model HeatTransferModel =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.VLE.ConstantAlphaA
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialLiquidHeatTransfer
-    "Liquid heat transfer model"
+    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialVLEHeatTransfer
+    "VLE heat transfer model"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
-                         "Liquid Cell | Constant alpha for one fluid cell"),
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.VLE.ConstantAlpha
+                         "VLE Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
-                         "Liquid Cell | Constant alphaA for one fluid cell")));
+            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.VLE.ConstantAlphaA
+                         "VLE Cell | Constant alphaA for one fluid cell")));
 
   replaceable model PressureDropModel =
-    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.VLE.ZeroPressureDrop
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.BaseClasses.PartialLiquidPressureDrop
-    "Liquid pressure drop model"
+    TransHeat.Components.Cells.TransportPhenomena.PressureDrop.BaseClasses.PartialVLEPressureDrop
+    "VLE pressure drop model"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
-                         "Liquid Cell | Zero pressure drop (e.g. 0 Pa)")));
+            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.VLE.ZeroPressureDrop
+                         "VLE Cell | Zero pressure drop (e.g. 0 Pa)")));
 
   //
   // Instantiation of models
@@ -101,27 +123,32 @@ public
   //
   // Definition of media models
   //
-  TILMedia.Liquid_pT liquid(
-    final p = (portA.p + portB.p)/2,
-    final T = T,
-    final xi = xi,
-    final liquidType = liquidType,
-    final computeTransportProperties = computeTransportProperties)
-    "Liquid fluid properties in center of cell"
-     annotation(Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0)));
+  TILMedia.VLEFluid_ph VLE(
+    final vleFluidType=vleType,
+    final computeTransportProperties=computeTransportProperties,
+    final computeVLEAdditionalProperties=computeVLEAdditionalProperties,
+    final computeVLETransportProperties=computeVLETransportProperties,
+    final deactivateTwoPhaseRegion=false,
+    final p=p,
+    final h=h,
+    final xi=xi)
+    "VLE fluid properties in center of cell"
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0)));
 
   //
   // Definition of connectors
   //
   TIL.Connectors.VLEFluidPort portA(
-    final liquidType = liquidType,
+    final vleFluidType=vleType,
+    final h_limit=-1e6,
     m_flow(final start = m_flowInitial))
     "Fluid port A"
     annotation(Placement(transformation(extent={{-80,-10},{-60,10}}, rotation=0),
         iconTransformation(extent={{-80,-10},{-60,10}})));
 
   TIL.Connectors.VLEFluidPort portB(
-    final liquidType = liquidType,
+    final vleFluidType=vleType,
+    final h_limit=-1e6,
     m_flow(final start = -m_flowInitial))
     "Fluid port B"
     annotation(Placement(transformation(extent={{40,-10},{60,10}},  rotation=0),
@@ -135,18 +162,23 @@ public
   //
   // Definition of variables
   //
-  Modelica.SIunits.Temperature T(
-    start = TInitial,
+  Modelica.SIunits.Pressure p(
+    start = pInitial,
     fixed = fixed_startValues)
-    "Mean Temperature of liquid in cell";
-
-  Modelica.SIunits.MassFraction[liquidType.nc-1] xi(
+    "Pressure of fluid in cell";
+  Modelica.SIunits.SpecificEnthalpy h(
+    start = hInitial,
+    fixed = fixed_startValues)
+    "Temperature of fluid in cell";
+  Modelica.SIunits.MassFraction[vleType.nc-1] xi(
     start = xiInitial,
     fixed = fixed_startValues)
-    "Mass fraction of liquid in cell";
+    "Mass fractions of fluid in cell";
 
+  Real drhodt(unit="kg/(m3.s)")
+    "Derivative of density by time";
   Modelica.SIunits.Mass mass
-    "Mass of liquid in cell";
+    "Mass of fluid in cell";
 
   //
   // Definition of inner variables
@@ -162,20 +194,37 @@ public
     "Wall temperature";
 
   inner TILMedia.Internals.PropertyRecord properties(
-    final d = liquid.d,
-    final h = liquid.h,
-    final p = liquid.p,
-    final s = 0.0,
-    final T = liquid.T,
-    final cp = liquid.cp,
-    final transp = liquid.transp)
+    final d=VLE.d,
+    final h=VLE.h,
+    final p=VLE.p,
+    final s=VLE.s,
+    final T=VLE.T,
+    final cp=VLE.cp,
+    final q=VLE.q,
+    final transp=VLE.transp,
+    final VLE=TILMedia.Internals.VLERecordSimple(
+      p_l=VLE.VLE.p_l,
+      p_v=VLE.VLE.p_v,
+      T_l=VLE.VLE.T_l,
+      T_v=VLE.VLE.T_v,
+      d_l=VLE.VLE.d_l,
+      d_v=VLE.VLE.d_v,
+      h_l=VLE.VLE.h_l,
+      h_v=VLE.VLE.h_v,
+      s_l=VLE.VLE.s_l,
+      s_v=VLE.VLE.s_v),
+    final VLETransp=VLE.VLETransp,
+    final crit=VLE.crit)
     "Fluid property record for calculation of transport phenomena"
-    annotation(Placement(transformation(extent={{80,-100},{100,-80}},rotation=0)));
+    annotation (Placement(transformation(extent={{80,-100},{100,-80}}, rotation=0)));
 
 equation
   //
   // Momentum balance
   //
+  p = (portA.p+portB.p)/2
+    "VLE pressure: Average value";
+
   portA.p - portB.p = pressureDrop.pressureDrop
     "Momentum balance";
 
@@ -193,35 +242,48 @@ equation
       portA.h_outflow + heatPort.Q_flow/portA.m_flow
       "Flow direction B-->A";
 
-    liquid.h = if noEvent(portA.m_flow > 0) then portA.h_outflow else
-      portB.h_outflow
+    VLE.h = if noEvent(portA.m_flow > 0) then portA.h_outflow else portB.h_outflow
       "Specific enthalpy depends on flow direction";
 
   else
     //
     // Energy balance does not depend on flow direction
     //
-    liquid.cp*der(T) = 1/mass*
-      (portA.m_flow*(noEvent(actualStream(portA.h_outflow)) - liquid.h) +
-       portB.m_flow*(noEvent(actualStream(portB.h_outflow)) - liquid.h) +
-       heatPort.Q_flow)
-      "Energy balance: dpdt*volume neglected.";
+    if not neglectVdpdt then
+      der(h) = 1/mass*(
+        portA.m_flow*(noEvent(actualStream(portA.h_outflow)) - VLE.h) +
+        portB.m_flow*(noEvent(actualStream(portB.h_outflow)) - VLE.h) +
+        cellGeometry.volume*der(p) +
+        heatPort.Q_flow)
+        "Energy balance";
 
-      portA.h_outflow = liquid.h
-        "Specific enthalpy at port A";
-      portB.h_outflow = liquid.h
-        "Specific enthalpy at port B";
+    else
+      der(h) = 1/mass*(
+        portA.m_flow*(noEvent(actualStream(portA.h_outflow)) - VLE.h) +
+        portB.m_flow*(noEvent(actualStream(portB.h_outflow)) - VLE.h) +
+        heatPort.Q_flow)
+        "Energy balance: dpdt*volume neglected.";
+
+    end if;
+
+    portA.h_outflow =VLE.h
+      "Specific enthalpy at port A";
+    portB.h_outflow =VLE.h
+      "Specific enthalpy at port B";
   end if;
 
   //
   // Mass balance
   //
   if steadyStateContinuity then
+    drhodt = 0
+      "No change of density wrt. time";
     portA.m_flow + portB.m_flow = 0
       "Steady state balance";
   else
-    portA.m_flow + portB.m_flow =
-      -liquid.beta * liquid.d * der(T) * cellGeometry.volume
+    drhodt = VLE.drhodh_pxi*der(h) + VLE.drhodp_hxi*der(p) + VLE.drhodxi_ph*der(xi)
+      "Change of density wrt. time";
+    portA.m_flow + portB.m_flow = drhodt*cellGeometry.volume
       "Non-steady state balance";
   end if;
 
@@ -231,15 +293,24 @@ equation
     "Component mass balance";
 
   portA.xi_outflow = xi
-    "Mass fraction at port A: No distinction of flow direction";
+    "Mass fraction leaving port A: No distinction of flow direction";
   portB.xi_outflow = xi
-    "Mass fraction at port A: No distinction of flow direction";
+    "Mass fraction leaving port B: No distinction of flow direction";
 
-  mdotHydraulic = (portA.m_flow/cellGeometry.nParallelHydraulicFlows -
-    portB.m_flow/cellGeometry.nParallelHydraulicFlows)/2
-    "Hydraulic mass flow rate: for arithemtic value we use -";
-  mass = liquid.d*cellGeometry.volume
-    "Liquid mass in cell";
+  if m_flow_hydraulic_position=="VLE port A" then
+    mdotHydraulic = portA.m_flow
+      "Calculate pressure drop with mass flow at VLE port A";
+  elseif m_flow_hydraulic_position=="VLE port B" then
+    mdotHydraulic = portB.m_flow
+      "Calculate pressure drop with mass flow at VLE port B";
+  else
+    mdotHydraulic = (portA.m_flow/cellGeometry.nParallelHydraulicFlows -
+      portB.m_flow/cellGeometry.nParallelHydraulicFlows)/2
+      "Hydraulic mass flow rate: for arithemtic value we use -";
+  end if;
+
+  mass =VLE.d*cellGeometry.volume
+    "Fluid mass in cell";
 
   //
   // Calculation of heat flow
@@ -247,7 +318,7 @@ equation
   wallTemperature = heatPort.T
     "Wall temperature";
 
-  heatPort.Q_flow = heatTransfer.alphaA*(heatPort.T - T)
+  heatPort.Q_flow = heatTransfer.alphaA*(heatPort.T - VLE.T)
     "Heat flow rate between fluid and heat port";
   QdotHydraulic = heatPort.Q_flow/cellGeometry.nParallelHydraulicFlows
     "Hydraulic heat flow rate";

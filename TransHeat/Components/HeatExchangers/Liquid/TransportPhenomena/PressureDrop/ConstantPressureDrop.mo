@@ -7,7 +7,7 @@ model ConstantPressureDrop
   //
   // Definition of parameters
   //
-  parameter Modelica.SIunits.Pressure constantPressureDrop=
+  parameter Modelica.SIunits.Pressure constantPressureDrop= 250
     "Constant pressure drop for entire tube"
     annotation(Dialog(tab="General",group="Pressure Drop"));
 

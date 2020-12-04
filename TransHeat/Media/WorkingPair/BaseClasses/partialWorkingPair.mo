@@ -99,6 +99,7 @@ public
   TILMedia.VLEFluid_dT adsorpt(
     final vleFluidType=vleType,
     final computeTransportProperties=false,
+    final interpolateTransportProperties=true,
     final computeSurfaceTension=false,
     final computeVLEAdditionalProperties=true,
     final d=adsorpt.VLE.d_l,

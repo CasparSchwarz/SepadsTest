@@ -494,6 +494,8 @@ protected
 public
   Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
     condenser(
+    final use_stateLimiter=true,
+    final dh_VLE=10,
       nPorts_Vapour=1,
       nPorts_Liquid=1,
       redeclare final model VLESideHeatTransferModel =
@@ -566,6 +568,8 @@ public
 
   Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
     evaporator(
+    final use_stateLimiter=true,
+    final dh_VLE=10,
       nPorts_Vapour=1,
       nPorts_Liquid=1,
       redeclare final model VLESideHeatTransferModel =

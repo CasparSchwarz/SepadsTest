@@ -494,6 +494,8 @@ protected
 public
   Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
     condenser(
+    final use_stateLimiter=true,
+    final dh_VLE=10,
       nPorts_Vapour=2,
       nPorts_Liquid=1,
       redeclare final model VLESideHeatTransferModel =
@@ -556,7 +558,7 @@ public
         TubeSideHeatTransferModel_adsorber,
     redeclare final model PressureDropModel =
         PressureDropModel_adsorber,
-    final allow_MassRecovery=false,
+    allow_MassRecovery=false,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false,
           type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
@@ -600,7 +602,7 @@ public
         TubeSideHeatTransferModel_adsorber,
     redeclare final model PressureDropModel =
         PressureDropModel_adsorber,
-    final allow_MassRecovery=false,
+    allow_MassRecovery=false,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false,
           type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
@@ -615,6 +617,8 @@ public
 
   Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
     evaporator(
+    use_stateLimiter=true,
+    final dh_VLE,
       nPorts_Vapour=2,
       nPorts_Liquid=1,
       redeclare final model VLESideHeatTransferModel =

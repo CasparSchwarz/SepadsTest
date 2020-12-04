@@ -15,9 +15,14 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
   //
   // Definition of parameters
   //
+  parameter Boolean use_LanzerathAdsorber = true
+    "= true, if adsorber is used from Lanzerath; otherwise, use finned-tube adsorber heat exchanger";
+
   parameter Real COP_min(unit="J/J") = 0.1
     "Minimum coefficient of performance";
 
+  parameter Modelica.SIunits.Temperature T_amb=T_low
+    "Start value for ambient temperature required for exergy calculations";
   parameter Modelica.SIunits.Temperature T_low=298.15
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=358.15
@@ -34,16 +39,42 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
   parameter Modelica.SIunits.VolumeFlowRate V_flow_cond = 6.7/60/1000
     "Volume flow rate of condenser";
 
-  parameter Modelica.SIunits.Mass m_sorbent=2.236
+  parameter Real scale_cond = 1
+    "Factor to scale condenser";
+  parameter Real scale_evap = 1
+    "Factor to scale evaporator";
+
+  parameter Modelica.SIunits.Length l_tube_wFins = 0.475
+    "Length of heat exchang containing outer fins";
+  parameter Real n_fin_outer=400
+    "Number of fins";
+  parameter Modelica.SIunits.Length t_fin_outer=0.12/1000
+    "Thickness of fins: Production possible down to 0.12 mm";
+  parameter Modelica.SIunits.Length h_fin_outer=5/1000
+    "Length of fins: Pitch between two core tubes is d_outer * h_fin_outer";
+
+  final parameter Geometry.PhDThesis_Lanzerath_ads adsorberGeometryLanzerath
+    "Adsorber geometry";
+
+  final parameter Modelica.SIunits.Mass m_sorbent=
+    if use_LanzerathAdsorber then 2.236 else geometry_finnedTubeAdsorberHeatExchanger.m_sor
     "Mass of dry sorbent per adsorber";
   replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe
       constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
     annotation(choicesAllMatching = true);
 
+  parameter Modelica.SIunits.Density rho_bulk = 761
+    "Bulk density of sorbent";
+  parameter Modelica.SIunits.Diameter d_sorbent=0.9/1000
+    "Diameter of sorbent";
+  parameter Modelica.SIunits.CoefficientOfHeatTransfer alpha=153
+    "Constant coefficient of heat transfer between heat exchanger wall and sorbent";
+
   parameter Modelica.SIunits.ThermalConductance alphaA_evp=176
     "Constant value for alphaA at VLE-side in evaporator";
-  parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=331
+  final parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=
+    if use_LanzerathAdsorber then 331 else geometry_finnedTubeAdsorberHeatExchanger.alphaA
     "Constant value for alphaA at sorbent-side in adsorbers";
   parameter Modelica.SIunits.ThermalConductance alphaA_cond=3174
     "Constant value for alphaA at VLE-side in condenser";
@@ -58,7 +89,7 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
   parameter Modelica.SIunits.Temperature T_med_start=T_med
     "Start value for low-temperature level";
 
-  parameter Boolean simulate_with_Dymola = false
+  parameter Boolean simulate_with_Dymola = true
     " = true, if simulated with Dymola; otherwise, simulated with MUSCOD";
 
   final parameter Modelica.SIunits.Density d_evap=
@@ -88,6 +119,27 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
   //
   // Definition of model
   //
+  Geometry.CalcGeometry_FinnedTubedHeatExchanger
+    geometry_finnedTubeAdsorberHeatExchanger(
+    final n_tube=10,
+    final d_inner=0.010,
+    final t_wall=0.001,
+    final l_tube=0.5,
+    final l_tube_wFins=l_tube_wFins,
+    final n_fin_outer=n_fin_outer,
+    final t_fin_outer=t_fin_outer,
+    final h_fin_outer=h_fin_outer,
+    final rho_hx=2700,
+    final c_hx=920,
+    final lambda_hx=215,
+    final rho_hx_fluid=1000,
+    final c_hx_fluid=4200,
+    final rho_bulk=rho_bulk,
+    final d_sorbent=d_sorbent,
+    final alpha=alpha)
+    "Parameter model that calculates all parameters of a finned-tube adsorber heat exchanger"
+    annotation (Placement(transformation(extent={{-100,60},{-60,100}})));
+
   AdsorptionHeatTransformer.OneBedAdsorptionHeatTransformer oneBedAdHT(
     final vleType=sim.vleFluidType1,
     final liquidType_adsorber=sim.liquidType2,
@@ -103,8 +155,7 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     final nCells_liquid_evap=10,
     final volumeVLE_evap(displayUnit="l") = 0.003,
     final areaVLE_evap=0.051,
-    redeclare final Paper2021_AC_BinaryMixture.Geometry.PhDThesis_Lanzerath_evp
-      evpGeometry,
+    redeclare final Geometry.PhDThesis_Lanzerath_evp evpGeometry(final length=2.31*scale_evap),
     redeclare final model VLESideHeatTransferModel_evap =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_evp),
@@ -122,20 +173,30 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     final nCells_sorbent_adsorber=1,
     final nCells_wall_adsorber=20,
     final nCells_liquid_adsorber=20,
-    redeclare final Paper2021_AC_BinaryMixture.Geometry.PhDThesis_Lanzerath_ads
-      adsorberGeometry,
+    final adsorberGeometry(
+      final d_inner_hx= if use_LanzerathAdsorber then adsorberGeometryLanzerath.d_inner_hx else
+        geometry_finnedTubeAdsorberHeatExchanger.d_inner,
+      final d_outer_hx=if use_LanzerathAdsorber then adsorberGeometryLanzerath.d_outer_hx else
+        geometry_finnedTubeAdsorberHeatExchanger.d_outer,
+      final length_hx=if use_LanzerathAdsorber then adsorberGeometryLanzerath.length_hx else
+        geometry_finnedTubeAdsorberHeatExchanger.l_hx,
+      final length_heatTransfer_hx=if use_LanzerathAdsorber then adsorberGeometryLanzerath.length_heatTransfer_hx else
+        geometry_finnedTubeAdsorberHeatExchanger.n_tube*geometry_finnedTubeAdsorberHeatExchanger.l_tube_wFins,
+      final nParallelTubes_hx=1,
+      final wallVolume_hx=if use_LanzerathAdsorber then adsorberGeometryLanzerath.wallVolume_hx else
+        geometry_finnedTubeAdsorberHeatExchanger.m_hx/geometry_finnedTubeAdsorberHeatExchanger.rho_hx),
     final m_sorbent=m_sorbent,
     final c_sorbent=1000,
-    redeclare final model WorkingPair = WorkingPair,
+    redeclare final model WorkingPair = WorkingPair (final use_CharCurveLimiter=true, final A_min=0),
     redeclare final model MassTransfer_portA_adsorber =
         Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
-        final m_sorbent=m_sorbent,
-        final r_sorbent(displayUnit="mm") = 0.00045,
+        final m_sorbent=m_sorbent/oneBedAdHT.nCells_sorbent_adsorber,
+        final r_sorbent = if use_LanzerathAdsorber then 0.00045 else d_sorbent/2,
         final D=D_des),
     redeclare final model MassTransfer_portB_adsorber =
         Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
-        final m_sorbent=m_sorbent,
-        final r_sorbent(displayUnit="mm") = 0.00045,
+        final m_sorbent=m_sorbent/oneBedAdHT.nCells_sorbent_adsorber,
+        final r_sorbent = if use_LanzerathAdsorber then 0.00045 else d_sorbent/2,
         final D=D_ads),
     final balancingWallElement_adsorber=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model WorkingPairHeatTransfer_adsorber =
@@ -161,8 +222,7 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     final nCells_liquid_cond=10,
     final volumeVLE_cond(displayUnit="l") = 0.003373677811,
     final areaVLE_cond=9.503317777e-3,
-    redeclare final
-      Paper2021_AC_BinaryMixture.Geometry.PhDThesis_Lanzerath_cond condGeometry,
+    redeclare final Geometry.PhDThesis_Lanzerath_cond condGeometry(final length=4.55*scale_cond),
     redeclare final model VLESideHeatTransferModel_cond =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_cond),
@@ -173,7 +233,8 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
         (final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
+        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+        (                                                                                final coilDiameter=0.05),
     redeclare final model PressureDropModel_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
     TInitial_VLE_evap=T_med_start,
@@ -226,7 +287,7 @@ protected
   Components.Boundaries.LiquidBoundary liquidBoundaryInlet_evap(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
     use_h=false,
-    m_flow=-d_evap*V_flow_evap,
+    m_flow=-d_evap*V_flow_evp*scale_evap,
     T=T_med,
     liquidType=sim.liquidType1)
     "Fluid properties at inlet port of evaporator"
@@ -235,7 +296,7 @@ protected
   Components.Boundaries.LiquidBoundary liquidBoundaryInlet_cond(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
     use_h=false,
-    m_flow=-d_cond*V_flow_cond,
+    m_flow=-d_cond*V_flow_cond*scale_cond,
     T=T_low,
     liquidType=sim.liquidType3)
     "Fluid properties at inlet port of condenser"
@@ -282,7 +343,7 @@ protected
     "Internal value required to check volume flow of adsorber during desorption";
 
 public
-  Real aux = Q_flow_E * COP_min * T_low * T_med * T_hot * DT_SHC
+  Real aux = Q_flow_E * COP_min * T_amb * T_low * T_med * T_hot * DT_SHC * l_tube_wFins
     "Auxillary variable to see COP_min and fin_pich in MoBA MUSCOD";
 
   Modelica.SIunits.Energy Q_E(start=0)
@@ -304,17 +365,30 @@ public
   Real Q_A_SHP_sor_ads_evp_cond(unit="J/kg", start=0)
     "Integrated useful heat flow of adsorber for SHP_sor_ads_evp_cond";
 
+  Modelica.SIunits.Energy E_E(start=0)
+    "Integrated exergy flow of evaporator";
+  Modelica.SIunits.Energy E_A(start=0)
+    "Integrated exergy flow of adsorber";
+  Modelica.SIunits.Energy E_C(start=0)
+    "Integrated exergy flow of condenser";
+
+  Modelica.SIunits.Energy E_A_input(start=0)
+    "Provided exergy to adsorber for desorption";
+  Modelica.SIunits.Energy E_A_use(start=0)
+    "Useful exergy provided by adsorber during adsorption";
+
   Real COP(unit="J/J") = Q_A_use /
     (Q_A_input+Q_E+Modelica.Constants.small)
     "Coefficient of performance";
-  Real SCP_sor(unit="W/kg") = Q_A_use /
+
+  Real SHP_sor(unit="W/kg") = Q_A_use /
     ((Modelica.Constants.small + time) * (m_sorbent))
     "Specific heating power";
-  Real SCP_sor_ads(unit="W/kg") = Q_A_use/
+  Real SHP_sor_ads(unit="W/kg") = Q_A_use/
     ((Modelica.Constants.small + time)*(m_sorbent +
     sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass)))
     "Specific heating power";
-  Real SCP_sor_ads_evp_cond(unit="W/kg") = Q_A_use/
+  Real SHP_sor_ads_evp_cond(unit="W/kg") = Q_A_use/
     ((Modelica.Constants.small + time)*(m_sorbent +
     sum(oneBedAdHT.adsorberBed.heatExchanger.wallCell.mass) +
     sum(oneBedAdHT.evaporator.tube.wallCell.mass) +
@@ -330,6 +404,10 @@ public
   Real SHP_sor_ads_evp_cond_state(unit="W/kg") = Q_A_SHP_sor_ads_evp_cond/
     (Modelica.Constants.small + time)
     "Specific heating power";
+
+  Real COP_ex(unit="J/J") = E_A_use /
+    (E_A_input+E_E+Modelica.Constants.small)
+    "Exergy coefficient of performance";
 
   //
   // Definition of outputs
@@ -381,6 +459,64 @@ public
      (openEvaporator >= 0.5))
      then -Q_flow_A else 0
     "Heat flow rate of adsorber: Positive value = From wall into liquid"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate E_flow_E=
+    oneBedAdHT.evaporator.tube.portA.m_flow*(
+    oneBedAdHT.evaporator.tube.liquidA.h -
+    oneBedAdHT.evaporator.tube.liquidB.h - T_amb*(
+    oneBedAdHT.evaporator.tube.liquidA.s -
+    oneBedAdHT.evaporator.tube.liquidB.s))
+    "Evaporator exergy flow rate: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate E_flow_A=
+    oneBedAdHT.adsorberBed.heatExchanger.portA.m_flow*(
+    oneBedAdHT.adsorberBed.heatExchanger.liquidA.h -
+    oneBedAdHT.adsorberBed.heatExchanger.liquidB.h - T_amb*(
+    oneBedAdHT.adsorberBed.heatExchanger.liquidA.s -
+    oneBedAdHT.adsorberBed.heatExchanger.liquidB.s))
+    "Exergy flow rate of adsorber: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate E_flow_C=
+    oneBedAdHT.condenser.tube.portA.m_flow*(
+    oneBedAdHT.condenser.tube.liquidB.h -
+    oneBedAdHT.condenser.tube.liquidA.h - T_amb*(
+    oneBedAdHT.condenser.tube.liquidA.s -
+    oneBedAdHT.condenser.tube.liquidB.s))
+    "Condenser exergy flow rate: Positive value = From wall into liquid"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate E_flow_A_input=
+    if noEvent((oneBedAdHT.adsorberBed.heatExchanger.liquidB.h
+     < oneBedAdHT.adsorberBed.heatExchanger.liquidA.h) and
+     (openCondenser >= 0.5))
+     then E_flow_A else 0
+    "Exergy flow rate of adsorber: Positive value = From liquid into wall"
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
+
+  output Modelica.SIunits.HeatFlowRate E_flow_A_use=
+    if noEvent((oneBedAdHT.adsorberBed.heatExchanger.liquidB.h
+     > oneBedAdHT.adsorberBed.heatExchanger.liquidA.h) and
+     (openEvaporator >= 0.5))
+     then -E_flow_A else 0
+    "Exergy flow rate of adsorber: Positive value = From wall into liquid"
     annotation (Dialog(
       tab="General",
       group="Outputs",
@@ -510,6 +646,13 @@ equation
 
   der(Q_A_input) = Q_flow_A_input;
   der(Q_A_use) = Q_flow_A_use;
+
+  der(E_E) = E_flow_E;
+  der(E_A) = E_flow_A;
+  der(E_C) = E_flow_C;
+
+  der(E_A_input) = E_flow_A_input;
+  der(E_A_use) = E_flow_A_use;
 
   der(Q_A_SHP_sor) = Q_flow_A_use/m_sorbent;
   der(Q_A_SHP_sor_ads) =Q_flow_A_use/(m_sorbent +
