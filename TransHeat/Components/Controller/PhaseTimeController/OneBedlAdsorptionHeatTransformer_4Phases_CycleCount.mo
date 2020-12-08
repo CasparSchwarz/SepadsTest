@@ -14,9 +14,6 @@ model OneBedlAdsorptionHeatTransformer_4Phases_CycleCount
   parameter Modelica.SIunits.Temperature T_hot = 273.15 + 110
     "Fixed value for hot temperature"
     annotation (Dialog(tab="General", group="Settings"));
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorber heat exchanger"
-    annotation (Dialog(tab="General", group="Settings"));
 
   parameter Modelica.SIunits.Time t_ph = 5
     "Adsorption-based pre-heating time"
@@ -108,7 +105,7 @@ equation
     //
     openEvaporator = 1;
     openCondenser = 0;
-    V_flow_A = V_flow_ads;
+    V_flow_A = 1;
     T_A = T_hot;
 
   elseif phase==2 then
@@ -126,7 +123,7 @@ equation
     //
     openEvaporator = 0;
     openCondenser = 1;
-    V_flow_A = V_flow_ads;
+    V_flow_A = 1;
     T_A = T_medium;
 
   end if;

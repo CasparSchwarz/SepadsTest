@@ -33,7 +33,7 @@ partial model partialVolumetricWorkingPair
   // Definition of models
   //
   replaceable model CharCurve =
-    Functions.SingleComponent.VolumetricApproach.CharCurve_Arctan_Summary
+    Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_Summary
     constrainedby
     Functions.SingleComponent.BaseClasses.partialCharCurve_Summary
     "Equilibrium model that is required if adsorption enthalpy is calculated
@@ -141,20 +141,20 @@ protected
   Modelica.Blocks.Interfaces.RealOutput h_l_adsorpt(final unit="J/kg")
     "Liquid specific enthalpy of adsorpt";
 
-  Modelica.Blocks.Interfaces.RealInput dh_ads_Bonding(final unit="J/kg")=
-    Functions.AdsorptionEnthalpy.dhAds_Bonding(h_sorptive, h_adsorpt) if
-    type_AdsorptionEnthalpy == Internals.Types.AdsorptionEnthalpy.Bonding
+  Modelica.Blocks.Interfaces.RealInput dh_ads_Bonding(final unit="J/kg") =
+    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_Bonding(h_sorptive,
+    h_adsorpt) if type_AdsorptionEnthalpy == Internals.Types.AdsorptionEnthalpy.Bonding
     "Specific enthalpy of adsorption calculated with specific bonding enthalpy";
-  Modelica.Blocks.Interfaces.RealInput dh_ads_ClausiusClapeyron(final unit="J/kg")=
-    Functions.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
-      R_adsorpt,
-      adsorpt_ClausiusClapeyron_mdT.p*exp(-charCurve_mdT.A_output/R_adsorpt/(
-        (1-dT)*T_adsorpt)),
-      adsorpt_ClausiusClapeyron_pdT.p*exp(-charCurve_pdT.A_output/R_adsorpt/(
-        (1+dT)*T_adsorpt)),
-      (1-dT)*T_adsorpt,
-      (1+dT)*T_adsorpt) if not
-    type_AdsorptionEnthalpy == Internals.Types.AdsorptionEnthalpy.Bonding
+  Modelica.Blocks.Interfaces.RealInput dh_ads_ClausiusClapeyron(final unit=
+        "J/kg") =
+    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
+    R_adsorpt,
+    adsorpt_ClausiusClapeyron_mdT.p*exp(-charCurve_mdT.A_output/R_adsorpt/((1
+       - dT)*T_adsorpt)),
+    adsorpt_ClausiusClapeyron_pdT.p*exp(-charCurve_pdT.A_output/R_adsorpt/((1
+       + dT)*T_adsorpt)),
+    (1 - dT)*T_adsorpt,
+    (1 + dT)*T_adsorpt) if not type_AdsorptionEnthalpy == Internals.Types.AdsorptionEnthalpy.Bonding
     "Specific enthalpy of adsorption calculated with Clausius-Clapeyron approach";
    Modelica.Blocks.Interfaces.RealOutput dh_ads_int(final unit="J/kg")
      "Specific enthalpy of adsorption used for internal calculations";

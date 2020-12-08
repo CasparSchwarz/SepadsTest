@@ -6,7 +6,7 @@ partial model partialWorkingPair
   // Definition of inputs
   //
   input Real x_adsorpt(unit="kg/kg")
-    "Water mass fraction in kg_adsorpt/kg_sorbent"
+    "Loading in kg_adsorpt/kg_sorbent"
     annotation(Dialog(tab = "General", group = "Inputs"));
   input Modelica.SIunits.Temperature T_adsorpt
     "Temperature of adsorpt"

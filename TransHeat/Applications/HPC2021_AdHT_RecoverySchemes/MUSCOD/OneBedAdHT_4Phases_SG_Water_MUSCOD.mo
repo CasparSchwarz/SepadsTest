@@ -11,8 +11,8 @@ model OneBedAdHT_4Phases_SG_Water_MUSCOD
     "Status of valve between adsorber and condenser";
   input Modelica.SIunits.Temperature T_input_ads(start=303.15)
     "Input temperature of adsorber";
-  input Modelica.SIunits.VolumeFlowRate V_input_ads(start=0)
-    "Input volume flow rate of adsorber";
+  input Real V_input_ads(start=0)
+    "Status of input volume flow rate of adsorber";
 
   //
   // Definition of parameters
@@ -268,8 +268,9 @@ protected
     "Input for inlet temperature of adsorber"
     annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
   Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads(y=if noEvent(
-        openEvaporator >= 0.5) then -V_input_ads*d_ads_hot else -V_input_ads*
-        d_ads_med) "Input for inlet mass flow rate of adsorber"
+        openEvaporator >= 0.5) then -V_input_ads*d_ads_hot*V_flow_ads else
+        -V_input_ads*d_ads_med*V_flow_ads)
+    "Input for inlet mass flow rate of adsorber"
     annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
 
   Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_evap(

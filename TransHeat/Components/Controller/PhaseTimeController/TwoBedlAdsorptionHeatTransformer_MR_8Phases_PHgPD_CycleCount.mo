@@ -14,9 +14,6 @@ model TwoBedlAdsorptionHeatTransformer_MR_8Phases_PHgPD_CycleCount
   parameter Modelica.SIunits.Temperature T_hot = 273.15 + 115
     "Fixed value for hot temperature"
     annotation (Dialog(tab="General", group="Settings"));
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorber heat exchanger"
-    annotation (Dialog(tab="General", group="Settings"));
 
   parameter Modelica.SIunits.Time t_ph_pc = 25
     "Time for adsorption-based pre-heating (ADS1) and pre-desorption (ADS2)"
@@ -174,7 +171,7 @@ equation
 
     openEvaporator_ads2 = 0;
     openCondenser_ads2 = 1;
-    V_flow_A2 = V_flow_ads;
+    V_flow_A2 = 1;
     T_A2 = T_medium;
 
     openMassRecoveryValves = 0;
@@ -185,12 +182,12 @@ equation
     //
     openEvaporator_ads1 = 1;
     openCondenser_ads1 = 0;
-    V_flow_A1 = V_flow_ads;
+    V_flow_A1 = 1;
     T_A1 = T_hot;
 
     openEvaporator_ads2 = 0;
     openCondenser_ads2 = 1;
-    V_flow_A2 = V_flow_ads;
+    V_flow_A2 = 1;
     T_A2 = T_medium;
 
     openMassRecoveryValves = 0;
@@ -233,7 +230,7 @@ equation
     //
     openEvaporator_ads1 = 0;
     openCondenser_ads1 = 1;
-    V_flow_A1 = V_flow_ads;
+    V_flow_A1 = 1;
     T_A1 = T_medium;
 
     openEvaporator_ads2 = 1;
@@ -249,12 +246,12 @@ equation
     //
     openEvaporator_ads1 = 0;
     openCondenser_ads1 = 1;
-    V_flow_A1 = V_flow_ads;
+    V_flow_A1 = 1;
     T_A1 = T_medium;
 
     openEvaporator_ads2 = 1;
     openCondenser_ads2 = 0;
-    V_flow_A2 = V_flow_ads;
+    V_flow_A2 = 1;
     T_A2 = T_hot;
 
     openMassRecoveryValves = 0;

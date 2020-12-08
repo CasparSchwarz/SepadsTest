@@ -2,10 +2,11 @@ within TransHeat.Media.WorkingPair.SingleComponent;
 model H2O_Silicagel123_Henninger
   "H2O / Silicagel 123, measured by Henninger (2020)"
   extends BaseClasses.partialVolumetricWorkingPair(
-    final c={0.391281246025161e-3, 150.046558488528e3,
-             -99.0176385679672e3, 0.0117762579561623e-3},
+    final c={0.391281246025161e-3,150.046558488528e3,-99.0176385679672e3,
+        0.0117762579561623e-3},
     redeclare final model CharCurve =
-        Functions.SingleComponent.VolumetricApproach.CharCurve_Arctan_Summary,
+        Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_Summary,
+
     use_CharCurveLimiter=true,
     A_min=0,
     W_max=(c[1]/Modelica.Constants.pi*(Modelica.Math.atan(-c[2]/c[3]) +
@@ -20,12 +21,14 @@ equation
      //
      // Classical form of characteristic curve: W(A)
      //
-     W = Functions.SingleComponent.VolumetricApproach.CharCurve_Arctan(A_eff,c)
+     W =
+      Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan(
+      A_eff, c)
        "Specific volume of adsorbat";
-     dh_bond = if calculate_caloric_properties then
-       -A + T_adsorpt*beta_adsorpt*W /
-       Functions.SingleComponent.VolumetricApproach.CharCurve_Arctan_dWdA(
-         A_eff,c) else -1
+     dh_bond =if calculate_caloric_properties then -A + T_adsorpt*beta_adsorpt*
+      W/
+      Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_dWdA(
+      A_eff, c) else -1
        "Bonding enthalpy";
 
    else
@@ -33,13 +36,13 @@ equation
      // Inverse form of characteristic curve: A(W)
      //
      A =
-       Functions.SingleComponent.VolumetricApproach.CharCurve_Arctan_inverse(
-         W_eff,c)
+      Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_inverse(
+      W_eff, c)
        "Adsorption potential";
-     dh_bond = if calculate_caloric_properties then
-       -A + T_adsorpt*beta_adsorpt*W *
-       Functions.SingleComponent.VolumetricApproach.CharCurve_Arctan_dAdW(
-         W_eff,c) else -1
+     dh_bond =if calculate_caloric_properties then -A + T_adsorpt*beta_adsorpt*
+      W*
+      Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_dAdW(
+      W_eff, c) else -1
        "Bonding enthalpy";
 
    end if;

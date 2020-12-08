@@ -1,6 +1,6 @@
 within TransHeat.Media.Functions.SingleComponent.BaseClasses;
 partial model partialCharCurve_Summary
-  "Base models for all models that summarises functions characteristic curve"
+  "Base models for all models that summarise functions of the characteristic curve"
   extends Modelica.Icons.MaterialProperty;
 
   //

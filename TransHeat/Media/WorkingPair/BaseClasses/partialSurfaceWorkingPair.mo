@@ -38,9 +38,13 @@ equation
 
   dh_bond = -1
     "Calculation of specific enthalpy of bonding";
-  dh_ads = if calculate_caloric_properties then
-    Functions.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
-      R_adsorpt, p_mdT, p_pdT, T_mdT, T_pdT) else -1
+  dh_ads =if calculate_caloric_properties then
+    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
+    R_adsorpt,
+    p_mdT,
+    p_pdT,
+    T_mdT,
+    T_pdT) else -1
   "Calculation of specific enthalpy of adsorption";
 
 end partialSurfaceWorkingPair;

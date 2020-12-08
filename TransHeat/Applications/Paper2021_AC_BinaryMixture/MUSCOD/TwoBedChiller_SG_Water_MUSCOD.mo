@@ -261,15 +261,15 @@ public
     (Q_A1_input+Q_A2_input+Modelica.Constants.small)
     "Coefficient of performance";
   Real SCP_sor(unit="W/kg", start=0) = Q_E /
-    ((Modelica.Constants.small + time) * (m_sorbent))
+    ((Modelica.Constants.small + time) * (2*m_sorbent))
     "Specific cooling power";
   Real SCP_sor_ads(unit="W/kg", start=0) = Q_E /
-    ((Modelica.Constants.small + time) * (m_sorbent +
+    ((Modelica.Constants.small + time) * (2*m_sorbent +
     sum(twoBedAdsorptionChiller.adsorberBed1.heatExchanger.wallCell.mass) +
     sum(twoBedAdsorptionChiller.adsorberBed2.heatExchanger.wallCell.mass)))
     "Specific cooling power";
   Real SCP_sor_ads_evp_cond(unit="W/kg", start=0) = Q_E /
-    ((Modelica.Constants.small + time) * (m_sorbent +
+    ((Modelica.Constants.small + time) * (2*m_sorbent +
     sum(twoBedAdsorptionChiller.adsorberBed1.heatExchanger.wallCell.mass) +
     sum(twoBedAdsorptionChiller.adsorberBed2.heatExchanger.wallCell.mass) +
     sum(twoBedAdsorptionChiller.evaporator.tube.wallCell.mass) +
@@ -344,11 +344,11 @@ equation
   der(Q_A1_input) = Q_flow_A1_input;
   der(Q_A2_input) = Q_flow_A2_input;
 
-  der(Q_E_SCP_sor) = Q_flow_E/m_sorbent;
-  der(Q_E_SCP_sor_ads) = Q_flow_E/(m_sorbent + sum(
+  der(Q_E_SCP_sor) = Q_flow_E/(2*m_sorbent);
+  der(Q_E_SCP_sor_ads) = Q_flow_E/(2*m_sorbent + sum(
     twoBedAdsorptionChiller.adsorberBed1.heatExchanger.wallCell.mass) + sum(
     twoBedAdsorptionChiller.adsorberBed2.heatExchanger.wallCell.mass));
-  der(Q_E_SCP_sor_ads_evp_cond) = Q_flow_E/(m_sorbent + sum(
+  der(Q_E_SCP_sor_ads_evp_cond) = Q_flow_E/(2*m_sorbent + sum(
     twoBedAdsorptionChiller.adsorberBed1.heatExchanger.wallCell.mass) + sum(
     twoBedAdsorptionChiller.adsorberBed2.heatExchanger.wallCell.mass) + sum(
     twoBedAdsorptionChiller.evaporator.tube.wallCell.mass) + sum(

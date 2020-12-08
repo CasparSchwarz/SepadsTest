@@ -1,6 +1,7 @@
 within TransHeat.Media.Functions.AdsorptionEnthalpy;
 function dhAds_Bonding
-  "Function that calculates adsorption enthalpy using bonding approach (e.g. Dubinin)"
+  "Function that calculates adsorption enthalpy using bonding approach
+   (e.g., Dubinin)"
   extends Modelica.Icons.Function;
 
   //

@@ -43,13 +43,17 @@ equation
     else -1
     "Derivative of internal energy of adsorpt wrt temperature at x_adsorpt=const.";
 
-  ddh_ads_dT= if calculate_caloric_properties then
-    Functions.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_ddhAdsdT(
-      R_adsorpt,
-      p_mdT, p_pdT,
-      T_mdT, T_pdT,
-      dp_mdT_dT_mdT*dT_mdT_dT, dp_pdT_dT_pdT*dT_pdT_dT,
-      dT_mdT_dT, dT_pdT_dT) else -1
+  ddh_ads_dT=if calculate_caloric_properties then
+    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_ddhAdsdT_num(
+    R_adsorpt,
+    p_mdT,
+    p_pdT,
+    T_mdT,
+    T_pdT,
+    dp_mdT_dT_mdT*dT_mdT_dT,
+    dp_pdT_dT_pdT*dT_pdT_dT,
+    dT_mdT_dT,
+    dT_pdT_dT) else -1
     "Derivative of adsorption enthalpy wrt temperature at x_adsorpt=const.";
 
   //
@@ -61,9 +65,13 @@ equation
 
   dh_bond = -1
     "Calculation of specific enthalpy of bonding";
-  dh_ads = if calculate_caloric_properties then
-    Functions.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
-      R_adsorpt, p_mdT, p_pdT, T_mdT, T_pdT) else -1
+  dh_ads =if calculate_caloric_properties then
+    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
+    R_adsorpt,
+    p_mdT,
+    p_pdT,
+    T_mdT,
+    T_pdT) else -1
   "Calculation of specific enthalpy of adsorption";
 
 end partialSurfaceWorkingPair_Gas;

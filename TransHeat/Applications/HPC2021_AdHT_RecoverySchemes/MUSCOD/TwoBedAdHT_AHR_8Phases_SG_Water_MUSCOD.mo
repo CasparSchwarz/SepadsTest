@@ -14,8 +14,8 @@ model TwoBedAdHT_AHR_8Phases_SG_Water_MUSCOD
   input Modelica.SIunits.Temperature T_input_ads1(start=388.15)
     "Input temperature of adsorber 1"
     annotation(Dialog(tab="General",group="Inputs"));
-  input Modelica.SIunits.VolumeFlowRate V_input_ads1(start=0)
-    "Input volume flow rate of adsorber 1"
+  input Real V_input_ads1(start=0)
+    "Status of input volume flow rate of adsorber 1"
     annotation(Dialog(tab="General",group="Inputs"));
 
   input Real openEvaporator_ads2(start=0)
@@ -27,8 +27,8 @@ model TwoBedAdHT_AHR_8Phases_SG_Water_MUSCOD
   input Modelica.SIunits.Temperature T_input_ads2(start=358.15)
     "Input temperature of adsorber 2"
     annotation(Dialog(tab="General",group="Inputs"));
-  input Modelica.SIunits.VolumeFlowRate V_input_ads2(start=0)
-    "Input volume flow rate of adsorber 2"
+  input Real V_input_ads2(start=0)
+    "Status of input volume flow rate of adsorber 2"
     annotation(Dialog(tab="General",group="Inputs"));
 
   //
@@ -301,9 +301,9 @@ protected
     annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
   Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads1(y=if noEvent((
         openEvaporator_ads1 < 0.5) and (openCondenser_ads1 < 0.5)) then -
-        V_input_ads1*(d_ads_hot + d_ads_med)/2 else (if noEvent(
-        openEvaporator_ads1 >= 0.5) then -V_input_ads1*d_ads_hot else -
-        V_input_ads1*d_ads_med))
+        V_input_ads1*(d_ads_hot + d_ads_med)/2*V_flow_ads else (if noEvent(
+        openEvaporator_ads1 >= 0.5) then -V_input_ads1*d_ads_hot*V_flow_ads else -
+        V_input_ads1*d_ads_med*V_flow_ads))
                                 "Input for inlet mass flow rate of adsorber 1"
     annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
 
@@ -327,9 +327,9 @@ protected
     annotation (Placement(transformation(extent={{100,-6},{80,-26}})));
   Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads2(y=if noEvent((
         openEvaporator_ads2 < 0.5) and (openCondenser_ads2 < 0.5)) then -
-        V_input_ads2*(d_ads_hot + d_ads_med)/2 else (if noEvent(
-        openEvaporator_ads2 >= 0.5) then -V_input_ads2*d_ads_hot else -
-        V_input_ads2*d_ads_med))
+        V_input_ads2*(d_ads_hot + d_ads_med)/2*V_flow_ads else (if noEvent(
+        openEvaporator_ads2 >= 0.5) then -V_input_ads2*d_ads_hot*V_flow_ads else -
+        V_input_ads2*d_ads_med*V_flow_ads))
                                 "Input for inlet mass flow rate of adsorber 2"
     annotation (Placement(transformation(extent={{100,-14},{80,6}})));
 

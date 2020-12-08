@@ -25,24 +25,22 @@ equation
     //
     // Classical form (i.e. x(p,T))
     //
-    x_adsorpt = Functions.SingleComponent.SurfaceApproach.TothIsotherm(
-      p_adsorpt,
-      {c[1] * (c[2] * Modelica.Math.exp(c[3] * (1 - c[4]/T_adsorpt))) *
-         (c[5] * Modelica.Math.exp(c[6]/T_adsorpt)),
-       c[5] * Modelica.Math.exp(c[6]/T_adsorpt),
-       c[7] + c[8] * (1 - c[4]/T_adsorpt)})
+    x_adsorpt =
+      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(
+      p_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_adsorpt)))*(c[5]
+      *Modelica.Math.exp(c[6]/T_adsorpt)),c[5]*Modelica.Math.exp(c[6]/T_adsorpt),
+      c[7] + c[8]*(1 - c[4]/T_adsorpt)})
       "Calculate equlibrium loading of adsorpt";
 
   else
     //
     // Inverse form (i.e. p(x,T))
     //
-    p_adsorpt = Functions.SingleComponent.SurfaceApproach.TothIsotherm_inverse(
-      x_adsorpt,
-      {c[1] * (c[2] * Modelica.Math.exp(c[3] * (1 - c[4]/T_adsorpt))) *
-         (c[5] * Modelica.Math.exp(c[6]/T_adsorpt)),
-       c[5] * Modelica.Math.exp(c[6]/T_adsorpt),
-       c[7] + c[8] * (1 - c[4]/T_adsorpt)})
+    p_adsorpt =
+      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      x_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_adsorpt)))*(c[5]
+      *Modelica.Math.exp(c[6]/T_adsorpt)),c[5]*Modelica.Math.exp(c[6]/T_adsorpt),
+      c[7] + c[8]*(1 - c[4]/T_adsorpt)})
       "Calculate equlibrium pressure of adsorpt";
 
   end if;
@@ -54,20 +52,18 @@ equation
     //
     // Calculate pressures for Clausius-Clapyeron approach
     //
-    p_mdT = Functions.SingleComponent.SurfaceApproach.TothIsotherm_inverse(
-      x_adsorpt,
-      {c[1] * (c[2] * Modelica.Math.exp(c[3] * (1 - c[4]/T_mdT))) *
-         (c[5] * Modelica.Math.exp(c[6]/T_mdT)),
-       c[5] * Modelica.Math.exp(c[6]/T_mdT),
-       c[7] + c[8] * (1 - c[4]/T_mdT)})
+    p_mdT =
+      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      x_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_mdT)))*(c[5]*
+      Modelica.Math.exp(c[6]/T_mdT)),c[5]*Modelica.Math.exp(c[6]/T_mdT),c[7] +
+      c[8]*(1 - c[4]/T_mdT)})
       "Calculate equlibrium pressure of adsorpt that is required for calculation
        of adsorption enthalpy";
-    p_pdT = Functions.SingleComponent.SurfaceApproach.TothIsotherm_inverse(
-      x_adsorpt,
-      {c[1] * (c[2] * Modelica.Math.exp(c[3] * (1 - c[4]/T_pdT))) *
-         (c[5] * Modelica.Math.exp(c[6]/T_pdT)),
-       c[5] * Modelica.Math.exp(c[6]/T_pdT),
-       c[7] + c[8] * (1 - c[4]/T_pdT)})
+    p_pdT =
+      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      x_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_pdT)))*(c[5]*
+      Modelica.Math.exp(c[6]/T_pdT)),c[5]*Modelica.Math.exp(c[6]/T_pdT),c[7] +
+      c[8]*(1 - c[4]/T_pdT)})
       "Calculate equlibrium pressure of adsorpt that is required for calculation
        of adsorption enthalpy";
 

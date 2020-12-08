@@ -4,6 +4,13 @@ model Test_WallCell_TIL
   extends Modelica.Icons.Example;
 
   //
+  // Definition of system information manager
+  //
+  inner TIL.SystemInformationManager sim
+    "System Information Manager"
+    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+
+  //
   // Definition of models
   //
   Wall.WallCell SorpLibWall(

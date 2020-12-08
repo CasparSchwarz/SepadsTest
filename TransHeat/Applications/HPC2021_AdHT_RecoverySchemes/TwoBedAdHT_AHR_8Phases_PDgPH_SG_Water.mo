@@ -29,9 +29,6 @@ model TwoBedAdHT_AHR_8Phases_PDgPH_SG_Water
   parameter Modelica.SIunits.Temperature T_hot=273.15 + 115
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorbers";
-
   parameter Modelica.SIunits.Time t_ph_pc = 25
     "Time for adsorption-based pre-heating (ADS1) and pre-desorption (ADS2)";
   parameter Modelica.SIunits.Time t_use_pc = 25
@@ -102,7 +99,6 @@ model TwoBedAdHT_AHR_8Phases_PDgPH_SG_Water
     T_low=T_low,
     T_medium=T_med,
     T_hot=T_hot,
-    V_flow_ads=V_flow_ads,
     t_ph_pc=t_ph_pc,
     t_use_pc=t_use_pc,
     t_use_des=t_use_des,

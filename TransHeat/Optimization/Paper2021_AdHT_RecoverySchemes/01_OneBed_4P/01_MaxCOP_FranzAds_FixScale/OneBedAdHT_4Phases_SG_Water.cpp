@@ -9,7 +9,7 @@
 using namespace std;
 
 #define  NMOS   4
-#define  NP     14
+#define  NP     15
 #define  NRC    86
 #define  NRCE   86.0
 
@@ -41,7 +41,7 @@ using namespace std;
 
 
 // CONSTRAINT SETUP
-#define	NRD_S_0	1
+#define	NRD_S_0	0
 #define	NRDE_S_0	0
 #define	NRD_I_0	0
 #define	NRDE_I_0	0
@@ -72,7 +72,7 @@ using namespace std;
 #define	NRDE_S_3	0
 #define	NRD_I_3	0
 #define	NRDE_I_3	0
-#define	NRD_E_3	1
+#define	NRD_E_3	0
 #define	NRDE_E_3	0
 #define	NRD_ALL_3	0
 #define	NRDE_ALL_3	0
@@ -191,7 +191,7 @@ const fmi2ValueReference uRef_3[NU_3] = {352321536, 352321537, 352321538, 352321
 const fmi2ValueReference yRef_3[NY_3] = {335544320, 335544321, 335544322, 335544323, 335544324, 335544325, 335544326, 335544327, 335544328, 335544329, 67108874, 67108875};
 const fmi2ValueReference xRef_3[NXD_3] = {33554432, 33554433, 33554434, 33554435, 33554436, 33554437, 33554438, 33554439, 33554440, 33554441, 33554442, 33554443, 33554444, 33554445, 33554446, 33554447, 33554448, 33554449, 33554450, 33554451, 33554452, 33554453, 33554454, 33554455, 33554456, 33554457, 33554458, 33554459, 33554460, 33554461, 33554462, 33554463, 33554464, 33554465, 33554466, 33554467, 33554468, 33554469, 33554470, 33554471, 33554472, 33554473, 33554474, 33554475, 33554476, 33554477, 33554478, 33554479, 33554480, 33554481, 33554482, 33554483, 33554484, 33554485, 33554486, 33554487, 33554488, 33554489, 33554490, 33554491, 33554492, 33554493, 33554494, 33554495, 33554496, 33554497, 33554498, 33554499, 33554500, 33554501, 33554502, 33554503, 33554504, 33554505, 33554506, 33554507, 33554508, 33554509, 33554510, 33554511, 33554512, 33554513, 33554514, 33554515, 33554516, 33554517, 33554518, 33554519, 33554520, 33554521, 33554522, 33554523, 33554524, 33554525, 33554526, 33554527, 33554528, 33554529, 33554530};
 const fmi2ValueReference xdRef_3[NXD_3] = {587202560, 587202561, 587202562, 587202563, 587202564, 587202565, 587202566, 587202567, 587202568, 587202569, 587202570, 587202571, 587202572, 587202573, 587202574, 587202575, 587202576, 587202577, 587202578, 587202579, 587202580, 587202581, 587202582, 587202583, 587202584, 587202585, 587202586, 587202587, 587202588, 587202589, 587202590, 587202591, 587202592, 587202593, 587202594, 587202595, 587202596, 587202597, 587202598, 587202599, 587202600, 587202601, 587202602, 587202603, 587202604, 587202605, 587202606, 587202607, 587202608, 587202609, 587202610, 587202611, 587202612, 587202613, 587202614, 587202615, 587202616, 587202617, 587202618, 587202619, 587202620, 587202621, 587202622, 587202623, 587202624, 587202625, 587202626, 587202627, 587202628, 587202629, 587202630, 587202631, 587202632, 587202633, 587202634, 587202635, 587202636, 587202637, 587202638, 587202639, 587202640, 587202641, 587202642, 587202643, 587202644, 587202645, 587202646, 587202647, 587202648, 587202649, 587202650, 587202651, 587202652, 587202653, 587202654, 587202655, 587202656, 587202657, 587202658};
-const fmi2ValueReference pRef[NP] = {16777221, 16777222, 16777223, 16777224, 16777225, 16777226, 16777228, 16777229, 16777230, 16777231, 16777232, 16777233, 16777234, 16777241};
+const fmi2ValueReference pRef[NP] = {16777221, 16777222, 16777223, 16777224, 16777225, 16777226, 16777227, 16777228, 16777229, 16777230, 16777231, 16777232, 16777233, 16777234, 16777241};
 
 
 /*********************** MUSCOD *****************************************************************************************/
@@ -200,10 +200,10 @@ static void mfcn_3(double *ts, double *sd, double *sa,
 	double *p, double *pr, double *mval, long *dpnd, InfoPtr *info)
 {
 	if (*dpnd) {
-		*dpnd = MFCN_DPND(*ts,*sd,0,0,0);
+		*dpnd = MFCN_DPND(0,*sd,0,0,0);
 		return;
 	}
-	*mval = (-sd[91] / *ts)*1.0;
+	*mval = (-sd[90]/(sd[89]+sd[86]))*1.0;
 }
 
 
@@ -270,20 +270,6 @@ static void ffcn_3(double *t, double *xd, double *xa, double *u,
 
 
 
-static void rdfcn_S_0(double *ts, double *sd, double *sa, double *u,
-	double *p, double *pr, double *res, long *dpnd, InfoPtr *info)
-{
-	if (*dpnd) {
-		*dpnd = RFCN_DPND(0,0,0,0,*p,0);
-		return;
-	}
-
-  /* equality constraints */
-
-  /* inequality constraints */
-  res[0] = ((p[9]-p[10]*p[11])/(p[10]-1))-p[13];
-}
-
 static void rdfcn_S_1(double *ts, double *sd, double *sa, double *u,
 	double *p, double *pr, double *res, long *dpnd, InfoPtr *info)
 {
@@ -312,20 +298,6 @@ static void rdfcn_S_3(double *ts, double *sd, double *sa, double *u,
   /* inequality constraints */
   res[0] = 357.15-sd[41];
   res[1] = 357.15-sd[62];
-}
-
-static void rdfcn_E_3(double *ts, double *sd, double *sa, double *u,
-	double *p, double *pr, double *res, long *dpnd, InfoPtr *info)
-{
-	if (*dpnd) {
-		*dpnd = RFCN_DPND(0,*sd,0,0,*p,0);
-		return;
-	}
-
-  /* equality constraints */
-
-  /* inequality constraints */
-  res[0] = sd[90]/(sd[89]+sd[86])-p[1];
 }
 
 
@@ -533,13 +505,11 @@ extern "C" void def_model(void);
 	def_mstage(2, NXD_2, NXA_2, NU_2, NULL, NULL, 0, 0, 0, NULL, ffcn_2, NULL, NULL, NULL);
 	def_mstage(3, NXD_3, NXA_3, NU_3, mfcn_3, NULL, 0, 0, 0, NULL, ffcn_3, NULL, NULL, NULL);
 	
-    def_mpc(0, "s", NPR_0, NRD_S_0, NRDE_S_0, rdfcn_S_0, NULL);
-	def_mpc(1, "s", NPR_1, NRD_S_1, NRDE_S_1, rdfcn_S_1, NULL);
+    def_mpc(1, "s", NPR_1, NRD_S_1, NRDE_S_1, rdfcn_S_1, NULL);
 	def_mpc(3, "s", NPR_3, NRD_S_3, NRDE_S_3, rdfcn_S_3, NULL);
-	def_mpc(3, "e", NPR_3, NRD_E_3, NRDE_E_3, rdfcn_E_3, rcfcn1);
 	
     def_mpc(0, "s", 0, 0, 0, NULL, rcfcn0);
-	//def_mpc(3, "e", 0, 0, 0, NULL, rcfcn1);
+	def_mpc(3, "e", 0, 0, 0, NULL, rcfcn1);
 	
     
 
@@ -583,7 +553,7 @@ extern "C" void def_model(void);
 
 
     const char* instanceName = "fmu";
-    const char* GUID = "{747f46ee-e7c2-4df8-8ef1-ea783c368dbd}";
+    const char* GUID = "{79610fc4-709f-4f21-ba11-9557a2312055}";
     const char* resourceLocation = "";
 
     // Instantiate fmu

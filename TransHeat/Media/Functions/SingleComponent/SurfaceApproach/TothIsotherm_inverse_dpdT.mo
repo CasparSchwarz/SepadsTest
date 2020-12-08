@@ -1,7 +1,7 @@
 within TransHeat.Media.Functions.SingleComponent.SurfaceApproach;
 function TothIsotherm_inverse_dpdT
-  "Derivative of inverse of Toth isotherm with respect to temperature and constant
-  loading"
+  "Derivative of inverse of Toth isotherm with respect to temperature at constant
+  pressure and loading"
   extends Modelica.Icons.Function;
 
   //

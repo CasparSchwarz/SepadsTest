@@ -29,9 +29,6 @@ model OneBedAdHT_4Phases_SG_Water
   parameter Modelica.SIunits.Temperature T_hot=273.15 + 115
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorbers";
-
   parameter Modelica.SIunits.Time t_ph = 25
     "Adsorption-based pre-heating time";
   parameter Modelica.SIunits.Time t_use = 475
@@ -82,7 +79,6 @@ model OneBedAdHT_4Phases_SG_Water
     T_low=T_low,
     T_medium=T_med,
     T_hot=T_hot,
-    V_flow_ads=V_flow_ads,
     t_ph=t_ph,
     t_use=t_use,
     t_des=t_des,

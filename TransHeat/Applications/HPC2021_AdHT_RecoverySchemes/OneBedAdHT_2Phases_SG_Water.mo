@@ -29,9 +29,6 @@ model OneBedAdHT_2Phases_SG_Water
   parameter Modelica.SIunits.Temperature T_hot=388.15
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorbers";
-
   parameter Modelica.SIunits.Time t_ads = 500
     "Overall adsorption time";
   parameter Modelica.SIunits.Time t_des = 500
@@ -51,7 +48,6 @@ model OneBedAdHT_2Phases_SG_Water
     T_input_ads=cycleController.T_A,
     openEvaporator=cycleController.openEvaporator,
     openCondenser=cycleController.openCondenser,
-    V_flow_ads=V_flow_ads,
     scale_cond=scale_cond,
     scale_evap=scale_evap,
     n_fin_outer=n_fin_outer,
