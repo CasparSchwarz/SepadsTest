@@ -33,8 +33,8 @@ optimize_adsorber = True
 
 optimize_pareto_frontier = True
 pareto_cop_min = 0.5000
-pareto_cop_max = 0.6500
-pareto_cop_max_optimized = 0.6500
+pareto_cop_max = 0.6550
+pareto_cop_max_optimized = 0.6550
 
 costFunction_COP = False
 costFunction_COP_ex = True
