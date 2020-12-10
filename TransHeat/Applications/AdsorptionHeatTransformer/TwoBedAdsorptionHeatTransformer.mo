@@ -202,7 +202,7 @@ model TwoBedAdsorptionHeatTransformer
     annotation(Dialog(tab="Adsorber",group="Working Pair"));
   replaceable model WorkingPair =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     "Working pair model"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);

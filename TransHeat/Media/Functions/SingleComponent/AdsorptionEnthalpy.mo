@@ -168,6 +168,41 @@ package AdsorptionEnthalpy
   package Tester "Package containing test models"
     extends Internals.ClassTypes.ApplicationPackage;
 
+    model test_dhAds_ClausiusClapeyron
+      "Model to test Clausius-Clapeyron approach for calculating adsorption enthalpy"
+      extends Modelica.Icons.Example;
+
+      //
+      // Definition of temperature
+      //
+      parameter Modelica.SIunits.Pressure M = 0.018015
+        "Molar mass of sorptive";
+
+      parameter Modelica.SIunits.Pressure p = 250
+        "Adsorption pressure";
+      parameter  Modelica.SIunits.Temperature T = 303.15
+        "Adsorption temperature";
+
+      //
+      // Definition of variables
+      //
+      Modelica.SIunits.SpecificEnthalpy dhAds
+        "Specific enthalpy of adsorption";
+
+    equation
+      //
+      // Calculation of specific enthalpy of adsorption
+      //
+      dhAds =dhAds_ClausiusClapeyron_num(
+            Modelica.Constants.R/M,
+            0.99*p,
+            1.01*p,
+            0.99*T,
+            1.01*T)
+        "Calculating adsorption enthalpy";
+
+    end test_dhAds_ClausiusClapeyron;
+
     model test_dhAds_ClausiusClapeyron_num
       "Model to test Clausius-Clapeyron approach for calculating adsorption enthalpy"
       extends Modelica.Icons.Example;
@@ -226,6 +261,7 @@ package AdsorptionEnthalpy
       Modelica.SIunits.Temperature T_adsorpt = if (time<=50) then 273.15 + 1*time
         else 273.15+100 - 1*time
         "Equilibrium temperature";
+    protected
       Modelica.SIunits.Temperature T_adsorpt_pdT = T_adsorpt + 1e-3
         "Equilibrium temperature + dT";
       Modelica.SIunits.Temperature T_adsorpt_mdT = T_adsorpt - 1e-3
@@ -236,9 +272,11 @@ package AdsorptionEnthalpy
       Modelica.SIunits.Temperature T_adsorpt_mdT_mdT = T_adsorpt - 2e-3
         "Equilibrium temperature - dT";
 
+    public
       Real x_adsorpt(unit="1")
         "Equilibrium loading";
 
+    protected
       Real a(unit="kg/(kg.Pa)")
         "Coefficient a of Toth isotherm";
       Real b(unit="1/Pa")
@@ -246,13 +284,16 @@ package AdsorptionEnthalpy
       Real t(unit="1")
         "Coefficient t of Toth isotherm";
 
+    public
       Modelica.SIunits.SpecificEnthalpy dhAds
         "Specific enthalpy of adsorption";
+    protected
       Modelica.SIunits.SpecificEnthalpy dhAds_pdT
         "Specific enthalpy of adsorption at T+dT";
       Modelica.SIunits.SpecificEnthalpy dhAds_mdT
         "Specific enthalpy of adsorption at T-dT";
 
+    public
       Real ddh_ads_dT(unit="J/(kg.K)")
         "Derivative of adsorption enthalpy wrt temperature";
       Real ddh_ads_dT_num(unit="J/(kg.K)")

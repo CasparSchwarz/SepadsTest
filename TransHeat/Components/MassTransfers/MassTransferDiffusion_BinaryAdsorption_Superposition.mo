@@ -70,7 +70,7 @@ model MassTransferDiffusion_BinaryAdsorption_Superposition
 
   replaceable model WorkingPair_comp1 =
     Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair(
       final use_pInitial= false,
       final pInitial=pInitial[1],
       final c_sorbent=1000,
@@ -84,7 +84,7 @@ model MassTransferDiffusion_BinaryAdsorption_Superposition
 
   replaceable model WorkingPair_comp2 =
     Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair(
       final use_pInitial= false,
       final pInitial=pInitial[2],
       final c_sorbent=1000,

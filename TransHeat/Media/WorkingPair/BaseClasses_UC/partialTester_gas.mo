@@ -1,4 +1,4 @@
-within TransHeat.Media.WorkingPair.BaseClasses;
+within TransHeat.Media.WorkingPair.BaseClasses_UC;
 partial model partialTester_gas
   "Base test model for single-component working pairs unsing gas media models"
   extends Modelica.Icons.Example;
@@ -7,7 +7,7 @@ partial model partialTester_gas
   // Definition of system information manager
   //
   inner TIL.SystemInformationManager sim(redeclare replaceable
-      TILMediaDefinitions.Gases.TILMedia_CO2 gasType1)
+      TILMediaDefinition.Gas.TILMedia_CO2 gasType1)
     "System Information Manager"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 
@@ -15,8 +15,8 @@ partial model partialTester_gas
   // Definition of models
   //
   replaceable model WorkingPair =
-    BaseClasses.partialSurfaceWorkingPair_Gas
-    constrainedby BaseClasses.partialWorkingPair_Gas
+    BaseClasses_UC.partialSurfaceWorkingPair_Gas constrainedby
+    BaseClasses_UC.partialWorkingPair_Gas
      "Model of single-component working pair"
     annotation(choicesAllMatching = true);
 

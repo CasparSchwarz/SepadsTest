@@ -1,4 +1,4 @@
-within TransHeat.Media.WorkingPair.BaseClasses;
+within TransHeat.Media.WorkingPair.BaseClasses_UC;
 partial model partialSurfaceWorkingPair_Gas
   "Base model for working pairs using surface approach (e.g. Langmuir) and gas media models"
   extends partialWorkingPair_Gas(
@@ -44,7 +44,7 @@ equation
     "Derivative of internal energy of adsorpt wrt temperature at x_adsorpt=const.";
 
   ddh_ads_dT=if calculate_caloric_properties then
-    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_ddhAdsdT_num(
+    Function.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_ddhAdsdT_num(
     R_adsorpt,
     p_mdT,
     p_pdT,
@@ -66,7 +66,7 @@ equation
   dh_bond = -1
     "Calculation of specific enthalpy of bonding";
   dh_ads =if calculate_caloric_properties then
-    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
+    Function.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
     R_adsorpt,
     p_mdT,
     p_pdT,

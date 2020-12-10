@@ -5,7 +5,7 @@ package Tester "Package containing test models"
 
   model Test_H2O_Silicagel123_Schawe
     "Test model for working pair H2O / Silicagel 123, published by Schawe (1999)"
-    extends BaseClasses.partialTester(
+    extends BaseClasses_UC.partialTester(
                           redeclare final model WorkingPair =
           SingleComponent.H2O_Silicagel123_Schawe, workingPair(
       use_pInitial=false,

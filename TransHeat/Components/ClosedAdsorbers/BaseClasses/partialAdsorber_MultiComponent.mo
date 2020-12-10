@@ -45,13 +45,13 @@ partial model partialAdsorber_MultiComponent
   //
   replaceable model WorkingPair_comp1 =
     Media.WorkingPair.SingleComponent.H2O_Silicagel123_Henninger
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     "Working pair model of component 1"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
   replaceable model WorkingPair_comp2 =
     Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     "Working pair model of component 2"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

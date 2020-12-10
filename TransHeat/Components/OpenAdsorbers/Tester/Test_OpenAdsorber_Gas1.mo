@@ -7,7 +7,7 @@ model Test_OpenAdsorber_Gas1
   // Definition of system information manager
   //
   inner TIL.SystemInformationManager sim(redeclare
-      Media.TILMediaDefinitions.Gases.TILMedia_H2O gasType2, redeclare
+      Media.TILMediaDefinition.Gas.TILMedia_H2O gasType2,    redeclare
       TILMedia.GasTypes.TILMediaXTR_MoistAir gasType1)
     "System Information Manager"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));

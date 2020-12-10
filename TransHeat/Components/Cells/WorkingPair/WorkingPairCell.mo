@@ -74,7 +74,7 @@ protected
 public
   replaceable model WorkingPair =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair(
       final x_adsorpt=x,
       final T_adsorpt=T,
       final c_sorbent=c_sorbent,

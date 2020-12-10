@@ -50,7 +50,7 @@ model MassTransferDiffusion
 
   replaceable model WorkingPair =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair(
       final use_pInitial= false,
       final pInitial=pInitial,
       final c_sorbent=1000,

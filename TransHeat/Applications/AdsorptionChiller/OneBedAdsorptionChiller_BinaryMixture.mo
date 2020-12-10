@@ -235,13 +235,13 @@ model OneBedAdsorptionChiller_BinaryMixture
     annotation(Dialog(tab="Adsorber",group="Working Pair"));
   replaceable model WorkingPair_comp1 =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     "Working pair model of component 1"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);
   replaceable model WorkingPair_comp2 =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     "Working pair model of component 2"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);

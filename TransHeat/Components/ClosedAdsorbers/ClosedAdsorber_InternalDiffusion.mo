@@ -59,7 +59,7 @@ model ClosedAdsorber_InternalDiffusion
   //
   replaceable model WorkingPair_diffusion =
     Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     "Working pair model for diffusion"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

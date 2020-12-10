@@ -1,0 +1,83 @@
+within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
+partial model partialSingleWPair
+  "Base model for all working pairs models describing single component adsorption"
+  extends WorkingPair.BaseClasses.partialWorkingPair;
+
+  //
+  // Definition of inputs
+  //
+  input Real x_adsorpt(final unit="kg/kg")
+    "Loading of adsorpt (i.e., equilirium loading in kg_adsorpt/kg_sorbent)"
+    annotation (Dialog(tab = "General", group = "Inputs"));
+
+  //
+  // Definition of outputs
+  //
+  output Modelica.SIunits.SpecificEnthalpy h_sorptive
+    "Specific enthalpy of sorptive"
+    annotation (Dialog(tab = "General", group = "Outputs", enable = false),
+                HideResult = not calculate_caloric_properties);
+
+  output Modelica.SIunits.Pressure p_adsorpt(start=50)
+    "Pressure of adsorpt"
+    annotation (Dialog(tab = "General", group = "Outputs", enable = false));
+
+  output Modelica.SIunits.SpecificInternalEnergy u_adsorpt
+    "Internal energy of adsorpt"
+    annotation (Dialog(tab = "General", group = "Outputs", enable = false),
+                HideResult = not calculate_caloric_properties);
+  output Real dudT_x(unit="J/(kg.K)")
+    "Partial derivative of u_adsorbat wrt. T_adsorpt at constant x_adsorpt"
+    annotation (Dialog(tab = "General", group = "Outputs", enable = false),
+                HideResult = not calculate_caloric_properties);
+
+  //
+  // Definition of parameters
+  //
+  parameter Modelica.SIunits.Pressure pInitial = 5000
+    "Initial value for pressure of adsorpt"
+    annotation (Dialog(tab = "Initialisation", group = "Initial Values",
+                enable = use_pInitial),
+                HideResult = true);
+
+  //
+  // Definition of variables
+  //
+  Modelica.SIunits.SpecificVolume v_adsorpt
+    "Specific volume of adsorpt"
+    annotation (HideResult = not calculate_caloric_properties);
+  Modelica.SIunits.SpecificEnthalpy h_adsorpt
+    "Specific enthalpy of adsorpt"
+    annotation (HideResult = not calculate_caloric_properties);
+
+  Modelica.SIunits.SpecificHeatCapacity cp_adsorpt
+    "Specific heat capacity of adsorpt"
+    annotation (HideResult = not calculate_caloric_properties);
+
+  Modelica.SIunits.SpecificEnthalpy dh_ads
+    "Adsorption enthalpy"
+    annotation (HideResult = not calculate_caloric_properties);
+protected
+  Modelica.SIunits.SpecificEnthalpy dh_bond
+    "Bonding enthalpy"
+    annotation (HideResult = true);
+
+initial equation
+  //
+  // Check if start values are required
+  //
+  if use_pInitial then
+    p_adsorpt = pInitial;
+  end if;
+
+  //
+  // Annotations
+  //
+  annotation (Icon(graphics={             Text(
+          extent={{-78,106},{82,-34}},
+          lineColor={0,0,0},
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid,
+          textStyle={TextStyle.Bold},
+          textString="Single")}));
+end partialSingleWPair;
