@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent;
 model H2O_Zeolite5A_Wang
   "H2O / Zeolite 5A, published by Wang (2009)"
-  extends BaseClasses.partialSurfaceWorkingPair(
+  extends BaseClasses_UC.partialSurfaceWorkingPair(
     dT=0.0001);
 
   //
@@ -20,7 +20,7 @@ equation
     // Classical form (i.e. x(p,T))
     //
     x_adsorpt =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(
       p_adsorpt, {c[1]*Modelica.Math.exp(c[3]/T_adsorpt),c[2]*Modelica.Math.exp(
       c[3]/T_adsorpt),c[4] + c[5]/T_adsorpt})
       "Calculate equlibrium loading of adsorpt";
@@ -30,7 +30,7 @@ equation
     // Inverse form (i.e. p(x,T))
     //
     p_adsorpt =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
       x_adsorpt, {c[1]*Modelica.Math.exp(c[3]/T_adsorpt),c[2]*Modelica.Math.exp(
       c[3]/T_adsorpt),c[4] + c[5]/T_adsorpt})
       "Calculate equlibrium pressure of adsorpt";
@@ -45,13 +45,13 @@ equation
     // Calculate pressures for Clausius-Clapyeron approach
     //
     p_mdT =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
       x_adsorpt, {c[1]*Modelica.Math.exp(c[3]/T_mdT),c[2]*Modelica.Math.exp(c[3]
       /T_mdT),c[4] + c[5]/T_mdT})
       "Calculate equlibrium pressure of adsorpt that is required for calculation
        of adsorption enthalpy";
     p_pdT =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
       x_adsorpt, {c[1]*Modelica.Math.exp(c[3]/T_pdT),c[2]*Modelica.Math.exp(c[3]
       /T_pdT),c[4] + c[5]/T_pdT})
       "Calculate equlibrium pressure of adsorpt that is required for calculation

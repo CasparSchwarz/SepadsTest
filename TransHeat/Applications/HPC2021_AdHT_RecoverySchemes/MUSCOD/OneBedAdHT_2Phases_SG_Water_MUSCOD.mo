@@ -61,7 +61,7 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     "Mass of dry sorbent per adsorber";
   replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe
-      constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+      constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
     annotation(choicesAllMatching = true);
 
   parameter Modelica.SIunits.Density rho_bulk = 761

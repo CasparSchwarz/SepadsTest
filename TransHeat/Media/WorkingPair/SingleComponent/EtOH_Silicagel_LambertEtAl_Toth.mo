@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent;
 model EtOH_Silicagel_LambertEtAl_Toth
   "EtOH / Silicagel, measured by Lambrecht et al. (1931) and fitted by Postweiler (2020)"
-  extends BaseClasses.partialSurfaceWorkingPair(
+  extends BaseClasses_UC.partialSurfaceWorkingPair(
     dT=0.0001);
 
   //
@@ -26,7 +26,7 @@ equation
     // Classical form (i.e. x(p,T))
     //
     x_adsorpt =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(
       p_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_adsorpt)))*(c[5]
       *Modelica.Math.exp(c[6]/T_adsorpt)),c[5]*Modelica.Math.exp(c[6]/T_adsorpt),
       c[7] + c[8]*(1 - c[4]/T_adsorpt)})
@@ -37,7 +37,7 @@ equation
     // Inverse form (i.e. p(x,T))
     //
     p_adsorpt =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
       x_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_adsorpt)))*(c[5]
       *Modelica.Math.exp(c[6]/T_adsorpt)),c[5]*Modelica.Math.exp(c[6]/T_adsorpt),
       c[7] + c[8]*(1 - c[4]/T_adsorpt)})
@@ -53,14 +53,14 @@ equation
     // Calculate pressures for Clausius-Clapyeron approach
     //
     p_mdT =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
       x_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_mdT)))*(c[5]*
       Modelica.Math.exp(c[6]/T_mdT)),c[5]*Modelica.Math.exp(c[6]/T_mdT),c[7] +
       c[8]*(1 - c[4]/T_mdT)})
       "Calculate equlibrium pressure of adsorpt that is required for calculation
        of adsorption enthalpy";
     p_pdT =
-      Functions.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
+      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
       x_adsorpt, {c[1]*(c[2]*Modelica.Math.exp(c[3]*(1 - c[4]/T_pdT)))*(c[5]*
       Modelica.Math.exp(c[6]/T_pdT)),c[5]*Modelica.Math.exp(c[6]/T_pdT),c[7] +
       c[8]*(1 - c[4]/T_pdT)})

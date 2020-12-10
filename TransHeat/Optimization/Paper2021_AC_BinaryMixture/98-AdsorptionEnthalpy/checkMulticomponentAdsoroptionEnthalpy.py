@@ -363,19 +363,19 @@ p = 100
 T = 313.15
 y = 0.65
 c_multisips = [0.30620863359646,
-               1.3209805655838,
-               -613.01592541995,
-               3.8916073213789e-15,
-               44595.074352637,
-               0.99571012086038,
-               -0.17700763275615,
-               0.02564329029352,
-               2.8514085417568,
-               -246.60639301369,
-               0.014369921390881,
-               1272.3649815857,
-               3.5908436839053,
-               -1.090719057443]
+                1.3209805655838,
+                -613.01592541995,
+                3.8916073213789e-15,
+                44595.074352637,
+                0.99571012086038,
+                -0.17700763275615,
+                0.02564329029352,
+                2.8514085417568,
+                -246.60639301369,
+                0.014369921390881,
+                1272.3649815857,
+                3.5908436839053,
+                -1.090719057443]
 
 x_wasser = isotherm_multi_sips((p, T, y, 1-y, 1, 0), c_multisips) * 0.01801528
 x_ethanol = isotherm_multi_sips((p, T, y, 1-y, 0, 1), c_multisips) * 0.04607
@@ -437,7 +437,7 @@ y_water = [0, 0.2, 0.4, 0.6, 0.8, 1]
 for ind_y, val_y in enumerate(y_water):
     # Generate plot for each molar fraction of water in vapor phase
     #
-    fig, ((ax1, ax3),(ax2, ax4)) = plt.subplots(2, 2)
+    fig, ((ax5, ax6), (ax1, ax3),(ax2, ax4)) = plt.subplots(3, 2)
 
     for ind_T, val_T in enumerate(T):
         # Calculate adsorption equilibrium for both components
@@ -465,7 +465,7 @@ for ind_y, val_y in enumerate(y_water):
 
         # Calculate adsorption enthalpy of water for each temperature: Using pure component isotherms
         #
-        dh_ads = [adsorptionEnthalpyClausiusClapeyron(pureComponentToth_dp,
+        dh_ads_w_pure = [adsorptionEnthalpyClausiusClapeyron(pureComponentToth_dp,
                                                       pureComponentToth_dT,
                                                       p_val*val_y,
                                                       val_T,
@@ -473,31 +473,31 @@ for ind_y, val_y in enumerate(y_water):
                   for _, p_val in enumerate(p)]
 
         ax1.plot(x_water*0.01801528,
-                  dh_ads,
+                  dh_ads_w_pure,
                   label = "Reinstoffisotherme | T = " + str(val_T-273.15) + " °C")
         ax3.plot(np.array(p)*val_y/100,
-                  dh_ads,
+                  dh_ads_w_pure,
                   label = "Reinstoffisotherme | T = " + str(val_T-273.15) + " °C")
 
 
         # Calculate adsorption enthalpy of water for each temperature: Using multi-component isotherms
         #
-        dh_ads = [adsorptionEnthalpyMultiSips(p_val, val_T, val_y, c_multisips)[0] /
+        dh_ads_w_multi = [adsorptionEnthalpyMultiSips(p_val, val_T, val_y, c_multisips)[0] /
                   0.01801528 / (1e3) for _, p_val in enumerate(p)]
 
         ax1.plot(x_water*0.01801528,
-                  dh_ads,
+                  dh_ads_w_multi,
                   linestyle = '--',
                   label = "Multiisotherme | T = " + str(val_T-273.15) + " °C")
         ax3.plot(np.array(p)*val_y/100,
-                  dh_ads,
+                  dh_ads_w_multi,
                   linestyle = '--',
                   label = "Multiisotherme | T = " + str(val_T-273.15) + " °C")
 
 
         # Calculate adsorption enthalpy of ethanol for each temperature: Using pure component isotherms
         #
-        dh_ads = [adsorptionEnthalpyClausiusClapeyron(pureComponentToth_dp,
+        dh_ads_e_pure = [adsorptionEnthalpyClausiusClapeyron(pureComponentToth_dp,
                                                       pureComponentToth_dT,
                                                       p_val*(1-val_y),
                                                       val_T,
@@ -505,25 +505,38 @@ for ind_y, val_y in enumerate(y_water):
                   for _, p_val in enumerate(p)]
 
         ax2.plot(x_ethanol*0.04607,
-                 dh_ads,
+                 dh_ads_e_pure,
                  label = "Reinstoffisotherme | T = " + str(val_T-273.15) + " °C")
         ax4.plot(np.array(p)*(1-val_y)/100,
-                 dh_ads,
+                 dh_ads_e_pure,
                  label = "Reinstoffisotherme | T = " + str(val_T-273.15) + " °C")
 
         # Calculate adsorption enthalpy of water for each temperature: Using multi-component isotherms
         #
-        dh_ads = [adsorptionEnthalpyMultiSips(p_val, val_T, val_y, c_multisips)[1] /
+        dh_ads_e_multi = [adsorptionEnthalpyMultiSips(p_val, val_T, val_y, c_multisips)[1] /
                   0.04607 / (1e3) for _, p_val in enumerate(p)]
 
         ax2.plot(x_ethanol*0.04607,
-                  dh_ads,
+                  dh_ads_e_multi,
                   linestyle = '--',
                   label = "Multiisotherme | T = " + str(val_T-273.15) + " °C")
         ax4.plot(np.array(p)*(1-val_y)/100,
-                  dh_ads,
+                  dh_ads_e_multi,
                   linestyle = '--',
                   label = "Multiisotherme | T = " + str(val_T-273.15) + " °C")
+
+
+        # Calculate overall adsorption isotherm
+        #
+        factor_w =np.array([ val / (val + x_ethanol[ind]) for ind, val in enumerate(x_water)])
+        factor_e =np.array([ val / (val + x_water[ind]) for ind, val in enumerate(x_ethanol)])
+
+        ax5.plot(x_water*0.01801528+x_ethanol*0.04607,
+                  factor_w*np.array(dh_ads_w_pure)+factor_e*np.array(dh_ads_e_pure),
+                  label = "Reinstoffisotherme | T = " + str(val_T-273.15) + " °C")
+        # ax6.plot(np.array(p)/100,
+        #           dh_ads_w_pure+dh_ads_e_pure,
+        #           label = "Reinstoffisotherme | T = " + str(val_T-273.15) + " °C")
 
         # Adjust plot
         #

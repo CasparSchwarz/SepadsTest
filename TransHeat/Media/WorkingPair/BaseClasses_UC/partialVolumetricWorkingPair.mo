@@ -1,4 +1,4 @@
-within TransHeat.Media.WorkingPair.BaseClasses;
+within TransHeat.Media.WorkingPair.BaseClasses_UC;
 partial model partialVolumetricWorkingPair
   "Base model for working pairs using volumetric approach (e.g. Dubinin)"
   extends partialWorkingPair;
@@ -33,9 +33,8 @@ partial model partialVolumetricWorkingPair
   // Definition of models
   //
   replaceable model CharCurve =
-    Functions.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_Summary
-    constrainedby
-    Functions.SingleComponent.BaseClasses.partialCharCurve_Summary
+    Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_Summary
+    constrainedby Function.SingleComponent.BaseClasses.partialCharCurve_Summary
     "Equilibrium model that is required if adsorption enthalpy is calculated
     by Clausius-Clapeyron approach"
     annotation(Dialog(tab = "General", group = "General"));
@@ -141,13 +140,13 @@ protected
   Modelica.Blocks.Interfaces.RealOutput h_l_adsorpt(final unit="J/kg")
     "Liquid specific enthalpy of adsorpt";
 
-  Modelica.Blocks.Interfaces.RealInput dh_ads_Bonding(final unit="J/kg") =
-    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_Bonding(h_sorptive,
+  Modelica.Blocks.Interfaces.RealInput dh_ads_Bonding(final unit="J/kg")=
+    Function.SingleComponent.AdsorptionEnthalpy.dhAds_Bonding(h_sorptive,
     h_adsorpt) if type_AdsorptionEnthalpy == Internals.Types.AdsorptionEnthalpy.Bonding
     "Specific enthalpy of adsorption calculated with specific bonding enthalpy";
   Modelica.Blocks.Interfaces.RealInput dh_ads_ClausiusClapeyron(final unit=
-        "J/kg") =
-    Functions.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
+        "J/kg")=
+    Function.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
     R_adsorpt,
     adsorpt_ClausiusClapeyron_mdT.p*exp(-charCurve_mdT.A_output/R_adsorpt/((1
        - dT)*T_adsorpt)),

@@ -625,3 +625,104 @@ for ind_y, val_y in enumerate(y_water_unique):
     fig.tight_layout()
 
    # plt.savefig("MolanteilWasser_"+str(np.round(val_y,2))+".pdf", dpi=150)
+
+# %% Martens Daten
+#
+def isotherm_multi_sips(X, c):
+    # Convert input parameters
+    #
+    p, T, y_water, y_ethanol, comp1, comp2 = X
+
+    x_water_0 = c[0]
+    kappa_water = c[1]
+    T_water_0 = c[2]
+    b_water_0 = c[3]
+    Q_water = c[4]
+    t_water_0 = c[5]
+    alpha_water_0 = c[6]
+    x_ethanol_0 = c[7]
+    kappa_ethanol = c[8]
+    T_ethanol_0 = c[9]
+    b_ethanol_0 = c[10]
+    Q_ethanol = c[11]
+    t_ethanol_0 = c[12]
+    alpha_ethanol_0 = c[13]
+
+    p_water = y_water * p
+    p_ethanol = y_ethanol * p
+
+    # Calculate temperature-dependent parameters
+    #
+    R_gas = 8.31446261815324
+
+    x_water_sat = x_water_0 * np.exp(kappa_water*(1-T_water_0/T))
+    b_water = b_water_0 * np.exp(Q_water / (R_gas * T))
+    t_water = t_water_0 + alpha_water_0 * (1 - T_water_0/T)
+
+    x_ethanol_sat = x_ethanol_0 * np.exp(kappa_ethanol*(1-T_ethanol_0/T))
+    b_ethanol = b_ethanol_0 * np.exp(Q_ethanol / (R_gas * T))
+    t_ethanol = t_ethanol_0 + alpha_ethanol_0 * (1 - T_ethanol_0/T)
+
+    # Calculate loadings
+    #
+    x_water = x_water_sat * b_water * p_water ** (1/t_water) / \
+        (1 + b_water * p_water ** (1/t_water) + b_ethanol * p_ethanol ** (1/t_ethanol)) #* 0.01801528
+    x_ethanol = x_ethanol_sat * b_ethanol * p_ethanol ** (1/t_ethanol) / \
+        (1 + b_water * p_water ** (1/t_water) + b_ethanol * p_ethanol ** (1/t_ethanol)) #* 0.04607
+
+    return comp1 * x_water + comp2 * x_ethanol
+
+p = [1270.741176,
+976.3065096,
+9575.110848,
+9705.957225,
+8003.004408,
+9157.439516,
+6557.751251,
+9339.998484,
+7431.581549,
+1712.695691]
+T = [382.7871131,
+352.7095171,
+343.3069671,
+300.487439,
+336.5413214,
+329.5437411,
+388.6941669,
+376.5542236,
+366.5014144,
+355.2525679]
+y = [0.814723686,
+0.913375856,
+0.278498219,
+0.964888535,
+0.957166948,
+0.141886339,
+0.79220733,
+0.035711679,
+0.678735155,
+0.39222702]
+
+c_multisips = [0.30620863359646,
+               1.3209805655838,
+               -613.01592541995,
+               3.8916073213789e-15,
+               44595.074352637,
+               0.99571012086038,
+               -0.17700763275615,
+               0.02564329029352,
+               2.8514085417568,
+               -246.60639301369,
+               0.014369921390881,
+               1272.3649815857,
+               3.5908436839053,
+               -1.090719057443]
+
+x_wasser = [None] * len(T)
+x_ethanol = [None] * len(T)
+
+for ind, val_t in enumerate(T):
+
+    x_wasser[ind] = isotherm_multi_sips((p[ind], val_t, y[ind], 1-y[ind], 1, 0), c_multisips) * 0.01801528
+    x_ethanol[ind] = isotherm_multi_sips((p[ind], val_t, y[ind], 1-y[ind], 0, 1), c_multisips) * 0.04607
+

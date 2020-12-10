@@ -1,4 +1,8 @@
 Isotherm
 AdsorptionEnthalpy
+SpecificEnthalpySorptive
+SpecificEnthalpyAdsorpt
+SpecificHeatCapacityAdsorpt
+SpecificVolumeAdsorpt
 Boundary
 BalancingWallElement

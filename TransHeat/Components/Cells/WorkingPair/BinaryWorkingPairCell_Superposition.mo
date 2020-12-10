@@ -89,7 +89,7 @@ protected
 public
   replaceable model WorkingPair_comp1 =
     Media.WorkingPair.SingleComponent.H2O_Silicagel123_Henninger
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair(
     final x_adsorpt=x[1],
     final T_adsorpt=T,
     final c_sorbent=c_sorbent,
@@ -105,7 +105,7 @@ public
 
   replaceable model WorkingPair_comp2 =
     Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair(
     final x_adsorpt=x[2],
     final T_adsorpt=T,
     final c_sorbent=c_sorbent,

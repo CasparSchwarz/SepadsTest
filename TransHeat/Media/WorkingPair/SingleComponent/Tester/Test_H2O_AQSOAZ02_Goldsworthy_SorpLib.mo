@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.Tester;
 model Test_H2O_AQSOAZ02_Goldsworthy_SorpLib
   "Test model for working pair H2O / AQSOA Z02 published by Goldsworthy (2014)"
-  extends BaseClasses.partialTester(
+  extends BaseClasses_UC.partialTester(
     redeclare final model WorkingPair =
         SingleComponent.H2O_AQSOAZ02_Goldsworthy,
     workingPair(

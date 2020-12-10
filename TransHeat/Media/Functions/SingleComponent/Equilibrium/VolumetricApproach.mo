@@ -21,7 +21,7 @@ package VolumetricApproach
     //
     output Modelica.SIunits.SpecificVolume W
       "Specific volume of adsorbate"
-      annotation(Dialog(tab = "General", group= "Outputs"));
+      annotation(Dialog(tab = "General", group= "Outputs", enable=false));
 
   algorithm
     //
@@ -30,7 +30,8 @@ package VolumetricApproach
     W := c[1]/Modelica.Constants.pi * (Modelica.Math.atan(
       (A - c[2])/c[3]) + Modelica.Constants.pi/2) + c[4];
 
-    annotation(smoothOrder=2, inverse(A=CharCurve_Arctan_inverse(W,c)));
+    annotation(smoothOrder=2, inverse(A=CharCurve_Arctan_inverse(W,c)),
+               Inline=false, LateInline=true);
   end CharCurve_Arctan;
 
   function CharCurve_Arctan_inverse
@@ -52,7 +53,7 @@ package VolumetricApproach
     //
     output Modelica.SIunits.SpecificEnergy A
       "Adsorption potential"
-      annotation(Dialog(tab = "General", group= "Outputs"));
+      annotation(Dialog(tab = "General", group= "Outputs", enable=false));
 
   algorithm
     //
@@ -61,10 +62,11 @@ package VolumetricApproach
     A := c[3] * Modelica.Math.tan((W-c[4])/c[1]*Modelica.Constants.pi -
       Modelica.Constants.pi/2)+c[2];
 
-    annotation(smoothOrder=2, inverse(W=CharCurve_Arctan(A,c)));
+    annotation(smoothOrder=2, inverse(W=CharCurve_Arctan(A,c)),
+               Inline=false, LateInline=true);
   end CharCurve_Arctan_inverse;
 
-  function CharCurve_Arctan_dWdA
+  function CharCurve_Arctan__dWdA
     "Function for derivative dWdA of characteristic curve W(A) using arctan-approach"
     extends Modelica.Icons.Function;
 
@@ -82,7 +84,8 @@ package VolumetricApproach
     // Definition of outputs
     //
     output Real dWdA(unit="m3/J")
-      "Derivative of specific volume of adsorbate W wrt to adsorption potential A";
+      "Derivative of specific volume of adsorbate W wrt to adsorption potential A"
+      annotation(Dialog(tab = "General", group= "Outputs", enable=false));
 
   algorithm
     //
@@ -91,11 +94,11 @@ package VolumetricApproach
     dWdA := c[1]/(Modelica.Constants.pi*c[3]*(1 + (A
        - c[2])^2/c[3]^2));
 
-      annotation(Dialog(tab = "General", group= "Outputs"),
-               smoothOrder=2);
-  end CharCurve_Arctan_dWdA;
+    annotation(smoothOrder=2,
+               Inline=false, LateInline=true);
+  end CharCurve_Arctan__dWdA;
 
-  function CharCurve_Arctan_dAdW
+  function CharCurve_Arctan__dAdW
     "Function for derivative dAdW of characteristic curve W(A) using arctan-approach"
     extends Modelica.Icons.Function;
 
@@ -113,7 +116,8 @@ package VolumetricApproach
     // Definition of outputs
     //
     output Real dAdW(unit="J/m3")
-      "Derivative of adsorption potential A wrt to specific volume of adsorbate W";
+      "Derivative of adsorption potential A wrt to specific volume of adsorbate W"
+      annotation(Dialog(tab = "General", group= "Outputs", enable=false));
 
   algorithm
     //
@@ -122,10 +126,9 @@ package VolumetricApproach
     dAdW := c[3]*Modelica.Constants.pi /
       (c[1]*cos((W-c[4])/c[1]*Modelica.Constants.pi-Modelica.Constants.pi/2)^2);
 
-      annotation(Dialog(tab = "General", group= "Inputs"),
-                 Dialog(tab = "General", group= "Outputs"),
-               smoothOrder=2);
-  end CharCurve_Arctan_dAdW;
+    annotation(smoothOrder=2,
+               Inline=false, LateInline=true);
+  end CharCurve_Arctan__dAdW;
 
   model CharCurve_Arctan_Summary
     "Summary of functions using arctan-approach"
@@ -143,8 +146,8 @@ package VolumetricApproach
         "Adsorption potential";
       W_output = CharCurve_Arctan(A_int,c)
         "Specific volume of adsorbat";
-      dh_bond = if calculate_dh_bond then -A_int +
-        T_adsorpt*beta_adsorpt*W_output/CharCurve_Arctan_dWdA(A_int,c) else 0
+      dh_bond =if calculate_dh_bond then -A_int + T_adsorpt*beta_adsorpt*
+        W_output/CharCurve_Arctan__dWdA(A_int, c) else 0
         "Bonding enthalpy";
 
     else
@@ -155,8 +158,8 @@ package VolumetricApproach
         "Adsorption potential";
       W_output = -1
         "Specific volume of adsorbat";
-      dh_bond = if calculate_dh_bond then -A_output +
-        T_adsorpt*beta_adsorpt*W_int*CharCurve_Arctan_dAdW(W_int,c) else 0
+      dh_bond =if calculate_dh_bond then -A_output + T_adsorpt*beta_adsorpt*
+        W_int*CharCurve_Arctan__dAdW(W_int, c) else 0
         "Bonding enthalpy";
 
     end if;
@@ -167,138 +170,6 @@ package VolumetricApproach
     extends Internals.ClassTypes.ApplicationPackage;
 
     model Test_CharCurve_Arctan "Tester for arctan-approach"
-      extends Modelica.Icons.Example;
-
-      //
-      // Definition of parameters
-      //
-      final parameter Real[4] c={5.072313e-4,1.305531e5,-8.492403e4,4.128962e-6}
-        "Coefficients for characteristic curve";
-
-      //
-      // Definition of variables
-      //
-      Modelica.SIunits.SpecificEnergy A
-        "Adsorption potential";
-      Modelica.SIunits.SpecificVolume W
-        "Specific volume of adsorbate";
-
-    equation
-      A = 1e2 + time*1e4;
-
-      W = VolumetricApproach.CharCurve_Arctan(A, c);
-
-      annotation (experiment(StopTime=100));
-    end Test_CharCurve_Arctan;
-
-    model Test_CharCurve_Arctan_inverse
-      "Tester for inverse of arctan-approach"
-      extends Modelica.Icons.Example;
-
-      //
-      // Definition of parameters
-      //
-      final parameter Real[4] c={5.072313e-4,1.305531e5,-8.492403e4,4.128962e-6}
-        "Coefficients for characteristic curve";
-
-      //
-      // Definition of variables
-      //
-      Modelica.SIunits.SpecificEnergy A
-        "Adsorption potential";
-      Modelica.SIunits.SpecificEnergy A_inverse
-        "Adsorption potential calculated with inverse function";
-      Modelica.SIunits.SpecificVolume W
-        "Specific volume of adsorbate";
-
-      Modelica.SIunits.SpecificEnergy diff_A = A_inverse - A
-        "Difference of adsorption potential";
-
-    equation
-      A = 1e2 + time*1e4;
-      W = VolumetricApproach.CharCurve_Arctan(A, c);
-
-      A_inverse = VolumetricApproach.CharCurve_Arctan_inverse(W, c);
-
-      annotation (experiment(StopTime=100));
-    end Test_CharCurve_Arctan_inverse;
-
-    model Test_CharCurve_Arctan_dWdA
-      "Tester for derivative dWdA of arctan-approach"
-      extends Modelica.Icons.Example;
-
-      //
-      // Definition of parameters
-      //
-      final parameter Real[4] c={5.072313e-4,1.305531e5,-8.492403e4,4.128962e-6}
-        "Coefficients for characteristic curve";
-      final parameter Modelica.SIunits.SpecificEnergy dA = 1
-        "Infinitesimal change of adsorption potential";
-
-      //
-      // Definition of variables
-      //
-      Modelica.SIunits.SpecificEnergy A
-        "Adsorption potential";
-      Real dWdA(unit="m3/J")
-        "Derivative of specific volume of adsorbate W wrt to adsorption potential A";
-      Real dWdA_num(unit="m3/J")
-        "Numerical derivative of specific volume of adsorbate W wrt to adsorption potential A";
-
-      Real diff_dWdA(unit="m3/J") = dWdA - dWdA_num
-        "Difference of adsorption potential";
-
-    equation
-      A = 1e2 + time*1e4;
-
-      dWdA = VolumetricApproach.CharCurve_Arctan_dWdA(A, c);
-      dWdA_num = (VolumetricApproach.CharCurve_Arctan(A + 0.5*dA, c) -
-        VolumetricApproach.CharCurve_Arctan(A - 0.5*dA, c))/dA;
-
-      annotation (experiment(StopTime=100));
-    end Test_CharCurve_Arctan_dWdA;
-
-    model Test_CharCurve_Arctan_dAdW
-      "Tester for derivative dAdW of arctan-approach"
-      extends Modelica.Icons.Example;
-
-      //
-      // Definition of parameters
-      //
-      final parameter Real[4] c={5.072313e-4,1.305531e5,-8.492403e4,4.128962e-6}
-        "Coefficients for characteristic curve";
-      final parameter Modelica.SIunits.SpecificEnergy dW = 1e-12
-        "Infinitesimal change of adsorption potential";
-
-      //
-      // Definition of variables
-      //
-      Modelica.SIunits.SpecificEnergy A
-        "Adsorption potential";
-      Modelica.SIunits.SpecificVolume W
-        "Specific volume of adsorbate";
-
-      Real dAdW(unit="J/m3")
-        "Derivative of adsorption potential A wrt to specific volume of adsorbate W";
-      Real dAdW_num(unit="J/m3")
-        "Numerical derivative of adsorption potential A wrt to specific volume of adsorbate W";
-
-      Real diff_dAdW(unit="J/m3") = dAdW - dAdW_num
-        "Difference of derivative of adsorption potential A wrt to specific volume of adsorbate W";
-
-    equation
-      A = 1e2 + time*1e4;
-      W = VolumetricApproach.CharCurve_Arctan(A, c);
-
-      dAdW = VolumetricApproach.CharCurve_Arctan_dAdW(W, c);
-      dAdW_num = (VolumetricApproach.CharCurve_Arctan_inverse(W + 0.5*dW, c) -
-        VolumetricApproach.CharCurve_Arctan_inverse(W - 0.5*dW, c))/dW;
-
-      annotation (experiment(StopTime=100));
-    end Test_CharCurve_Arctan_dAdW;
-
-    model Test_CharCurve_Arctan_Summary
-      "Tester for summary model of arctan-functions"
       extends Modelica.Icons.Example;
 
       //
@@ -339,11 +210,62 @@ package VolumetricApproach
       //
       Modelica.SIunits.SpecificEnergy A
         "Adsorption potential";
+      Modelica.SIunits.SpecificEnergy A_inv
+        "Adsorption potential calculated with inverse function";
+
+      Modelica.SIunits.SpecificVolume W
+        "Specific volume of adsorbate";
+
+      Real dW_dA(unit="m3/J")
+        "Derivative of specific volume of adsorbate W wrt. to adsorption 
+     potential A";
+      Real dW_dA_num(unit="m3/J")
+        "Numerical derivative of specific volume of adsorbate W wrt. to adsorption 
+     potential A";
+
+      Real dA_dW(unit="J/m3")
+        "Derivative of adsorption potential A wrt. to specific volume of 
+     adsorbate W";
+      Real dA_dW_num(unit="J/m3")
+        "Numerical derivative of adsorption potential A wrt. to specific volume of
+     adsorbate W";
 
     equation
-      A = 1e2 + time*1e4;
+      //
+      // Calculate equilibrium properties
+      //
+      A = 1e2 + time*1e4
+        "Adsorption potential";
+      W = VolumetricApproach.CharCurve_Arctan(A, c)
+        "Specific volume of adsorbate";
 
+      A_inv = VolumetricApproach.CharCurve_Arctan_inverse(W, c)
+        "Adsorption potential calculated with inverse function";
+
+
+      dW_dA =CharCurve_Arctan__dWdA(A, c)
+        "Derivative of specific volume of adsorbate W wrt. to adsorption 
+     potential A";
+      dW_dA_num =
+        (VolumetricApproach.CharCurve_Arctan(A + 0.5, c) -
+         VolumetricApproach.CharCurve_Arctan(A - 0.5, c)) / 1
+        "Numerical derivative of specific volume of adsorbate W wrt. to adsorption 
+     potential A";
+
+      dA_dW =CharCurve_Arctan__dAdW(W, c)
+        "Derivative of adsorption potential A wrt. to specific volume of 
+     adsorbate W";
+      dA_dW_num =
+        (VolumetricApproach.CharCurve_Arctan_inverse(W + 1e-12, c) -
+         VolumetricApproach.CharCurve_Arctan_inverse(W - 1e-12, c)) / (2e-12)
+        "Numerical derivative of adsorption potential A wrt. to specific volume of
+     adsorbate W";
+
+      //
+      // Annotations
+      //
       annotation (experiment(StopTime=100));
-    end Test_CharCurve_Arctan_Summary;
+    end Test_CharCurve_Arctan;
+
   end Tester;
 end VolumetricApproach;

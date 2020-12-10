@@ -7,8 +7,8 @@ model Test_WorkingPairCell_Gas
   // Definition of system information manager
   //
   inner TIL.SystemInformationManager sim(
-    redeclare  TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1,
-      redeclare Media.TILMediaDefinitions.Gases.TILMedia_H2O gasType1)
+    redeclare  TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1, redeclare
+      Media.TILMediaDefinition.Gas.TILMedia_H2O gasType1)
     "System Information Manager"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 

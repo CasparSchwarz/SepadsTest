@@ -49,7 +49,7 @@ model MassTransferDiffusion_Gas "Diffusion driven mass transfer"
 
   replaceable model WorkingPair =
     Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang_Gas
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair_Gas(
+    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair_Gas(
       final use_pInitial= false,
       final pInitial=pInitial,
       final c_sorbent=1000,
