@@ -32,8 +32,8 @@ partial model partialAdsorber_SingleComponent
   // Definition of models
   //
   replaceable model WorkingPair =
-    Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
+    Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
+    constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair
     "Working pair model"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

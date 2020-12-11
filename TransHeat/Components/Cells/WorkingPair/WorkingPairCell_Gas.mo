@@ -66,8 +66,8 @@ protected
   //
 public
   replaceable model WorkingPair =
-    Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang_Gas
-    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair_Gas(
+    Media.WorkingPair.WillBeRemovedSoon.H2O_Zeolite5A_Wang_Gas
+    constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair_Gas(
       final x_adsorpt=x,
       final T_adsorpt=T,
       final c_sorbent=c_sorbent,

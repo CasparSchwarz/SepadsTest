@@ -43,9 +43,10 @@ partial model partialSingleWPair
   //
   // Definition of variables
   //
-  Modelica.SIunits.SpecificVolume v_adsorpt
+  Modelica.SIunits.SpecificVolume v_adsorpt(min=-1)
     "Specific volume of adsorpt"
-    annotation (HideResult = not calculate_caloric_properties);
+    annotation (HideResult = not calculate_caloric_properties or
+                not use_SpecVolumeAdsorpt);
   Modelica.SIunits.SpecificEnthalpy h_adsorpt
     "Specific enthalpy of adsorpt"
     annotation (HideResult = not calculate_caloric_properties);

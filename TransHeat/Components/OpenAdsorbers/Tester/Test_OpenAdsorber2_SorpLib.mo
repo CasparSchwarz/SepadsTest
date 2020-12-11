@@ -18,11 +18,11 @@ model Test_OpenAdsorber2_SorpLib "Model to test open adsorber"
     final nCells=10,
     final enableHeatPort=true,
     redeclare final model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy,
+        Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy,
     redeclare final model HeatTransferModel_GasWall =
         TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988,
-    final balancingWallElement=
-      Internals.Types.BalancingWallElement.NoResistances,
+    final balancingWallElement=Internals.Types.BalancingWallElement.NoResistances,
+
     redeclare final model HeatTransferModel_BedGas =
         TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988,
     redeclare final model MassTransfer_dp =
@@ -36,8 +36,7 @@ model Test_OpenAdsorber2_SorpLib "Model to test open adsorber"
     final pInitial_gas=100000,
     final TInitial_gas=293.15,
     final TInitial_wall=293.15,
-    final TInitial_adsorbate=293.15)
-    "Model of open adsorber"
+    final TInitial_adsorbate=293.15) "Model of open adsorber"
     annotation (Placement(transformation(extent={{-10,20},{10,40}})));
 
   SorpLib.Components.OpenAdsorber.OpenAdsorber openAdsorber_SorpLib(

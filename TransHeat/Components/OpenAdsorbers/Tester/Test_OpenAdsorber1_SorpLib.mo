@@ -19,11 +19,11 @@ model Test_OpenAdsorber1_SorpLib
     final nCells=10,
     final enableHeatPort=true,
     redeclare final model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy,
+        Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy,
     redeclare final model HeatTransferModel_GasWall =
         TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988,
-    final balancingWallElement=
-      Internals.Types.BalancingWallElement.NoResistances,
+    final balancingWallElement=Internals.Types.BalancingWallElement.NoResistances,
+
     redeclare final model HeatTransferModel_BedGas =
         TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988,
     redeclare final model MassTransfer_dp =

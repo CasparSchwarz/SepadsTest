@@ -18,8 +18,8 @@ model Test_OpenAdsorber1 "Model to test open adsorber"
     final enableHeatPort=true,
     redeclare final model HeatTransferModel_GasWall =
         TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988,
-    final balancingWallElement=
-      Internals.Types.BalancingWallElement.NoResistances,
+    final balancingWallElement=Internals.Types.BalancingWallElement.NoResistances,
+
     redeclare final model HeatTransferModel_BedGas =
         TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988,
     redeclare final model MassTransfer_dp =
@@ -31,13 +31,13 @@ model Test_OpenAdsorber1 "Model to test open adsorber"
     final m_flow_hydraulic_position="Gas port A",
     use_state_pT=true,
     redeclare final model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_Zeolite5A_Wang (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+        Media.WorkingPair.WillBeRemovedSoon.H2O_Zeolite5A_Wang (type_isotherm=
+            TransHeat.Internals.Types.Isotherm.Inverse),
     final nCells=25,
     final pInitial_gas=100000,
     final TInitial_gas=293.15,
     final TInitial_wall=293.15,
-    final TInitial_adsorbate=293.15)
-    "Model of open adsorber"
+    final TInitial_adsorbate=293.15) "Model of open adsorber"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
   //

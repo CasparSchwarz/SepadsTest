@@ -3,6 +3,8 @@ partial model partialSingleWPair_Surface
   "Base model for all working pairs models describing single component 
   adsorption based on surface approach (e.g., Langmuir, Toth, Sips)"
   extends partialSingleWPair(
+    final type_SpecEnthalpyAdsorpt=
+      Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy,
     final type_AdsorptionEnthalpy=
       Internals.Types.AdsorptionEnthalpy.ClausiusClapeyron);
 
@@ -18,6 +20,16 @@ protected
     annotation (HideResult = true);
 
 equation
+  //
+  // Assertion to check for invalid parameter selections
+  //
+  assert(type_SpecEnthalpyAdsorpt<>
+    Internals.Types.SpecificEnthalpyAdsorpt.BondEnthalpy,
+    "Error in working pair model: Specific adsorption enthalpy cannot be 
+     derived from specific bonding and specific bubble enthalpies since 
+     specific bonding enthalpy is not defined for equilibrium models based on 
+     the surface approach!");
+
   //
   // Calculate internal energy of adsorpt and its derivative
   //

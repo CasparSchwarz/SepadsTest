@@ -5,9 +5,11 @@ model test_H2O_Zeolite5A_Wang
     redeclare final model WorkingPair =
     TIL_VLE.H2O_Zeolite5A_Wang, workingPair(
       type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
-      calculate_caloric_properties=false,
-      type_SpecEnthalpySorptive=TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_pT,
-      type_SpecHeatCapacityAdsorpt=TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq));
+      calculate_caloric_properties=true,
+      type_SpecEnthalpySorptive=
+        TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_pT,
+      type_SpecHeatCapacityAdsorpt=
+        TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq));
 
   //
   // Annotations

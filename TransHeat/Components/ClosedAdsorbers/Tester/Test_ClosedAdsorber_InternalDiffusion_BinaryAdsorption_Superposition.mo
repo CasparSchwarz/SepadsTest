@@ -53,28 +53,31 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Copper,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=150),
+
     redeclare model WallHeatTransferModel_NS =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+
     redeclare model WallHeatTransferModel_WE =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
           constantR=1e12),
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+
     TInitial=303.15,
     xInitial={0.05,0.05},
     vleType1=sim.vleFluidType1,
     vleType2=sim.vleFluidType2,
     redeclare model WorkingPair_comp1 =
-        Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe (
+        Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Schawe (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     redeclare model WorkingPair_comp2 =
-        Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl (
+        Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     redeclare model WorkingPair_diffusion_comp1 =
-        Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe (
+        Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Schawe (
           calculate_caloric_properties=false),
     redeclare model WorkingPair_diffusion_comp2 =
-        Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl (
+        Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl (
           calculate_caloric_properties=false)) "Closed adsorber model"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

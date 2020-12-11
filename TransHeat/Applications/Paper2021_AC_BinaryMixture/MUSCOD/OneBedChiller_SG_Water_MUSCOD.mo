@@ -33,8 +33,8 @@ model OneBedChiller_SG_Water_MUSCOD
   parameter Modelica.SIunits.Mass m_sorbent=2.236
     "Mass of dry sorbent per adsorber";
   replaceable model WorkingPair =
-      Media.WorkingPair.SingleComponent.H2O_Silicagel_LambertEtAl_Toth
-      constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
+      Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel_LambertEtAl_Toth
+      constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair
     annotation(choicesAllMatching = true);
 
   parameter Modelica.SIunits.ThermalConductance alphaA_evp=176

@@ -28,7 +28,7 @@ public
         r_sorbent=0.0007,
         D=1.8e-8),
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy,
+        Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy,
     calculate_equilibriumPropertiesInternally=true) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 

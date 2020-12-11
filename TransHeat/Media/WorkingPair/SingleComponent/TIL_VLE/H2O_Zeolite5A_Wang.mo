@@ -3,8 +3,8 @@ model H2O_Zeolite5A_Wang
   "H2O / Zeolite 5A, published by Wang (2009)"
   extends BaseClasses.partialSingleWPair_Surface_TIL_VLE(
     final M_adsorpt = 0.018015267,
-    final avoid_events = true,
-    redeclare final TILMedia.VLEFluidTypes.TILMedia_Water vleType);
+    redeclare final TILMedia.VLEFluidTypes.TILMedia_Water vleType,
+    final avoid_events = true);
 
   //
   // Definition of paramters

@@ -16,14 +16,14 @@ model Test_BinaryWorkingPairCell_Superposition
   // Definition of models
   //
   WorkingPair.BinaryWorkingPairCell_Superposition multiWorkingPairCell(
-    redeclare model WorkingPair_comp1 =
-      TransHeat.Media.WorkingPair.SingleComponent.H2O_Silicagel123_Henninger (
-        type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
-        type_AdsorptionEnthalpy=TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding),
-    redeclare model WorkingPair_comp2 =
-      TransHeat.Media.WorkingPair.SingleComponent.EtOH_Silicagel_LambertEtAl (
-        type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
-        type_AdsorptionEnthalpy=TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding))
+      redeclare model WorkingPair_comp1 =
+        TransHeat.Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Henninger
+        (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
+          type_AdsorptionEnthalpy=TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding),
+      redeclare model WorkingPair_comp2 =
+        TransHeat.Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl
+        (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
+          type_AdsorptionEnthalpy=TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding))
     "Model for binary working pair cell"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

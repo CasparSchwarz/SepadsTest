@@ -3,7 +3,11 @@ package BaseClasses "Package containing base models"
   extends Internals.ClassTypes.PartialPackage;
 
   partial model partialSingleWPair_Surface_TIL_VLE
-    extends partialSingleWPair_Surface;
+    "Base model for all working pairs models describing single component 
+   adsorption based on surface approach (e.g., Langmuir, Toth, Sips) using
+   VLE media model from TILMedia library"
+    extends partialSingleWPair_Surface(
+      final type_Media=Internals.Types.MediaModel.TIL_VLE);
 
     //
     // Definition of parameters
@@ -83,13 +87,14 @@ protected
       annotation (HideResult = true);
 
     Modelica.Blocks.Interfaces.RealInput v_adsorpt_dummy(final unit="m3/kg")=
-      -1 if not calculate_caloric_properties
+      -1 if not calculate_caloric_properties or not use_SpecVolumeAdsorpt
       "Specific volume of sorptive: Dummy value if caloric properties are not
      required"
       annotation (HideResult = true);
     Modelica.Blocks.Interfaces.RealInput v_adsorpt_satLiq(final unit="m3/kg")=
       1/media_adsorpt.VLE.d_l if calculate_caloric_properties and
-      (type_SpecVolumeAdsorpt==Internals.Types.SpecificVolumeAdsorpt.SatLiq)
+      use_SpecVolumeAdsorpt and (type_SpecVolumeAdsorpt==
+      Internals.Types.SpecificVolumeAdsorpt.SatLiq)
       "Specific volume of sorptive: Dummy value if caloric properties are not
      required"
       annotation (HideResult = true);

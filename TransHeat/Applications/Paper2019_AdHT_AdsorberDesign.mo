@@ -267,8 +267,7 @@ package Paper2019_AdHT_AdsorberDesign
       //
       // Definition of models
       //
-      Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion
-        adsorber(
+      Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion adsorber(
         redeclare final model WallMaterial =
             TILMedia.SolidTypes.TILMedia_Aluminum,
         redeclare final model WorkingPairHeatTransfer =
@@ -276,17 +275,20 @@ package Paper2019_AdHT_AdsorberDesign
               constantAlphaA=constantAlphaA),
         redeclare final model PressureDropModel =
             Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+
         final c_sorbent=1000,
         final adsorberGeometry(
           final d_inner_hx=d_inner,
           final d_outer_hx=d_outer,
           final length_hx=l_hx,
           final length_heatTransfer_hx=n_tube*l_tube_wFins,
-          final wallVolume_hx = m_alu/rho_alu,
+          final wallVolume_hx=m_alu/rho_alu,
           final nParallelTubes_hx=1),
         final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
+
         redeclare model WallHeatTransferModel_NS =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+
         redeclare model WallHeatTransferModel_WE =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
             (constantR=1e12),
@@ -316,13 +318,13 @@ package Paper2019_AdHT_AdsorberDesign
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
             (final SiederTateConstant=0.027),
         redeclare final model WorkingPair =
-            Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
+            Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
             type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
             final use_CharCurveLimiter=true,
             final A_min=0),
         redeclare final model WorkingPair_diffusion =
-            Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (final
-              use_CharCurveLimiter=true, final A_min=0))
+            Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
+              final use_CharCurveLimiter=true, final A_min=0))
         annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 
     protected
@@ -1077,8 +1079,7 @@ package Paper2019_AdHT_AdsorberDesign
       //
       // Definition of models
       //
-      Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion
-        adsorber(
+      Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion adsorber(
         redeclare final model WallMaterial =
             TILMedia.SolidTypes.TILMedia_Aluminum,
         redeclare final model WorkingPairHeatTransfer =
@@ -1086,17 +1087,20 @@ package Paper2019_AdHT_AdsorberDesign
               constantAlphaA=constantAlphaA),
         redeclare final model PressureDropModel =
             Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+
         final c_sorbent=1000,
         final adsorberGeometry(
           final d_inner_hx=d_inner,
           final d_outer_hx=d_outer,
           final length_hx=l_hx,
           final length_heatTransfer_hx=n_tube*l_tube_wFins,
-          final wallVolume_hx = m_alu/rho_alu,
+          final wallVolume_hx=m_alu/rho_alu,
           final nParallelTubes_hx=1),
         final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
+
         redeclare model WallHeatTransferModel_NS =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+
         redeclare model WallHeatTransferModel_WE =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
             (constantR=1e12),
@@ -1126,11 +1130,10 @@ package Paper2019_AdHT_AdsorberDesign
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
             (final SiederTateConstant=0.027),
         redeclare final model WorkingPair_diffusion =
-            Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
-            final use_CharCurveLimiter=true,
-            final A_min=0),
+            Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
+              final use_CharCurveLimiter=true, final A_min=0),
         redeclare final model WorkingPair =
-            Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
+            Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
             type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
             final use_CharCurveLimiter=true,
             final A_min=0))

@@ -201,8 +201,8 @@ model TwoBedAdsorptionChiller
     "Constant heat capacity of sorbent"
     annotation(Dialog(tab="Adsorber",group="Working Pair"));
   replaceable model WorkingPair =
-    Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.BaseClasses_UC.partialWorkingPair
+    Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
+    constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair
     "Working pair model"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);

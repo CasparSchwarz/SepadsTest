@@ -18,7 +18,7 @@ model Test_WorkingPairCell_SteadyMass "Model to test working pair cells"
     xInitial=0.25,
     use_state_pT=false,
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
+        Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
           type_isotherm=Internals.Types.Isotherm.Classical,
           type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.Bonding),
     steadyStateContinuity=true,

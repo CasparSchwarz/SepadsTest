@@ -67,10 +67,10 @@ public
                 Evaluate=true,
                 HideResult = true);
 
-  final parameter Internals.Types.SpecificEnthalpyAdsorpt type_SpecEnthalpyAdsorpt=
+  parameter Internals.Types.SpecificEnthalpyAdsorpt type_SpecEnthalpyAdsorpt=
     Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Calculation approach for specific enthalpy of adsorpt (i.e., definition of
-     adsorption enthalpy or detailed model"
+    "Calculation approach for specific enthalpy of adsorpt (e.g., definition of
+     adsorption enthalpy or detailed model)"
     annotation (Dialog(tab="Advanced",group="Adsorpt",
                 enable = calculate_caloric_properties),
                 Evaluate=true,
@@ -127,6 +127,15 @@ public
                 calculate_caloric_properties
                 and use_stateLimiter),
                 HideResult = true);
+
+  //
+  // Definition of constants
+  //
+protected
+  constant Internals.Types.MediaModel type_Media=
+    Internals.Types.MediaModel.Modelica_VLE
+    "Type required to check consistency of media models"
+    annotation (HideResult=true);
 
   //
   // Annotations

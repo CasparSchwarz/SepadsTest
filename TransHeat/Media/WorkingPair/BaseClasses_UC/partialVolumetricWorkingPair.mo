@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.BaseClasses_UC;
 partial model partialVolumetricWorkingPair
   "Base model for working pairs using volumetric approach (e.g. Dubinin)"
-  extends partialWorkingPair;
+  extends WillBeRemovedSoon.partialWorkingPair;
 
   //
   // Definition of parameters
@@ -18,7 +18,7 @@ partial model partialVolumetricWorkingPair
     annotation(Dialog(group = "Initialisation", tab = "Initialisation"));
 
   parameter Boolean use_CharCurveLimiter = true
-    "= true, if limiter is used for characteristic curve (e.g. A and W)"
+    "= true, if limiter is used for characteristic curve (e.g., A and W)"
     annotation(Dialog(group = "Numerics", tab = "Advanced"));
   parameter Modelica.SIunits.SpecificEnergy A_min = 0
     "Minimal adsorption Potential"

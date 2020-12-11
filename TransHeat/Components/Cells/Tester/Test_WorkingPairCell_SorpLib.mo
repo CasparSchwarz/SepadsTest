@@ -19,11 +19,10 @@ model Test_WorkingPairCell_SorpLib
     xInitial=0.25,
     use_state_pT=false,
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_AQSOAZ02_Goldsworthy (
+        Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
           type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.Bonding,
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
-    nPorts_B=1)
-    "Working pair cell"
+    nPorts_B=1) "Working pair cell"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   SorpLib.Components.Cells.Adsorbent.Adsorbent SorpLibWorkingPair(

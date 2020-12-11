@@ -35,6 +35,7 @@ model Test_twoBedAdsorptionChiller_SorpLib
         (constantR=1e12),
     redeclare model TubeSideHeatTransferModel_evap =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+
     evpGeometry(
       length=3,
       d_inner=0.01467,
@@ -52,6 +53,7 @@ model Test_twoBedAdsorptionChiller_SorpLib
         (constantR=1e12),
     redeclare model TubeSideHeatTransferModel_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
+
     areaVLE_evap=3*0.017675,
     nCells_wall_adsorber=10,
     nCells_liquid_adsorber=10,
@@ -61,6 +63,7 @@ model Test_twoBedAdsorptionChiller_SorpLib
           constantAlphaA=150),
     redeclare model WallHeatTransferModel_NS_adsorber =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+
     redeclare model WallHeatTransferModel_WE_adsorber =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
         (constantR=1e12),
@@ -84,7 +87,7 @@ model Test_twoBedAdsorptionChiller_SorpLib
       d_inner=0.008),
     dInitial_VLE_evap=175,
     redeclare model WorkingPair =
-        Media.WorkingPair.SingleComponent.H2O_Silicagel123_Schawe,
+        Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Schawe,
     dInitial_VLE_cond=351,
     adsorberBed1(calculate_equilibriumPropertiesInternally=true),
     TInitial_VLE_evap=283.15,
