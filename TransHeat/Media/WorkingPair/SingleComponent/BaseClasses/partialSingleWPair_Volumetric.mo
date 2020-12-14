@@ -29,6 +29,15 @@ partial model partialSingleWPair_Volumetric
                 Evaluate=true);
 
 
+  replaceable model MediaModel = partialMediaModel_Volumetric
+    constrainedby partialMediaModel_Volumetric
+    "Model containing media models to calculate fluid properties required by 
+     adsorption equilibrium models"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true);
+
+
   parameter Modelica.SIunits.SpecificEnergy A_start = 1e5
     "Start value for adsorption potential"
     annotation (Dialog(tab = "Initialisation", group = "Start Values"),
@@ -64,8 +73,66 @@ partial model partialSingleWPair_Volumetric
                 HideResult=true);
 
   //
+  // Definition of variables
+  //
+  Modelica.SIunits.SpecificEnergy A
+    "Adsorption potential";
+  Modelica.SIunits.SpecificVolume W
+    "Specific volume of adsorbate";
+
+protected
+  Modelica.SIunits.Pressure p_sat_adsorpt
+    "Saturation pressure at temperature T_adsorpt"
+    annotation (HideResult=true);
+  Modelica.SIunits.SpecificEnthalpy h_sat_liq_adsorpt
+    "Specific bubble enthalpy of at temperature T_adsorpt"
+    annotation (HideResult=true);
+  Real beta_sat_liq_adsorpt(final unit="1/K")
+    "Bubble isobaric expansion coefficient of adsorpt at temperature T_adsorpt"
+    annotation (HideResult=true);
+
+  Modelica.SIunits.SpecificEnergy A_(start=A_start)
+    "Adsorption potential that is not limited"
+    annotation (HideResult=true);
+  Modelica.SIunits.SpecificVolume W_(start=W_start)
+    "Specific volume of adsorbate that is not limited"
+    annotation (HideResult=true);
+
+  Modelica.SIunits.Pressure p_sat_mdT_adsorpt
+    "Saturation pressure at temperature T_adsorpt-dT_AdsEnt_CC"
+    annotation (HideResult=true);
+  Modelica.SIunits.Pressure p_sat_pdT_adsorpt
+    "Saturation pressure at temperature T_adsorpt+dT_AdsEnt_CC"
+    annotation (HideResult=true);
+  Modelica.SIunits.Density d_sat_liq_mdT_adsorpt(min=-1)
+    "Saturated liquid density at temperature T_adsorpt-dT_AdsEnt_CC"
+    annotation (HideResult=true);
+  Modelica.SIunits.Density d_sat_liq_pdT_adsorpt(min=-1)
+    "Saturated liquid density at temperature T_adsorpt+dT_AdsEnt_CC"
+    annotation (HideResult=true);
+
+  //
   // Instanziation of models
   //
+public
+  MediaModel mediaModels(
+    final p_adsorpt=if use_stateLimiter then max(p_min, p_adsorpt) else
+      p_adsorpt,
+    final T_adsorpt=T_adsorpt,
+    final calculate_caloric_properties=calculate_caloric_properties,
+    final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+    final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+    final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+    final type_SpecHeatCapacityAdsorpt=type_SpecHeatCapacityAdsorpt,
+    final cp_adsorpt_fixed=cp_adsorpt_fixed,
+    final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+    final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+    final dT_AdsEnt_CC=dT_AdsEnt_CC,
+    final avoid_events=avoid_events)
+    "Model containing media models to calculate fluid properties required by 
+     adsorption equilibrium models"
+    annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
+
 protected
   CharCurve charCurve_mdT(
     final type_charCurve=Internals.Types.Isotherm.Inverse,
@@ -104,62 +171,9 @@ protected
                 HideResult=true);
 
   //
-  // Definition of variables
-  //
-public
-  Modelica.SIunits.SpecificEnergy A
-    "Adsorption potential";
-  Modelica.SIunits.SpecificVolume W
-    "Specific volume of adsorbate";
-
-protected
-  Modelica.SIunits.Pressure p_sat_adsorpt
-    "Saturation pressure at temperature T_adsorpt"
-    annotation (HideResult=true);
-  Modelica.SIunits.SpecificEnthalpy h_sat_liq
-    "Specific bubble enthalpy of at temperature T_adsorpt"
-    annotation (HideResult=true);
-  Real beta_adsorpt_liq(final unit="1/K")
-    "Bubble isobaric expansion coefficient of adsorpt at temperature T_adsorpt"
-    annotation (HideResult=true);
-
-  Modelica.SIunits.SpecificEnergy A_(start=A_start)
-    "Adsorption potential that is not limited"
-    annotation (HideResult=true);
-  Modelica.SIunits.SpecificVolume W_(start=W_start)
-    "Specific volume of adsorbate that is not limited"
-    annotation (HideResult=true);
-
-  Modelica.SIunits.Pressure p_sat_adsorpt_mdT
-    "Saturation pressure at temperature T_adsorpt-dT_AdsEnt_CC"
-    annotation (HideResult=true);
-  Modelica.SIunits.Pressure p_sat_adsorpt_pdT
-    "Saturation pressure at temperature T_adsorpt+dT_AdsEnt_CC"
-    annotation (HideResult=true);
-  Modelica.SIunits.Density d_sat_liq_adsorpt_mdT(min=-1)
-    "Saturated liquid density at temperature T_adsorpt-dT_AdsEnt_CC"
-    annotation (HideResult=true);
-  Modelica.SIunits.Density d_sat_liq_adsorpt_pdT(min=-1)
-    "Saturated liquid density at temperature T_adsorpt+dT_AdsEnt_CC"
-    annotation (HideResult=true);
-
-  //
   // Definition of internal variables
   //
 protected
-  Modelica.Blocks.Interfaces.RealInput h_sat_liq_dummy(final unit="J/kg")=
-    -1 if not calculate_caloric_properties or type_SpecEnthalpyAdsorpt==
-    Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Specific bubble enthalpy: Dummy value if caloric properties are 
-     not required"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealInput beta_adsorpt_liq_dummy(final unit="1/K")=
-    -1 if not calculate_caloric_properties or type_SpecEnthalpyAdsorpt==
-    Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Bubble isobaric expansion coefficient: Dummy value if caloric properties 
-     are not required"
-    annotation (HideResult = true);
-
   Modelica.Blocks.Interfaces.RealInput dh_ads_dummy(final unit="J/kg")=
     -1 if not calculate_caloric_properties
     "Specific adsorption enthalpy: Dummy value if caloric properties are 
@@ -174,9 +188,9 @@ protected
   Modelica.Blocks.Interfaces.RealInput dh_ads_CC(final unit="J/kg")=
     Function.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
     R_adsorpt,
-    p_sat_adsorpt_mdT * exp(-charCurve_mdT.A_output/R_adsorpt/
+    p_sa_mdT_adsorpt * exp(-charCurve_mdT.A_output/R_adsorpt/
       (T_adsorpt-dT_AdsEnt_CC)),
-    p_sat_adsorpt_pdT * exp(-charCurve_pdT.A_output/R_adsorpt/
+    p_sat_pdT_adsorpt * exp(-charCurve_pdT.A_output/R_adsorpt/
       (T_adsorpt+dT_AdsEnt_CC)),
     T_adsorpt-dT_AdsEnt_CC,
     T_adsorpt+dT_AdsEnt_CC) if calculate_caloric_properties and
@@ -184,57 +198,8 @@ protected
     "Specific adsorption enthalpy: Calculated with Clausius-Clapyron approach"
     annotation (HideResult = true);
 
-  Modelica.Blocks.Interfaces.RealInput p_sat_adsorpt_mdT_dummy(
-    final unit="Pa") = -1 if not calculate_caloric_properties or not
-    type_SpecEnthalpyAdsorpt==
-    Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Saturation pressure at T_adsorpt-dT_AdsEnt_CC: Dummy value if not required"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealInput p_sat_adsorpt_pdT_dummy(
-    final unit="Pa") = -1 if not calculate_caloric_properties or not
-    type_SpecEnthalpyAdsorpt==
-    Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Saturation pressure at T_adsorpt+dT_AdsEnt_CC: Dummy value if not required"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealInput d_sat_liq_adsorpt_mdT_dummy(
-    final unit="kg/m3") = -1 if not calculate_caloric_properties or not
-    type_SpecEnthalpyAdsorpt==
-    Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Saturated liquid density at T_adsorpt-dT_AdsEnt_CC: Dummy value if not 
-     required"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealInput d_sat_liq_adsorpt_pdT_dummy(
-    final unit="kg/m3") = -1 if not calculate_caloric_properties or not
-    type_SpecEnthalpyAdsorpt==
-    Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
-    "Saturated liquid density at T_adsorpt+dT_AdsEnt_CC: Dummy value if not 
-     required"
-    annotation (HideResult = true);
-
-  Modelica.Blocks.Interfaces.RealOutput h_sat_liq_(final unit="J/kg")
-    "Specific bubble enthalpy: Depends on calculation approach"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealInput beta_adsorpt_liq_(final unit="1/K")
-    "Bubble isobaric expansion coefficient:Depends on calculation approach"
-    annotation (HideResult = true);
   Modelica.Blocks.Interfaces.RealOutput dh_ads_(final unit="J/kg")
     "Specific adsorption enthalpy: Depends on calculation approach"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealOutput p_sat_adsorpt_mdT_
-    "Saturation pressure at T_adsorpt-dT_AdsEnt_CC: Depends on calculation 
-     approach"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealOutput p_sat_adsorpt_pdT_
-    "Saturation pressure at T_adsorpt+dT_AdsEnt_CC: Depends on calculation 
-     approach"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealOutput d_sat_liq_adsorpt_mdT_
-    "Saturated liquid density at T_adsorpt-dT_AdsEnt_CC: Depends on calculation 
-     approach"
-    annotation (HideResult = true);
-  Modelica.Blocks.Interfaces.RealOutput d_sat_liq_adsorpt_pdT_
-    "Saturated liquid density at T_adsorpt+dT_AdsEnt_CC:Depends on calculation 
-     approach"
     annotation (HideResult = true);
 
 equation
@@ -242,21 +207,31 @@ equation
   // Pass through values that are calculated using selectable calculation
   // approaches
   //
-  h_sat_liq = h_sat_liq_
+  h_sorptive = mediaModels.h_sorptive
+    "Specific enthalpy of sorptive";
+
+  v_adsorpt = mediaModels.v_adsorpt
+    "Specific volume of adsorpt";
+  cp_adsorpt = mediaModels.cp_adsorpt
+    "Specific heat capacity of adsorpt";
+
+  p_sat_adsorpt = mediaModels.p_sat_adsorpt
+    "Saturation pressure at temperature T_adsorpt";
+  h_sat_liq_adsorpt = mediaModels.h_sat_liq_adsorpt
     "Specific bubble enthalpy";
-  beta_adsorpt_liq = beta_adsorpt_liq_
+  beta_sat_liq_adsorpt = mediaModels.beta_sat_liq_adsorpt
     "Bubble isobaric expansion valve";
 
   dh_ads = dh_ads_
     "Specific adsorption enthalpy";
 
-  p_sat_adsorpt_mdT = p_sat_adsorpt_mdT_
+  p_sat_mdT_adsorpt = mediaModels.p_sat_mdT_adsorpt
     "Saturation pressure at T_adsorpt-dT_AdsEnt_CC";
-  p_sat_adsorpt_pdT = p_sat_adsorpt_pdT_
+  p_sat_pdT_adsorpt = mediaModels.p_sat_pdT_adsorpt
     "Saturation pressure at T_adsorpt+dT_AdsEnt_CC";
-  d_sat_liq_adsorpt_mdT = d_sat_liq_adsorpt_mdT_
+  d_sat_liq_mdT_adsorpt = mediaModels.d_sat_liq_mdT_adsorpt
     "Saturated liquid density at T_adsorpt-dT_AdsEnt_CC";
-  d_sat_liq_adsorpt_pdT = d_sat_liq_adsorpt_pdT_
+  d_sat_liq_pdT_adsorpt = mediaModels.d_sat_liq_pdT_adsorpt
     "Saturated liquid density at T_adsorpt+dT_AdsEnt_CC";
 
   //
@@ -287,30 +262,6 @@ equation
   end if;
 
   //
-  // Calculate internal energy of adsorpt and its derivative
-  //
-  if use_SpecVolumeAdsorpt then
-    // Do not neglect specific volume of adsorpt
-    //
-    u_adsorpt = if calculate_caloric_properties then
-      h_adsorpt - p_adsorpt*v_adsorpt else -1
-      "Internal energy of adsorpt";
-
-  else
-    // Neglect specific volume of adsorpt
-    //
-    u_adsorpt = if calculate_caloric_properties then
-      h_adsorpt else -1
-      "Internal energy of adsorpt";
-
-  end if;
-
-  du_avg_dT_x = if calculate_caloric_properties then
-    {c_sorbent,  x_adsorpt*cp_adsorpt} else {-1, -1}
-    "Derivative of internal energy of adsorpt wrt. temperature at constant
-     loading";
-
-  //
   // Calculate specific enthalpy of adsorpt
   //
   if type_SpecEnthalpyAdsorpt==
@@ -329,7 +280,7 @@ equation
     //
     //
     h_adsorpt = if calculate_caloric_properties then
-      h_sat_liq + dh_bond else -1
+      h_sat_liq_adsorpt + dh_bond else -1
       "Calculation of specific enthalpy of adsorpt";
 
   else
@@ -351,6 +302,8 @@ equation
     //
     p_adsorpt = p_sat_adsorpt * exp(-A_/R_adsorpt/T_adsorpt)
       "Equilibrium pressure of adsorpt";
+    //abs(p_adsorpt/p_sat_adsorpt) = exp(-A_/R_adsorpt/T_adsorpt)
+    //  "Equilibrium pressure of adsorpt";
     W = x_adsorpt*v_adsorpt
       "Specific volume of adsorbat";
 
@@ -363,23 +316,16 @@ equation
       "Specific volume of adsorbat";
     p_adsorpt = p_sat_adsorpt * exp(-A/R_adsorpt/T_adsorpt)
       "Equilibrium pressure of adsorpt";
+    //abs(p_adsorpt/p_sat_adsorpt) = exp(-A/R_adsorpt/T_adsorpt)
+    //  "Equilibrium pressure of adsorpt";
 
   end if;
 
   //
   // Connections for conditional removed variables / models
   //
-  connect(h_sat_liq_,h_sat_liq_dummy);
-
-  connect(beta_adsorpt_liq_,beta_adsorpt_liq_dummy);
-
   connect(dh_ads_,dh_ads_dummy);
   connect(dh_ads_,dh_ads_Bonding);
   connect(dh_ads_,dh_ads_CC);
-
-  connect(p_sat_adsorpt_mdT_,p_sat_adsorpt_mdT_dummy);
-  connect(p_sat_adsorpt_pdT_,p_sat_adsorpt_pdT_dummy);
-  connect(d_sat_liq_adsorpt_mdT_,d_sat_liq_adsorpt_mdT_dummy);
-  connect(d_sat_liq_adsorpt_pdT_,d_sat_liq_adsorpt_pdT_dummy);
 
 end partialSingleWPair_Volumetric;

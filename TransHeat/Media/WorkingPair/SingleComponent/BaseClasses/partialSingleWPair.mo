@@ -17,13 +17,16 @@ partial model partialSingleWPair
     "Pressure of adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false));
 
-  output Real[2] du_avg_dT_x(unit="J/(kg.K)")
+  output Real[2] du_avg_dT_x(unit="J/(kg.K)")=if
+    calculate_caloric_properties then {c_sorbent,  x_adsorpt*cp_adsorpt} else
+    {-1, -1}
     "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
      wrt. temperature T_adsorpt at constant loading x_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
-  output Modelica.SIunits.SpecificInternalEnergy[2] du_avg_dx_T = {0, u_adsorpt}
+  output Modelica.SIunits.SpecificInternalEnergy[2] du_avg_dx_T=
+    {0, u_adsorpt}
     "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
      wrt. loading x_adsorpt at constant temperature T_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
@@ -75,6 +78,26 @@ initial equation
   //
   if use_pInitial then
     p_adsorpt = pInitial;
+  end if;
+
+equation
+  //
+  // Calculate internal energy of adsorpt and its derivative
+  //
+  if use_SpecVolumeAdsorpt then
+    // Do not neglect specific volume of adsorpt
+    //
+    u_adsorpt = if calculate_caloric_properties then
+      h_adsorpt - p_adsorpt*v_adsorpt else -1
+      "Internal energy of adsorpt";
+
+  else
+    // Neglect specific volume of adsorpt
+    //
+    u_adsorpt = if calculate_caloric_properties then
+      h_adsorpt else -1
+      "Internal energy of adsorpt";
+
   end if;
 
   //

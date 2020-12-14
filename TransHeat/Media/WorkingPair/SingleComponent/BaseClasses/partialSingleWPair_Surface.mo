@@ -9,6 +9,37 @@ partial model partialSingleWPair_Surface
       Internals.Types.AdsorptionEnthalpy.ClausiusClapeyron);
 
   //
+  // Definition of parameters
+  //
+  replaceable model MediaModel = partialMediaModel_Surface
+    constrainedby partialMediaModel_Surface
+    "Model containing media models to calculate fluid properties required by 
+     adsorption equilibrium models"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true);
+
+  //
+  // Instanziation of models
+  //
+  MediaModel mediaModels(
+    final p_adsorpt=if use_stateLimiter then max(p_min, p_adsorpt) else
+      p_adsorpt,
+    final T_adsorpt=T_adsorpt,
+    final calculate_caloric_properties=calculate_caloric_properties,
+    final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+    final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+    final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+    final type_SpecHeatCapacityAdsorpt=type_SpecHeatCapacityAdsorpt,
+    final cp_adsorpt_fixed=cp_adsorpt_fixed,
+    final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+    final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+    final avoid_events=avoid_events)
+    "Model containing media models to calculate fluid properties required by 
+     adsorption equilibrium models"
+    annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
+
+  //
   // Definition of variables
   //
 protected
@@ -31,28 +62,14 @@ equation
      the surface approach!");
 
   //
-  // Calculate internal energy of adsorpt and its derivative
+  // Passing through fluid properties from the media models
   //
-  if use_SpecVolumeAdsorpt then
-    // Do not neglect specific volume of adsorpt
-    //
-    u_adsorpt = if calculate_caloric_properties then
-      h_adsorpt - p_adsorpt*v_adsorpt else -1
-      "Internal energy of adsorpt";
-
-  else
-    // Neglect specific volume of adsorpt
-    //
-    u_adsorpt = if calculate_caloric_properties then
-      h_adsorpt else -1
-      "Internal energy of adsorpt";
-
-  end if;
-
-  du_avg_dT_x = if calculate_caloric_properties then
-    {c_sorbent,  x_adsorpt*cp_adsorpt} else {-1, -1}
-    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
-     wrt. temperature T_adsorpt at constant loading x_adsorpt";
+  h_sorptive = mediaModels.h_sorptive
+    "Specific enthalpy of sorptive";
+  v_adsorpt = mediaModels.v_adsorpt
+    "Specific volume of adsorpt";
+  cp_adsorpt = mediaModels.cp_adsorpt
+    "Specific heat capacity of adsorpt";
 
   //
   // Calculate specific enthalpy of adsorpt

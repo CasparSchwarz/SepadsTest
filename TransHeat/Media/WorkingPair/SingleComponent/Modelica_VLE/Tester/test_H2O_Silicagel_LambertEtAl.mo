@@ -2,8 +2,9 @@ within TransHeat.Media.WorkingPair.SingleComponent.Modelica_VLE.Tester;
 model test_H2O_Silicagel_LambertEtAl
   "Test model for working pair H2O / Silicagel, measured by Lambrecht et al.
    (1931) and fitted by Postweiler (2020)"
-  extends BaseClasses.partialTester(redeclare final model WorkingPair =
-        H2O_Silicagel_LambertEtAl,
+  extends BaseClasses.partialTester(
+    redeclare final model WorkingPair =
+      H2O_Silicagel_LambertEtAl,
     workingPair(
       type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
       calculate_caloric_properties=true,
