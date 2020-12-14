@@ -51,5 +51,4 @@ extends Internals.ClassTypes.ModelPackage;
         final mixingRatio_propertyCalculation={1});
     end TILMedia_Propylenglykol_41;
   end Liquid;
-
 end TILMediaDefinition;

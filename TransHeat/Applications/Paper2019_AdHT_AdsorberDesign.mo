@@ -275,7 +275,6 @@ package Paper2019_AdHT_AdsorberDesign
               constantAlphaA=constantAlphaA),
         redeclare final model PressureDropModel =
             Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
         final c_sorbent=1000,
         final adsorberGeometry(
           final d_inner_hx=d_inner,
@@ -285,10 +284,8 @@ package Paper2019_AdHT_AdsorberDesign
           final wallVolume_hx=m_alu/rho_alu,
           final nParallelTubes_hx=1),
         final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
-
         redeclare model WallHeatTransferModel_NS =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
-
         redeclare model WallHeatTransferModel_WE =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
             (constantR=1e12),
@@ -1087,7 +1084,6 @@ package Paper2019_AdHT_AdsorberDesign
               constantAlphaA=constantAlphaA),
         redeclare final model PressureDropModel =
             Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
         final c_sorbent=1000,
         final adsorberGeometry(
           final d_inner_hx=d_inner,
@@ -1097,10 +1093,8 @@ package Paper2019_AdHT_AdsorberDesign
           final wallVolume_hx=m_alu/rho_alu,
           final nParallelTubes_hx=1),
         final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
-
         redeclare model WallHeatTransferModel_NS =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
-
         redeclare model WallHeatTransferModel_WE =
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
             (constantR=1e12),

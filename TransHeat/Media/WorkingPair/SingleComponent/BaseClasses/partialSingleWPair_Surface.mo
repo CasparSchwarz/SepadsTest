@@ -49,10 +49,10 @@ equation
 
   end if;
 
-  dudT_x = if calculate_caloric_properties then
-    c_sorbent + x_adsorpt*cp_adsorpt else -1
-    "Derivative of internal energy of adsorpt wrt. temperature at constant
-     loading";
+  du_avg_dT_x = if calculate_caloric_properties then
+    {c_sorbent,  x_adsorpt*cp_adsorpt} else {-1, -1}
+    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
+     wrt. temperature T_adsorpt at constant loading x_adsorpt";
 
   //
   // Calculate specific enthalpy of adsorpt

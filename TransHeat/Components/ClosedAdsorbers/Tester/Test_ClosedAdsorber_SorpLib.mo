@@ -24,16 +24,13 @@ model Test_ClosedAdsorber_SorpLib
     nCells_wall=10,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
-
     redeclare model WallHeatTransferModel_WE =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
           constantR=1e12),
     redeclare model PressureDropModel =
         HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
-
     redeclare model WorkingPair =
         Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
           type_isotherm=Internals.Types.Isotherm.Classical),

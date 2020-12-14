@@ -7,7 +7,6 @@ model Test_H2O_AQSOAZ02_Goldsworthy
       use_stateLimiter=true,
       type_isotherm=Internals.Types.Isotherm.Inverse,
       type_AdsorptionEnthalpy=TransHeat.Internals.Types.AdsorptionEnthalpy.ClausiusClapeyron,
-
       use_state_pT=false,
       calculate_caloric_properties=true,
       dT=0.1,

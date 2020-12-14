@@ -19,7 +19,6 @@ model Test_OpenAdsorber1 "Model to test open adsorber"
     redeclare final model HeatTransferModel_GasWall =
         TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988,
     final balancingWallElement=Internals.Types.BalancingWallElement.NoResistances,
-
     redeclare final model HeatTransferModel_BedGas =
         TransportPhenomena.HeatTransfer.PackedBedGas_Kast1988,
     redeclare final model MassTransfer_dp =

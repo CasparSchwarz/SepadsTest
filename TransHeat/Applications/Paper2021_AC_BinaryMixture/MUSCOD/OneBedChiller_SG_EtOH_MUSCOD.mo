@@ -5,7 +5,6 @@ model OneBedChiller_SG_EtOH_MUSCOD
     redeclare final model WorkingPair =
         Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl_Toth,
     sim(redeclare final TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType1),
-
     oneBedAdsorptionChiller(
       dInitial_VLE_evap=100,
       xInitial=0.05,

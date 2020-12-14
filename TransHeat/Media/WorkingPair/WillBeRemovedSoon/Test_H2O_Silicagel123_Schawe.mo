@@ -7,7 +7,6 @@ model Test_H2O_Silicagel123_Schawe
       use_stateLimiter=true,
       type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
       type_AdsorptionEnthalpy=TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding,
-
       use_state_pT=false,
       calculate_caloric_properties=true));
 

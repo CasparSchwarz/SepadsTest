@@ -5,7 +5,6 @@ model test_N2_ActivatedCarbon_Dantas_Gas
     redeclare final model WorkingPair =
         WillBeRemovedSoon.N2_ActivatedCarbon_Dantas_Gas,
     workingPair(calculate_caloric_properties=true, type_isotherm=Internals.Types.Isotherm.Inverse),
-
     sim(redeclare TILMediaDefinition.Gas.TILMedia_N2 gasType1));
 
   annotation (experiment(StopTime=10));

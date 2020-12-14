@@ -13,21 +13,24 @@ partial model partialSingleWPair
   //
   // Definition of outputs
   //
-  output Modelica.SIunits.SpecificEnthalpy h_sorptive
-    "Specific enthalpy of sorptive"
-    annotation (Dialog(tab = "General", group = "Outputs", enable = false),
-                HideResult = not calculate_caloric_properties);
-
   output Modelica.SIunits.Pressure p_adsorpt(start=50)
     "Pressure of adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false));
 
-  output Modelica.SIunits.SpecificInternalEnergy u_adsorpt
-    "Internal energy of adsorpt"
+  output Real[2] du_avg_dT_x(unit="J/(kg.K)")
+    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
+     wrt. temperature T_adsorpt at constant loading x_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
-  output Real dudT_x(unit="J/(kg.K)")
-    "Partial derivative of u_adsorbat wrt. T_adsorpt at constant x_adsorpt"
+
+  output Modelica.SIunits.SpecificInternalEnergy[2] du_avg_dx_T = {0, u_adsorpt}
+    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
+     wrt. loading x_adsorpt at constant temperature T_adsorpt"
+    annotation (Dialog(tab = "General", group = "Outputs", enable = false),
+                HideResult = not calculate_caloric_properties);
+
+  output Modelica.SIunits.SpecificEnthalpy h_sorptive
+    "Specific enthalpy of sorptive"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
@@ -49,6 +52,9 @@ partial model partialSingleWPair
                 not use_SpecVolumeAdsorpt);
   Modelica.SIunits.SpecificEnthalpy h_adsorpt
     "Specific enthalpy of adsorpt"
+    annotation (HideResult = not calculate_caloric_properties);
+  Modelica.SIunits.SpecificInternalEnergy u_adsorpt
+    "Internal energy of adsorpt"
     annotation (HideResult = not calculate_caloric_properties);
 
   Modelica.SIunits.SpecificHeatCapacity cp_adsorpt

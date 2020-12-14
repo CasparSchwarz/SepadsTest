@@ -9,7 +9,6 @@ model Test_EtOH_Silicagel_LambertEtAl
       use_stateLimiter=true,
       type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
       type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.ClausiusClapeyron,
-
       use_state_pT=true,
       calculate_caloric_properties=true),
     sim(redeclare TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType1));
