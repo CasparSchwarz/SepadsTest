@@ -4,6 +4,31 @@ partial model partialSingleWPair
   extends WorkingPair.BaseClasses.partialWorkingPair;
 
   //
+  // Definition of parameters
+  //
+  parameter Modelica.SIunits.MolarMass M_adsorpt = 0.018015267
+    "Molar mass of adsorpt / sorptive"
+    annotation (Dialog(tab = "General", group = "Adsorpt"),
+                HideResult = true);
+protected
+  final parameter Modelica.SIunits.SpecificHeatCapacity R_adsorpt=
+    Modelica.Constants.R / M_adsorpt
+    "Specific gas constant of adsorpt / sorptive"
+    annotation (Dialog(tab = "General", group = "Adsorpt"),
+                HideResult = true);
+
+
+public
+  parameter Modelica.SIunits.Pressure p_min = 10
+    "Minimal pressure used as state variable for *_pT media models"
+    annotation (Dialog(tab = "Advanced", group = "Numerics",
+                enable = (type_SpecEnthalpySorptive==
+                Internals.Types.SpecificEnthalpySorptive.Media_pT) and
+                calculate_caloric_properties
+                and use_stateLimiter),
+                HideResult = true);
+
+  //
   // Definition of inputs
   //
   input Real x_adsorpt(final unit="kg/kg")
@@ -25,8 +50,9 @@ partial model partialSingleWPair
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
-  output Modelica.SIunits.SpecificInternalEnergy[2] du_avg_dx_T=
-    {0, u_adsorpt}
+  output Modelica.SIunits.SpecificInternalEnergy[2] du_avg_dx_T=if
+    calculate_caloric_properties then {0, u_adsorpt} else
+    {-1, -1}
     "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
      wrt. loading x_adsorpt at constant temperature T_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),

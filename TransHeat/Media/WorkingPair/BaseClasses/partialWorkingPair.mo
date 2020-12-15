@@ -24,18 +24,6 @@ partial model partialWorkingPair
     annotation (Dialog(tab = "General", group = "Sorbent"),
                 HideResult = true);
 
-  parameter Modelica.SIunits.MolarMass M_adsorpt = 0.018015267
-    "Molar mass of adsorpt / sorptive"
-    annotation (Dialog(tab = "General", group = "Adsorpt"),
-                HideResult = true);
-protected
-  final parameter Modelica.SIunits.SpecificHeatCapacity R_adsorpt=
-    Modelica.Constants.R / M_adsorpt
-    "Specific gas constant of adsorpt"
-    annotation (Dialog(tab = "General", group = "Adsorpt"),
-                HideResult = true);
-
-public
   parameter Boolean calculate_caloric_properties=true
     "= true, to calculate caloric properties (e.g. u_adsorpt, h_adsorpt, ...)"
     annotation (Dialog(tab="Media", group="General"),
@@ -118,14 +106,6 @@ public
                 Internals.Types.SpecificEnthalpySorptive.Media_pT) and
                 calculate_caloric_properties),
                 Evaluate=true,
-                HideResult = true);
-  parameter Modelica.SIunits.Pressure p_min = 10
-    "Minimal pressure used as state variable for *_pT media models"
-    annotation (Dialog(tab = "Advanced", group = "Numerics",
-                enable = (type_SpecEnthalpySorptive==
-                Internals.Types.SpecificEnthalpySorptive.Media_pT) and
-                calculate_caloric_properties
-                and use_stateLimiter),
                 HideResult = true);
 
   //

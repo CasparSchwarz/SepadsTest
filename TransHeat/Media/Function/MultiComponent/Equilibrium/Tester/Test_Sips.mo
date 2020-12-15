@@ -33,8 +33,13 @@ protected
 public
   Modelica.SIunits.Pressure p_total
     "Total equilibrium pressure";
+  Modelica.SIunits.Pressure p_total_inv
+    "Total equilibrium pressure calculated with inverse function";
   Modelica.SIunits.MoleFraction[no_components-1] y_i
     "Mole fractions of independent components in vapor or gas phase";
+  Modelica.SIunits.MoleFraction[no_components-1] y_i_inv
+    "Mole fractions of independent components in vapor or gas phase calculated
+     with inverse function";
   Modelica.SIunits.Temperature T_adsorpt
     "Equilibrium temperature";
 
@@ -104,6 +109,11 @@ equation
   x_adsorpt =
     SurfaceApproach.SipsIsotherm(no_components, c_MultiSips, p_total, y_i)
     "Equilibrium loadings of all components";
+
+  (p_total_inv, y_i_inv) =
+    SurfaceApproach.SipsIsotherm_inverse(no_components, c_MultiSips, x_adsorpt)
+    "Total pressure and mole fractions of independent components calculated with
+     inverse function";
 
   dx_adsorpt_dp_total =
     SurfaceApproach.SipsIsotherm__dxdp(no_components, c_MultiSips, p_total, y_i)

@@ -44,8 +44,8 @@ protected
      p_adsorpt and T_adsorpt"
     annotation (HideResult = true);
   Modelica.Blocks.Interfaces.RealInput h_sorptive_invalid(final unit="J/kg")=
-    -1 if calculate_caloric_properties and (type_SpecEnthalpySorptive==
-    Internals.Types.SpecificEnthalpySorptive.Media_VLE)
+    -1 if calculate_caloric_properties and (type_SpecEnthalpySorptive<>
+    Internals.Types.SpecificEnthalpySorptive.Media_pT)
     "Specific enthalpy of sorptive: Invalid choice for current media model"
     annotation (HideResult = true);
 
@@ -63,8 +63,10 @@ protected
     "Specific heat capacity of sorptive: Specific heat capacity of vapor phase"
     annotation (HideResult = true);
   Modelica.Blocks.Interfaces.RealInput cp_adsorpt_invalid(final unit="J/(kg.K)")=
-    -1 if calculate_caloric_properties and (type_SpecHeatCapacityAdsorpt==
-    Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq)
+    -1 if calculate_caloric_properties and (type_SpecHeatCapacityAdsorpt<>
+    Internals.Types.SpecificHeatCapacityAdsorpt.Constant and
+    type_SpecHeatCapacityAdsorpt<>
+    Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor)
     "Specific heat capacity of sorptive: Invalid choice for current media model"
     annotation (HideResult = true);
 
