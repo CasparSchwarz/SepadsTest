@@ -2,7 +2,8 @@ within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
 partial model partialMultiWPair_Superposition_N2
   "Base model for all working pairs models describing multi component adsorption
    based on the superposition approach; here, two components are considered"
-  extends partialMultiWPair;
+  extends partialMultiWPair(
+    final use_singleAdsorptionEnthalpy=true);
 
   //
   // Definition of parameters

@@ -2,7 +2,7 @@ within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
 partial model partialMediaModel_Surface
   "Base model for all models calculating fluid properties required by 
    adsorption equilibrium models based on the surface approach"
-  extends partialMediaModel(
+  extends partialSingleMediaModel(
     type_SpecEnthalpyAdsorpt=
       Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy,
     type_AdsorptionEnthalpy=

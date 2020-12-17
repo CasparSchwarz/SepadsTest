@@ -29,8 +29,8 @@ partial model partialSingleWPair_Volumetric
                 Evaluate=true);
 
 
-  replaceable model MediaModel = partialMediaModel_Volumetric
-    constrainedby partialMediaModel_Volumetric
+  replaceable model MediaModel = partialSingleMediaModel_Volumetric
+    constrainedby partialSingleMediaModel_Volumetric
     "Model containing media models to calculate fluid properties required by 
      adsorption equilibrium models"
     annotation (Dialog(tab = "Media", group = "Media Model"),

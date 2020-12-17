@@ -11,8 +11,8 @@ partial model partialSingleWPair_Surface
   //
   // Definition of parameters
   //
-  replaceable model MediaModel = partialMediaModel_Surface
-    constrainedby partialMediaModel_Surface
+  replaceable model MediaModel = partialSingleMediaModel_Surface
+    constrainedby partialSingleMediaModel_Surface
     "Model containing media models to calculate fluid properties required by 
      adsorption equilibrium models"
     annotation (Dialog(tab = "Media", group = "Media Model"),

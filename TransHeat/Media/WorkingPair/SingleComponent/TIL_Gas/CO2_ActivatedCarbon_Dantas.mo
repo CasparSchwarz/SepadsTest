@@ -9,8 +9,8 @@ model CO2_ActivatedCarbon_Dantas
       Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
     final type_Media=Internals.Types.MediaModel.TIL_IG,
     redeclare final model MediaModel =
-      MediaModels.MediaModel_Surface_TIL_Gas (
+      MediaModels.SingleMediaModel_Surface_TIL_Gas (
         redeclare final Media.TILMediaDefinition.Gas.TILMedia_CO2 gasType),
-    final avoid_events = true);
+    final avoid_events=true);
 
 end CO2_ActivatedCarbon_Dantas;

@@ -184,9 +184,9 @@ model TwoBedChiller_SG_WaterEtOH_MUSCOD
     final nCells_liquid_adsorber=20,
     T_guess_cond=T_med_start,
     redeclare model WorkingPair_comp1 =
-        Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel_LambertEtAl_Toth,
+        WillBeRemovedSoon.H2O_Silicagel_LambertEtAl_Toth,
     redeclare model WorkingPair_comp2 =
-        Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl_Toth)
+        WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl_Toth)
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

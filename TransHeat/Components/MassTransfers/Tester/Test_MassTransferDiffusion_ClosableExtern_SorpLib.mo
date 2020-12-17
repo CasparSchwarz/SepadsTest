@@ -25,8 +25,7 @@ protected
     "Fluid properties at port B" annotation (Placement(transformation(extent={{
             30,70},{50,90}}, rotation=0)));
 
-  Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    h2O_AQSOAZ02_Goldsworthy(
+  WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy h2O_AQSOAZ02_Goldsworthy(
     final x_adsorpt=x_Bequ,
     final T_adsorpt=vleFluidAds.T,
     final p_adsorpt=massTransferDiffusion.vlePortB.p,
@@ -40,8 +39,7 @@ public
         m_sorbent=2,
         r_sorbent=0.0007,
         D=1.8e-8),
-    redeclare model WorkingPair =
-        Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy,
+    redeclare model WorkingPair = WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy,
     T_Bequ=h2O_AQSOAZ02_Goldsworthy.T_adsorpt,
     x_Bequ=h2O_AQSOAZ02_Goldsworthy.x_adsorpt) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));

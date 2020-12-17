@@ -25,6 +25,14 @@ protected
 
 
 public
+  parameter Boolean use_singleAdsorptionEnthalpy = false
+    " = true, if partial pressure of components and single component adsorption
+    isotherms are used to calculate the specific adsorption enthalpies"
+    annotation (Dialog(tab="Advanced",group="Adsorption Enthalpy",
+                enable = calculate_caloric_properties),
+                Evaluate=true,
+                HideResult = true);
+
   parameter Modelica.SIunits.SpecificHeatCapacity[no_components]
     cp_adsorpt_fixed = {4180, 2570}
     "Constant heat capacities of adsorpts"
@@ -95,7 +103,7 @@ public
   //
   // Definition of variables
   //
-  Modelica.SIunits.SpecificVolume[no_components] v_adsorpt(each min=-1)
+  Modelica.SIunits.SpecificVolume[no_components] v_adsorpt(each final min=-1)
     "Specific volumes of adsorpts"
     annotation (HideResult = not calculate_caloric_properties or
                 not use_SpecVolumeAdsorpt);

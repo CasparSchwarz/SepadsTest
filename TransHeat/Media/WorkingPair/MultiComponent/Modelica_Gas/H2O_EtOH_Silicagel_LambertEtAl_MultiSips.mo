@@ -11,15 +11,13 @@ model H2O_EtOH_Silicagel_LambertEtAl_MultiSips
     type_SpecHeatCapacityAdsorpt=
       Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
     final type_Media=Internals.Types.MediaModel.Modelica_IG,
-    redeclare final model MediaModels =
-      SingleComponent.MediaModels.MediaModel_Surface_Modelica_Gas,
-    final avoid_events = true,
-    mediaModels(redeclare package Medium =
-          Modelica.Media.IdealGases.SingleGases.C2H5OH));
+    redeclare final model MediaModel =
+      MultiComponent.MediaModels.MultiMediaModel_Surface_N2_Modelica_Gas,
+    final avoid_events=true,
+    mediaModel(
+      redeclare final package Medium_comp1 =
+        Modelica.Media.IdealGases.SingleGases.H2O,
+      redeclare final package Medium_comp2 =
+        Modelica.Media.IdealGases.SingleGases.C2H5OH));
 
-// (
-//         redeclare final package Medium =
-//           [Modelica.Media.IdealGases.SingleGases.H2O,
-//            Modelica.Media.IdealGases.SingleGases.C2H5OH]
-  replaceable package Medium = Modelica.Media.IdealGases.SingleGases.H2O;
 end H2O_EtOH_Silicagel_LambertEtAl_MultiSips;

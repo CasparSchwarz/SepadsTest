@@ -60,8 +60,8 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     if use_LanzerathAdsorber then 2.236 else geometry_finnedTubeAdsorberHeatExchanger.m_sor
     "Mass of dry sorbent per adsorber";
   replaceable model WorkingPair =
-      Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Schawe
-      constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair
+      WillBeRemovedSoon.H2O_Silicagel123_Schawe
+      constrainedby WillBeRemovedSoon.partialWorkingPair
     annotation(choicesAllMatching = true);
 
   parameter Modelica.SIunits.Density rho_bulk = 761

@@ -201,8 +201,8 @@ model OneBedAdsorptionHeatTransformer
     "Constant heat capacity of sorbent"
     annotation(Dialog(tab="Adsorber",group="Working Pair"));
   replaceable model WorkingPair =
-    Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.partialWorkingPair
     "Working pair model"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);

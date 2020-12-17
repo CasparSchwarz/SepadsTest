@@ -14,7 +14,11 @@ model test_H2O_EtOH_Silicagel_LambertEtAl_MultiSips
       type_SpecEnthalpySorptive=
         TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_pT,
       type_SpecHeatCapacityAdsorpt=
-        TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor));
+        TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
+      use_singleAdsorptionEnthalpy=false,
+      use_du_avgi_dxj=true,
+      no_integral=100,
+      dx_adsorpt=1e-6));
 
 equation
   //

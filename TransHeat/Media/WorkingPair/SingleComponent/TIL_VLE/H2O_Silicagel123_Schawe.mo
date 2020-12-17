@@ -4,8 +4,8 @@ model H2O_Silicagel123_Schawe
   extends ParameterizedModels.H2O_Silicagel123_Schawe(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare final model MediaModel =
-      MediaModels.MediaModel_Volumetric_TIL_VLE (
+      MediaModels.SingleMediaModel_Volumetric_TIL_VLE (
         redeclare final TILMedia.VLEFluidTypes.TILMedia_Water vleType),
-    final avoid_events = true);
+    final avoid_events=true);
 
 end H2O_Silicagel123_Schawe;

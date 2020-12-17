@@ -14,10 +14,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
-          redeclare final package Medium =
-            Modelica.Media.IdealGases.SingleGases.CO2),
-      final avoid_events = true);
+      MediaModels.SingleMediaModel_Surface_Modelica_Gas (
+        redeclare final package Medium =
+          Modelica.Media.IdealGases.SingleGases.CO2),
+      final avoid_events=true);
 
   end CO2_ActivatedCarbon_Dantas;
 
@@ -31,10 +31,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
-          redeclare final package Medium =
-            Modelica.Media.IdealGases.SingleGases.CO2),
-      final avoid_events = true);
+      MediaModels.SingleMediaModel_Surface_Modelica_Gas (
+        redeclare final package Medium =
+          Modelica.Media.IdealGases.SingleGases.CO2),
+      final avoid_events=true);
 
   end CO2_Zeolite5A_Wang;
 
@@ -48,10 +48,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
-          redeclare final package Medium =
-            Modelica.Media.IdealGases.SingleGases.CO2),
-      final avoid_events = true);
+      MediaModels.SingleMediaModel_Surface_Modelica_Gas (
+        redeclare final package Medium =
+          Modelica.Media.IdealGases.SingleGases.CO2),
+      final avoid_events=true);
 
   end CO2_Zeolite13X_Dantas;
 
@@ -66,10 +66,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
+        MediaModels.SingleMediaModel_Surface_Modelica_Gas (
           redeclare final package Medium =
             Modelica.Media.IdealGases.SingleGases.C2H5OH),
-      final avoid_events = true);
+      final avoid_events=true);
 
   end EtOH_Silicagel_LambertEtAl;
 
@@ -84,10 +84,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
+        MediaModels.SingleMediaModel_Surface_Modelica_Gas (
           redeclare final package Medium =
             Modelica.Media.IdealGases.SingleGases.H2O),
-      final avoid_events = true);
+      final avoid_events=true);
 
   end H2O_Silicagel_LambertEtAl;
 
@@ -101,10 +101,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
+        MediaModels.SingleMediaModel_Surface_Modelica_Gas (
           redeclare final package Medium =
             Modelica.Media.IdealGases.SingleGases.H2O),
-      final avoid_events = true);
+      final avoid_events=true);
 
   end H2O_Zeolite5A_Wang;
 
@@ -118,10 +118,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
+        MediaModels.SingleMediaModel_Surface_Modelica_Gas (
           redeclare final package Medium =
             Modelica.Media.IdealGases.SingleGases.N2),
-      final avoid_events = true);
+      final avoid_events=true);
 
   end N2_ActivatedCarbon_Dantas;
 
@@ -135,10 +135,10 @@ package Modelica_Gas
         Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor,
       final type_Media=Internals.Types.MediaModel.Modelica_IG,
       redeclare final model MediaModel =
-        MediaModels.MediaModel_Surface_Modelica_Gas (
+        MediaModels.SingleMediaModel_Surface_Modelica_Gas (
           redeclare final package Medium =
             Modelica.Media.IdealGases.SingleGases.N2),
-      final avoid_events = true);
+      final avoid_events=true);
 
   end N2_Zeolite13X_Dantas;
 

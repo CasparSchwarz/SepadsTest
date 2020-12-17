@@ -58,8 +58,8 @@ model ClosedAdsorber_InternalDiffusion
   // Definition of models
   //
   replaceable model WorkingPair_diffusion =
-    Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.partialWorkingPair
     "Working pair model for diffusion"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

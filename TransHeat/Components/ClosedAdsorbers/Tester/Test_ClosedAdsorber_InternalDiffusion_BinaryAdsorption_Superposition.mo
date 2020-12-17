@@ -65,16 +65,14 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     vleType1=sim.vleFluidType1,
     vleType2=sim.vleFluidType2,
     redeclare model WorkingPair_comp1 =
-        Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Schawe (
-          type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+        WillBeRemovedSoon.H2O_Silicagel123_Schawe (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     redeclare model WorkingPair_comp2 =
-        Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl (
-          type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+        WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     redeclare model WorkingPair_diffusion_comp1 =
-        Media.WorkingPair.WillBeRemovedSoon.H2O_Silicagel123_Schawe (
-          calculate_caloric_properties=false),
+        WillBeRemovedSoon.H2O_Silicagel123_Schawe (calculate_caloric_properties=
+           false),
     redeclare model WorkingPair_diffusion_comp2 =
-        Media.WorkingPair.WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl (
+        WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl (
           calculate_caloric_properties=false)) "Closed adsorber model"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

@@ -73,8 +73,8 @@ protected
   //
 public
   replaceable model WorkingPair =
-    Media.WorkingPair.WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby Media.WorkingPair.WillBeRemovedSoon.partialWorkingPair(
+    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.partialWorkingPair(
       final x_adsorpt=x,
       final T_adsorpt=T,
       final c_sorbent=c_sorbent,

@@ -1,0 +1,228 @@
+within TransHeat.Media.WorkingPair.MultiComponent.MediaModels;
+model MultiMediaModel_Surface_N2_Modelica_Gas
+  "Media model required by adsorption equilibrium models of multi-component 
+   adsorption (i.e., 2 components) based on the surface approach and using the
+   Modelica.Media library to calculate fluid properties"
+  extends BaseClasses.partialMultiMediaModel_Surface(
+    use_SpecVolumeAdsorpt=false,
+    type_SpecEnthalpySorptive=
+      Internals.Types.SpecificEnthalpySorptive.Media_pT,
+    type_SpecHeatCapacityAdsorpt=
+      Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor);
+
+  //
+  // Definition of parameters
+  //
+  replaceable package Medium_comp1 =
+    Modelica.Media.IdealGases.SingleGases.H2O
+    constrainedby Modelica.Media.IdealGases.Common.SingleGasNasa
+    "Gas type of first component"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true);
+  replaceable package Medium_comp2 =
+      Modelica.Media.IdealGases.SingleGases.C2H5OH
+    constrainedby Modelica.Media.IdealGases.Common.SingleGasNasa
+    "Gas type of second component"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true);
+
+  //
+  // Definition of media models
+  //
+  SingleComponent.MediaModels.SingleMediaModel_Surface_Modelica_Gas
+    mediaModel_comp1(
+      final T_adsorpt=T_adsorpt,
+      final p_adsorpt=p_adsorpt[1],
+      final calculate_caloric_properties=calculate_caloric_properties,
+      redeclare final package Medium = Medium_comp1,
+      final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+      final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+      final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+      final type_SpecHeatCapacityAdsorpt=type_SpecHeatCapacityAdsorpt,
+      final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+      final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+      final cp_adsorpt_fixed=cp_adsorpt_fixed[1],
+      final avoid_events=avoid_events)
+    "Model calculating fluid properties of first component"
+    annotation (Placement(transformation(extent={{-50,-20},{-10,20}})));
+
+  SingleComponent.MediaModels.SingleMediaModel_Surface_Modelica_Gas
+    mediaModel_comp2(
+      final T_adsorpt=T_adsorpt,
+      final p_adsorpt=p_adsorpt[2],
+      final calculate_caloric_properties=calculate_caloric_properties,
+      redeclare final package Medium = Medium_comp2,
+      final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+      final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+      final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+      final type_SpecHeatCapacityAdsorpt=type_SpecHeatCapacityAdsorpt,
+      final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+      final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+      final cp_adsorpt_fixed=cp_adsorpt_fixed[2],
+      final avoid_events=avoid_events)
+    "Model calculating fluid properties of second component"
+    annotation (Placement(transformation(extent={{10,-20},{50,20}})));
+
+  SingleComponent.MediaModels.SingleMediaModel_Surface_Modelica_Gas[no_integral,no_components]
+    mediaModel_comp1_pxj(
+      each final T_adsorpt=T_adsorpt,
+      final p_adsorpt=p_adsorpt_pxj[:,:,1],
+      each final calculate_caloric_properties=calculate_caloric_properties and
+        use_du_avgi_dxj,
+      redeclare each final package Medium = Medium_comp1,
+      each final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+      each final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+      each final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+      each final type_SpecHeatCapacityAdsorpt=
+        TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.Constant,
+      each final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+      each final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+      each final cp_adsorpt_fixed=-1,
+      each final avoid_events=avoid_events)
+    "Model calculating fluid properties of first component at x_adsorpt_j + dx_j"
+    annotation (Placement(transformation(extent={{-92,20},{-52,60}})),
+                HideResult = true);
+
+  SingleComponent.MediaModels.SingleMediaModel_Surface_Modelica_Gas[no_integral,no_components]
+    mediaModel_comp1_mxj(
+    each final T_adsorpt=T_adsorpt,
+    final p_adsorpt=p_adsorpt_mxj[:, :, 1],
+    each final calculate_caloric_properties=calculate_caloric_properties and
+        use_du_avgi_dxj,
+    redeclare each final package Medium = Medium_comp1,
+    each final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+    each final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+    each final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+    each final type_SpecHeatCapacityAdsorpt=
+      TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.Constant,
+    each final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+    each final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+    each final cp_adsorpt_fixed=-1,
+    each final avoid_events=avoid_events)
+    "Model calculating fluid properties of first component at x_adsorpt_j - dx_j"
+    annotation (Placement(transformation(extent={{-92,-60},{-52,-20}})),
+                HideResult = true);
+
+  SingleComponent.MediaModels.SingleMediaModel_Surface_Modelica_Gas[no_integral,no_components]
+    mediaModel_comp2_pxj(
+      each final T_adsorpt=T_adsorpt,
+      final p_adsorpt=p_adsorpt_pxj[:,:,2],
+      each final calculate_caloric_properties=calculate_caloric_properties and
+        use_du_avgi_dxj,
+      redeclare each final package Medium = Medium_comp2,
+      each final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+      each final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+      each final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+      each final type_SpecHeatCapacityAdsorpt=
+        TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.Constant,
+      each final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+      each final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+      each final cp_adsorpt_fixed=-1,
+      each final avoid_events=avoid_events)
+    "Model calculating fluid properties of second component at x_adsorpt_j + dx_j"
+    annotation (Placement(transformation(extent={{50,20},{90,60}})),
+                HideResult = true);
+
+  SingleComponent.MediaModels.SingleMediaModel_Surface_Modelica_Gas[no_integral,no_components]
+    mediaModel_comp2_mxj(
+    each final T_adsorpt=T_adsorpt,
+    final p_adsorpt=p_adsorpt_mxj[:, :, 2],
+    each final calculate_caloric_properties=calculate_caloric_properties and
+        use_du_avgi_dxj,
+    redeclare each final package Medium = Medium_comp2,
+    each final type_AdsorptionEnthalpy=type_AdsorptionEnthalpy,
+    each final type_SpecEnthalpySorptive=type_SpecEnthalpySorptive,
+    each final type_SpecEnthalpyAdsorpt=type_SpecEnthalpyAdsorpt,
+    each final type_SpecHeatCapacityAdsorpt=
+      TransHeat.Internals.Types.SpecificHeatCapacityAdsorpt.Constant,
+    each final use_SpecVolumeAdsorpt=use_SpecVolumeAdsorpt,
+    each final type_SpecVolumeAdsorpt=type_SpecVolumeAdsorpt,
+    each final cp_adsorpt_fixed=-1,
+    each final avoid_events=avoid_events)
+    "Model calculating fluid properties of second component at x_adsorpt_j - dx_j"
+    annotation (Placement(transformation(extent={{50,-60},{90,-20}})),
+                HideResult = true);
+
+equation
+  //
+  // Assertion to check for invalid parameter selections
+  //
+  assert(no_components==2,
+    "Error in multicomponent working pair model: This model is only valid for
+     two components!");
+
+  assert(type_SpecEnthalpySorptive<>
+    Internals.Types.SpecificEnthalpySorptive.Media_VLE,
+    "Error in multi-component working pair model: Specific enthalpies of 
+     sorptives cannot be approximated via specific dew enthalpies since gas 
+     media models do not support VLE properties!");
+  assert(not use_SpecVolumeAdsorpt or type_SpecVolumeAdsorpt<>
+    Internals.Types.SpecificVolumeAdsorpt.SatLiq,
+    "Error in multi-component working pair model: Specific volumes of adsorpts 
+     cannot be approximated via specific bubble volumes since gas media models 
+     do not support VLE properties!");
+  assert(type_SpecHeatCapacityAdsorpt<>
+    Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq,
+    "Error in multi-component working pair model: Specific heat capacities of 
+     adsorpts cannot be approximated via specific bubble heat capacities since 
+     gas media models do not support VLE properties!");
+
+  //
+  // Passing through properties from the media models
+  //
+  h_sorptive[1] = mediaModel_comp1.h_sorptive
+    "Specific enthalpies of sorptives: Depends on calculation approach";
+  h_sorptive[2] = mediaModel_comp2.h_sorptive
+    "Specific enthalpies of sorptives: Depends on calculation approach";
+
+  v_adsorpt[1] = mediaModel_comp1.v_adsorpt
+    "Specific volumes of adsorpts: Depends on calculation approach";
+  v_adsorpt[2] = mediaModel_comp2.v_adsorpt
+    "Specific volumes of adsorpts: Depends on calculation approach";
+
+  cp_adsorpt[1] = mediaModel_comp1.cp_adsorpt
+    "Specific heat capacities of adsorpts: Depends on calculation approach";
+  cp_adsorpt[2] = mediaModel_comp2.cp_adsorpt
+    "Specific heat capacities of adsorpts: Depends on calculation approach";
+
+  h_sorptive_pxj[:,:,1] =mediaModel_comp1_pxj.h_sorptive
+    "Specific enthalpies of sorptives at x_adsorpt_j + dx_j: 
+     Depends on calculation approach";
+  v_adsorpt_pxj[:,:,1] =mediaModel_comp1_pxj.v_adsorpt
+    "Specific volumes of adsorpts at x_adsorpt_j + dx_j: 
+     Depends on calculation approach";
+  h_sorptive_mxj[:,:,1] =mediaModel_comp1_mxj.h_sorptive
+    "Specific enthalpies of sorptives at x_adsorpt_j - dx_j: 
+     Depends on calculation approach";
+  v_adsorpt_mxj[:,:,1] =mediaModel_comp1_mxj.v_adsorpt
+    "Specific volumes of adsorpts at x_adsorpt_j + dx_j: 
+     Depends on calculation approach";
+
+  h_sorptive_pxj[:,:,2] =mediaModel_comp2_pxj.h_sorptive
+    "Specific enthalpies of sorptives at x_adsorpt_j + dx_j: 
+     Depends on calculation approach";
+  v_adsorpt_pxj[:,:,2] =mediaModel_comp2_pxj.v_adsorpt
+    "Specific volumes of adsorpts at x_adsorpt_j + dx_j:
+     Depends on calculation approach";
+  h_sorptive_mxj[:,:,2] =mediaModel_comp2_mxj.h_sorptive
+    "Specific enthalpies of sorptives at x_adsorpt_j - dx_j: 
+     Depends on calculation approach";
+  v_adsorpt_mxj[:,:,2] =mediaModel_comp2_mxj.v_adsorpt
+    "Specific volumes of adsorpts at x_adsorpt_j + dx_j:
+     Depends on calculation approach";
+
+  //
+  // Annotations
+  //
+  annotation (Icon(graphics={
+        Text(
+          extent={{-40,-80},{40,-100}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={215,215,215},
+          fillPattern=FillPattern.Solid,
+          textStyle={TextStyle.Bold},
+          textString="Modelica | Gas")}));
+end MultiMediaModel_Surface_N2_Modelica_Gas;

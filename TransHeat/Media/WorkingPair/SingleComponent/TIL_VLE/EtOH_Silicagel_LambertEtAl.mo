@@ -5,8 +5,8 @@ model EtOH_Silicagel_LambertEtAl
   extends ParameterizedModels.EtOH_Silicagel_LambertEtAl(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare final model MediaModel =
-      MediaModels.MediaModel_Surface_TIL_VLE (
+      MediaModels.SingleMediaModel_Surface_TIL_VLE (
         redeclare final TILMedia.VLEFluidTypes.TILMedia_Ethanol vleType),
-    final avoid_events = true);
+    final avoid_events=true);
 
 end EtOH_Silicagel_LambertEtAl;
