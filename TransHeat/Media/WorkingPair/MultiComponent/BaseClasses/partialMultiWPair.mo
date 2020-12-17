@@ -1,7 +1,8 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
 partial model partialMultiWPair
   "Base model for all working pairs models describing multi component adsorption"
-  extends WorkingPair.BaseClasses.partialWorkingPair;
+  extends WorkingPair.BaseClasses.partialWorkingPair(
+    final type_WPair=Internals.Types.WPairModel.MultiAdsorption);
 
   //
   // Definition of parameters
@@ -24,6 +25,16 @@ protected
 
 
 public
+  parameter Modelica.SIunits.SpecificHeatCapacity[no_components]
+    cp_adsorpt_fixed = {4180, 2570}
+    "Constant heat capacities of adsorpts"
+    annotation (Dialog(tab="Advanced",group="Adsorpt",
+                enable = (type_SpecHeatCapacityAdsorpt==
+                Internals.Types.SpecificHeatCapacityAdsorpt.Constant) and
+                calculate_caloric_properties),
+                Evaluate=true,
+                HideResult = true);
+
   parameter Modelica.SIunits.Pressure[no_components] p_min=
     fill(10, no_components)
     "Minimal pressures used as states variables for *_pT media models"
@@ -51,17 +62,18 @@ public
 
   output Real[no_components+1] du_avg_dT_x(unit="J/(kg.K)")=if
     calculate_caloric_properties then
-    cat(1, {c_sorbent},  x_adsorpt.*cp_adsorpt) else fill(-1, no_components)
+    cat(1, {c_sorbent},  x_adsorpt.*cp_adsorpt) else fill(-1, no_components+1)
     "Partial derivatives of average internal energies (i.e., sorbent and all
-    adsorpt (i.e., no_components)) wrt. temperature T_adsorpt at constant 
-    loadings x_adsorpt"
+     x_adsorpt*u_avg_adsorpt (i.e., no_components)) wrt. temperature T_adsorpt 
+     at constant loadings x_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
   output Modelica.SIunits.SpecificInternalEnergy[no_components+1,no_components]
     du_avg_dx_T
-    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
-     wrt. loadings x_adsorpt at constant temperature T_adsorpt"
+    "Partial derivatives of average internal energies (i.e., sorbent and all
+     x_adsorpt*u_avg_adsorpt (i.e., no_components)) wrt. loadings x_adsorpt at 
+     constant temperature T_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
@@ -116,30 +128,15 @@ initial equation
 
 equation
   //
-  // Calculate internal energy of adsorpt and its derivative
-  //
-  if use_SpecVolumeAdsorpt then
-    // Do not neglect specific volume of adsorpt
-    //
-    u_adsorpt = if calculate_caloric_properties then
-      h_adsorpt .- p_adsorpt.*v_adsorpt else fill(-1, no_components)
-      "Internal energy of adsorpt";
-
-  else
-    // Neglect specific volume of adsorpt
-    //
-    u_adsorpt = if calculate_caloric_properties then
-      h_adsorpt else fill(-1, no_components)
-      "Internal energy of adsorpt";
-
-  end if;
-
-  //
   // Calculate partial derivatives of average internal energy
   //
   if calculate_caloric_properties then
     du_avg_dx_T[1,:] = fill(0, no_components)
       "Partial derivative of u_sorbent wrt. to loadings of x_adsorpt is zero";
+  else
+    du_avg_dx_T[1,:] = fill(-1, no_components)
+      "Partial derivative of u_sorbent wrt. to loadings of x_adsorpt is not
+       needed";
   end if;
 
   //

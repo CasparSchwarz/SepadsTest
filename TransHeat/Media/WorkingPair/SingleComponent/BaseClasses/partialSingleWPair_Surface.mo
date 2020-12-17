@@ -106,6 +106,6 @@ equation
     T_adsorpt,
     dx_adsorpt_dT_adsorpt,
     dx_adsorpt_dp_adsorpt) else -1
-  "Calculation of specific adsorption enthalpy";
+    "Calculation of specific adsorption enthalpy";
 
 end partialSingleWPair_Surface;

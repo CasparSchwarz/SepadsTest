@@ -1,7 +1,8 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
 partial model partialSingleWPair
   "Base model for all working pairs models describing single component adsorption"
-  extends WorkingPair.BaseClasses.partialWorkingPair;
+  extends WorkingPair.BaseClasses.partialWorkingPair(
+    final type_WPair=Internals.Types.WPairModel.SingleAdsorption);
 
   //
   // Definition of parameters
@@ -19,6 +20,15 @@ protected
 
 
 public
+  parameter Modelica.SIunits.SpecificHeatCapacity cp_adsorpt_fixed = 4180
+    "Constant heat capacity of adsorpt"
+    annotation (Dialog(tab="Advanced",group="Adsorpt",
+                enable = (type_SpecHeatCapacityAdsorpt==
+                Internals.Types.SpecificHeatCapacityAdsorpt.Constant) and
+                calculate_caloric_properties),
+                Evaluate=true,
+                HideResult = true);
+
   parameter Modelica.SIunits.Pressure p_min = 10
     "Minimal pressure used as state variable for *_pT media models"
     annotation (Dialog(tab = "Advanced", group = "Numerics",
@@ -45,16 +55,18 @@ public
   output Real[2] du_avg_dT_x(unit="J/(kg.K)")=if
     calculate_caloric_properties then {c_sorbent,  x_adsorpt*cp_adsorpt} else
     {-1, -1}
-    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
-     wrt. temperature T_adsorpt at constant loading x_adsorpt"
+    "Partial derivatives of average internal energies (i.e., sorbent and 
+     x_adsorpt*u_avg_adsorpt) wrt. temperature T_adsorpt at constant loading
+     x_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
   output Modelica.SIunits.SpecificInternalEnergy[2] du_avg_dx_T=if
     calculate_caloric_properties then {0, u_adsorpt} else
     {-1, -1}
-    "Partial derivatives of average internal energies (i.e., sorbent and adsorpt)
-     wrt. loading x_adsorpt at constant temperature T_adsorpt"
+    "Partial derivatives of average internal energies (i.e., sorbent and 
+     x_adsorpt*u_avg_adsorpt) wrt. loading x_adsorpt at constant temperature 
+     T_adsorpt"
     annotation (Dialog(tab = "General", group = "Outputs", enable = false),
                 HideResult = not calculate_caloric_properties);
 
@@ -93,7 +105,7 @@ public
   Modelica.SIunits.SpecificEnthalpy dh_ads
     "Adsorption enthalpy"
     annotation (HideResult = not calculate_caloric_properties);
-protected
+
   Modelica.SIunits.SpecificEnthalpy dh_bond
     "Bonding enthalpy"
     annotation (HideResult = true);

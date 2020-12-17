@@ -1,0 +1,8 @@
+within TransHeat.Media.WorkingPair.MultiComponent.ParameterizedModels;
+model H2O_EtOH_Silicagel_LambertEtAl_Superposition
+  extends BaseClasses.partialMultiWPair_Superposition_N2(
+    redeclare model WorkingPair_comp1 =
+      SingleComponent.Modelica_VLE.H2O_Silicagel_LambertEtAl,
+    redeclare model WorkingPair_comp2 =
+      SingleComponent.Modelica_VLE.H2O_Silicagel_LambertEtAl);
+end H2O_EtOH_Silicagel_LambertEtAl_Superposition;

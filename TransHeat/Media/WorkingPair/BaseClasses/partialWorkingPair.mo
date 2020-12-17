@@ -70,14 +70,6 @@ partial model partialWorkingPair
                 enable = calculate_caloric_properties),
                 Evaluate=true,
                 HideResult = true);
-  parameter Modelica.SIunits.SpecificHeatCapacity cp_adsorpt_fixed = 4180
-    "Constant heat capacity of adsorpt"
-    annotation (Dialog(tab="Advanced",group="Adsorpt",
-                enable = (type_SpecHeatCapacityAdsorpt==
-                Internals.Types.SpecificHeatCapacityAdsorpt.Constant) and
-                calculate_caloric_properties),
-                Evaluate=true,
-                HideResult = true);
   parameter Boolean use_SpecVolumeAdsorpt = true
     "= true, if term p_adsorpt*v_adsorpt shall be considered when calculating
      internal energy of adsorpt"
@@ -115,6 +107,10 @@ protected
   constant Internals.Types.MediaModel type_Media=
     Internals.Types.MediaModel.Modelica_VLE
     "Type required to check consistency of media models"
+    annotation (HideResult=true);
+  constant Internals.Types.WPairModel type_WPair=
+    Internals.Types.WPairModel.SingleAdsorption
+    "Type required to check consistency of working pair models"
     annotation (HideResult=true);
 
   //

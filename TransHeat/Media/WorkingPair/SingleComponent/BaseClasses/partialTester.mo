@@ -4,13 +4,16 @@ partial model partialTester
   extends Modelica.Icons.Example;
 
   //
-  // Definition of models
+  // Definition of parameters
   //
   replaceable model WorkingPair =
     partialSingleWPair constrainedby partialSingleWPair
     "Model of single-component working pair"
     annotation(choicesAllMatching = true);
 
+  //
+  // Instanziation of models
+  //
   WorkingPair workingPair(
     final x_adsorpt=x_adsorpt,
     final T_adsorpt=T_adsorpt)
