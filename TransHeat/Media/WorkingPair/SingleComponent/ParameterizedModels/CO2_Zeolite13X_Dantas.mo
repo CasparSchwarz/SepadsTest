@@ -2,91 +2,50 @@ within TransHeat.Media.WorkingPair.SingleComponent.ParameterizedModels;
 partial model CO2_Zeolite13X_Dantas
   "CO2 / Zeolite 13X, published by Dantas (2011)"
   extends BaseClasses.partialSingleWPair_Surface(
-    final M_adsorpt = 0.0440098);
+    final M_adsorpt = 0.0440098,
+    final no_coefficients = 3,
+    redeclare final function func_x_pT =
+        Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm,
+    redeclare final function func_p_xT =
+        Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse,
+    redeclare final function func_dx_dp_pT =
+        Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp,
+    redeclare final function func_dx_dT_pT =
+        Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdT);
 
   //
   // Definition of paramters
   //
   final parameter  Real[4] c={5.09*0.04409, 0.429, 4.305e-4/(1e5), -29.38e3}
-    "Coefficients for Toth isotherm (qm, n, K0, DHads)"
+    "Coefficients for Toth isotherm"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
                 Evaluate=true,
                 HideResult = true);
 
-  //
-  // Definition of variables
-  //
-protected
-  Real[3] c_Toth = {c[1] * c[3] * Modelica.Math.exp(-c[4] /
-                    Modelica.Constants.R / T_adsorpt),
-                    c[3] * Modelica.Math.exp(-c[4] /
-                    Modelica.Constants.R / T_adsorpt),
-                    c[2]}
-    "Temperature-dependent coefficients of Toth isotherm"
-    annotation (HideResult = true);
-  Real[3] dc_Toth_dT
-    "Derivative of temperature-dependent coefficients of Toth isotherm wrt.
-     temperature"
-    annotation (HideResult = true);
-
 equation
   //
-  // Check form of isotherm
+  // Define temperature-dependancy of isotherm coefficients
   //
-  if type_isotherm == Internals.Types.Isotherm.Classical then
-    //
-    // Classical form (i.e., x(p,T))
-    //
-    x_adsorpt =
-      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(
-      p_adsorpt, c_Toth)
-      "Calculate equlibrium loading of adsorpt";
-
-  else
-    //
-    // Inverse form (i.e., p(x,T))
-    //
-    p_adsorpt =
-      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(
-      x_adsorpt, c_Toth)
-      "Calculate equlibrium pressure of adsorpt";
-
-  end if;
+  c_isotherm = {c[1] * c[3] * Modelica.Math.exp(-c[4] /
+                Modelica.Constants.R / T_adsorpt),
+                c[3] * Modelica.Math.exp(-c[4] /
+                Modelica.Constants.R / T_adsorpt),
+                c[2]}
+    "Temperature-dependent coefficients of Toth isotherm";
 
   //
-  // Calculate partial derivatives used for calculation of adsorption enthalpy
+  // Calculate partial derivatives of isotherm coefficients wrt. temperature
   //
   if calculate_caloric_properties then
-    //
-    // Calculate partial derivatives for Clausius-Clapyeron approach
-    //
-    dc_Toth_dT = {c[4] / (Modelica.Constants.R * T_adsorpt^2) * c_Toth[1],
-                  c[4] / (Modelica.Constants.R * T_adsorpt^2) * c_Toth[2],
-                  0}
+    dc_isotherm_dT = {c[4] / (Modelica.Constants.R * T_adsorpt^2) * c_isotherm[1],
+                      c[4] / (Modelica.Constants.R * T_adsorpt^2) * c_isotherm[2],
+                      0}
       "Temperature-dependent coefficients of Toth isotherm";
-
-    dx_adsorpt_dp_adsorpt =
-      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp(
-      p_adsorpt, c_Toth)
-        "Partial derivative of x_adsorpt wrt. p_adsorpt";
-    dx_adsorpt_dT_adsorpt =
-      Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdT(
-      p_adsorpt, c_Toth, dc_Toth_dT)
-        "Partial derivative of x_adsorpt wrt. p_adsorpt";
 
   else
-    //
-    // Set dummy values
-    //
-    dc_Toth_dT = {-1,
-                  -1,
-                  -1}
+    dc_isotherm_dT = fill(-1, no_coefficients)
       "Temperature-dependent coefficients of Toth isotherm";
 
-    dx_adsorpt_dp_adsorpt = -1
-      "Partial derivative of x_adsorpt wrt. p_adsorpt";
-    dx_adsorpt_dT_adsorpt = -1
-      "Partial derivative of x_adsorpt wrt. T_adsorpt";
-
   end if;
+
 end CO2_Zeolite13X_Dantas;

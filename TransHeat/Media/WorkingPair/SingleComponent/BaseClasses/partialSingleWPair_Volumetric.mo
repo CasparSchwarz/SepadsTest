@@ -13,11 +13,47 @@ partial model partialSingleWPair_Volumetric
   //
   // Definition of parameters
   //
-  parameter Real[:] c={3.466e-4, 3.094e5, -9.765e4, 7.312e-7}
-    "Coefficients for characteristic curve"
+  parameter Real[:] c
+    "Coefficients of characteristic curve"
     annotation (Dialog(tab = "General", group = "Equilibrium Model"),
                 HideResult=true,
                 Evaluate=true);
+  replaceable function func_W_A =
+    Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan
+    constrainedby Function.SingleComponent.BaseClasses.partiaVolumetricFunction
+    "Classical form of characteristic curve: Calculates W from A"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_A_W =
+    Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_inverse
+    constrainedby
+    Function.SingleComponent.BaseClasses.partiaVolumetricFunction_inverse
+    "Inverse form of characteristic curve: Calculates A from W"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_dW_dA_A =
+    Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan__dWdA
+    constrainedby Function.SingleComponent.BaseClasses.partiaVolumetricFunction
+    "Classical form of characteristic curve: Calculates partial darivative of W
+     wrt. A from A"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_dA_dW_W =
+    Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan__dAdW
+    constrainedby
+    Function.SingleComponent.BaseClasses.partiaVolumetricFunction_inverse
+    "Inverse form of characteristic curve: Calculates partial derivative of A 
+     wrt. W from W"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
   replaceable model CharCurve =
     Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_Summary
     constrainedby Function.SingleComponent.BaseClasses.partialCharCurve_Summary
@@ -141,7 +177,7 @@ protected
     final A_input=0,
     final T_adsorpt=T_adsorpt-dT_AdsEnt_CC,
     final W_input=if use_CharCurveLimiter then min(x_adsorpt/
-      d_sat_liq_adsorpt_mdT, W_max) else x_adsorpt/d_sat_liq_adsorpt_mdT,
+      d_sat_liq_mdT_adsorpt, W_max) else x_adsorpt/d_sat_liq_mdT_adsorpt,
     final AInitial=A_start,
     final WInitial=W_start,
     final calculate_dh_bond=false) if calculate_caloric_properties and
@@ -159,7 +195,7 @@ protected
     final A_input=0,
     final T_adsorpt=T_adsorpt+dT_AdsEnt_CC,
     final W_input=if use_CharCurveLimiter then min(x_adsorpt/
-      d_sat_liq_adsorpt_pdT, W_max) else x_adsorpt/d_sat_liq_adsorpt_pdT,
+      d_sat_liq_pdT_adsorpt, W_max) else x_adsorpt/d_sat_liq_pdT_adsorpt,
     final AInitial=A_start,
     final WInitial=W_start,
     final calculate_dh_bond=false) if calculate_caloric_properties and
@@ -188,7 +224,7 @@ protected
   Modelica.Blocks.Interfaces.RealInput dh_ads_CC(final unit="J/kg")=
     Function.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_num(
     R_adsorpt,
-    p_sa_mdT_adsorpt * exp(-charCurve_mdT.A_output/R_adsorpt/
+    p_sat_mdT_adsorpt * exp(-charCurve_mdT.A_output/R_adsorpt/
       (T_adsorpt-dT_AdsEnt_CC)),
     p_sat_pdT_adsorpt * exp(-charCurve_pdT.A_output/R_adsorpt/
       (T_adsorpt+dT_AdsEnt_CC)),
@@ -233,6 +269,34 @@ equation
     "Saturated liquid density at T_adsorpt-dT_AdsEnt_CC";
   d_sat_liq_pdT_adsorpt = mediaModels.d_sat_liq_pdT_adsorpt
     "Saturated liquid density at T_adsorpt+dT_AdsEnt_CC";
+
+  //
+  // Check form of characteristic curve
+  //
+  if type_isotherm == Internals.Types.Isotherm.Classical then
+    //
+    // Classical form of characteristic curve: W(A) with A(p,T).
+    // Thus, p and T are known and x shall be calculated1
+    //
+    W = func_W_A(A, c)
+      "Specific volume of adsorbat";
+
+    dh_bond = if calculate_caloric_properties then
+      -A + T_adsorpt*beta_sat_liq_adsorpt*W / func_dW_dA_A(A, c) else -1
+      "Bonding enthalpy";
+
+  else
+    //
+    // Inverse form of characteristic curve: A(W)
+    //
+    A = func_A_W(W, c)
+      "Adsorption potential";
+
+    dh_bond = if calculate_caloric_properties then
+      -A + T_adsorpt*beta_sat_liq_adsorpt*W*func_dA_dW_W(W, c) else -1
+      "Bonding enthalpy";
+
+  end if;
 
   //
   // Apply limiter to avoid numerical issues if necessary

@@ -1,30 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm__dxdT
   "Derivative of Toth isotherm with respect to temperature at constant pressure"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Modelica.SIunits.Pressure p_adsorpt
-    "Equilibrium pressure of adsorpt"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3] c
-    "Coefficients of Toth isotherm (a, b, t)"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3] dc_dT
-    "Derivatives of coefficients of Toth isotherm (a, b, t) wrt. temperature"
-    annotation (Dialog(tab="General", group="Inputs"));
-
-  //
-  // Definition of outputs
-  //
-  //
-  // Definition of outputs
-  //
-  output Real dx_adsorpt_dT(unit="kg/(kg.K)")
-    "Derivative of loading wrt. temperature in kg/kg/K"
-    annotation (Dialog(tab="General", group="Outputs", enable=false));
+  extends BaseClasses.partialSurfaceFunction_dT;
 
   //
   // Definition of variables
@@ -38,7 +15,8 @@ protected
     ((1 + (c[2]*p_adsorpt_eff)^c[3])^(1/c[3]))
     "Derivative of loading wrt. to first coefficient of Toth isotherm";
   Real dx_adsorpt_dc2 = -p_adsorpt_eff * (c[2]*p_adsorpt_eff)^c[3] / c[2] *
-    TothIsotherm__dxdp(p_adsorpt, c)
+    TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp(
+    p_adsorpt, c)
     "Derivative of loading wrt. to second coefficient of Toth isotherm";
   Real dx_adsorpt_dc3 = c[1] * dx_adsorpt_dc1 *
     (log((c[2]*p_adsorpt_eff)^c[3] + 1) / c[3]^2 -

@@ -2,27 +2,7 @@ within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function LangmuirIsotherm__dxdT
   "Derivative of Langmuir isotherm with resprect to temperature at constant
    pressure"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Modelica.SIunits.Pressure p_adsorpt
-    "Equilibrium pressure of adsorpt"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[2] c
-    "Coefficients of Langmuir isotherm (qm, b)"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[2] dc_dT
-    "Derivatives of coefficients of Langmuir isotherm (qm, b) wrt. temperature"
-    annotation (Dialog(tab="General", group="Inputs"));
-
-  //
-  // Definition of outputs
-  //
-  output Real dx_adsorpt_dT(unit="kg/(kg.K)")
-    "Derivative of loading wrt. temperature in kg/kg/K"
-    annotation (Dialog(tab="General", group="Outputs", enable=false));
+  extends BaseClasses.partialSurfaceFunction_dT;
 
   //
   // Definition of variables

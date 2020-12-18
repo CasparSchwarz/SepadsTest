@@ -1,17 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm_inverse
   "Inverse of Toth isotherm"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Real x_adsorpt(min=0, unit="1")
-    "Loading in kg/kg"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3] c
-    "Coefficients of Toth isotherm (a, b, t)"
-    annotation (Dialog(tab="General", group="Inputs"));
+  extends BaseClasses.partialSurfaceFunction_inverse;
 
   //
   // Definition of outputs
@@ -39,6 +29,6 @@ algorithm
   // Annotations
   //
   annotation (smoothOrder=2,
-              inverse(x_adsorpt=TothIsotherm(p_adsorpt,c)),
+              inverse(x_adsorpt=TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm(p_adsorpt,c)),
               Inline=false, LateInline=true);
 end TothIsotherm_inverse;

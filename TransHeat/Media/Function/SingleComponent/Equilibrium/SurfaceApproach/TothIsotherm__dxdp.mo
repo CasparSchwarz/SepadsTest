@@ -1,17 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm__dxdp
   "Derivative of Toth isotherm with respect to pressure at constant temperature"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Modelica.SIunits.Pressure p_adsorpt
-    "Equilibrium pressure of adsorpt"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3] c
-    "Coefficients of Toth isotherm (a, b, t)"
-    annotation (Dialog(tab="General", group="Inputs"));
+  extends BaseClasses.partialSurfaceFunction;
 
   //
   // Definition of outputs

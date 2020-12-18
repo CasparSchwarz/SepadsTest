@@ -157,7 +157,7 @@ protected
     "Saturation pressure at T_adsorpt-dT_AdsEnt_CC"
     annotation (HideResult = true);
   Modelica.Blocks.Interfaces.RealInput p_sat_pdT_adsorpt_media_VLE(
-    final unit="Pa") = media_adsorpt_mpT.p if
+    final unit="Pa") = media_adsorpt_pdT.p if
     calculate_caloric_properties and type_SpecEnthalpyAdsorpt==
     Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy
     "Saturation pressure at T_adsorpt+dT_AdsEnt_CC"

@@ -1,17 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm
   "Toth isotherm"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Modelica.SIunits.Pressure p_adsorpt
-    "Equilibrium pressure of adsorpt"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3] c
-    "Coefficients of Toth isotherm (a, b, t)"
-    annotation (Dialog(tab="General", group="Inputs"));
+  extends BaseClasses.partialSurfaceFunction;
 
   //
   // Definition of outputs
@@ -40,6 +30,6 @@ algorithm
   // Annotations
   //
   annotation (smoothOrder=2,
-              inverse(p_adsorpt=TothIsotherm_inverse(x_adsorpt,c)),
+              inverse(p_adsorpt=TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse(x_adsorpt,c)),
               Inline=false, LateInline=true);
 end TothIsotherm;

@@ -11,6 +11,49 @@ partial model partialSingleWPair_Surface
   //
   // Definition of parameters
   //
+  parameter Integer no_coefficients = 1
+    "Number of coefficients required by isotherm equation"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_x_pT =
+    Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm
+    constrainedby Function.SingleComponent.BaseClasses.partialSurfaceFunction
+    "Classical form of isotherm: Calculates x_adsorpt from p_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_p_xT =
+    Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse
+    constrainedby
+    Function.SingleComponent.BaseClasses.partialSurfaceFunction_inverse
+    "Inverse form of isotherm: Calculates p_adsorpt from x_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_dx_dp_pT =
+    Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp
+    constrainedby Function.SingleComponent.BaseClasses.partialSurfaceFunction
+    "Classical form of isotherm: Calculates partial derivative of x_adsorpt wrt.
+     p_adsorpt from p_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_dx_dT_pT =
+    Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdT
+    constrainedby
+    Function.SingleComponent.BaseClasses.partialSurfaceFunction_dT
+    "Classical form of isotherm: Calculates partial derivative of x_adsorpt wrt.
+     T_adsorpt from p_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+
+
   replaceable model MediaModel = partialSingleMediaModel_Surface
     constrainedby partialSingleMediaModel_Surface
     "Model containing media models to calculate fluid properties required by 
@@ -43,11 +86,12 @@ partial model partialSingleWPair_Surface
   // Definition of variables
   //
 protected
-  Real dx_adsorpt_dp_adsorpt(unit="kg/(kg.Pa)")
-    "Partial derivative of x_adsorpt wrt. p_adsorpt"
+  Real[no_coefficients] c_isotherm
+    "Temperature-dependent coefficients of isotherm"
     annotation (HideResult = true);
-  Real dx_adsorpt_dT_adsorpt(unit="kg/(kg.K)")
-    "Partial derivative of x_adsorpt wrt. T_adsorpt"
+  Real[no_coefficients] dc_isotherm_dT
+    "Derivative of temperature-dependent coefficients of isotherm wrt.
+     temperature"
     annotation (HideResult = true);
 
 equation
@@ -70,6 +114,25 @@ equation
     "Specific volume of adsorpt";
   cp_adsorpt = mediaModels.cp_adsorpt
     "Specific heat capacity of adsorpt";
+
+  //
+  // Check form of isotherm
+  //
+  if type_isotherm == Internals.Types.Isotherm.Classical then
+    //
+    // Classical form (i.e., x(p,T))
+    //
+    x_adsorpt = func_x_pT(p_adsorpt, c_isotherm)
+      "Calculate equlibrium loading of adsorpt";
+
+  else
+    //
+    // Inverse form (i.e., p(x,T))
+    //
+    p_adsorpt = func_p_xT(x_adsorpt, c_isotherm)
+      "Calculate equlibrium pressure of adsorpt";
+
+  end if;
 
   //
   // Calculate specific enthalpy of adsorpt
@@ -104,8 +167,8 @@ equation
     R_adsorpt,
     p_adsorpt,
     T_adsorpt,
-    dx_adsorpt_dT_adsorpt,
-    dx_adsorpt_dp_adsorpt) else -1
+    func_dx_dT_pT(p_adsorpt, c_isotherm, dc_isotherm_dT),
+    func_dx_dp_pT(p_adsorpt, c_isotherm)) else -1
     "Calculation of specific adsorption enthalpy";
 
 end partialSingleWPair_Surface;

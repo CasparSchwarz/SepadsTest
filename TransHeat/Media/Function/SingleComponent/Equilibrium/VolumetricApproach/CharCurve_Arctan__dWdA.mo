@@ -1,17 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.VolumetricApproach;
 function CharCurve_Arctan__dWdA
   "Function for derivative dWdA of characteristic curve W(A) using arctan-approach"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Modelica.SIunits.SpecificEnergy A
-    "Adsorption potential"
-    annotation(Dialog(tab = "General", group= "Inputs"));
-  input Real c[4]
-    "Coefficients for arctan-function"
-    annotation(Dialog(tab = "General", group= "Inputs"));
+  extends BaseClasses.partiaVolumetricFunction;
 
   //
   // Definition of outputs
@@ -27,6 +17,9 @@ algorithm
   dWdA := c[1]/(Modelica.Constants.pi*c[3]*(1 + (A
      - c[2])^2/c[3]^2));
 
+  //
+  // Annotations
+  //
   annotation(smoothOrder=2,
              Inline=false, LateInline=true);
 end CharCurve_Arctan__dWdA;

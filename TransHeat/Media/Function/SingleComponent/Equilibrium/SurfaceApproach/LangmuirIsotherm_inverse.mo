@@ -1,17 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function LangmuirIsotherm_inverse
   "Inverse of Langmuir isotherm"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Real x_adsorpt(min=0, unit="1")
-    "Loading in kg/kg"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[2] c
-    "Coefficients of Langmuir isotherm (qm, b)"
-    annotation (Dialog(tab="General", group="Inputs"));
+  extends BaseClasses.partialSurfaceFunction_inverse;
 
   //
   // Definition of outputs
@@ -31,6 +21,6 @@ algorithm
   // Annotations
   //
   annotation (smoothOrder=2,
-              inverse(x_adsorpt=LangmuirIsotherm(p_adsorpt,c)),
+              inverse(x_adsorpt=TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach.LangmuirIsotherm(p_adsorpt,c)),
               Inline=false, LateInline=true);
 end LangmuirIsotherm_inverse;
