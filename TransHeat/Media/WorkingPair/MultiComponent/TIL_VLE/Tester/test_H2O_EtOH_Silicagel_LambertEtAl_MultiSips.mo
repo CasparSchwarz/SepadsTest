@@ -18,7 +18,7 @@ model test_H2O_EtOH_Silicagel_LambertEtAl_MultiSips
       use_SpecVolumeAdsorpt=true,
       use_singleAdsorptionEnthalpy=false,
       use_du_avgi_dxj=true,
-      no_integral=250,
+      no_integral=100,
       dx_adsorpt=1e-6));
 
 equation
