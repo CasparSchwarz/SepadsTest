@@ -29,7 +29,8 @@ model MultiMediaModel_Surface_N2_TIL_Gas
                 HideResult=true);
 
   //
-  // Definition of media models
+  // Definition of media models: Specific enthalpy does not depend on pressure
+  // since we consider ideal gases!
   //
   SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas
     mediaModel_comp1(
@@ -65,10 +66,10 @@ model MultiMediaModel_Surface_N2_TIL_Gas
     "Model calculating fluid properties of second component"
     annotation (Placement(transformation(extent={{10,-20},{50,20}})));
 
-  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_integral,no_components]
+  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_components]
     mediaModel_comp1_pxj(
       each final T_adsorpt=T_adsorpt,
-      final p_adsorpt=p_adsorpt_pxj[:,:,1],
+      final p_adsorpt=p_adsorpt_pxj[1,:,1],
       each final calculate_caloric_properties=calculate_caloric_properties and
         use_du_avgi_dxj,
       each final gasType=gasType_comp1,
@@ -85,10 +86,10 @@ model MultiMediaModel_Surface_N2_TIL_Gas
     annotation (Placement(transformation(extent={{-92,20},{-52,60}})),
                 HideResult = true);
 
-  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_integral,no_components]
+  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_components]
     mediaModel_comp1_mxj(
     each final T_adsorpt=T_adsorpt,
-    final p_adsorpt=p_adsorpt_mxj[:, :, 1],
+    final p_adsorpt=p_adsorpt_mxj[1, :, 1],
     each final calculate_caloric_properties=calculate_caloric_properties and
         use_du_avgi_dxj,
     each final gasType=gasType_comp1,
@@ -105,10 +106,10 @@ model MultiMediaModel_Surface_N2_TIL_Gas
     annotation (Placement(transformation(extent={{-92,-60},{-52,-20}})),
                 HideResult = true);
 
-  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_integral,no_components]
+  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_components]
     mediaModel_comp2_pxj(
       each final T_adsorpt=T_adsorpt,
-      final p_adsorpt=p_adsorpt_pxj[:,:,2],
+      final p_adsorpt=p_adsorpt_pxj[1,:,2],
       each final calculate_caloric_properties=calculate_caloric_properties and
         use_du_avgi_dxj,
       each final gasType=gasType_comp2,
@@ -125,10 +126,10 @@ model MultiMediaModel_Surface_N2_TIL_Gas
     annotation (Placement(transformation(extent={{50,20},{90,60}})),
                 HideResult = true);
 
-  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_integral,no_components]
+  SingleComponent.MediaModels.SingleMediaModel_Surface_TIL_Gas[no_components]
     mediaModel_comp2_mxj(
     each final T_adsorpt=T_adsorpt,
-    final p_adsorpt=p_adsorpt_mxj[:, :, 2],
+    final p_adsorpt=p_adsorpt_mxj[1, :, 2],
     each final calculate_caloric_properties=calculate_caloric_properties and
         use_du_avgi_dxj,
     each final gasType=gasType_comp2,
@@ -171,31 +172,41 @@ equation
   cp_adsorpt[2] = mediaModel_comp2.cp_adsorpt
     "Specific heat capacities of adsorpts: Depends on calculation approach";
 
-  h_sorptive_pxj[:,:,1] =mediaModel_comp1_pxj.h_sorptive
-    "Specific enthalpies of sorptives at x_adsorpt_j + dx_j: 
-     Depends on calculation approach";
-  v_adsorpt_pxj[:,:,1] =mediaModel_comp1_pxj.v_adsorpt
-    "Specific volumes of adsorpts at x_adsorpt_j + dx_j: 
-     Depends on calculation approach";
-  h_sorptive_mxj[:,:,1] =mediaModel_comp1_mxj.h_sorptive
-    "Specific enthalpies of sorptives at x_adsorpt_j - dx_j: 
-     Depends on calculation approach";
-  v_adsorpt_mxj[:,:,1] =mediaModel_comp1_mxj.v_adsorpt
-    "Specific volumes of adsorpts at x_adsorpt_j + dx_j: 
-     Depends on calculation approach";
+  for ind_parDer in 1:no_components loop
+    h_sorptive_pxj[:,ind_parDer,1] =
+      fill(mediaModel_comp1_pxj[ind_parDer].h_sorptive, no_integral)
+      "Specific enthalpies of sorptives at x_adsorpt_j + dx_j: 
+       Depends on calculation approach";
+    v_adsorpt_pxj[:,ind_parDer,1] =
+      fill(mediaModel_comp1_pxj[ind_parDer].v_adsorpt, no_integral)
+      "Specific volumes of adsorpts at x_adsorpt_j + dx_j: 
+       Depends on calculation approach";
+    h_sorptive_mxj[:,ind_parDer,1] =
+      fill(mediaModel_comp1_mxj[ind_parDer].h_sorptive, no_integral)
+      "Specific enthalpies of sorptives at x_adsorpt_j - dx_j: 
+       Depends on calculation approach";
+    v_adsorpt_mxj[:,ind_parDer,1] =
+      fill(mediaModel_comp1_mxj[ind_parDer].v_adsorpt, no_integral)
+      "Specific volumes of adsorpts at x_adsorpt_j + dx_j: 
+       Depends on calculation approach";
 
-  h_sorptive_pxj[:,:,2] =mediaModel_comp2_pxj.h_sorptive
-    "Specific enthalpies of sorptives at x_adsorpt_j + dx_j: 
-     Depends on calculation approach";
-  v_adsorpt_pxj[:,:,2] =mediaModel_comp2_pxj.v_adsorpt
-    "Specific volumes of adsorpts at x_adsorpt_j + dx_j:
-     Depends on calculation approach";
-  h_sorptive_mxj[:,:,2] =mediaModel_comp2_mxj.h_sorptive
-    "Specific enthalpies of sorptives at x_adsorpt_j - dx_j: 
-     Depends on calculation approach";
-  v_adsorpt_mxj[:,:,2] =mediaModel_comp2_mxj.v_adsorpt
-    "Specific volumes of adsorpts at x_adsorpt_j + dx_j:
-     Depends on calculation approach";
+    h_sorptive_pxj[:,ind_parDer,2] =
+      fill(mediaModel_comp2_pxj[ind_parDer].h_sorptive, no_integral)
+      "Specific enthalpies of sorptives at x_adsorpt_j + dx_j: 
+       Depends on calculation approach";
+    v_adsorpt_pxj[:,ind_parDer,2] =
+      fill(mediaModel_comp2_pxj[ind_parDer].v_adsorpt, no_integral)
+      "Specific volumes of adsorpts at x_adsorpt_j + dx_j:
+       Depends on calculation approach";
+    h_sorptive_mxj[:,ind_parDer,2] =
+      fill(mediaModel_comp2_mxj[ind_parDer].h_sorptive, no_integral)
+      "Specific enthalpies of sorptives at x_adsorpt_j - dx_j: 
+       Depends on calculation approach";
+    v_adsorpt_mxj[:,ind_parDer,2] =
+      fill(mediaModel_comp2_mxj[ind_parDer].v_adsorpt, no_integral)
+      "Specific volumes of adsorpts at x_adsorpt_j + dx_j:
+       Depends on calculation approach";
+  end for;
 
   //
   // Annotations

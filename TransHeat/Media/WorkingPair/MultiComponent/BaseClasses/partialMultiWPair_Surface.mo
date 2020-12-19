@@ -11,6 +11,86 @@ partial model partialMultiWPair_Surface
   //
   // Definition of parameters
   //
+  parameter Integer no_multi_coefficients = 1
+    "Number of coefficients required by multi-component isotherm equation"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                Evaluate=true,
+                HideResult = true);
+  parameter Integer no_single_coefficients = 1
+    "Number of coefficients required by single component isotherm equation"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                Evaluate=true,
+                HideResult = true);
+
+  replaceable function func_multi_x_pyT =
+    Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm
+    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction
+    "Classical form of multi-component isotherm: Calculates x_adsorpt from 
+     p_total, y_i and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_multi_py_xT =
+    Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm_inverse
+    constrainedby
+    Function.MultiComponent.BaseClasses.partialSurfaceFunction_inverse
+    "Inverse form of multi-component isotherm: Calculates p_total and y_i from 
+     x_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+
+  replaceable function func_multi_dx_dp_pyT =
+    Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdp
+    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction
+    "Classical form of multi-component isotherm: Calculates partial derivative 
+     of x_adsorpt wrt. p_total from p_total, y_i and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_multi_dx_dy_pyT =
+    Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdy_i
+    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction
+    "Classical form of multi-component isotherm: Calculates partial derivative 
+     of x_adsorpt wrt. y_i from p_total, y_i and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_multi_dx_dT_pyT =
+    Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdT
+    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction_dT
+    "Classical form of multi-component isotherm: Calculates partial derivative 
+     of x_adsorpt wrt. T_adsorpt from p_total, y_i and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+
+  replaceable function func_single_dx_dp_pT =
+    Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp
+    constrainedby Function.SingleComponent.BaseClasses.partialSurfaceFunction
+    "Classical form of single component isotherms: Calculates partial derivative 
+     of x_adsorpt wrt. p_adsorpt from p_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+  replaceable function func_single_dx_dT_pT =
+    Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdT
+    constrainedby
+    Function.SingleComponent.BaseClasses.partialSurfaceFunction_dT
+    "Classical form of single component isotherms: Calculates partial derivative 
+     of x_adsorpt wrt. T_adsorpt from p_adsorpt and T_adsorpt"
+    annotation (Dialog(tab="General", group="Equilibrium Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                HideResult = true);
+
+
   replaceable model MediaModel =
     BaseClasses.partialMultiMediaModel_Surface
     constrainedby BaseClasses.partialMultiMediaModel_Surface
@@ -39,6 +119,14 @@ partial model partialMultiWPair_Surface
      x_adsorpt_i*u_avg_adsorpt_i) wrt. loadings x_adsorpt_j at constant
      temperature T_adsorpt are calculated (i.e., numerically)"
     annotation (Dialog(tab = "Advanced", group = "Derivatives"),
+                Evaluate=true,
+                HideResult = true);
+  parameter Boolean use_du_avgi_dxj_diag = false
+    " = true, if partial derivatives of average internal energies (i.e.,
+     x_adsorpt_i*u_avg_adsorpt_i) wrt. loadings x_adsorpt_j at constant
+     temperature T_adsorpt at diagonale of matrix are calculated numerically"
+    annotation (Dialog(tab = "Advanced", group = "Derivatives",
+                enable=use_du_avgi_dxj),
                 Evaluate=true,
                 HideResult = true);
   parameter Integer no_integral = 100
@@ -76,6 +164,7 @@ partial model partialMultiWPair_Surface
     final avoid_events=avoid_events,
     final no_components=no_components,
     final use_du_avgi_dxj=use_du_avgi_dxj,
+    final use_du_avgi_dxj_diag=use_du_avgi_dxj_diag,
     final no_integral=no_integral)
     "Model containing media models to calculate fluid properties required by 
      adsorption equilibrium models"
@@ -85,6 +174,14 @@ partial model partialMultiWPair_Surface
   // Definition of parameters
   //
 protected
+  Real[no_multi_coefficients,no_components] c_multi_isotherm
+    "Temperature-dependent coefficients of Multi-Sips isotherm"
+    annotation (HideResult = true);
+  Real[no_multi_coefficients,no_components] dc_multi_isotherm_dT
+    "Derivative of temperature-dependent coefficients of Multi-Sips isotherm
+     wrt. temperature"
+    annotation (HideResult = true);
+
   Modelica.SIunits.Pressure p_total(start=p_total_start) = sum(p_adsorpt)
     "Total equilibrium pressure"
     annotation (HideResult = true);
@@ -93,22 +190,15 @@ protected
     "Mole fractions of independent components in vapor or gas phase"
     annotation (HideResult = true);
 
-  Real[no_components] dx_adsorpt_dp_total(unit="kg/(kg.Pa)")
-    "Derivatives of loadings wrt. total pressure"
+
+  Real[no_single_coefficients,no_components] c_single_isotherm
+    "Temperature-dependent coefficients of Toth isotherm"
     annotation (HideResult = true);
-  Real[no_components,no_components-1] dx_adsorpt_dy_i(unit="kg.mol/(kg.mol)")
-    "Derivatives of loadings wrt. independent molar fractions"
-    annotation (HideResult = true);
-  Real[no_components] dx_adsorpt_dT(unit="kg/(kg.K)")
-    "Derivatives of loadings wrt. temperature"
+  Real[no_single_coefficients,no_components] dc_single_isotherm_dT
+    "Derivative of temperature-dependent coefficients of Toth isotherm wrt.
+     temperature"
     annotation (HideResult = true);
 
-  Real[no_components] dx_adsorpt_j_dp_adsorpt_j(unit="kg/(kg.Pa)")
-    "Partial derivative of x_adsorpt_j wrt. p_adsorpt_j"
-    annotation (HideResult = true);
-  Real[no_components] dx_adsorpt_j_dT_adsorpt_j(unit="kg/(kg.K)")
-    "Partial derivative of x_adsorpt_j wrt. T_adsorpt"
-    annotation (HideResult = true);
 
   Real[no_integral,no_components,no_components] x_adsorpt_pxj(final unit="kg/kg")
     "Loadings of adsorpts (i.e., equilirium loadings in kg_adsorpt_i/kg_sorbent)
@@ -142,6 +232,7 @@ protected
     "Equilibrium pressures at x_adsorpt_j - dx_j"
     annotation (HideResult = true);
 
+
   Modelica.SIunits.SpecificEnthalpy[no_integral,no_components,no_components]
     dh_ads_pxj
     "Adsorption enthalpies at x_adsorpt_j + dx_j"
@@ -149,51 +240,6 @@ protected
   Modelica.SIunits.SpecificEnthalpy[no_integral,no_components,no_components]
     dh_ads_mxj
     "Adsorption enthalpies at x_adsorpt_j - dx_j"
-    annotation (HideResult = true);
-
-  Real[no_integral,no_components,no_components] dx_adsorpt_dp_total_mxj(
-    unit="kg/(kg.Pa)")
-    "Derivatives of loadings wrt. total pressure at x_adsorpt_j + dx_j"
-    annotation (HideResult = true);
-  Real[no_integral,no_components,no_components] dx_adsorpt_dp_total_pxj(
-    unit="kg/(kg.Pa)")
-    "Derivatives of loadings wrt. total pressure at x_adsorpt_j - dx_j"
-    annotation (HideResult = true);
-
-  Real[no_integral,no_components,no_components,no_components-1] dx_adsorpt_dy_i_pxj(
-    unit="kg.mol/(kg.mol)")
-    "Derivatives of loadings wrt. independent molar fractions at x_adsorpt_j + dx_j"
-    annotation (HideResult = true);
-  Real[no_integral,no_components,no_components,no_components-1] dx_adsorpt_dy_i_mxj(
-    unit="kg.mol/(kg.mol)")
-    "Derivatives of loadings wrt. independent molar fractions at x_adsorpt_j - dx_j"
-    annotation (HideResult = true);
-
-  Real[no_integral,no_components,no_components] dx_adsorpt_dT_pxj(
-    unit="kg/(kg.K)")
-    "Derivatives of loadings wrt. temperature at x_adsorpt_j + dx_j"
-    annotation (HideResult = true);
-  Real[no_integral,no_components,no_components] dx_adsorpt_dT_mxj(
-    unit="kg/(kg.K)")
-    "Derivatives of loadings wrt. temperature at x_adsorpt_j - dx_j"
-    annotation (HideResult = true);
-
-  Real[no_integral,no_components,no_components] dx_adsorpt_j_dp_adsorpt_j_pxj(
-    unit="kg/(kg.Pa)")
-    "Partial derivative of x_adsorpt_j wrt. p_adsorpt_j at x_adsorpt_j + dx_j"
-    annotation (HideResult = true);
-  Real[no_integral,no_components,no_components] dx_adsorpt_j_dp_adsorpt_j_mxj(
-    unit="kg/(kg.Pa)")
-    "Partial derivative of x_adsorpt_j wrt. p_adsorpt_j at x_adsorpt_j  dx_j"
-    annotation (HideResult = true);
-
-  Real[no_integral,no_components,no_components] dx_adsorpt_j_dT_adsorpt_j_pxj(
-    unit="kg/(kg.K)")
-    "Partial derivative of x_adsorpt_j wrt. T_adsorpt at x_adsorpt_j + dx_j"
-    annotation (HideResult = true);
-  Real[no_integral,no_components,no_components] dx_adsorpt_j_dT_adsorpt_j_mxj(
-    unit="kg/(kg.K)")
-    "Partial derivative of x_adsorpt_j wrt. T_adsorpt at x_adsorpt_j - dx_j"
     annotation (HideResult = true);
 
   Real[no_integral,no_components,no_components] u_adsorpt_pxj
@@ -241,6 +287,25 @@ equation
     "Specific volume of adsorpt";
   cp_adsorpt = mediaModel.cp_adsorpt
     "Specific heat capacity of adsorpt";
+
+  //
+  // Check for form of isotherm
+  //
+  if type_isotherm == Internals.Types.Isotherm.Classical then
+    //
+    // Classical form (i.e., x_i(p_i,T_adsorpt))
+    //
+    x_adsorpt = func_multi_x_pyT(no_components, c_multi_isotherm, p_total, y_i)
+      "Calculate equlibrium loadings of all components";
+
+  else
+    //
+    // Inverse form (i.e., p_i(x_i,T_adsorpt))
+    //
+    (p_total, y_i) = func_multi_py_xT(no_components, c_multi_isotherm, x_adsorpt)
+      "Calculate equlibrium pressures of all components";
+
+  end if;
 
   //
   // Calculate internal energy of adsorpt and its derivative
@@ -299,8 +364,10 @@ equation
         R_adsorpt[ind_comp],
         p_adsorpt[ind_comp],
         T_adsorpt,
-        dx_adsorpt_j_dT_adsorpt_j[ind_comp],
-        dx_adsorpt_j_dp_adsorpt_j[ind_comp]) else -1
+        func_single_dx_dT_pT(p_adsorpt[ind_comp], c_single_isotherm[:,ind_comp],
+          dc_single_isotherm_dT[:,ind_comp]),
+        func_single_dx_dp_pT(p_adsorpt[ind_comp],
+          c_single_isotherm[:,ind_comp])) else -1
         "Calculation of specific adsorption enthalpy";
     end for;
 
@@ -319,9 +386,10 @@ equation
         p_total,
         y_i,
         T_adsorpt,
-        dx_adsorpt_dp_total,
-        dx_adsorpt_dy_i,
-        dx_adsorpt_dT) else fill(-1, no_components)
+        func_multi_dx_dp_pyT(no_components, c_multi_isotherm, p_total, y_i),
+        func_multi_dx_dy_pyT(no_components, c_multi_isotherm, p_total, y_i),
+        func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+          dc_multi_isotherm_dT, p_total, y_i)) else fill(-1, no_components)
         "Calculation of specific adsorption enthalpy";
 
     else
@@ -335,9 +403,10 @@ equation
         p_total,
         y_i,
         T_adsorpt,
-        dx_adsorpt_dp_total,
-        dx_adsorpt_dy_i,
-        dx_adsorpt_dT) else fill(-1, no_components)
+        func_multi_dx_dp_pyT(no_components, c_multi_isotherm, p_total, y_i),
+        func_multi_dx_dy_pyT(no_components, c_multi_isotherm, p_total, y_i),
+        func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+          dc_multi_isotherm_dT, p_total, y_i)) else fill(-1, no_components)
         "Calculation of specific adsorption enthalpy";
 
     end if;
@@ -350,7 +419,7 @@ equation
   if calculate_caloric_properties then
     for ind_row in 1:no_components loop
       for ind_col in 1:no_components loop
-        if ind_row == ind_col then
+        if ind_row == ind_col and not use_du_avgi_dxj_diag then
           //
           // Diagonale of matrix
           //
@@ -401,6 +470,7 @@ equation
             fill(x_adsorpt[ind_comp], no_integral)
             "For partial derivative wrt. loading x_adsorpt_i, other loadings
              x_adsorpt_j are constant";
+
           x_adsorpt_mxj[:,ind_parDer,ind_comp] =
             fill(x_adsorpt[ind_comp], no_integral)
             "For partial derivative wrt. loading x_adsorpt_i, other loadings
@@ -415,6 +485,7 @@ equation
               max((x_adsorpt[ind_comp]+dx_adsorpt) / (no_integral) * (ind_grid),
                   Modelica.Constants.small)
               "Loadings of adsorpts + dx_j";
+
             x_adsorpt_mxj[ind_grid,ind_parDer,ind_comp]=
               max((x_adsorpt[ind_comp]-dx_adsorpt) / (no_integral) * (ind_grid),
                   Modelica.Constants.small)
@@ -422,6 +493,24 @@ equation
 
           end for;
         end if;
+      end for;
+    end for;
+
+    //
+    // Calculate total pressures and mole fractions independent components
+    //
+    for ind_grid in 1:no_integral loop
+      for ind_parDer in 1:no_components loop
+        (p_total_pxj[ind_grid,ind_parDer,1], y_i_pxj[ind_grid,ind_parDer,:]) =
+          func_multi_py_xT(no_components, c_multi_isotherm,
+          x_adsorpt_pxj[ind_grid,ind_parDer,:])
+          "Properties at x_adsorpt_j + dx_j";
+
+        (p_total_mxj[ind_grid,ind_parDer,1], y_i_mxj[ind_grid,ind_parDer,:]) =
+          func_multi_py_xT(no_components, c_multi_isotherm,
+          x_adsorpt_mxj[ind_grid,ind_parDer,:])
+          "Properties at x_adsorpt_j - dx_j";
+
       end for;
     end for;
 
@@ -442,6 +531,7 @@ equation
               y_i_pxj[ind_grid,ind_parDer,ind_comp] *
               p_total_pxj[ind_grid,ind_parDer,1]
             "Equilibrium pressures of adsorpts + dx_j";
+
             p_i_mxj[ind_grid,ind_parDer,ind_comp] =if use_stateLimiter then
               max(p_min[ind_comp], y_i_mxj[ind_grid,ind_parDer,ind_comp] *
               p_total_mxj[ind_grid,ind_parDer,1]) else
@@ -459,6 +549,7 @@ equation
              (1-sum(y_i_pxj[ind_grid,ind_parDer,:])) *
               p_total_pxj[ind_grid,ind_parDer,1]
             "Equilibrium pressures of adsorpts + dx_j";
+
             p_i_mxj[ind_grid,ind_parDer,ind_comp] = if use_stateLimiter then
               max(p_min[ind_comp], (1-sum(y_i_mxj[ind_grid,ind_parDer,:])) *
               p_total_mxj[ind_grid,ind_parDer,1]) else
@@ -487,16 +578,23 @@ equation
               R_adsorpt[ind_comp],
               p_adsorpt[ind_comp],
               T_adsorpt,
-              dx_adsorpt_j_dT_adsorpt_j_pxj[ind_grid,ind_parDer,ind_comp],
-              dx_adsorpt_j_dp_adsorpt_j_pxj[ind_grid,ind_parDer,ind_comp])
+              func_single_dx_dT_pT(p_i_pxj[ind_grid,ind_parDer,ind_comp],
+                c_single_isotherm[:,ind_comp],
+                dc_single_isotherm_dT[:,ind_comp]),
+              func_single_dx_dp_pT(p_i_pxj[ind_grid,ind_parDer,ind_comp],
+                c_single_isotherm[:,ind_comp]))
               "Calculation of specific adsorption enthalpies at adsorpts + dx_j";
+
             dh_ads_mxj[ind_grid,ind_parDer,ind_comp] =
               Function.SingleComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
               R_adsorpt[ind_comp],
               p_adsorpt[ind_comp],
               T_adsorpt,
-              dx_adsorpt_j_dT_adsorpt_j_mxj[ind_grid,ind_parDer,ind_comp],
-              dx_adsorpt_j_dp_adsorpt_j_mxj[ind_grid,ind_parDer,ind_comp])
+              func_single_dx_dT_pT(p_i_mxj[ind_grid,ind_parDer,ind_comp],
+                c_single_isotherm[:,ind_comp],
+                dc_single_isotherm_dT[:,ind_comp]),
+              func_single_dx_dp_pT(p_i_mxj[ind_grid,ind_parDer,ind_comp],
+                c_single_isotherm[:,ind_comp]))
               "Calculation of specific adsorption enthalpies at adsorpts - dx_j";
 
           end for;
@@ -516,10 +614,18 @@ equation
               p_total_pxj[ind_grid,ind_parDer,1],
               y_i_pxj[ind_grid,ind_parDer,:],
               T_adsorpt,
-              dx_adsorpt_dp_total_pxj[ind_grid,ind_parDer,:],
-              dx_adsorpt_dy_i_pxj[ind_grid,ind_parDer,:,:],
-              dx_adsorpt_dT_pxj[ind_grid,ind_parDer,:])
+              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
+                p_total_pxj[ind_grid,ind_parDer,1],
+                y_i_pxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
+                p_total_pxj[ind_grid,ind_parDer,1],
+                y_i_pxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+                dc_multi_isotherm_dT,
+                p_total_pxj[ind_grid,ind_parDer,1],
+                y_i_pxj[ind_grid,ind_parDer,:]))
               "Calculation of specific adsorption enthalpies at adsorpts + dx_j";
+
             dh_ads_mxj[ind_grid,ind_parDer,:] =
               Function.MultiComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_binaryMixture(
               no_components,
@@ -527,9 +633,16 @@ equation
               p_total_mxj[ind_grid,ind_parDer,1],
               y_i_mxj[ind_grid,ind_parDer,:],
               T_adsorpt,
-              dx_adsorpt_dp_total_mxj[ind_grid,ind_parDer,:],
-              dx_adsorpt_dy_i_mxj[ind_grid,ind_parDer,:,:],
-              dx_adsorpt_dT_mxj[ind_grid,ind_parDer,:])
+              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
+                p_total_mxj[ind_grid,ind_parDer,1],
+                y_i_mxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
+                p_total_mxj[ind_grid,ind_parDer,1],
+                y_i_mxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+                dc_multi_isotherm_dT,
+                p_total_mxj[ind_grid,ind_parDer,1],
+                y_i_mxj[ind_grid,ind_parDer,:]))
               "Calculation of specific adsorption enthalpies at adsorpts - dx_j";
 
           else
@@ -543,10 +656,18 @@ equation
               p_total_pxj[ind_grid,ind_parDer,1],
               y_i_pxj[ind_grid,ind_parDer,:],
               T_adsorpt,
-              dx_adsorpt_dp_total_pxj[ind_grid,ind_parDer,:],
-              dx_adsorpt_dy_i_pxj[ind_grid,ind_parDer,:,:],
-              dx_adsorpt_dT_pxj[ind_grid,ind_parDer,:])
+              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
+                p_total_pxj[ind_grid,ind_parDer,1],
+                y_i_pxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
+                p_total_pxj[ind_grid,ind_parDer,1],
+                y_i_pxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+                dc_multi_isotherm_dT,
+                p_total_pxj[ind_grid,ind_parDer,1],
+                y_i_pxj[ind_grid,ind_parDer,:]))
               "Calculation of specific adsorption enthalpies at adsorpts + dx_j";
+
             dh_ads_mxj[ind_grid,ind_parDer,:] =
               Function.MultiComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
               no_components,
@@ -554,9 +675,16 @@ equation
               p_total_mxj[ind_grid,ind_parDer,1],
               y_i_mxj[ind_grid,ind_parDer,:],
               T_adsorpt,
-              dx_adsorpt_dp_total_mxj[ind_grid,ind_parDer,:],
-              dx_adsorpt_dy_i_mxj[ind_grid,ind_parDer,:,:],
-              dx_adsorpt_dT_mxj[ind_grid,ind_parDer,:])
+              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
+                p_total_mxj[ind_grid,ind_parDer,1],
+                y_i_mxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
+                p_total_mxj[ind_grid,ind_parDer,1],
+                y_i_mxj[ind_grid,ind_parDer,:]),
+              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+                dc_multi_isotherm_dT,
+                p_total_mxj[ind_grid,ind_parDer,1],
+                y_i_mxj[ind_grid,ind_parDer,:]))
               "Calculation of specific adsorption enthalpies at adsorpts - dx_j";
 
           end if;
@@ -579,6 +707,7 @@ equation
           mediaModel.h_sorptive_pxj[ind_grid,ind_parDer,:] .-
           dh_ads_pxj[ind_grid,ind_parDer,:]
         "Internal energies of adsorpts at x_adsorpt_j + dx_j";
+
         u_adsorpt_mxj[ind_grid,ind_parDer,:] = if use_SpecVolumeAdsorpt then
           mediaModel.h_sorptive_mxj[ind_grid,ind_parDer,:] .-
           dh_ads_mxj[ind_grid,ind_parDer,:] .-
@@ -599,6 +728,7 @@ equation
           Modelica.Constants.small)
           "Average internal energies of adsorpts (i.e, x_adsorpt*u_avg_adsorpt) 
            at x_adsorpt_j + dx_j";
+
         u_avg_adsorpt_mxj[ind_comp,ind_parDer] =
           sum(u_adsorpt_mxj[:,ind_parDer,ind_comp]) *
           max((x_adsorpt[ind_comp]-dx_adsorpt) / (no_integral),
@@ -623,6 +753,18 @@ equation
       "Loadings of adsorpts + dx_j";
     x_adsorpt_mxj[:,:,:] = fill(-1, no_integral,no_components,no_components)
       "Loadings of adsorpts - dx_j";
+
+    //
+    // Total pressures and mole fractions independent components are not required
+    //
+    p_total_pxj[:,:,:] = fill(-1, no_integral,no_components,1)
+    "Equilibrium pressures at x_adsorpt_j + dx_j";
+    p_total_mxj[:,:,:] = fill(-1, no_integral,no_components,1)
+    "Equilibrium pressures at x_adsorpt_j - dx_j";
+    y_i_pxj[:,:,:] = fill(-1, no_integral,no_components,no_components-1)
+    "Equilibrium mole fractions of independent components at x_adsorpt_j + dx_j";
+    y_i_mxj[:,:,:] = fill(-1, no_integral,no_components,no_components-1)
+    "Equilibrium mole fractions of independent components at x_adsorpt_j - dx_j";
 
     //
     // Partial equilibrium pressures are not required

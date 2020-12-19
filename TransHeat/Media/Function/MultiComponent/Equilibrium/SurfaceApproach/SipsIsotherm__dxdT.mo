@@ -2,34 +2,7 @@ within TransHeat.Media.Function.MultiComponent.Equilibrium.SurfaceApproach;
 function SipsIsotherm__dxdT
   "Derivative of Multi-Sips isotherm with respect to temperature at constant
    total pressure and vapor mole fractions"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Integer no_components
-    "Number of components"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3,no_components] c
-    "Coefficients of Multi-Sips isotherm"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3,no_components] dc_dT
-    "Derivatives of coefficients of Multi-Sips isotherm wrt. temperature"
-    annotation (Dialog(tab="General", group="Inputs"));
-
-  input Modelica.SIunits.Pressure p_total
-    "Total equilibrium pressure"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Modelica.SIunits.MoleFraction[no_components-1] y_i
-    "Mole fractions of independent components in vapor or gas phase"
-    annotation (Dialog(tab="General", group="Inputs"));
-
-  //
-  // Definition of outputs
-  //
-  output Real[no_components] dx_adsorpt_dT(unit="kg/(kg.K)")
-    "Derivatives of loadings wrt. temperature in kg/kg/K"
-    annotation (Dialog(tab="General", group="Outputs", enable=false));
+  extends BaseClasses.partialSurfaceFunction_dT;
 
   //
   // Definition of variables

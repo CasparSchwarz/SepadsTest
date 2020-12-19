@@ -1,21 +1,7 @@
 within TransHeat.Media.Function.MultiComponent.Equilibrium.SurfaceApproach;
 function SipsIsotherm_inverse
   "Inverse of Multi-Sips isotherm"
-  extends Modelica.Icons.Function;
-
-  //
-  // Definition of inputs
-  //
-  input Integer no_components
-    "Number of components"
-    annotation (Dialog(tab="General", group="Inputs"));
-  input Real[3,no_components] c
-    "Coefficients of Multi-Sips isotherm"
-    annotation (Dialog(tab="General", group="Inputs"));
-
-  input Real[no_components] x_adsorpt(min=0, unit="1")
-    "Loadings in kg_i/kg_sor"
-    annotation (Dialog(tab="General", group="Inputs"));
+  extends BaseClasses.partialSurfaceFunction_inverse;
 
   //
   // Definition of outputs

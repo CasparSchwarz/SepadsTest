@@ -30,9 +30,17 @@ partial model partialMultiMediaModel
     annotation (Dialog(tab = "Advanced", group = "Derivatives"),
                 Evaluate=true,
                 HideResult = true);
+  parameter Boolean use_du_avgi_dxj_diag = false
+    " = true, if partial derivatives of average internal energies (i.e.,
+     x_adsorpt_i*u_avg_adsorpt_i) wrt. loadings x_adsorpt_j at constant
+     temperature T_adsorpt at diagonale of matrix are calculated numerically"
+    annotation (Dialog(tab = "Advanced", group = "Derivatives",
+                enable=use_du_avgi_dxj),
+                Evaluate=true,
+                HideResult = true);
   parameter Integer no_integral = 25
     "Number of grid points for numerical integration (i.e., we use upper sums
-      for reasons onf simplicity)"
+     for reasons onf simplicity)"
     annotation (Dialog(tab = "Advanced", group = "Derivatives",
                 enable=use_du_avgi_dxj),
                 Evaluate=true,
