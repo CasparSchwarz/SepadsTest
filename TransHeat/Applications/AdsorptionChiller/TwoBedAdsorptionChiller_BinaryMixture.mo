@@ -13,7 +13,7 @@ model TwoBedAdsorptionChiller_BinaryMixture
     "Molar masses of all components"
     annotation(Dialog(tab="SIM", group="General"));
   replaceable model ActivityModel =
-    Media.VLE.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol
+    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol
     annotation (Dialog(tab = "SIM", group = "General"),
                 __Dymola_choicesAllMatching=true);
 

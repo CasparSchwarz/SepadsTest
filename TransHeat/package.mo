@@ -7,5 +7,6 @@ annotation (uses(
     ModelicaServices(version="3.2.3"),
     TIL(version="3.9.1"),
     TILMedia(version="3.9.1"),
-    Modelica(version="3.2.3")));
+    Modelica(version="3.2.3"),
+    ProcessLibrary(version="3")));
 end TransHeat;

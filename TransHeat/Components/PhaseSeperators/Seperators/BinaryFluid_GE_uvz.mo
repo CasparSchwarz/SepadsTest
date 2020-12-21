@@ -2,14 +2,16 @@ within TransHeat.Components.PhaseSeperators.Seperators;
 model BinaryFluid_GE_uvz
   "Phase seperator of a binary mixture using a GE modell and depending on states u_m, v_m, and z_m"
   extends BaseClasses.partialBinaryFluid_GE(
-    final v_m(start=v_m_start,
-        fixed=true,
-        stateSelect=StateSelect.prefer),
-    final u_m(start=u_m_start,
-        fixed=true,
-        stateSelect=StateSelect.prefer),
+    final v_m(
+      start=v_m_start,
+      fixed=true,
+      stateSelect=StateSelect.prefer),
+    final u_m(
+      start=u_m_start,
+      fixed=true,
+      stateSelect=StateSelect.prefer),
     redeclare final model FlashCalculation =
-        Media.VLE.FlashCalculation.Flashes.Flash_uvz,
+        Media.VLE.GibbsExcess.FlashCalculation.Flashes.Flash_uvz,
     flash_calculation(
       final v_avg_m=v_m,
       final u_avg_m=u_m,
@@ -41,7 +43,8 @@ model BinaryFluid_GE_uvz
   //
   // Instanziation of models
   //
-  TransHeat.Media.VLE.FlashCalculation.Flashes.Flash_pTz debug_flash_pTz(
+  TransHeat.Media.VLE.GibbsExcess.FlashCalculation.Flashes.Flash_pTz
+    debug_flash_pTz(
     final vleFluidType1=vleFluidType1,
     final vleFluidType2=vleFluidType2,
     redeclare final model ActivityModel = ActivityModel,
