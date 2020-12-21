@@ -44,14 +44,14 @@ partial model partialAdsorber_MultiComponent
   // Definition of models
   //
   replaceable model WorkingPair_comp1 =
-    WillBeRemovedSoon.H2O_Silicagel123_Henninger
-    constrainedby WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Henninger
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
     "Working pair model of component 1"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
   replaceable model WorkingPair_comp2 =
-    WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl
-    constrainedby WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
     "Working pair model of component 2"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

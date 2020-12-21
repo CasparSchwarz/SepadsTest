@@ -23,7 +23,8 @@ public
         m_sorbent=2,
         r_sorbent=0.0008,
         D=1e-8),
-    redeclare model WorkingPair = WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy)
+    redeclare model WorkingPair =
+        WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy)
     "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 

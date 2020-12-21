@@ -49,8 +49,8 @@ model MassTransferDiffusion
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   replaceable model WorkingPair =
-    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.partialWorkingPair(
+    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair(
       final use_pInitial= false,
       final pInitial=pInitial,
       final c_sorbent=1000,

@@ -84,7 +84,6 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     M={0.01801528,0.04607},
     redeclare model ActivityModel =
         Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol,
-
     vleType1=sim.vleFluidType1,
     vleType2=sim.vleFluidType2,
     liquidType_adsorber=sim.liquidType2,
@@ -126,10 +125,8 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_evp),
     final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
-
     redeclare final model HeatTransferModel_NS_evap =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
-
     redeclare final model HeatTransferModel_WE_evap =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
         (final constantR=1e12),
@@ -138,7 +135,6 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
         (final SiederTateConstant=0.05),
     redeclare final model PressureDropModel_evap =
         Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
     TInitial_wallCell1_evap=T_low_start,
     TInitial_wallCellN_evap=T_low_start,
     TInitial_liquidCell1_evap=T_low_start,
@@ -148,13 +144,11 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     m_sorbent=m_sorbent,
     final c_sorbent=1000,
     final balancingWallElement_adsorber=TransHeat.Internals.Types.BalancingWallElement.NS,
-
     redeclare final model WorkingPairHeatTransfer_adsorber =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_adsorber),
     redeclare final model WallHeatTransferModel_NS_adsorber =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
-
     redeclare final model WallHeatTransferModel_WE_adsorber =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
         (final constantR=1e12),
@@ -163,7 +157,6 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
         (final SiederTateConstant=0.033885),
     redeclare final model PressureDropModel_adsorber =
         Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
     TInitial_adsorber=T_med_start,
     xInitial={0.1,0.1},
     TInitial_wallCell1_adsorber=T_med_start,
@@ -178,19 +171,15 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_cond),
     final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
-
     redeclare final model HeatTransferModel_NS_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
-
     redeclare final model HeatTransferModel_WE_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
         (final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
-
     redeclare final model PressureDropModel_cond =
         Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
     TInitial_wallCell1_cond=T_med_start,
     TInitial_wallCellN_cond=T_med_start,
     TInitial_liquidCell1_cond=T_med_start,
@@ -200,9 +189,9 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     final nCells_liquid_adsorber=20,
     T_guess_cond=T_med_start,
     redeclare model WorkingPair_comp1 =
-        WillBeRemovedSoon.H2O_Silicagel_LambertEtAl_Toth,
+        WillBeRemovedSoon.Media_RS.H2O_Silicagel_LambertEtAl_Toth,
     redeclare model WorkingPair_comp2 =
-        WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl_Toth)
+        WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl_Toth)
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

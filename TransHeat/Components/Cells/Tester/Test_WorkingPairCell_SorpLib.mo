@@ -18,7 +18,8 @@ model Test_WorkingPairCell_SorpLib
     m_sorbent=5,
     xInitial=0.25,
     use_state_pT=false,
-    redeclare model WorkingPair = WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
+    redeclare model WorkingPair =
+        WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
           type_AdsorptionEnthalpy=Internals.Types.AdsorptionEnthalpy.Bonding,
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     nPorts_B=1) "Working pair cell"

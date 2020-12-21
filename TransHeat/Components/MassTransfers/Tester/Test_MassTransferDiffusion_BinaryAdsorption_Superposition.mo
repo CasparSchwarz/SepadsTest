@@ -45,9 +45,10 @@ model Test_MassTransferDiffusion_BinaryAdsorption_Superposition
     redeclare model MassTransfer_comp2_dx = MassTransferPhenomena.dx_Glueckauf
         (r_sorbent=0.00045),
     redeclare model WorkingPair_comp1 =
-        WillBeRemovedSoon.H2O_Silicagel123_Schawe,
+        WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Schawe,
     redeclare model WorkingPair_comp2 =
-        WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl) "Mass transfer model"
+        WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl)
+                                                      "Mass transfer model"
     annotation (Placement(transformation(extent={{20,20},{-20,-20}})));
 
 protected

@@ -20,8 +20,8 @@ model Test_WorkingPairCell_Gas
     xInitial=0.25,
     steadyStateContinuity=false,
     use_state_pT=true,
-    redeclare model WorkingPair = WillBeRemovedSoon.H2O_Zeolite5A_Wang (
-          type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+    redeclare model WorkingPair = WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang
+        ( type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     nPorts_B=1) "Working pair cell"
     annotation (Placement(transformation(extent={{-10,30},{10,50}})));
 
@@ -29,7 +29,8 @@ model Test_WorkingPairCell_Gas
     m_sorbent=5,
     xInitial=0.25,
     steadyStateContinuity=false,
-    redeclare model WorkingPair = WillBeRemovedSoon.H2O_Zeolite5A_Wang_Gas (
+    redeclare model WorkingPair =
+        WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang_Gas (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse))
     "Working pair cell"
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));

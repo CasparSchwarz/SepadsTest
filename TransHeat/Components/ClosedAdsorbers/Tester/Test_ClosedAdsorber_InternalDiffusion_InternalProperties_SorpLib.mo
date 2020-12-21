@@ -42,7 +42,8 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
         MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
     nCells_sorbent=1,
     redeclare model WorkingPair_diffusion =
-        WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (type_isotherm=TransHeat.Internals.Types.Isotherm.Classical,
+        WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
+                                                    type_isotherm=TransHeat.Internals.Types.Isotherm.Classical,
           calculate_caloric_properties=false),
     use_state_pT=false,
     calculate_equilibriumPropertiesInternally=true,
@@ -51,7 +52,8 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
     TInitial_wallCellN=293.15,
     TInitial_liquidCell1=293.15,
     TInitial_liquidCellN=293.15,
-    redeclare model WorkingPair = WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
+    redeclare model WorkingPair =
+        WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Classical))
     "Model of closed adsorber"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));

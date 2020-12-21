@@ -1,4 +1,0 @@
-within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialSingleWPair_Surface_TIL_Gas
-  extends partialSingleWPair_Surface;
-end partialSingleWPair_Surface_TIL_Gas;

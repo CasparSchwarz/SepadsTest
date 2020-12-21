@@ -88,8 +88,8 @@ protected
   //
 public
   replaceable model WorkingPair_comp1 =
-    WillBeRemovedSoon.H2O_Silicagel123_Henninger
-    constrainedby WillBeRemovedSoon.partialWorkingPair(
+    WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Henninger
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair(
     final x_adsorpt=x[1],
     final T_adsorpt=T,
     final c_sorbent=c_sorbent,
@@ -104,8 +104,8 @@ public
       choicesAllMatching = true);
 
   replaceable model WorkingPair_comp2 =
-    WillBeRemovedSoon.EtOH_Silicagel_LambertEtAl
-    constrainedby WillBeRemovedSoon.partialWorkingPair(
+    WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair(
     final x_adsorpt=x[2],
     final T_adsorpt=T,
     final c_sorbent=c_sorbent,

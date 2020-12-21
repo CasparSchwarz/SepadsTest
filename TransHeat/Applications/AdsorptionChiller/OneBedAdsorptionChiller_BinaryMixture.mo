@@ -234,14 +234,14 @@ model OneBedAdsorptionChiller_BinaryMixture
     "Constant heat capacity of sorbent"
     annotation(Dialog(tab="Adsorber",group="Working Pair"));
   replaceable model WorkingPair_comp1 =
-    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
     "Working pair model of component 1"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);
   replaceable model WorkingPair_comp2 =
-    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
     "Working pair model of component 2"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);

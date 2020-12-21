@@ -481,16 +481,15 @@ fitted_data = \
                             x_ethanol_0, kappa_ethanol, T_ethanol_0, b_ethanol_0, Q_ethanol,
                             t_ethanol_0, alpha_ethanol_0)
 
-
 # %% Plot fit result
 #
-fig, (ax1, ax2, ax3, ax4, ax5) = plt.subplots(5, 1)
+fig, (ax1, ax3, ax4, ax5) = plt.subplots(4, 1)
 
 ax1.plot(dependent_data, label = "IAST data")
 ax1.plot(fitted_data, label = "Fitted data")
 ax1.legend()
 
-ax2.plot(dependent_data-fitted_data)
+# ax2.plot(dependent_dataendent_data-fitted_data)
 
 ax3.plot(np.append(T, T))
 ax4.plot(np.append(p, p))

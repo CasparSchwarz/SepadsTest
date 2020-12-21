@@ -29,7 +29,8 @@ model Test_OpenAdsorber_Gas2
     final xInitial_adsorbate=0.3,
     use_state_pT=true,
     redeclare final model WorkingPair =
-        WillBeRemovedSoon.H2O_Zeolite5A_Wang_Gas (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+        WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang_Gas (
+                                                  type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     fixed_initialPressure_firstCell_gas=false,
     redeclare final model PressureDropModel_Gas =
         TransportPhenomena.PressureDrop.PackedBed_Kast1988,

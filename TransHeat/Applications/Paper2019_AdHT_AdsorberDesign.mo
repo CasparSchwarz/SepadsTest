@@ -315,12 +315,13 @@ package Paper2019_AdHT_AdsorberDesign
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
             (final SiederTateConstant=0.027),
         redeclare final model WorkingPair =
-            WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
+            WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
             type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
             final use_CharCurveLimiter=true,
             final A_min=0),
         redeclare final model WorkingPair_diffusion =
-            WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (final
+            WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
+                                                        final
               use_CharCurveLimiter=true, final A_min=0))
         annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 
@@ -1124,10 +1125,11 @@ package Paper2019_AdHT_AdsorberDesign
             Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
             (final SiederTateConstant=0.027),
         redeclare final model WorkingPair_diffusion =
-            WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (final
+            WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
+                                                        final
               use_CharCurveLimiter=true, final A_min=0),
         redeclare final model WorkingPair =
-            WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy (
+            WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
             type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
             final use_CharCurveLimiter=true,
             final A_min=0))

@@ -125,8 +125,8 @@ protected
   //
 public
   replaceable model WorkingPair =
-    WillBeRemovedSoon.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.partialWorkingPair
+    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
     "Working pair model"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
