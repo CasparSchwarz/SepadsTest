@@ -16,8 +16,7 @@ model Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_outflowing
     use_xiInput=false,
     xi={0.886632},
     h=5170,
-    m_flow=2.06376e-06)
-    "Vapor boundary"
+    m_flow=2.06376e-06) "Vapor boundary"
     annotation (Placement(transformation(extent={{-50,30},{-30,50}})));
 
 equation

@@ -42,7 +42,7 @@ model VariableDisrectisation_BinaryFluid_GE
     annotation(Dialog(tab="SIM", group="VLE"));
 
   replaceable model ActivityModel =
-    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol
+    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol
     annotation (Dialog(tab = "SIM", group = "VLE"),
                 __Dymola_choicesAllMatching=true);
 

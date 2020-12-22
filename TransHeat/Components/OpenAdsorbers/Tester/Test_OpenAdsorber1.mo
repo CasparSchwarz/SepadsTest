@@ -30,7 +30,7 @@ model Test_OpenAdsorber1 "Model to test open adsorber"
     final m_flow_hydraulic_position="Gas port A",
     use_state_pT=true,
     redeclare final model WorkingPair =
-        WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang (
+        WillBeRemoved.Media_RS.H2O_Zeolite5A_Wang (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
     final nCells=25,
     final pInitial_gas=100000,

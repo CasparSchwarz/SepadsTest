@@ -386,10 +386,22 @@ equation
         p_total,
         y_i,
         T_adsorpt,
-        func_multi_dx_dp_pyT(no_components, c_multi_isotherm, p_total, y_i),
-        func_multi_dx_dy_pyT(no_components, c_multi_isotherm, p_total, y_i),
-        func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
-          dc_multi_isotherm_dT, p_total, y_i)) else fill(-1, no_components)
+        func_multi_dx_dp_pyT(
+          no_components,
+          c_multi_isotherm,
+          p_total,
+          y_i),
+        func_multi_dx_dy_pyT(
+          no_components,
+          c_multi_isotherm,
+          p_total,
+          y_i),
+        func_multi_dx_dT_pyT(
+          no_components,
+          c_multi_isotherm,
+          dc_multi_isotherm_dT,
+          p_total,
+          y_i)) else fill(-1, no_components)
         "Calculation of specific adsorption enthalpy";
 
     else
@@ -403,10 +415,22 @@ equation
         p_total,
         y_i,
         T_adsorpt,
-        func_multi_dx_dp_pyT(no_components, c_multi_isotherm, p_total, y_i),
-        func_multi_dx_dy_pyT(no_components, c_multi_isotherm, p_total, y_i),
-        func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
-          dc_multi_isotherm_dT, p_total, y_i)) else fill(-1, no_components)
+        func_multi_dx_dp_pyT(
+          no_components,
+          c_multi_isotherm,
+          p_total,
+          y_i),
+        func_multi_dx_dy_pyT(
+          no_components,
+          c_multi_isotherm,
+          p_total,
+          y_i),
+        func_multi_dx_dT_pyT(
+          no_components,
+          c_multi_isotherm,
+          dc_multi_isotherm_dT,
+          p_total,
+          y_i)) else fill(-1, no_components)
         "Calculation of specific adsorption enthalpy";
 
     end if;
@@ -611,38 +635,50 @@ equation
               Function.MultiComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_binaryMixture(
               no_components,
               R_adsorpt,
-              p_total_pxj[ind_grid,ind_parDer,1],
-              y_i_pxj[ind_grid,ind_parDer,:],
+              p_total_pxj[ind_grid, ind_parDer, 1],
+              y_i_pxj[ind_grid, ind_parDer, :],
               T_adsorpt,
-              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
-                p_total_pxj[ind_grid,ind_parDer,1],
-                y_i_pxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
-                p_total_pxj[ind_grid,ind_parDer,1],
-                y_i_pxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+              func_multi_dx_dp_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_pxj[ind_grid, ind_parDer, 1],
+                y_i_pxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dy_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_pxj[ind_grid, ind_parDer, 1],
+                y_i_pxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dT_pyT(
+                no_components,
+                c_multi_isotherm,
                 dc_multi_isotherm_dT,
-                p_total_pxj[ind_grid,ind_parDer,1],
-                y_i_pxj[ind_grid,ind_parDer,:]))
+                p_total_pxj[ind_grid, ind_parDer, 1],
+                y_i_pxj[ind_grid, ind_parDer, :]))
               "Calculation of specific adsorption enthalpies at adsorpts + dx_j";
 
             dh_ads_mxj[ind_grid,ind_parDer,:] =
               Function.MultiComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron_binaryMixture(
               no_components,
               R_adsorpt,
-              p_total_mxj[ind_grid,ind_parDer,1],
-              y_i_mxj[ind_grid,ind_parDer,:],
+              p_total_mxj[ind_grid, ind_parDer, 1],
+              y_i_mxj[ind_grid, ind_parDer, :],
               T_adsorpt,
-              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
-                p_total_mxj[ind_grid,ind_parDer,1],
-                y_i_mxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
-                p_total_mxj[ind_grid,ind_parDer,1],
-                y_i_mxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+              func_multi_dx_dp_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_mxj[ind_grid, ind_parDer, 1],
+                y_i_mxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dy_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_mxj[ind_grid, ind_parDer, 1],
+                y_i_mxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dT_pyT(
+                no_components,
+                c_multi_isotherm,
                 dc_multi_isotherm_dT,
-                p_total_mxj[ind_grid,ind_parDer,1],
-                y_i_mxj[ind_grid,ind_parDer,:]))
+                p_total_mxj[ind_grid, ind_parDer, 1],
+                y_i_mxj[ind_grid, ind_parDer, :]))
               "Calculation of specific adsorption enthalpies at adsorpts - dx_j";
 
           else
@@ -653,38 +689,50 @@ equation
               Function.MultiComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
               no_components,
               R_adsorpt,
-              p_total_pxj[ind_grid,ind_parDer,1],
-              y_i_pxj[ind_grid,ind_parDer,:],
+              p_total_pxj[ind_grid, ind_parDer, 1],
+              y_i_pxj[ind_grid, ind_parDer, :],
               T_adsorpt,
-              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
-                p_total_pxj[ind_grid,ind_parDer,1],
-                y_i_pxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
-                p_total_pxj[ind_grid,ind_parDer,1],
-                y_i_pxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+              func_multi_dx_dp_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_pxj[ind_grid, ind_parDer, 1],
+                y_i_pxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dy_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_pxj[ind_grid, ind_parDer, 1],
+                y_i_pxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dT_pyT(
+                no_components,
+                c_multi_isotherm,
                 dc_multi_isotherm_dT,
-                p_total_pxj[ind_grid,ind_parDer,1],
-                y_i_pxj[ind_grid,ind_parDer,:]))
+                p_total_pxj[ind_grid, ind_parDer, 1],
+                y_i_pxj[ind_grid, ind_parDer, :]))
               "Calculation of specific adsorption enthalpies at adsorpts + dx_j";
 
             dh_ads_mxj[ind_grid,ind_parDer,:] =
               Function.MultiComponent.AdsorptionEnthalpy.dhAds_ClausiusClapeyron(
               no_components,
               R_adsorpt,
-              p_total_mxj[ind_grid,ind_parDer,1],
-              y_i_mxj[ind_grid,ind_parDer,:],
+              p_total_mxj[ind_grid, ind_parDer, 1],
+              y_i_mxj[ind_grid, ind_parDer, :],
               T_adsorpt,
-              func_multi_dx_dp_pyT(no_components, c_multi_isotherm,
-                p_total_mxj[ind_grid,ind_parDer,1],
-                y_i_mxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dy_pyT(no_components, c_multi_isotherm,
-                p_total_mxj[ind_grid,ind_parDer,1],
-                y_i_mxj[ind_grid,ind_parDer,:]),
-              func_multi_dx_dT_pyT(no_components, c_multi_isotherm,
+              func_multi_dx_dp_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_mxj[ind_grid, ind_parDer, 1],
+                y_i_mxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dy_pyT(
+                no_components,
+                c_multi_isotherm,
+                p_total_mxj[ind_grid, ind_parDer, 1],
+                y_i_mxj[ind_grid, ind_parDer, :]),
+              func_multi_dx_dT_pyT(
+                no_components,
+                c_multi_isotherm,
                 dc_multi_isotherm_dT,
-                p_total_mxj[ind_grid,ind_parDer,1],
-                y_i_mxj[ind_grid,ind_parDer,:]))
+                p_total_mxj[ind_grid, ind_parDer, 1],
+                y_i_mxj[ind_grid, ind_parDer, :]))
               "Calculation of specific adsorption enthalpies at adsorpts - dx_j";
 
           end if;

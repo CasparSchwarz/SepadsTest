@@ -11,7 +11,7 @@ model BinaryFluid_GE_uvz
       fixed=true,
       stateSelect=StateSelect.prefer),
     redeclare final model FlashCalculation =
-        Media.VLE.GibbsExcess.FlashCalculation.Flashes.Flash_uvz,
+        Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_uvz,
     flash_calculation(
       final v_avg_m=v_m,
       final u_avg_m=u_m,
@@ -43,7 +43,7 @@ model BinaryFluid_GE_uvz
   //
   // Instanziation of models
   //
-  TransHeat.Media.VLE.GibbsExcess.FlashCalculation.Flashes.Flash_pTz
+  TransHeat.Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_pTz
     debug_flash_pTz(
     final vleFluidType1=vleFluidType1,
     final vleFluidType2=vleFluidType2,

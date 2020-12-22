@@ -3,7 +3,7 @@ model TwoBedChiller_SG_EtOH_MUSCOD
   "Two-bed adsorption chiller using working pair silica gel / ethanol for MUSCOD"
   extends TwoBedChiller_SG_Water_MUSCOD(
     redeclare final model WorkingPair =
-        WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl_Toth,
+        WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl_Toth,
     sim(redeclare TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType1),
     twoBedAdsorptionChiller(
       dInitial_VLE_evap=100,

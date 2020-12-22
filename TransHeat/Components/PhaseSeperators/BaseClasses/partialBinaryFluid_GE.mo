@@ -33,16 +33,15 @@ partial model partialBinaryFluid_GE
     annotation(Dialog(tab="General", group="Mixture"));
 
   replaceable model ActivityModel =
-    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol
+    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol
     constrainedby
     Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
     "Activity model"
     annotation (Dialog(tab="General", group="Mixture"),
                 __Dymola_choicesAllMatching=true);
   replaceable model FlashCalculation =
-    Media.VLE.GibbsExcess.FlashCalculation.Flashes.Flash_uvz
-    constrainedby
-    Media.VLE.GibbsExcess.FlashCalculation.BaseClasses.partialBinaryFlash
+    Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_uvz
+    constrainedby WillBeRemoved.Media_RS.partialBinaryFlash
     "Flash model (i.e., idenpendent states)"
     annotation (Dialog(tab="General", group="Mixture"),
                 __Dymola_choicesAllMatching=true);

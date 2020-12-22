@@ -5,20 +5,20 @@ partial model H2O_EtOH_Silicagel_LambertEtAl
    calculated via IAST by Postweiler (2020), and finally fitted by Engelpracht
    (2020)"
   extends BaseClasses.partialMultiWPair_Surface(
-    final no_components = 2,
-    final M_adsorpt = {0.018015267,0.04606844},
-    final no_multi_coefficients = 3,
-    final no_single_coefficients = 3,
+    final no_components=2,
+    final M_adsorpt={0.018015267,0.04606844},
+    final no_multi_coefficients=3,
+    final no_single_coefficients=3,
     redeclare final function func_multi_x_pyT =
-      Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm,
+        Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm,
     redeclare final function func_multi_py_xT =
-      Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm_inverse,
+        Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm_inverse,
     redeclare final function func_multi_dx_dp_pyT =
-      Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdp,
+        Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdp,
     redeclare final function func_multi_dx_dy_pyT =
-      Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdy_i,
+        Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdy_i,
     redeclare final function func_multi_dx_dT_pyT =
-      Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdT,
+        Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdT,
     redeclare final function func_single_dx_dp_pT =
         Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp,
     redeclare final function func_single_dx_dT_pT =

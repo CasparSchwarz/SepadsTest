@@ -13,12 +13,10 @@ partial model partialBinaryVLEValve
   // Definition of connectors
   //
   Components.Connectors.BinaryVLEPort vlePortA(final no_components=
-        no_components)
-    "VLE port A"
+        no_components) "VLE port A"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
   Components.Connectors.BinaryVLEPort vlePortB(final no_components=
-        no_components)
-    "VLE port B"
+        no_components) "VLE port B"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 
 equation

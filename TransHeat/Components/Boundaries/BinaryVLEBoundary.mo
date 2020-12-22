@@ -111,8 +111,7 @@ protected
 
 public
   TransHeat.Components.Connectors.BinaryVLEPort port(
-    final no_components=no_components)
-    "Port at boundary"
+    final no_components=no_components) "Port at boundary"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
 equation

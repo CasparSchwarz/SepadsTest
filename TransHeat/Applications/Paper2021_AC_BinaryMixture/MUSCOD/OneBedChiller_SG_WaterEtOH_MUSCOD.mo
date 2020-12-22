@@ -83,7 +83,7 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     oneBedAdsorptionChiller(
     M={0.01801528,0.04607},
     redeclare model ActivityModel =
-        Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol,
+        Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol,
     vleType1=sim.vleFluidType1,
     vleType2=sim.vleFluidType2,
     liquidType_adsorber=sim.liquidType2,
@@ -189,9 +189,9 @@ model OneBedChiller_SG_WaterEtOH_MUSCOD
     final nCells_liquid_adsorber=20,
     T_guess_cond=T_med_start,
     redeclare model WorkingPair_comp1 =
-        WillBeRemovedSoon.Media_RS.H2O_Silicagel_LambertEtAl_Toth,
+        WillBeRemoved.Media_RS.H2O_Silicagel_LambertEtAl_Toth,
     redeclare model WorkingPair_comp2 =
-        WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl_Toth)
+        WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl_Toth)
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 

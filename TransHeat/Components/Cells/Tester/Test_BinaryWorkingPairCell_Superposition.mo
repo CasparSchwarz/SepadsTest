@@ -17,12 +17,12 @@ model Test_BinaryWorkingPairCell_Superposition
   //
   WorkingPair.BinaryWorkingPairCell_Superposition multiWorkingPairCell(
       redeclare model WorkingPair_comp1 =
-        TransHeat.WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Henninger (
+        TransHeat.WillBeRemoved.Media_RS.H2O_Silicagel123_Henninger (
                                                                 type_isotherm=
             TransHeat.Internals.Types.Isotherm.Inverse, type_AdsorptionEnthalpy=
            TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding), redeclare
       model WorkingPair_comp2 =
-        TransHeat.WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl (
+        TransHeat.WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl (
                                                                 type_isotherm=
             TransHeat.Internals.Types.Isotherm.Inverse, type_AdsorptionEnthalpy=
            TransHeat.Internals.Types.AdsorptionEnthalpy.Bonding))

@@ -125,8 +125,8 @@ protected
   //
 public
   replaceable model WorkingPair =
-    WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang_Gas
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair_Gas
+    WillBeRemoved.Media_RS.H2O_Zeolite5A_Wang_Gas
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair_Gas
     "Working pair model"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

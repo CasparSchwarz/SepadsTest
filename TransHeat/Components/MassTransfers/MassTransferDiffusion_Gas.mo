@@ -48,8 +48,8 @@ model MassTransferDiffusion_Gas "Diffusion driven mass transfer"
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   replaceable model WorkingPair =
-    WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang_Gas
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair_Gas(
+    WillBeRemoved.Media_RS.H2O_Zeolite5A_Wang_Gas
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair_Gas(
       final use_pInitial= false,
       final pInitial=pInitial,
       final c_sorbent=1000,

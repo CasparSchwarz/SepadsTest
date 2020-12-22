@@ -44,14 +44,14 @@ partial model partialAdsorber_MultiComponent
   // Definition of models
   //
   replaceable model WorkingPair_comp1 =
-    WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Henninger
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
+    WillBeRemoved.Media_RS.H2O_Silicagel123_Henninger
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair
     "Working pair model of component 1"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
   replaceable model WorkingPair_comp2 =
-    WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
+    WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair
     "Working pair model of component 2"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
@@ -132,12 +132,10 @@ protected
   //
 public
   Components.Connectors.BinaryVLEPort[no_components] vlePortA(
-    each final no_components=1)
-    "VLE port A"
+    each final no_components=1) "VLE port A"
     annotation (Placement(transformation(extent={{-10,90},{10,110}})));
   Components.Connectors.BinaryVLEPort[no_components] vlePortB(
-    each final no_components=1)
-    "VLE port B"
+    each final no_components=1) "VLE port B"
     annotation (Placement(transformation(extent={{-10,-90},{10,-110}})));
 
 

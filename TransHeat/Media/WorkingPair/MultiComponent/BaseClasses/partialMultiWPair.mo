@@ -10,17 +10,20 @@ partial model partialMultiWPair
   parameter Integer no_components = 2
     "Number of components"
     annotation (Dialog(tab = "General", group = "Adsorpt"),
+                Evaluate=true,
                 HideResult = true);
   parameter Modelica.SIunits.MolarMass[no_components] M_adsorpt=
     {0.018015267,0.04606844}
     "Molar mass of adsorpts / sorptives"
     annotation (Dialog(tab = "General", group = "Adsorpt"),
+                Evaluate=true,
                 HideResult = true);
 protected
   final parameter Modelica.SIunits.SpecificHeatCapacity[no_components] R_adsorpt=
     Modelica.Constants.R ./ M_adsorpt
     "Specific gas constants of adsorpts / sorptives"
     annotation (Dialog(tab = "General", group = "Adsorpt"),
+                Evaluate=true,
                 HideResult = true);
 
 

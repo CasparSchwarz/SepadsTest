@@ -13,7 +13,7 @@ partial model partialActivityModel
   // Definition of inputs
   //
   input Modelica.SIunits.Temperature T
-    "Current temperature"
+    "Temperature"
     annotation(Dialog(tab="General", group="Inputs"));
   input Modelica.SIunits.MoleFraction[no_components] x_m
     "Liquid molar fractions of all components"
@@ -27,6 +27,9 @@ partial model partialActivityModel
     "Activity coefficients"
     annotation(Dialog(tab="General", group="Outputs",enable=false));
 
+  //
+  // Annotations
+  //
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Ellipse(
           extent={{-80,80},{80,-80}},

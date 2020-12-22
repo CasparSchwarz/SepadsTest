@@ -36,7 +36,7 @@ model Test_OpenAdsorber2 "Model to test open adsorber"
     final TInitial_wall=293.15,
     final TInitial_adsorbate=293.15,
     redeclare final model WorkingPair =
-        WillBeRemovedSoon.Media_RS.H2O_Zeolite5A_Wang (
+        WillBeRemoved.Media_RS.H2O_Zeolite5A_Wang (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse))
     "Model of open adsorber"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));

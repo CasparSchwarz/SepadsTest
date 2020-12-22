@@ -13,7 +13,7 @@ model TwoBedAdsorptionChiller_BinaryMixture
     "Molar masses of all components"
     annotation(Dialog(tab="SIM", group="General"));
   replaceable model ActivityModel =
-    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.binaryMixture_AspenApproach_WaterEthanol
+    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol
     annotation (Dialog(tab = "SIM", group = "General"),
                 __Dymola_choicesAllMatching=true);
 
@@ -234,14 +234,14 @@ model TwoBedAdsorptionChiller_BinaryMixture
     "Constant heat capacity of sorbent"
     annotation(Dialog(tab="Adsorber",group="Working Pair"));
   replaceable model WorkingPair_comp1 =
-    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
+    WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair
     "Working pair model of component 1"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);
   replaceable model WorkingPair_comp2 =
-    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
+    WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair
     "Working pair model of component 2"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
       choicesAllMatching = true);

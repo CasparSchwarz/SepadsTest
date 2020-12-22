@@ -1,0 +1,10 @@
+BaseClasses
+dx_ConstantCoefficient
+dx_ConstantSpecificCoefficient
+dx_Glueckauf
+dx_GlueckaufArrhenius
+dp_ConstantCoefficient
+dp_ConstantSpecificCoefficient
+dp_LaminarFlow
+dp_DarcyPorousMedia
+dp_DarcyPackedBedSphere

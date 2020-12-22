@@ -18,7 +18,7 @@ model Test_OpenAdsorber2_SorpLib "Model to test open adsorber"
     final nCells=10,
     final enableHeatPort=true,
     redeclare final model WorkingPair =
-        WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy,
+        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy,
     redeclare final model HeatTransferModel_GasWall =
         TransportPhenomena.HeatTransfer.PackedGasWall_Kast1988,
     final balancingWallElement=Internals.Types.BalancingWallElement.NoResistances,

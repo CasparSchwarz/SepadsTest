@@ -56,8 +56,7 @@ model
     use_xiInput=false,
     h=5170,
     m_flow=-2.06376e-08*w_m_in[1],
-    use_hInput=true)
-    "Vapor boundary of component 1"
+    use_hInput=true) "Vapor boundary of component 1"
     annotation (Placement(transformation(extent={{-50,40},{-30,60}})));
   TransHeat.Components.Boundaries.BinaryVLEBoundary vaporBoundary2(
     no_components=1,
@@ -68,8 +67,7 @@ model
     use_xiInput=false,
     h=5170,
     m_flow=-2.06376e-08*(1 - w_m_in[1]),
-    use_hInput=true)
-    "Vapor boundary of component 2"
+    use_hInput=true) "Vapor boundary of component 2"
     annotation (Placement(transformation(extent={{50,40},{30,60}})));
 
 equation

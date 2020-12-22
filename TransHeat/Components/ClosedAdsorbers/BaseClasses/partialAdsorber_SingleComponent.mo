@@ -32,8 +32,8 @@ partial model partialAdsorber_SingleComponent
   // Definition of models
   //
   replaceable model WorkingPair =
-    WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair
+    WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair
     "Working pair model"
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);

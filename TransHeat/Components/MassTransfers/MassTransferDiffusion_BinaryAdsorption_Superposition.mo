@@ -69,8 +69,8 @@ model MassTransferDiffusion_BinaryAdsorption_Superposition
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   replaceable model WorkingPair_comp1 =
-    WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Schawe
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair(
+    WillBeRemoved.Media_RS.H2O_Silicagel123_Schawe
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair(
       final use_pInitial= false,
       final pInitial=pInitial[1],
       final c_sorbent=1000,
@@ -83,8 +83,8 @@ model MassTransferDiffusion_BinaryAdsorption_Superposition
                choicesAllMatching = true);
 
   replaceable model WorkingPair_comp2 =
-    WillBeRemovedSoon.Media_RS.EtOH_Silicagel_LambertEtAl
-    constrainedby WillBeRemovedSoon.Media_RS.partialWorkingPair(
+    WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl
+    constrainedby WillBeRemoved.Media_RS.partialWorkingPair(
       final use_pInitial= false,
       final pInitial=pInitial[2],
       final c_sorbent=1000,

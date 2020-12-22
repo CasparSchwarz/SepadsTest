@@ -84,7 +84,7 @@ model Test_twoBedAdsorptionChiller_SorpLib
       d_inner=0.008),
     dInitial_VLE_evap=175,
     redeclare model WorkingPair =
-        WillBeRemovedSoon.Media_RS.H2O_Silicagel123_Schawe,
+        WillBeRemoved.Media_RS.H2O_Silicagel123_Schawe,
     dInitial_VLE_cond=351,
     adsorberBed1(calculate_equilibriumPropertiesInternally=true),
     TInitial_VLE_evap=283.15,

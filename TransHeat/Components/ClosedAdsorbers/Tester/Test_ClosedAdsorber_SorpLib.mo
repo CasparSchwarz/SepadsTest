@@ -32,7 +32,7 @@ model Test_ClosedAdsorber_SorpLib
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     redeclare model WorkingPair =
-        WillBeRemovedSoon.Media_RS.H2O_AQSOAZ02_Goldsworthy (
+        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
           type_isotherm=Internals.Types.Isotherm.Classical),
     balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
     redeclare model WallHeatTransferModel_NS =
