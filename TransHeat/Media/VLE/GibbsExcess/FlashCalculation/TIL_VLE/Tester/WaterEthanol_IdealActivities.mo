@@ -89,8 +89,7 @@ public
     final debug_assertations=true,
     final T=T,
     final z_m={0.75,0.25},
-    final p=p)
-    "Flash calculation for given p, T, and z_m"
+    final p=p) "Flash calculation for given p, T, and z_m"
     annotation (Placement(transformation(extent={{-20,40},{20,80}})));
 
   TransHeat.Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_phz Flash_phz(
@@ -103,8 +102,7 @@ public
     final z_m={0.75,0.25},
     final p=p,
     final h_avg_m=Flash_pTz.h_avg_m,
-    T_start=T)
-    "Flash calculation for given u_m, v_m, and z_m"
+    T_start=T) "Flash calculation for given u_m, v_m, and z_m"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 
   TransHeat.Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_uvz Flash_uvz(
@@ -118,8 +116,7 @@ public
     final v_avg_m=Flash_pTz.v_avg_m,
     final u_avg_m=Flash_pTz.u_avg_m,
     p_start=min(p_sat),
-    T_start=T)
-    "Flash calculation for given u_m, v_m, and z_m"
+    T_start=T) "Flash calculation for given u_m, v_m, and z_m"
     annotation (Placement(transformation(extent={{-20,-80},{20,-40}})));
 
   //

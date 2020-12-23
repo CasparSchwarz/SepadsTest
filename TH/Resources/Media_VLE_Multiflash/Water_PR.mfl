@@ -1,0 +1,31 @@
+#Multiflash version: 7.1.28   December 2019        #
+#Date: Mon 21 December 2020        Time:   15:23:20  #
+#  Exported from Multiflash in legacy mode #
+remove all;
+units temperature K pressure Pa enthalpy J/mol entropy J/mol/K volume m3/mol 
+amounts mol viscosity Pas thcond W/m/K surten N/m diffusion m2/s;
+datum enthalpy compound entropy compound; 
+set fractions; chardata INFOCHAR TBSOEREIDE; 
+puredata Infodata; 
+Components overwrite
+1 WATER ; 
+bipdata INFOBIPS OILANDGAS4; 
+BipSet PRBIP 1 constant eos none; 
+BipSet LGSTBIP 1 constant eos none; 
+model MPR PR PRBIP; 
+model VSuperTRAPP SPVISC LFIT; 
+model TCSuperTRAPP SPTHCOND SPTHCOND; 
+model STLGST LGST MPR LGSTBIP; 
+PD GAS gas MPR MPR MPR VSuperTRAPP TCSuperTRAPP STLGST; 
+PD LIQUID1 liquid MPR MPR MPR VSuperTRAPP TCSuperTRAPP STLGST; 
+keys LIQUID1 *; 
+PD WATER liquid MPR MPR MPR VSuperTRAPP TCSuperTRAPP STLGST; 
+keys WATER AQUEOUS; 
+amounts 1.; 
+tolamounts 0.; 
+Temperature 293.15; 
+Pressure 101325; 
+units temperature K pressure Pa enthalpy J/mol entropy J/mol/K density 
+mol/m3 amounts mole viscosity Pas thcond W/m/K surten N/m diffusion m2/s; 
+
+set physprops 2VCS;

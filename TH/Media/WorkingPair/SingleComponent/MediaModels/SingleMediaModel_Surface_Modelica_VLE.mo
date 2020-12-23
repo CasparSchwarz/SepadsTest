@@ -1,0 +1,126 @@
+within TransHeat.Media.WorkingPair.SingleComponent.MediaModels;
+model SingleMediaModel_Surface_Modelica_VLE
+  "Media model required by adsorption equilibrium models of single component 
+   adsorption based on the surface approach and using the Modelica.Media library
+   to calculate fluid properties"
+  extends BaseClasses.partialSingleMediaModel_Surface;
+
+  //
+  // Definition of parameters
+  //
+  replaceable package Medium = Modelica.Media.Water.WaterIF97_ph
+    constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium(
+      final smoothModel=avoid_events)
+    "VLE type"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true);
+
+  //
+  // Definition of media models
+  //
+  Medium.ThermodynamicState media_sorptive = Medium.setState_pT(
+    p=p_adsorpt,
+    T=T_adsorpt,
+    phase=1) if
+    calculate_caloric_properties and ((type_SpecEnthalpySorptive==
+    Internals.Types.SpecificEnthalpySorptive.Media_pT) or
+    (type_SpecHeatCapacityAdsorpt==
+    Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor))
+    "Fluid properties of sorptive"
+    annotation (Placement(transformation(extent={{-10,30},{10,50}})));
+
+  Medium.SaturationProperties sat_T =  Medium.setSat_T(
+    T=T_adsorpt) if
+    calculate_caloric_properties and ((type_SpecEnthalpySorptive==
+    Internals.Types.SpecificEnthalpySorptive.Media_VLE) or
+    (type_SpecHeatCapacityAdsorpt==
+    Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq) or
+    (type_SpecVolumeAdsorpt==Internals.Types.SpecificVolumeAdsorpt.SatLiq))
+    "Saturation pressure and temperature calculated via T_adsorpt"
+    annotation (Placement(transformation(extent={{-10,-48},{10,-68}})),
+                HideResult=true);
+  Medium.ThermodynamicState media_adsorpt= Medium.setBubbleState(
+    sat=sat_T,
+     phase=1) if
+    calculate_caloric_properties and ((type_SpecHeatCapacityAdsorpt==
+    Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq) or
+    (type_SpecVolumeAdsorpt==Internals.Types.SpecificVolumeAdsorpt.SatLiq))
+    "Fluid properties of adsorpt calculated via VLE at T_adsorpt"
+    annotation (Placement(transformation(extent={{-10,-44},{10,-24}})));
+
+  //
+  // Definition of internal variables
+  //
+protected
+  Modelica.Blocks.Interfaces.RealInput h_sorptive_media_pT(final unit="J/kg")=
+    Medium.specificEnthalpy(media_sorptive) if calculate_caloric_properties and
+    (type_SpecEnthalpySorptive==
+    Internals.Types.SpecificEnthalpySorptive.Media_pT)
+    "Specific enthalpy of sorptive: Calculated with media object using states
+     p_adsorpt and T_adsorpt"
+    annotation (HideResult = true);
+  Modelica.Blocks.Interfaces.RealInput h_sorptive_media_VLE(final unit="J/kg")=
+    Medium.dewEnthalpy(sat_T) if calculate_caloric_properties and
+    (type_SpecEnthalpySorptive==
+    Internals.Types.SpecificEnthalpySorptive.Media_VLE)
+    "Specific enthalpy of sorptive: Calculated with VLE media object using states
+     T_adsorpt"
+    annotation (HideResult = true);
+
+  Modelica.Blocks.Interfaces.RealInput v_adsorpt_satLiq(final unit="m3/kg")=
+    1/Medium.density(media_adsorpt) if calculate_caloric_properties and
+    use_SpecVolumeAdsorpt and (type_SpecVolumeAdsorpt==
+    Internals.Types.SpecificVolumeAdsorpt.SatLiq)
+    "Specific volume of sorptive: Dummy value if caloric properties are not
+     required"
+    annotation (HideResult = true);
+
+  Modelica.Blocks.Interfaces.RealInput cp_adsorpt_vapor(final unit="J/(kg.K)")=
+    Medium.specificHeatCapacityCp(media_sorptive) if
+    calculate_caloric_properties and (type_SpecHeatCapacityAdsorpt==
+    Internals.Types.SpecificHeatCapacityAdsorpt.GasVapor)
+    "Specific heat capacity of sorptive: Specific heat capacity of vapor phase"
+    annotation (HideResult = true);
+  Modelica.Blocks.Interfaces.RealInput cp_adsorpt_satLiq(final unit="J/(kg.K)")=
+    Medium.specificHeatCapacityCp(media_adsorpt) if
+    calculate_caloric_properties and (type_SpecHeatCapacityAdsorpt==
+    Internals.Types.SpecificHeatCapacityAdsorpt.SatLiq)
+    "Specific heat capacity of sorptive: Specific heat capacity of saturated
+     liquid"
+    annotation (HideResult = true);
+
+equation
+  //
+  // Connections for conditional removed variables / models
+  //
+  connect(h_sorptive, h_sorptive_media_pT);
+  connect(h_sorptive, h_sorptive_media_VLE);
+
+  connect(v_adsorpt, v_adsorpt_satLiq);
+
+  connect(cp_adsorpt, cp_adsorpt_vapor);
+  connect(cp_adsorpt, cp_adsorpt_satLiq);
+
+  //
+  // Annotations
+  //
+  annotation (Icon(graphics={
+        Text(
+          extent={{-40,-80},{40,-100}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={215,215,215},
+          fillPattern=FillPattern.Solid,
+          textStyle={TextStyle.Bold},
+          textString="Modelica | VLE")}),
+                    Diagram(graphics={                         Line(
+          points={{0,20},{0,-20}},
+          color={0,0,0},
+          arrow={Arrow.Open,Arrow.Open}), Text(
+          extent={{-20,10},{20,-10}},
+          lineColor={0,0,0},
+          textString="Equilibrium",
+          origin={-10,0},
+          rotation=90)}));
+end SingleMediaModel_Surface_Modelica_VLE;

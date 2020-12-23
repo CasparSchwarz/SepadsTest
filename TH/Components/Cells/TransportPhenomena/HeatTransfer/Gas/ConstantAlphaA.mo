@@ -1,0 +1,19 @@
+within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas;
+model ConstantAlphaA
+  "Gas cell | Constant alphaA for one gas cell"
+  extends BaseClasses.PartiaGasHeatTransfer(
+    final computeTransportProperties = false,
+    final useAlphaAState = false);
+
+  //
+  // Definition of parameters
+  //
+  parameter Modelica.SIunits.ThermalConductance constantAlphaA = 25
+    "Constant value for alphaA"
+    annotation (Dialog(tab="General",group="Heat Transfer"));
+
+equation
+  alphaA = constantAlphaA
+    "Calculation of heat transfer";
+
+end ConstantAlphaA;

@@ -130,8 +130,21 @@ equation
   K = activityModel.gamma .* p_sat ./ p_
     "Calculate K-values";
 
-  0 = sum(z_m .* (K .- 1) ./ (1 .+ q .* (K .- 1)))
-    "Rachefor-Rice equation to calculate fraction q that is vaporized";
+  if no_components == 2 then
+    //
+    // Equation can be solved explecitely
+    //
+    q * (K[1] - 1) * (K[2] - 1) = ((1 - K[1]) * z_m[1] + (1 - K[2]) * z_m[2])
+      "Fraction q that is vaporized";
+
+  else
+    //
+    // Equation must be solved numerically
+    //
+    0 = sum(z_m .* (K .- 1) ./ (1 .+ q .* (K .- 1)))
+      "Rachefor-Rice equation to calculate fraction q that is vaporized";
+
+  end if;
 
   //
   // Calculate liquid and vapor molar fractions
