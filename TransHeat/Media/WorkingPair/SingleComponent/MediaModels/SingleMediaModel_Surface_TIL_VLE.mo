@@ -124,7 +124,7 @@ equation
           fillColor={215,215,215},
           fillPattern=FillPattern.Solid,
           textStyle={TextStyle.Bold},
-          textString="TIL | VLE")}),
+          textString="TILMedia | VLE")}),
                     Diagram(graphics={                         Line(
           points={{0,20},{0,-20}},
           color={0,0,0},

@@ -3,5 +3,4 @@ package Multiflash "Package containing VLE models based on the Multiflash interf
   extends Internals.ClassTypes.ModelPackage;
 
   extends Internals.ClassTypes.UnderConstructionPackage;
-
 end Multiflash;

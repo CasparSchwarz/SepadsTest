@@ -105,27 +105,22 @@ model VariableDisrectisation_BinaryFluid_GE
   //
   // Definition of connectors
   //
-  Connectors.BinaryVLEPort liquidPort(
-    final no_components=no_components)
-    "Liquid port"
-    annotation (Placement(transformation(extent={{-10,-10},{10,-30}}),
+  WillBeRemoved.BinaryVLEPort liquidPort(final no_components=no_components)
+    "Liquid port" annotation (Placement(transformation(extent={{-10,-10},{10,-30}}),
         iconTransformation(extent={{-10,-50},{10,-30}})));
-  Connectors.BinaryVLEPort vaporPort(
-    final no_components=no_components) if not use_individualVaporPorts
-    "Vapor port"
-    annotation (Placement(transformation(extent={{-10,30},{10,50}}),
+  WillBeRemoved.BinaryVLEPort vaporPort(final no_components=no_components) if
+                                          not use_individualVaporPorts
+    "Vapor port" annotation (Placement(transformation(extent={{-10,30},{10,50}}),
         iconTransformation(extent={{-10,30},{10,50}})));
 
-  Connectors.BinaryVLEPort[nPorts_vaporPort_comp1] vaporPorts_comp1(
-    each final no_components=1) if use_individualVaporPorts
-    "Vapor ports of component 1"
-    annotation (Placement(transformation(extent={{-40,30},{-20,50}}),
-        iconTransformation(extent={{-40,30},{-20,50}})));
-  Connectors.BinaryVLEPort[nPorts_vaporPort_comp2] vaporPorts_comp2(
-    each final no_components=1) if use_individualVaporPorts
-    "Vapor ports of component 2"
-    annotation (Placement(transformation(extent={{20,30},{40,50}}),
-        iconTransformation(extent={{20,30},{40,50}})));
+  WillBeRemoved.BinaryVLEPort[nPorts_vaporPort_comp1] vaporPorts_comp1(each final
+            no_components=1) if    use_individualVaporPorts
+    "Vapor ports of component 1" annotation (Placement(transformation(extent={{
+            -40,30},{-20,50}}), iconTransformation(extent={{-40,30},{-20,50}})));
+  WillBeRemoved.BinaryVLEPort[nPorts_vaporPort_comp2] vaporPorts_comp2(each final
+            no_components=1) if    use_individualVaporPorts
+    "Vapor ports of component 2" annotation (Placement(transformation(extent={{
+            20,30},{40,50}}), iconTransformation(extent={{20,30},{40,50}})));
 
 
 equation

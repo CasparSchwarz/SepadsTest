@@ -569,7 +569,7 @@ protected
     "Input for molume flow of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{80,-12},{60,8}})));
 
-  Components.Boundaries.VLEBoundary evaporator(
+  VLEBoundary evaporator(
     final boundaryType=Internals.Types.Boundary.Pressure,
     final h=h_evaporator_v,
     final p=p_evaporator) "Boundary for evaporator fluid properties"
@@ -577,7 +577,7 @@ protected
         extent={{-4,-10},{4,10}},
         rotation=90,
         origin={0,-60})));
-  Components.Boundaries.VLEBoundary condenser(
+  VLEBoundary condenser(
     final boundaryType=Internals.Types.Boundary.Pressure,
     final h=h_condenser,
     final p=p_condenser) "Boundary for condenser fluid properties" annotation (
@@ -586,17 +586,14 @@ protected
         rotation=90,
         origin={0,60})));
 
-  Components.Boundaries.LiquidBoundary adsorberHeatExchanger_inlet(
+  LiquidBoundary adsorberHeatExchanger_inlet(
     final boundaryType=Internals.Types.Boundary.MassFlow,
     final use_TInput=true,
     final use_mFlowInput=true,
-    use_h=false)
-    "Fluid properties at inlet of adsorber heat exchanger"
+    use_h=false) "Fluid properties at inlet of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{44,-20},{36,0}})));
-  Components.Boundaries.LiquidBoundary adsorberHeatExchanger_outlet(
-    final boundaryType=Internals.Types.Boundary.Pressure,
-    final p=1000000)
-    "Fluid properties at outlet of adsorber heat exchanger"
+  LiquidBoundary adsorberHeatExchanger_outlet(final boundaryType=Internals.Types.Boundary.Pressure,
+      final p=1000000) "Fluid properties at outlet of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{36,20},{44,0}})));
 
   //

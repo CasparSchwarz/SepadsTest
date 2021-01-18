@@ -115,7 +115,7 @@ equation
           fillColor={215,215,215},
           fillPattern=FillPattern.Solid,
           textStyle={TextStyle.Bold},
-          textString="TIL | Gas")}),
+          textString="TILMedia | Gas")}),
                     Diagram(graphics={                         Line(
           points={{0,20},{0,-20}},
           color={0,0,0},

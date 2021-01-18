@@ -110,16 +110,15 @@ protected
         rotation=270,
         origin={16,-60})));
 
-  Connectors.Converter.BinaryVLEToVLEPorts convertPorts_portA(final
-      no_components=no_components, final vleTypes={vleType1,vleType2})
+  WillBeRemoved.BinaryVLEToVLEPorts convertPorts_portA(final no_components=
+        no_components, final vleTypes={vleType1,vleType2})
     "Convert binary VLE ports to VLE ports" annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={0,80})));
-  Connectors.Converter.BinaryVLEToVLEPorts convertPorts_portB(
-    final no_components=no_components,
-    final vleTypes={vleType1,vleType2})
+  WillBeRemoved.BinaryVLEToVLEPorts convertPorts_portB(final no_components=
+        no_components, final vleTypes={vleType1,vleType2})
     "Convert binary VLE ports to VLE ports" annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
@@ -131,11 +130,11 @@ protected
   // Definition of connectors
   //
 public
-  Components.Connectors.BinaryVLEPort[no_components] vlePortA(
-    each final no_components=1) "VLE port A"
+  WillBeRemoved.BinaryVLEPort[no_components] vlePortA(each final no_components=
+        1) "VLE port A"
     annotation (Placement(transformation(extent={{-10,90},{10,110}})));
-  Components.Connectors.BinaryVLEPort[no_components] vlePortB(
-    each final no_components=1) "VLE port B"
+  WillBeRemoved.BinaryVLEPort[no_components] vlePortB(each final no_components=
+        1) "VLE port B"
     annotation (Placement(transformation(extent={{-10,-90},{10,-110}})));
 
 

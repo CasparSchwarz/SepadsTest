@@ -1,0 +1,4 @@
+within TransHeat.Components.Connectors;
+connector Port_a
+  extends BaseClasses.partialHeatConnector;
+end Port_a;

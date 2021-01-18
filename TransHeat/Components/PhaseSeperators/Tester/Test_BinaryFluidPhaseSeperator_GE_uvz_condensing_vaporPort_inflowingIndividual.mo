@@ -47,7 +47,7 @@ model
     "Inflowing specific enthalpy of component 2"
     annotation (Placement(transformation(extent={{82,60},{62,40}})));
 
-  TransHeat.Components.Boundaries.BinaryVLEBoundary vaporBoundary(
+  TransHeat.WillBeRemoved.BinaryVLEBoundary vaporBoundary(
     no_components=1,
     vleFluidType1=vleFluidType1,
     vleFluidType2=vleFluidType2,
@@ -58,7 +58,7 @@ model
     m_flow=-2.06376e-08*w_m_in[1],
     use_hInput=true) "Vapor boundary of component 1"
     annotation (Placement(transformation(extent={{-50,40},{-30,60}})));
-  TransHeat.Components.Boundaries.BinaryVLEBoundary vaporBoundary2(
+  TransHeat.WillBeRemoved.BinaryVLEBoundary vaporBoundary2(
     no_components=1,
     vleFluidType1=vleFluidType1,
     vleFluidType2=vleFluidType2,

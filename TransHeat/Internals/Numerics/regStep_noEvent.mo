@@ -22,8 +22,9 @@ function regStep_noEvent
     "Ordinate value to approximate y = if x > 0 then y1 else y2";
 
 algorithm
-  y := smooth(1, if noEvent(x >  x_small) then y1 else
-                 if noEvent(x < -x_small) then y2 else
-                 if noEvent(x_small > 0) then (x/x_small)*((x/x_small)^2 - 3)*(y2-y1)/4 + (y1+y2)/2 else (y1+y2)/2);
+  y := smooth(1, noEvent(if x >  x_small then y1 else
+                         if x < -x_small then y2 else
+                         if x_small > 0 then
+                           (x/x_small)*((x/x_small)^2 - 3)*(y2-y1)/4 + (y1+y2)/2 else (y1+y2)/2));
 
 end regStep_noEvent;

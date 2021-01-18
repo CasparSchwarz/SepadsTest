@@ -2,31 +2,26 @@ within TransHeat.Internals;
 package Types "Package containing type definitions"
   extends ClassTypes.InternalPackage;
 
-  type SpecificEnthalpySorptive = enumeration(
-    Media_pT
-      "Media_pT - Use media model with states p_adsorpt and T_adsorpt",
-    Media_VLE
-      "Media_VLE - Use VLE media model with state T_adsorpt")
-    "Type defining calculation approach for specific enthalpy of sorptive";
+  type BoundaryThermal = enumeration(
+    Temperature
+      "Temperature - Fixed temperature at boundary",
+    HeatFlow
+      "Heat flow - Fixed heat flow at boundary")
+      "Type defining potential and flow variables of thermal boundary";
 
-  type SpecificEnthalpyAdsorpt = enumeration(
-    AdsEnthalpy
-      "Adsorption enthalpy - Use definition of adsorption enthalpy: dh_ads = h_sorptive - h_adsorpt",
-    BondEnthalpy
-      "Bonding enthalpy - Use definition of bonding enthalpy: dh_bond = h_adsorpt - h_sat_liquid")
-    "Type defining calculation approach for specific enthalpy of adsorpt";
+  type BoundaryPotentialFlow = enumeration(
+    Pressure
+      "Pressure - Fixed pressure at boundary",
+    MassFlow
+      "Mass flow - Fixed mass flow at boundary",
+    VolumeFlow
+      "Volume flow - Fixed volume flow at boundary")
+      "Type defining potential and flow variables of media boundary";
 
-  type SpecificHeatCapacityAdsorpt = enumeration(
-    Constant
-      "Constant - Use constant value",
-    GasVapor
-      "Gas or Vapor - Use specific heat capacity of gas or vapor phase",
-    SatLiq
-      "Saturated liquid - Use specific heat capacity of saturated liquid")
-    "Type defining calculation approach for specific heat capacity of adsorpt";
-
-  type SpecificVolumeAdsorpt = enumeration(
-    SatLiq
-      "Saturated liquid - Use specific volume of saturated liquid")
-    "Type defining calculation approach for specific volume of adsorpt";
+  type BoundaryStream = enumeration(
+    SpecificEnthalpy
+      "Specific Enthalpy - Fixed specfici enthalpy at boundary",
+    Temperature
+      "Temperature - Fixed temperature at boundary")
+      "Type defining stream variables of media boundary";
 end Types;

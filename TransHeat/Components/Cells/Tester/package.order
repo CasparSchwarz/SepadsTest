@@ -5,8 +5,6 @@ Test_LiquidCell_TIL_NotSteadyNotSteady
 Test_LiquidCell_TIL_NotSteadyNotSteady_VariableMFlow
 Test_LiquidCell_AB
 Test_LiquidCell_BA
-Test_GasCell_SorpLib
-Test_GasCell_Gas
 Test_WallCell_TIL
 Test_WallCell_TIL_NS
 Test_WallCell_TIL_NESW

@@ -27,18 +27,16 @@ model Test_VLESplitterJunction
   // Definition of boundaries
   //
 protected
-  Boundaries.VLEBoundary vLeBoundary_AB_A(
-    p=1e5)
+  WillBeRemoved.VLEBoundary vLeBoundary_AB_A(p=1e5)
     "Boundar A for flow direction A->B"
     annotation (Placement(transformation(extent={{-50,40},{-30,60}})));
-  Boundaries.VLEBoundary vLeBoundary_AB_B[5](each boundaryType=Internals.Types.Boundary.MassFlow,
+  WillBeRemoved.VLEBoundary vLeBoundary_AB_B[5](each boundaryType=Internals.Types.Boundary.MassFlow,
       each m_flow=0.001) "Boundar B for flow direction A->B"
     annotation (Placement(transformation(extent={{50,40},{30,60}})));
-  Boundaries.VLEBoundary vLeBoundary_BA_B(
-    p=1e5)
+  WillBeRemoved.VLEBoundary vLeBoundary_BA_B(p=1e5)
     "Boundar B for flow direction B->A"
     annotation (Placement(transformation(extent={{30,-40},{50,-20}})));
-  Boundaries.VLEBoundary vLeBoundary_BA_A[5](
+  WillBeRemoved.VLEBoundary vLeBoundary_BA_A[5](
     each boundaryType=Internals.Types.Boundary.MassFlow,
     each m_flow=-0.001,
     h={100e3,200e3,300e3,400e3,500e3}) "Boundar A for flow direction B->A"

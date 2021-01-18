@@ -308,72 +308,64 @@ protected
         V_input_ads2*d_ads_med*V_flow_ads) "Input for inlet mass flow rate of adsorber 2"
     annotation (Placement(transformation(extent={{100,-14},{80,6}})));
 
-  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_evap(
+  LiquidBoundary liquidBoundaryOutlet_evap(
     boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
     use_h=false,
     T=T_med,
-    liquidType=sim.liquidType1)
-    "Fluid properties at outlet port of evaporator"
+    liquidType=sim.liquidType1) "Fluid properties at outlet port of evaporator"
     annotation (Placement(transformation(extent={{44,-30},{36,-10}})));
-  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_evap(
+  LiquidBoundary liquidBoundaryInlet_evap(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
     use_h=false,
     m_flow=-d_evap*V_flow_evp*scale_evap,
     T=T_med,
-    liquidType=sim.liquidType1)
-    "Fluid properties at inlet port of evaporator"
+    liquidType=sim.liquidType1) "Fluid properties at inlet port of evaporator"
     annotation (Placement(transformation(extent={{-44,-30},{-36,-10}})));
 
-  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_cond(
+  LiquidBoundary liquidBoundaryInlet_cond(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
     use_h=false,
     m_flow=-d_cond*V_flow_cond*scale_cond,
     T=T_low,
-    liquidType=sim.liquidType3)
-    "Fluid properties at inlet port of condenser"
+    liquidType=sim.liquidType3) "Fluid properties at inlet port of condenser"
     annotation (Placement(transformation(extent={{-44,30},{-36,10}})));
-  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_cond(
+  LiquidBoundary liquidBoundaryOutlet_cond(
     boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
     use_h=false,
     T=T_low,
-    liquidType=sim.liquidType3)
-    "Fluid properties at outlet port of condenser"
+    liquidType=sim.liquidType3) "Fluid properties at outlet port of condenser"
     annotation (Placement(transformation(extent={{44,30},{36,10}})));
 
-  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_ads1(
+  LiquidBoundary liquidBoundaryInlet_ads1(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
     use_h=false,
     use_mFlowInput=true,
     use_TInput=true,
-    liquidType=sim.liquidType2)
-    "Fluid properties at inlet port of adsorber 1"
+    liquidType=sim.liquidType2) "Fluid properties at inlet port of adsorber 1"
     annotation (Placement(transformation(extent={{-64,-20},{-56,0}})));
-  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_ads1(
+  LiquidBoundary liquidBoundaryOutlet_ads1(
     boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
     use_h=false,
     p=1000000,
     use_TInput=false,
     T=T_med,
-    liquidType=sim.liquidType2)
-    "Fluid properties at outlet port of adsorber 1"
+    liquidType=sim.liquidType2) "Fluid properties at outlet port of adsorber 1"
     annotation (Placement(transformation(extent={{-64,20},{-56,0}})));
 
-  Components.Boundaries.LiquidBoundary liquidBoundaryInlet_ads2(
+  LiquidBoundary liquidBoundaryInlet_ads2(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
     use_h=false,
     use_mFlowInput=true,
     use_TInput=true,
-    liquidType=sim.liquidType2)
-    "Fluid properties at inlet port of adsorber 2"
+    liquidType=sim.liquidType2) "Fluid properties at inlet port of adsorber 2"
     annotation (Placement(transformation(extent={{64,-20},{56,0}})));
-  Components.Boundaries.LiquidBoundary liquidBoundaryOutlet_ads2(
+  LiquidBoundary liquidBoundaryOutlet_ads2(
     boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
     use_h=false,
     p=1000000,
     use_TInput=false,
     T=T_med,
-    liquidType=sim.liquidType2)
-    "Fluid properties at outlet port of adsorber 2"
+    liquidType=sim.liquidType2) "Fluid properties at outlet port of adsorber 2"
     annotation (Placement(transformation(extent={{64,20},{56,0}})));
 
   //

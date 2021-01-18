@@ -1,5 +1,7 @@
 within TransHeat.Internals.Types;
 type MediaModel = enumeration(
+    Generic
+    "Generic - No medium model defined",
     Modelica_VLE
     "Modelica - Two-phase media",
     Modelica_IG

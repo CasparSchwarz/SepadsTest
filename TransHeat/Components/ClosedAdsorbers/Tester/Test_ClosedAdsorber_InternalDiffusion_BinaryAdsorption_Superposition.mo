@@ -80,12 +80,12 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 
 protected
-  Connectors.Converter.BinaryVLEToVLEPorts condenserConverter
+  WillBeRemoved.BinaryVLEToVLEPorts condenserConverter
     "Port converter at condenser" annotation (Placement(transformation(
         extent={{-5,-6},{5,6}},
         rotation=90,
         origin={0,29})));
-  Connectors.Converter.BinaryVLEToVLEPorts condenserConverter1
+  WillBeRemoved.BinaryVLEToVLEPorts condenserConverter1
     "Port converter at condenser" annotation (Placement(transformation(
         extent={{5,-6},{-5,6}},
         rotation=90,

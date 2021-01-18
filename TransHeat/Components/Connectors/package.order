@@ -1,3 +1,6 @@
 BaseClasses
-BinaryVLEPort
+Thermal
+GenericMediaLibrary
+ModelicaMediaLibrary
+TILMediaLibrary
 Converter

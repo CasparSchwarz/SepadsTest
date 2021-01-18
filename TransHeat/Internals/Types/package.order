@@ -6,5 +6,7 @@ SpecificEnthalpySorptive
 SpecificEnthalpyAdsorpt
 SpecificHeatCapacityAdsorpt
 SpecificVolumeAdsorpt
-Boundary
+BoundaryThermal
+BoundaryPotentialFlow
+BoundaryStream
 BalancingWallElement

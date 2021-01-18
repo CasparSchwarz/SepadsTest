@@ -1,5 +1,9 @@
-partialConnector
-partialConnector_Modelica
-partialConnector_TIL_VLE
-partialConnector_TIL_Gas
-partialConnector_TIL_Liquid
+partialHeatConnector
+partialMediaConnector
+partialMediaConnector_Modelica
+partialMediaConnector_TIL_VLE
+partialMediaConnector_TIL_Gas
+partialMediaConnector_TIL_Liquid
+partialConverter
+partialGenericConverter
+partialTest_converter

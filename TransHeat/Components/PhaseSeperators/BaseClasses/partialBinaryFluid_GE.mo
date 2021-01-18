@@ -149,27 +149,21 @@ protected
   // Definition of ports
   //
 public
-  Connectors.BinaryVLEPort liquidPort(
-    final no_components=no_components)
-    "Liquid port"
-    annotation (Placement(transformation(extent={{-10,-98},{10,-78}}),
+  WillBeRemoved.BinaryVLEPort liquidPort(final no_components=no_components)
+    "Liquid port" annotation (Placement(transformation(extent={{-10,-98},{10,-78}}),
         iconTransformation(extent={{-10,-98},{10,-78}})));
-  Connectors.BinaryVLEPort vaporPort(
-    final no_components=no_components)
-    "Vapor port"
-    annotation (Placement(transformation(extent={{-10,80},{10,100}}),
+  WillBeRemoved.BinaryVLEPort vaporPort(final no_components=no_components)
+    "Vapor port" annotation (Placement(transformation(extent={{-10,80},{10,100}}),
         iconTransformation(extent={{-10,80},{10,100}})));
 
-  Connectors.BinaryVLEPort[nPorts_vaporPort_comp1] vaporPorts_comp1(
-    each final no_components=1)
-    "Vapor ports of component 1"
-    annotation (Placement(transformation(extent={{-40,80},{-20,100}}),
-        iconTransformation(extent={{-40,80},{-20,100}})));
-  Connectors.BinaryVLEPort[nPorts_vaporPort_comp2] vaporPorts_comp2(
-    each final no_components=1)
-    "Vapor ports of component 2"
-    annotation (Placement(transformation(extent={{20,80},{40,100}}),
-        iconTransformation(extent={{20,80},{40,100}})));
+  WillBeRemoved.BinaryVLEPort[nPorts_vaporPort_comp1] vaporPorts_comp1(each final
+            no_components=1) "Vapor ports of component 1" annotation (Placement(
+        transformation(extent={{-40,80},{-20,100}}), iconTransformation(extent=
+            {{-40,80},{-20,100}})));
+  WillBeRemoved.BinaryVLEPort[nPorts_vaporPort_comp2] vaporPorts_comp2(each final
+            no_components=1) "Vapor ports of component 2" annotation (Placement(
+        transformation(extent={{20,80},{40,100}}), iconTransformation(extent={{
+            20,80},{40,100}})));
 
   TIL.Connectors.HeatPort heatPort
     "Heat port"

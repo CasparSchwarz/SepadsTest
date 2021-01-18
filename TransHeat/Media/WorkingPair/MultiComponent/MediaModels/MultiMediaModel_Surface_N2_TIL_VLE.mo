@@ -273,5 +273,5 @@ equation
           fillColor={215,215,215},
           fillPattern=FillPattern.Solid,
           textStyle={TextStyle.Bold},
-          textString="Modelica | Gas")}));
+          textString="TILMedia | VLE")}));
 end MultiMediaModel_Surface_N2_TIL_VLE;

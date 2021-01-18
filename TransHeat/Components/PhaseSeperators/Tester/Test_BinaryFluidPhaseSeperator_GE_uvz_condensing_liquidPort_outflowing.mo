@@ -6,7 +6,7 @@ model Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_liquidPort_outflowing
   //
   // Definition of boundaries
   //
-  TransHeat.Components.Boundaries.BinaryVLEBoundary liquidBoundary(
+  TransHeat.WillBeRemoved.BinaryVLEBoundary liquidBoundary(
     no_components=no_components,
     vleFluidType1=vleFluidType1,
     vleFluidType2=vleFluidType2,
