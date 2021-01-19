@@ -5,7 +5,8 @@ connector Port_b "Thermal connector at design outlet"
   //
   // Annotations
   //
-  annotation (Icon(graphics={Rectangle(
+  annotation (defaultComponentName="heatPort_a",
+          Icon(graphics={Rectangle(
           extent={{-90,88},{90,-92}},
           lineColor={238,46,47},
           fillColor={238,46,47},

@@ -1,13 +1,15 @@
 within TransHeat.Components.Cells.BaseClasses;
-partial model partialFluidCell "Base model for all fluid cell models"
+partial model partialFluidCell
+  "Base model for all fluid cell models"
 
   //
   // Definition of general parameters
   //
-  parameter Geometry.LiquidCellGeometry2
-    cellGeometry
+  replaceable parameter Geometry.FluidCell
+    cellGeometry constrainedby Geometry.FluidCell
     "Cell geometry"
-    annotation (Dialog(tab="General", group="Geometry"));
+    annotation (Dialog(tab="General", group="Geometry"),
+                choicesAllMatching = true);
 
   //
   // Definition of parameters describing the medium
@@ -30,8 +32,15 @@ partial model partialFluidCell "Base model for all fluid cell models"
   //
   parameter Boolean fixed_startValues = true
     "= true, if fixed start values are assumed for state variables"
-    annotation(Dialog(group = "General", tab = "Initialisation"));
+    annotation(Dialog(group = "General", tab = "Initialisation"),
+                Evaluate=true,
+                HideResult = true);
 
+  parameter Modelica.SIunits.MassFlowRate m_flowInitial = 1e-4
+    "Start value for mass flow rate"
+    annotation (Dialog(tab="Initialisation", group="Initial Values"),
+                Evaluate=true,
+                HideResult = true);
   parameter Modelica.SIunits.Pressure pInitial= 1e5
     "Initial value for pressure"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
@@ -43,7 +52,7 @@ partial model partialFluidCell "Base model for all fluid cell models"
                        enable=not state_phxi),
                 Evaluate=true,
                 HideResult = true);
-  parameter Modelica.SIunits.SpecificEnthalpy hInitial= 250e3
+  parameter Modelica.SIunits.SpecificEnthalpy hInitial= 84011
     "Initial value for temperature"
     annotation (Dialog(tab="Initialisation", group="Initial Values",
                        enable=state_phxi),
@@ -59,15 +68,26 @@ partial model partialFluidCell "Base model for all fluid cell models"
   //
   // Definition of parameters describing advanced options
   //
-  parameter Boolean steadyStateContinuity = false
-    "Handling of the continuity equation"
-    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"));
+  parameter Boolean steadyStateOverallMass = false
+    "Handling of the overall mass equation"
+    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
+                Evaluate=true,
+                HideResult = true);
+  parameter Boolean steadyStateIndependentMass = false
+    "Handling of the independent mass equations"
+    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
+                Evaluate=true,
+                HideResult = true);
   parameter Boolean steadyStateEnergy = false
     "Handling of the energy equation"
-    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"));
-  parameter Boolean neglectVdpdt = false
-    "Neglect term V*der(p) in the energy equation"
-    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"));
+    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
+                Evaluate=true,
+                HideResult = true);
+  parameter Boolean neglectTermVp = false
+    "Neglect term V*p in the energy balance: i.e., U = H"
+    annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
+                Evaluate=true,
+                HideResult = true);
 
   parameter Boolean avoid_events = true
     "= true, if events are avoid by using noEvent()-operator"
@@ -90,29 +110,44 @@ protected
 public
   Modelica.SIunits.Pressure p(
     start = pInitial,
-    fixed = fixed_startValues)
+    fixed = fixed_startValues,
+    stateSelect=StateSelect.prefer)
     "Pressure of fluid in cell";
   Modelica.SIunits.Temperature T(
     start = TInitial,
-    fixed = not state_phxi and fixed_startValues)
+    fixed = not state_phxi and fixed_startValues,
+    stateSelect= if not state_phxi then StateSelect.prefer else
+      StateSelect.avoid)
     "Temperature of fluid in cell";
-
   Modelica.SIunits.Density rho
     "Density of fluid in cell";
-  Real drho_dtau(unit="kg/(m3.s)")
-    "Derivative of density of fluid in cell with respect to time";
 
   Modelica.SIunits.SpecificEnthalpy h(
     start = hInitial,
-    fixed = state_phxi and fixed_startValues)
-    "Temperature of fluid in cell";
+    fixed = state_phxi and fixed_startValues,
+    stateSelect= if state_phxi then StateSelect.prefer else
+      StateSelect.avoid)
+    "Specific enthalpy of fluid in cell";
+  Modelica.SIunits.SpecificInternalEnergy u
+    "Specific internal energy of fluid in cell";
 
-  Modelica.SIunits.Mass mass
-    "Mass of fluid in cell";
   Modelica.SIunits.MassFraction[no_components-1] xi(
     start = xiInitial,
-    fixed = fixed_startValues)
+    fixed = fixed_startValues,
+    stateSelect=StateSelect.prefer)
     "Mass fractions of fluid in cell";
+
+  Modelica.SIunits.Mass mass
+    "Mass of overall fluid in cell";
+  Modelica.SIunits.Mass[no_components-1] mass_i
+    "Masses of independent components of fluid in cell";
+  Modelica.SIunits.Energy U
+    "Internal energy of fluid in cell";
+
+  Real dmass_dtau(unit="kg/(s)")
+    "Derivative of fluid mass in cell with respect to time";
+  Real dU_dtau(unit="J/(s)")
+    "Derivative of internal energy of fluid in cell with respect to time";
 
   //
   // Definition of connectors
@@ -123,11 +158,13 @@ public
                 iconTransformation(extent={{-10,50},{10,70}})));
 
   replaceable Connectors.BaseClasses.partialMediaConnector port_a(
-    final no_components=no_components)
+    final no_components=no_components,
+    m_flow(start = m_flowInitial))
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   replaceable Connectors.BaseClasses.partialMediaConnector port_b(
-    final no_components=no_components)
+    final no_components=no_components,
+    m_flow(start = -m_flowInitial))
     "Outlet fluid port at design direction"
     annotation (Placement(transformation(extent={{42,-10},{62,10}})));
 
@@ -144,123 +181,108 @@ equation
   // Mass balance
   //
   mass = rho*cellGeometry.volume
-    "Fluid mass in cell";
+    "Overall fluid mass in cell";
 
-  if steadyStateContinuity then
-    drho_dtau = 0
-      "No change of density wrt. time";
+  if steadyStateOverallMass then
+    dmass_dtau = 0
+      "No change of fluid mass wrt. time";
     port_a.m_flow + port_b.m_flow = 0
-      "Steady state mass balance";
+      "Steady-state overall mass balance";
+
   else
-    // Im finalen Medienmodell, dass von hier erbt?!
-//     drho_dtau = VLE.drhodh_pxi*der(h) + VLE.drhodp_hxi*der(p) + VLE.drhodxi_ph*der(xi)
-//       "Change of density wrt. time";
-    port_a.m_flow + port_b.m_flow = drho_dtau*cellGeometry.volume
-      "Non-steady state mass balance";
+    port_a.m_flow + port_b.m_flow = dmass_dtau
+      "Transient overall mass balance";
+
   end if;
 
-  if avoid_events then
-    der(xi) = 1/mass*(
-      port_a.m_flow*(noEvent(actualStream(port_a.xi_outflow))-xi) +
-      port_b.m_flow*(noEvent(actualStream(port_b.xi_outflow))-xi))
-      "Mass balances of independent components";
+  mass_i = mass * xi
+    "Masses of independent components of fluid in cell";
+
+  if steadyStateIndependentMass then
+    if avoid_events then
+      zeros(no_components-1) =
+        port_a.m_flow*noEvent(actualStream(port_a.xi_outflow)) +
+        port_b.m_flow*noEvent(actualStream(port_b.xi_outflow))
+        "Steady-state mass balances of independent components";
+
+    else
+      zeros(no_components-1) =
+        port_a.m_flow*actualStream(port_a.xi_outflow) +
+        port_b.m_flow*actualStream(port_b.xi_outflow)
+        "Steady-state mass balances of independent components";
+
+    end if;
 
   else
-    der(xi) = 1/mass*(
-      port_a.m_flow*(actualStream(port_a.xi_outflow)-xi) +
-      port_b.m_flow*(actualStream(port_b.xi_outflow)-xi))
-      "Mass balances of independent components";
+    if avoid_events then
+      der(xi) = 1/mass*(
+        port_a.m_flow*(noEvent(actualStream(port_a.xi_outflow))-xi) +
+        port_b.m_flow*(noEvent(actualStream(port_b.xi_outflow))-xi))
+        "Steady-state mass balances of independent components";
+
+    else
+      der(xi) = 1/mass*(
+        port_a.m_flow*(actualStream(port_a.xi_outflow)-xi) +
+        port_b.m_flow*(actualStream(port_b.xi_outflow)-xi))
+        "Steady-state mass balances of independent components";
+
+    end if;
 
   end if;
 
   port_a.xi_outflow = xi
-    "Mass fraction leaving port A (i.e., homogenous volume)";
+    "Mass fractions leaving port A (i.e., homogenous volume)";
   port_b.xi_outflow = xi
-    "Mass fraction leaving port B (i.e., homogenous volume)";
+    "Mass fractions leaving port B (i.e., homogenous volume)";
 
   //
   // Energy balance
   //
+  U = mass*u
+    "Internal energy of fluid in cell";
+
   if steadyStateEnergy then
-    //
-    // Energy balance explicitly written for both flow direction
-    //
-    0 = port_a.m_flow*inStream(port_a.h_outflow) +
-      port_b.m_flow*port_b.h_outflow + heatPort.Q_flow
-      "Design flow direction A-->B";
-    0 = port_b.m_flow*inStream(port_b.h_outflow) +
-      port_a.m_flow*port_a.h_outflow + heatPort.Q_flow
-      "Reverse design flow direction B-->A";
+    dU_dtau = 0
+      "No change of internal energy wrt. time";
 
     if avoid_events then
-      h = if port_a.m_flow > 0 then port_b.h_outflow else port_a.h_outflow
-        "Specific enthalpy depends on flow direction";
+      0 = heatPort.Q_flow +
+        port_a.m_flow*noEvent(actualStream(port_a.h_outflow)) +
+        port_b.m_flow*noEvent(actualStream(port_b.h_outflow))
+        "Steady-state energy balance";
 
     else
-      h = noEvent(if port_a.m_flow > 0 then
-        port_b.h_outflow else port_a.h_outflow)
-        "Specific enthalpy depends on flow direction";
+      0 = heatPort.Q_flow +
+        port_a.m_flow*actualStream(port_a.h_outflow) +
+        port_b.m_flow*actualStream(port_b.h_outflow)
+        "Steady-state energy balance";
 
     end if;
 
   else
-    //
-    // Energy balance is not explicitly written for both flow direction
-    //
-    if state_phxi then
-      //
-      // Independent states are p, h, and xi
-      //
-      if not neglectVdpdt then
-        //
-        // Full energy balance
-        //
-        if avoid_events then
-          der(h) = 1/mass*(
-            port_a.m_flow*(noEvent(actualStream(port_a.h_outflow)) - h) +
-            port_b.m_flow*(noEvent(actualStream(port_b.h_outflow)) - h) +
-            cellGeometry.volume*der(p) +
-            heatPort.Q_flow)
-            "Energy balance";
+    if avoid_events then
+      dU_dtau = heatPort.Q_flow +
+        port_a.m_flow*(noEvent(actualStream(port_a.h_outflow))-u) +
+        port_b.m_flow*(noEvent(actualStream(port_b.h_outflow))-u)
+        "Transient energy balance";
 
-        else
-          der(h) = 1/mass*(
-            port_a.m_flow*(actualStream(port_a.h_outflow) - h) +
-            port_b.m_flow*(actualStream(port_b.h_outflow) - h) +
-            cellGeometry.volume*der(p) +
-            heatPort.Q_flow)
-            "Energy balance";
-
-        end if;
-
-      else
-        //
-        // Simplified energy balance
-        //
-        if avoid_events then
-          der(h) = 1/mass*(
-            port_a.m_flow*(noEvent(actualStream(port_a.h_outflow)) - h) +
-            port_b.m_flow*(noEvent(actualStream(port_b.h_outflow)) - h) +
-            heatPort.Q_flow)
-            "Simplified energy balance: dpdt*volume neglected.";
-
-        else
-          der(h) = 1/mass*(
-            port_a.m_flow*(actualStream(port_a.h_outflow) - h) +
-            port_b.m_flow*(actualStream(port_b.h_outflow) - h) +
-            heatPort.Q_flow)
-            "Simplified energy balance: dpdt*volume neglected.";
-
-        end if;
-      end if;
-
-      port_a.h_outflow = h
-        "Specific enthalpy leaving port A (i.e., homogenous volume)";
-      port_b.h_outflow = h
-        "Specific enthalpy leaving port B (i.e., homogenous volume)";
+    else
+      dU_dtau = heatPort.Q_flow +
+        port_a.m_flow*(actualStream(port_a.h_outflow)-u) +
+        port_b.m_flow*(actualStream(port_b.h_outflow)-u)
+        "Transient energy balance";
 
     end if;
+
   end if;
+
+  u = if neglectTermVp then h else h - p/rho
+    "Specific internal energy of fluid in cell";
+
+  port_a.h_outflow = h
+    "Specific enthalpy leaving port A (i.e., homogenous volume)";
+  port_b.h_outflow = h
+    "Specific enthalpy leaving port B (i.e., homogenous volume)";
 
   //
   // Thermal boundary
