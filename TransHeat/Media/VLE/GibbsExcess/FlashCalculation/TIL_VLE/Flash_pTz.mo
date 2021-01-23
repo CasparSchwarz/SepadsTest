@@ -19,12 +19,10 @@ model Flash_pTz
   parameter Modelica.SIunits.MolarVolume v_avg_m_start = 0.001
     "Start values for average molar volume of whole system"
     annotation (Dialog(tab="Initialisation", group="Start Values"),
-                Evaluate=true,
                 HideResult = true);
   parameter Modelica.SIunits.MolarInternalEnergy u_avg_m_start = 2500
     "Start value for average internal energy of whole system"
     annotation (Dialog(tab="Initialisation", group="Start Values"),
-                Evaluate=true,
                 HideResult = true);
 
   //

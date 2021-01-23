@@ -1,85 +1,108 @@
 within TransHeat.Components.Cells.ModelicaMediaLibrary;
 model LiquidCell
-  "Model of a homogenous liquid cell using an incompressible fluid"
-  extends BaseClasses.partialLiquidFluidCell(
-    redeclare final Connectors.ModelicaMediaLibrary.LiquidPort_a port_a,
-    redeclare final Connectors.ModelicaMediaLibrary.LiquidPort_b port_b);
+  "Model of a homogenous liquid cell"
+  extends BaseClasses.partialFluidCell(
+    state_phxi=false,
+    final type_Media=Internals.Types.MediaModel.Modelica_IL,
+    final type_independentMassBalances=
+      Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+    redeclare final Connectors.ModelicaMediaLibrary.LiquidPort_a port_a(
+      redeclare final package Medium = Medium),
+    redeclare final Connectors.ModelicaMediaLibrary.LiquidPort_b port_b(
+      redeclare final package Medium = Medium));
 
   //
-  // Definition of parameters Modelica.Media.Water.ConstantPropertyLiquidWater
+  // Definition of parameters
   //
-  replaceable package Medium = Modelica.Media.Water.WaterIF97_pT
+  replaceable package Medium = Modelica.Media.Water.WaterIF97_R1pT
     constrainedby Modelica.Media.Interfaces.PartialMedium
-    "Liquid media (i.e., incompressible fluid)"
+    "Liquid media"
     annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
 
+  parameter Boolean use_incompressibleEquations = false
+    "= true, if conservation equations are explicitly written for
+    incompressible fluids if states are p, T, and xi"
+    annotation(Dialog(tab = "Advanced", group = "Conservation Equations",
+                      enable = not state_phxi),
+                Evaluate=true,
+                HideResult = true);
+
   //
-  // Definition of medium models
+  // Definition of media models
   //
   Medium.ThermodynamicState stateProperties = if state_phxi then
-    Medium.setState_phX(
-      p=p,
-      h=h,
-      X=if no_components==1 then {1} else cat(1, xi, {1-sum(xi)})) else
-    Medium.setState_pTX(
-      p=p,
-      T=T,
-      X=if no_components==1 then {1} else cat(1, xi, {1-sum(xi)}))
-    "Thermodynamic state calculated with independent state variables"
-    annotation (Placement(transformation(extent={{-10,14},{10,34}})));
+    Medium.setState_phX(p,h, xi) else Medium.setState_pTX(p, T, xi)
+    "Record describing current thermodynamic state of homogenous volume"
+    annotation (HideResult = true);
 
 equation
   //
-  // Calculate thermodynamic state properties
+  // Assertations
+  //
+  if type_energyBalance ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    assert(type_overallMassBalance ==
+      Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+      "Steady-state energy balance for incompressible liquid fluids is only
+       reasonable if also using steady-state mass balance!");
+  end if;
+
+  //
+  // Passing state variables
   //
   rho = Medium.density(stateProperties)
     "Density of fluid in cell";
 
-  //
-  // Calculate partial derivatives
-  //
   if state_phxi then
     T = Medium.temperature(stateProperties)
       "Temperature of fluid in cell";
-
-    drho_dh_pxi = Medium.density_derh_p(stateProperties); //0, wenn pT-explizit
-
-    /* Not required for state variables p, h, and xi */
-    dv_dT_pxi = 0;
-    dh_dp_Txi = 0;
-    dh_dT_pxi = 0;
-
   else
     h = Medium.specificEnthalpy(stateProperties)
       "Specific enthalpy of fluid in cell";
-
-    dv_dT_pxi = Medium.isobaricExpansionCoefficient(stateProperties) / rho;
-    dh_dp_Txi = 1/rho - T * dv_dT_pxi;
-    dh_dT_pxi = Medium.specificHeatCapacityCp(stateProperties);
-
-    /* Not required for state variables p, T, and xi */
-    drho_dh_pxi = 0;
-
   end if;
-//   if state_phxi then
-//     drho_dh_pxi = Medium.density_derh_p(stateProperties); //0, wenn pT-explizit
-//
-//     /* Not required for state variables p, h, and xi */
-//     dv_dT_pxi = 0;
-//     dh_dp_Txi = 0;
-//     dh_dT_pxi = 0;
-//
-//   else
-//     dv_dT_pxi = Medium.isobaricExpansionCoefficient(stateProperties) / rho;
-//     dh_dp_Txi = 1/rho - T * dv_dT_pxi;
-//     dh_dT_pxi = Medium.specificHeatCapacityCp(stateProperties);
-//
-//     /* Not required for state variables p, T, and xi */
-//     drho_dh_pxi = 0;
-//
-//   end if;
+
+  //
+  // Mass balance
+  //
+  if type_overallMassBalance <>
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    dmass_dtau = if (not use_incompressibleEquations and not state_phxi) then
+      der(mass) else -rho*cellGeometry.volume *
+      Medium.isobaricExpansionCoefficient(stateProperties) * der(T)
+      "Derivative of overall mass wrt time";
+  end if;
+
+  //
+  // Energy balance
+  //
+  if type_energyBalance <>
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    if neglectTermVp then
+      dU_dtau = if (not use_incompressibleEquations and not state_phxi) then
+        der(mass*h) else rho*cellGeometry.volume *
+        Medium.specificHeatCapacityCp(stateProperties)*der(T) +
+        cellGeometry.volume*(1 -
+        Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p)
+        "Derivative of enthalpy of fluid in cell wrt time";
+    else
+//        dU_dtau = if (not use_incompressibleEquations and not state_phxi) then
+//          der(U) else rho*cellGeometry.volume *
+//          Medium.specificHeatCapacityCp(stateProperties)*der(T) +
+//          cellGeometry.volume*(1 -
+//          Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p) -
+//          cellGeometry.volume*(p*Medium.isobaricExpansionCoefficient(stateProperties)*der(T) + der(p))
+//          "Derivative of enthalpy of fluid in cell wrt time";
+      dU_dtau = if (not use_incompressibleEquations and not state_phxi) then
+        der(U) else cellGeometry.volume*(rho *
+        Medium.specificHeatCapacityCp(stateProperties)-p*
+        Medium.isobaricExpansionCoefficient(stateProperties))*der(T) +
+        cellGeometry.volume *
+        (Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p)
+        "Derivative of enthalpy of fluid in cell wrt time";
+    end if;
+  end if;
 
 end LiquidCell;

@@ -30,56 +30,59 @@ partial model partialFluidCell
   //
   // Definition of parameters describing the initialisation
   //
-  parameter Boolean fixed_startValues = true
-    "= true, if fixed start values are assumed for state variables"
-    annotation(Dialog(group = "General", tab = "Initialisation"),
+  parameter Boolean singleStateVariable = false
+    "= true, if only one state variable exists (e.g., for incompressible media)"
+    annotation (Dialog(tab="Initialisation", group="General"),
                 Evaluate=true,
                 HideResult = true);
 
-  parameter Modelica.SIunits.MassFlowRate m_flowInitial = 1e-4
-    "Start value for mass flow rate"
-    annotation (Dialog(tab="Initialisation", group="Initial Values"),
-                Evaluate=true,
-                HideResult = true);
   parameter Modelica.SIunits.Pressure pInitial= 1e5
     "Initial value for pressure"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
-                Evaluate=true,
                 HideResult = true);
   parameter Modelica.SIunits.Temperature TInitial= 293.15
     "Initial value for temperature"
     annotation (Dialog(tab="Initialisation", group="Initial Values",
                        enable=not state_phxi),
-                Evaluate=true,
                 HideResult = true);
   parameter Modelica.SIunits.SpecificEnthalpy hInitial= 84011
-    "Initial value for temperature"
+    "Initial value for specific enthalpy"
     annotation (Dialog(tab="Initialisation", group="Initial Values",
                        enable=state_phxi),
-                Evaluate=true,
                 HideResult = true);
   parameter Modelica.SIunits.MassFraction[no_components-1] xiInitial=
     fill(1/no_components, no_components-1)
     "Initial values for independent mass fractions"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
-                Evaluate=true,
+                HideResult = true);
+
+  parameter Modelica.SIunits.MassFlowRate m_flowInitial = 1e-4
+    "Start value for mass flow rate"
+    annotation (Dialog(tab="Initialisation", group="Start Values"),
+                HideResult = true);
+  parameter Modelica.SIunits.Density rhoStart= 1000
+    "Start value for density"
+    annotation (Dialog(tab="Initialisation", group="Start Values"),
                 HideResult = true);
 
   //
   // Definition of parameters describing advanced options
   //
-  parameter Boolean steadyStateOverallMass = false
-    "Handling of the overall mass equation"
+  parameter Internals.Types.BalanceEquations type_overallMassBalance=
+    Internals.Types.BalanceEquations.Transient_FixedInitial
+    "Handling of the overall mass equation and corresponding initialisation"
     annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
                 Evaluate=true,
                 HideResult = true);
-  parameter Boolean steadyStateIndependentMass = false
-    "Handling of the independent mass equations"
+  parameter Internals.Types.BalanceEquations type_independentMassBalances=
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial
+    "Handling of the independent mass equations and corresponding initialisations"
     annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
                 Evaluate=true,
                 HideResult = true);
-  parameter Boolean steadyStateEnergy = false
-    "Handling of the energy equation"
+  parameter Internals.Types.BalanceEquations type_energyBalance=
+    Internals.Types.BalanceEquations.Transient_FixedInitial
+    "Handling of the energy equation and corresponding initialisation"
     annotation(Dialog(tab = "Advanced", group = "Conservation Equations"),
                 Evaluate=true,
                 HideResult = true);
@@ -110,30 +113,28 @@ protected
 public
   Modelica.SIunits.Pressure p(
     start = pInitial,
-    fixed = fixed_startValues,
     stateSelect=StateSelect.prefer)
     "Pressure of fluid in cell";
   Modelica.SIunits.Temperature T(
     start = TInitial,
-    fixed = not state_phxi and fixed_startValues,
     stateSelect= if not state_phxi then StateSelect.prefer else
       StateSelect.avoid)
     "Temperature of fluid in cell";
-  Modelica.SIunits.Density rho
+  Modelica.SIunits.Density rho(
+    start = rhoStart)
     "Density of fluid in cell";
 
   Modelica.SIunits.SpecificEnthalpy h(
     start = hInitial,
-    fixed = state_phxi and fixed_startValues,
     stateSelect= if state_phxi then StateSelect.prefer else
       StateSelect.avoid)
     "Specific enthalpy of fluid in cell";
-  Modelica.SIunits.SpecificInternalEnergy u
+  Modelica.SIunits.SpecificInternalEnergy u(
+    start = hInitial + pInitial/rhoStart)
     "Specific internal energy of fluid in cell";
 
   Modelica.SIunits.MassFraction[no_components-1] xi(
     start = xiInitial,
-    fixed = fixed_startValues,
     stateSelect=StateSelect.prefer)
     "Mass fractions of fluid in cell";
 
@@ -168,6 +169,53 @@ public
     "Outlet fluid port at design direction"
     annotation (Placement(transformation(extent={{42,-10},{62,10}})));
 
+initial equation
+  if not singleStateVariable and type_overallMassBalance ==
+    Internals.Types.BalanceEquations.Transient_FixedInitial then
+    p = pInitial
+      "Fixed initial value";
+
+  elseif not singleStateVariable and type_overallMassBalance ==
+    Internals.Types.BalanceEquations.Transient_SteadyStateInitial then
+    der(p) = 0
+      "Steady-state initialisation of overall mass balance";
+
+  end if;
+
+  if type_independentMassBalances ==
+    Internals.Types.BalanceEquations.Transient_FixedInitial then
+    xi = xiInitial
+      "Fixed initial value";
+
+  elseif type_independentMassBalances ==
+    Internals.Types.BalanceEquations.Transient_SteadyStateInitial then
+    der(xi) = zeros(no_components-1)
+      "Steady-state initialisation of independent mass balances";
+
+  end if;
+
+  if type_energyBalance ==
+    Internals.Types.BalanceEquations.Transient_FixedInitial then
+    if state_phxi then
+      h = hInitial
+        "Fixed initial value";
+    else
+      T = TInitial
+        "Fixed initial value";
+    end if;
+
+  elseif type_energyBalance ==
+    Internals.Types.BalanceEquations.Transient_SteadyStateInitial then
+    if state_phxi then
+      der(h) = 0
+        "Steady-state initialisation of energy balance";
+    else
+      der(T) = 0
+        "Steady-state initialisation of energy balance";
+    end if;
+
+  end if;
+
 equation
   //
   // Momentum balance
@@ -183,7 +231,8 @@ equation
   mass = rho*cellGeometry.volume
     "Overall fluid mass in cell";
 
-  if steadyStateOverallMass then
+  if type_overallMassBalance ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
     dmass_dtau = 0
       "No change of fluid mass wrt. time";
     port_a.m_flow + port_b.m_flow = 0
@@ -198,7 +247,8 @@ equation
   mass_i = mass * xi
     "Masses of independent components of fluid in cell";
 
-  if steadyStateIndependentMass then
+  if type_independentMassBalances ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
     if avoid_events then
       zeros(no_components-1) =
         port_a.m_flow*noEvent(actualStream(port_a.xi_outflow)) +
@@ -241,7 +291,8 @@ equation
   U = mass*u
     "Internal energy of fluid in cell";
 
-  if steadyStateEnergy then
+  if type_energyBalance ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
     dU_dtau = 0
       "No change of internal energy wrt. time";
 

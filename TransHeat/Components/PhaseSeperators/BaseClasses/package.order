@@ -1,2 +1,4 @@
-partialBinaryFluid_GE
-partialTester_binaryFluid_GE
+partialPhaseSeperator
+partialSinglePhaseSeperator
+partialBinaryPhaseSeperator_GE
+partialTester_binaryPhaseSeperator_GE

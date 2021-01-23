@@ -33,14 +33,14 @@ model TwoBedAdsorptionHeatTransformer_MR
   // Definition of models
   //
 protected
-  Components.Cells.VLE.VLECell volBreakAlgLoops(
+  VLE.VLECell volBreakAlgLoops(
     final m_flow_hydraulic_position="Center",
     final vleType=vleType,
     cellGeometry(volume(displayUnit="l") = 0.0001),
     redeclare final model HeatTransferModel =
-        Components.Cells.TransportPhenomena.HeatTransfer.VLE.ConstantAlphaA,
+        VLE.VLE.ConstantAlphaA,
     redeclare final model PressureDropModel =
-        Components.Cells.TransportPhenomena.PressureDrop.VLE.ZeroPressureDrop)
+        PressureDrop.VLE.ZeroPressureDrop)
     "Small pseudo volume to break algebraic loops when connecting two pressure boundaries"
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
 

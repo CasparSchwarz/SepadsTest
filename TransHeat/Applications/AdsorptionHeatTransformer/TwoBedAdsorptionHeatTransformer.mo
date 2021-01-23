@@ -78,7 +78,7 @@ model TwoBedAdsorptionHeatTransformer
   replaceable model VLESideHeatTransferModel_evap =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model between VLE and evaporator wall"
     annotation(Dialog(tab = "Evaporator", group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model VLESideHeatTransferModel_evap =
@@ -250,7 +250,7 @@ model TwoBedAdsorptionHeatTransformer
   replaceable model WorkingPairHeatTransfer_adsorber =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=150)
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model between working pair and heat exchanger"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model WorkingPairHeatTransfer_adsorber =
@@ -384,7 +384,7 @@ model TwoBedAdsorptionHeatTransformer
   replaceable model VLESideHeatTransferModel_cond =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model between VLE and condenser wall"
     annotation(Dialog(tab = "Condenser", group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model VLESideHeatTransferModel_cond =

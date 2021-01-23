@@ -92,10 +92,10 @@ public
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.VLE.ConstantAlpha
+            TransHeat.WillBeRemoved.VLE.VLE.ConstantAlpha
                          "VLE Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.VLE.ConstantAlphaA
+            TransHeat.WillBeRemoved.VLE.VLE.ConstantAlphaA
                          "VLE Cell | Constant alphaA for one fluid cell")));
 
   replaceable model PressureDropModel =
@@ -106,7 +106,7 @@ public
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.VLE.ZeroPressureDrop
+            TransHeat.WillBeRemoved.PressureDrop.VLE.ZeroPressureDrop
                          "VLE Cell | Zero pressure drop (e.g. 0 Pa)")));
 
   //

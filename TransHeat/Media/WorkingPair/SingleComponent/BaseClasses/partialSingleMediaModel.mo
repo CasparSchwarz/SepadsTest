@@ -13,7 +13,6 @@ partial model partialSingleMediaModel
                 enable = (type_SpecHeatCapacityAdsorpt==
                 Internals.Types.SpecificHeatCapacityAdsorpt.Constant) and
                 calculate_caloric_properties),
-                Evaluate=true,
                 HideResult = true);
 
   //

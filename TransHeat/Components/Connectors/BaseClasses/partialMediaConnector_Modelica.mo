@@ -10,8 +10,6 @@ partial connector partialMediaConnector_Modelica
     constrainedby Modelica.Media.Interfaces.PartialMedium
     "Medium model"
     annotation (Dialog(tab="General", group="Medium"),
-                evaluate=true,
-                HideResult=true,
                 choicesAllMatching=true);
 
 end partialMediaConnector_Modelica;

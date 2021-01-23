@@ -9,4 +9,5 @@ SpecificVolumeAdsorpt
 BoundaryThermal
 BoundaryPotentialFlow
 BoundaryStream
+BalanceEquations
 BalancingWallElement

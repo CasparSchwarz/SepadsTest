@@ -1,0 +1,23 @@
+within TransHeat.Components.Cells.ModelicaMediaLibrary;
+model SingleWPairCell
+  "Model of a homogenoeus working pair cell describing single-component adsorption"
+  extends BaseClasses.partialSingleWPairCell(
+    redeclare model SingleWPair =
+      Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy,
+    redeclare final Connectors.ModelicaMediaLibrary.VLEPort_a port_a(
+      redeclare final package Medium = Medium),
+    redeclare final Connectors.ModelicaMediaLibrary.VLEPort_b port_b(
+      redeclare final package Medium = Medium));
+
+  //
+  // Definition of parameters
+  //
+  replaceable package Medium = Modelica.Media.Water.WaterIF97_ph
+    constrainedby Modelica.Media.Interfaces.PartialMedium
+    "VLE media"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+
+end SingleWPairCell;

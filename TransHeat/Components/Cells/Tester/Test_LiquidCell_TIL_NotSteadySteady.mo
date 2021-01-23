@@ -14,10 +14,10 @@ model Test_LiquidCell_TIL_NotSteadySteady
   //
   // Definition of models
   //
-  Liquid.LiquidCell SorpLibCell(
+  WillBeRemoved.Liquid.LiquidCell SorpLibCell(
     redeclare model HeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha (constantAlpha=
-           5),
+        TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha (constantAlpha=5),
+
     steadyStateEnergy=true,
     steadyStateContinuity=false)
     "Model of a liquid cell using finite volume approach for balancing"

@@ -9,35 +9,55 @@ model binaryMixture_N2
   //
   parameter Real a_12 = -0.0503
     "First parameter for interaction of component 1 and 2"
-    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"));
+    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real b_12 = -69.6372
     "Second parameter for interaction of component 1 and 2"
-    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"));
+    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real c_12 = 0
     "Third parameter for interaction of component 1 and 2"
-    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"));
+    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real d_12 = 0
     "Fourth parameter for interaction of component 1 and 2"
-    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"));
+    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real e_12 = 0
     "fifth parameter for interaction of component 1 and 2"
-    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"));
+    annotation(Dialog(tab="GE Model", group="Component 1 - Component 2"),
+                Evaluate=true,
+                HideResult=true);
 
   parameter Real a_21 = -2.5035
     "First parameter for interaction of component 2 and 1"
-    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"));
+    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real b_21 = 346.1512
     "Second parameter for interaction of component 2 and 1"
-    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"));
+    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real c_21 = 0
     "Third parameter for interaction of component 2 and 1"
-    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"));
+    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real d_21 = 0
     "Fourth parameter for interaction of component 2 and 1"
-    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"));
+    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"),
+                Evaluate=true,
+                HideResult=true);
   parameter Real e_21 = 0
     "Fifth parameter for interaction of component 2 and 1"
-    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"));
+    annotation(Dialog(tab="GE Model", group="Component 2 - Component 1"),
+                Evaluate=true,
+                HideResult=true);
 
   //
   // Definition of variables

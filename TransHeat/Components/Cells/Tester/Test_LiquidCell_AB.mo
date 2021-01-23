@@ -14,28 +14,28 @@ model Test_LiquidCell_AB
   //
   // Definition of models
   //
-  Liquid.LiquidCell liquidCell1(
+  WillBeRemoved.Liquid.LiquidCell liquidCell1(
     redeclare model HeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (
-          constantAlphaA=5),
+        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (constantAlphaA=5),
+
     steadyStateEnergy=false,
     steadyStateContinuity=false)
     "Model of a liquid cell using finite volume approach for balancing: No steady-state balances"
     annotation (Placement(transformation(extent={{-10,30},{10,50}})));
 
-  Liquid.LiquidCell liquidCell2(
+  WillBeRemoved.Liquid.LiquidCell liquidCell2(
     redeclare model HeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (
-          constantAlphaA=5),
+        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (constantAlphaA=5),
+
     steadyStateEnergy=false,
     steadyStateContinuity=true)
     "Model of a liquid cell using finite volume approach for balancing: Steady-state mass balance"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
-  Liquid.LiquidCell liquidCell3(
+  WillBeRemoved.Liquid.LiquidCell liquidCell3(
     redeclare model HeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (
-          constantAlphaA=5),
+        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (constantAlphaA=5),
+
     steadyStateEnergy=true,
     steadyStateContinuity=true)
     "Model of a liquid cell using finite volume approach for balancing: Steady-state balances"

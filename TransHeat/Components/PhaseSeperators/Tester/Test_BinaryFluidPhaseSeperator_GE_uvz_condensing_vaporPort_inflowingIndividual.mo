@@ -2,7 +2,8 @@ within TransHeat.Components.PhaseSeperators.Tester;
 model
   Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_inflowingIndividual
   "Tester for phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m: Vapor Port"
-  extends Tester.Test_BinaryFluidPhaseSeperator_GE_uvz(phaseSeperator(
+  extends TILMediaLibrary.Tester.test_binaryPhaseSeperator_GE(
+                                                       phaseSeperator(
         nPorts_vaporPort_comp1=1, nPorts_vaporPort_comp2=1));
 
   //
@@ -80,12 +81,12 @@ equation
      Line(points={{61,50},{50,50},{50,47},{41.2,47}}, color={0,0,127}));
   connect(vaporBoundary.port, phaseSeperator.vaporPorts_comp1[1]) annotation (
       Line(
-      points={{-40,50},{-6,50},{-6,18}},
+      points={{-40,50},{-6,50},{-6,17.6}},
       color={0,140,72},
       thickness=0.5));
   connect(vaporBoundary2.port, phaseSeperator.vaporPorts_comp2[1]) annotation (
       Line(
-      points={{40,50},{6,50},{6,18}},
+      points={{40,50},{6.4,50},{6.4,17.6}},
       color={0,140,72},
       thickness=0.5));
 

@@ -1,0 +1,157 @@
+within TransHeat.Components.Cells.BaseClasses;
+partial model partialSingleWPairCell
+  "Base model for all working pair cells describing single-component adsorption"
+  extends partialWorkingPairCell(
+    redeclare final model WorkingPair = SingleWPair);
+
+  //
+  // Definition of general parameters
+  //
+  parameter Integer nPorts_B=0
+    "Number of ports B (e.g., 2 ports are required for MR in closed systems)"
+    annotation (Dialog(connectorSizing=true),
+                HideResult=true);
+
+  replaceable model SingleWPair =
+    Media.WorkingPair.SingleComponent.BaseClasses.partialSingleWPair
+    constrainedby
+    Media.WorkingPair.SingleComponent.BaseClasses.partialSingleWPair(
+      final T_adsorpt=T,
+      final p_adsorpt=p,
+      final x_adsorpt=x)
+    "Working pair model"
+    annotation (Dialog(tab="General",group="Working Pair"),
+                choicesAllMatching = true,
+                Evaluate=true,
+                HideResult=true);
+
+  //
+  // Definition of parameters describing the initialisation
+  //
+  parameter Real xInitial(unit="kg/kg") = 0.2
+    "Initial value for equilibrium loading"
+    annotation (Dialog(group = "Initial Values", tab = "Initialisation"),
+                HideResult=true);
+
+  parameter Modelica.SIunits.MassFlowRate m_flowInitial = 1e-4
+    "Start value for mass flow rate"
+    annotation (Dialog(tab="Initialisation", group="Start Values"),
+                HideResult = true);
+  parameter Modelica.SIunits.Pressure pStart = 100
+    "Start value for equilibrium pressure"
+    annotation (Dialog(group = "Start Values", tab = "Initialisation"),
+                HideResult=true);
+
+  //
+  // Definition of outputs
+  //
+  output Modelica.SIunits.Pressure p(
+    start = pStart)
+    "Equilibrium pressure of adsorbate"
+    annotation (Dialog(tab="General",group="Outputs",enable=false));
+  output Real x(
+    unit="kg/kg",
+    start=xInitial)
+    "Equilibrium loading of adsorbate"
+    annotation (Dialog(tab="General",group="Outputs",enable=false));
+
+  //
+  // Definition of ports
+  //
+  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+    final no_components=no_components,
+    m_flow(start = m_flowInitial))
+    "Inlet fluid port at design direction"
+    annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
+  replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_B] port_b(
+    each final no_components=no_components,
+    each m_flow(start = -m_flowInitial))
+    "Outlet fluid port at design direction"
+    annotation (Placement(transformation(extent={{42,-10},{62,10}})));
+
+
+initial equation
+  if type_massBalance ==
+    Internals.Types.BalanceEquations.Transient_FixedInitial then
+    x = xInitial
+      "Equilibrium loading of adsorbate";
+
+  elseif type_massBalance ==
+    Internals.Types.BalanceEquations.Transient_SteadyStateInitial then
+    der(x) = 0
+      "Equilibrium loading of adsorbate";
+
+  end if;
+
+equation
+  //
+  // Momentum balance
+  //
+  port_a.p = p
+    "Homogeneous working pair cell";
+  for i in 1:nPorts_B loop
+    port_b[i].p = p
+      "Homogeneous working pair cell";
+  end for;
+
+  //
+  // Energy balance
+  //
+  if type_energyBalance ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    if avoid_events then
+      0 = port_a.m_flow*noEvent(actualStream(port_a.h_outflow)) +
+        sum(port_b.m_flow.*noEvent(actualStream(port_b.h_outflow))) +
+        heatPort_a.Q_flow + heatPort_b.Q_flow
+        "Steady-state energy balance assuming adsorbate = sorbens + adsorpt";
+
+    else
+      0 = port_a.m_flow*actualStream(port_a.h_outflow) +
+        sum(port_b.m_flow.*actualStream(port_b.h_outflow)) +
+        heatPort_a.Q_flow + heatPort_b.Q_flow
+        "Steady-state energy balance assuming adsorbate = sorbens + adsorpt";
+
+    end if;
+
+  else
+    if avoid_events then
+      sum(workingPair.du_avg_dT_x)*der(T) =
+        (port_a.m_flow*noEvent(actualStream(port_a.h_outflow)) +
+        sum(port_b.m_flow.*noEvent(actualStream(port_b.h_outflow))) +
+        heatPort_a.Q_flow + heatPort_b.Q_flow) / m_sorbent -
+        sum(workingPair.du_avg_dx_T)*der(x)
+        "Transient energy balance assuming adsorbate = sorbens + adsorpt";
+
+    else
+      sum(workingPair.du_avg_dT_x)*der(T) =
+        (port_a.m_flow*actualStream(port_a.h_outflow) +
+        sum(port_b.m_flow.*actualStream(port_b.h_outflow)) +
+        heatPort_a.Q_flow + heatPort_b.Q_flow) / m_sorbent -
+        sum(workingPair.du_avg_dx_T)*der(x)
+        "Transient energy balance assuming adsorbate = sorbens + adsorpt";
+
+    end if;
+
+  end if;
+
+  port_a.h_outflow = workingPair.h_sorptive
+    "Homogeneous working pair cell";
+  for i in 1:nPorts_B loop
+    port_b[i].h_outflow = workingPair.h_sorptive
+      "Homogeneous working pair cell";
+  end for;
+
+  //
+  // Mass balance
+  //
+  if type_massBalance ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    0 = 1/m_sorbent * (port_a.m_flow + sum(port_b[:].m_flow))
+      "Steady-state mass balance";
+
+  else
+    der(x) = 1/m_sorbent * (port_a.m_flow + sum(port_b[:].m_flow))
+      "Transient mass balance with loading as differential state";
+  end if;
+
+end partialSingleWPairCell;

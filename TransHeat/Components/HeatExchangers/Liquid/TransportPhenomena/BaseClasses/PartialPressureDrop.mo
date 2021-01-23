@@ -2,7 +2,7 @@ within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses
 partial model PartialPressureDrop
   "Base class for tube-side pressure drop models"
   extends
-    Cells.TransportPhenomena.PressureDrop.BaseClasses.PartialLiquidPressureDrop;
+    WillBeRemoved.PressureDrop.BaseClasses.PartialLiquidPressureDrop;
 
 protected
   outer parameter Geometry.TubeGeometry tubeGeometry

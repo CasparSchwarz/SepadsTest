@@ -2,7 +2,7 @@ within TransHeat.Components.PhaseSeperators.Tester;
 model
   CompareWAspen_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_outflowing
   "Model to compare results for outflowing vapor of phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m"
-  extends Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_vaporPort_outflowing(
+  extends TILMediaLibrary.Tester.test_binaryPhaseSeperator_GE_vaporPort_outflowing(
     v_m_start = 0.00010027);
 
   //

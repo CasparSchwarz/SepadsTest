@@ -43,7 +43,6 @@ public
                 enable = (type_SpecHeatCapacityAdsorpt==
                 Internals.Types.SpecificHeatCapacityAdsorpt.Constant) and
                 calculate_caloric_properties),
-                Evaluate=true,
                 HideResult = true);
 
   parameter Modelica.SIunits.Pressure[no_components] p_min=

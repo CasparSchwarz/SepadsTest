@@ -14,7 +14,7 @@ model Test_VLEValve_ConstantFillingLevel
   //
   // Definition of models
   //
-  PhaseSeperators.Seperators.PureFluid condenser(
+  WillBeRemoved.PureFluid condenser(
     volume=0.002,
     dInitial=200,
     nPorts_Vapour=1,
@@ -29,7 +29,7 @@ model Test_VLEValve_ConstantFillingLevel
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=90,origin={0,0})));
 
-  PhaseSeperators.Seperators.PureFluid evaporator(
+  WillBeRemoved.PureFluid evaporator(
     dInitial=300,
     nPorts_Liquid=1,
     nPorts_Vapour=1) "Dummy model for evaporator"

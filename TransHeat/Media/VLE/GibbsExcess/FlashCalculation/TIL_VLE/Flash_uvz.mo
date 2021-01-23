@@ -19,12 +19,10 @@ model Flash_uvz
   parameter Modelica.SIunits.Pressure p_start = 4000
     "Start value for equilibrium pressure"
     annotation (Dialog(tab="Initialisation", group="Start Values"),
-                Evaluate=true,
                 HideResult = true);
   parameter Modelica.SIunits.Temperature T_start = 293.15
     "Start value for equilibrium temperature"
     annotation (Dialog(tab="Initialisation", group="Start Values"),
-                Evaluate=true,
                 HideResult = true);
 
   //

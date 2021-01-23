@@ -10,13 +10,15 @@ partial model partialSingleWPair
   parameter Modelica.SIunits.MolarMass M_adsorpt = 0.018015267
     "Molar mass of adsorpt / sorptive"
     annotation (Dialog(tab = "General", group = "Adsorpt"),
-                HideResult = true);
+                Evaluate=true,
+                HideResult=true);
 protected
   final parameter Modelica.SIunits.SpecificHeatCapacity R_adsorpt=
     Modelica.Constants.R / M_adsorpt
     "Specific gas constant of adsorpt / sorptive"
     annotation (Dialog(tab = "General", group = "Adsorpt"),
-                HideResult = true);
+                Evaluate=true,
+                HideResult=true);
 
 
 public
@@ -26,7 +28,6 @@ public
                 enable = (type_SpecHeatCapacityAdsorpt==
                 Internals.Types.SpecificHeatCapacityAdsorpt.Constant) and
                 calculate_caloric_properties),
-                Evaluate=true,
                 HideResult = true);
 
   parameter Modelica.SIunits.Pressure p_min = 10

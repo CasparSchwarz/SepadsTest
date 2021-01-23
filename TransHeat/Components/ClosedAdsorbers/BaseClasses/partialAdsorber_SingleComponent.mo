@@ -38,7 +38,7 @@ partial model partialAdsorber_SingleComponent
     annotation(Dialog(tab="General",group="Working Pair"),
       choicesAllMatching = true);
 
-  Cells.WorkingPair.WorkingPairCell[nCells_sorbent] workingPairCell(
+  WillBeRemoved.WorkingPairCell[nCells_sorbent] workingPairCell(
     each final m_sorbent=m_sorbent/nCells_sorbent,
     each final type_initial=type_initial,
     each final pInitial=pInitial,
@@ -57,18 +57,20 @@ partial model partialAdsorber_SingleComponent
         origin={0,0})));
 
 protected
-  SplitterJunctions.VLESplitterJunction vLeSplitterJunction_A(
-    final n=nCells_sorbent,
-    final vleType=vleType)
-    "VLE splitter and junction model: Used for numerical reasons"
-    annotation (Placement(transformation(extent={{-10,-20},{10,20}},
-      rotation=90, origin={0,80})));
-  SplitterJunctions.VLESplitterJunction vLeSplitterJunction_B(
-    final n=nCells_sorbent,
-    final vleType=vleType)
-    "VLE splitter and junction model: Used for numerical reasons"
-    annotation (Placement(transformation(extent={{-10,-20},{10,20}},
-      rotation=270,origin={0,-80})));
+  Fittings.SplitterJunctions.VLESplitterJunction vLeSplitterJunction_A(final n=
+        nCells_sorbent, final vleType=vleType)
+    "VLE splitter and junction model: Used for numerical reasons" annotation (
+      Placement(transformation(
+        extent={{-10,-20},{10,20}},
+        rotation=90,
+        origin={0,80})));
+  Fittings.SplitterJunctions.VLESplitterJunction vLeSplitterJunction_B(final n=
+        nCells_sorbent, final vleType=vleType)
+    "VLE splitter and junction model: Used for numerical reasons" annotation (
+      Placement(transformation(
+        extent={{-10,-20},{10,20}},
+        rotation=270,
+        origin={0,-80})));
 
 
   //

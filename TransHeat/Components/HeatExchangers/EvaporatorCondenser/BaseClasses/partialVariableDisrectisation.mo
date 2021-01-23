@@ -87,7 +87,7 @@ public
   replaceable model VLESideHeatTransferModel =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model"
     annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model VLESideHeatTransferModel =

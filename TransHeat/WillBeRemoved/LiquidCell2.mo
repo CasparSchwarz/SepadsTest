@@ -1,0 +1,242 @@
+within TransHeat.WillBeRemoved;
+model LiquidCell2 "Model for liquid cell"
+
+  //
+  // Definition of parameters
+  //
+
+  //
+  // Definition of inner parameters
+  //
+  inner parameter TILMedia.LiquidTypes.BaseLiquid
+    liquidType = sim.liquidType1
+    "Liquid type"
+    annotation(Dialog(tab = "SIM", group = "SIM"),choices(
+               choice = sim.liquidType1 "Liquid 1 as defined in SIM",
+               choice = sim.liquidType2 "Liquid 2 as defined in SIM",
+               choice = sim.liquidType3 "Liquid 3 as defined in SIM"));
+
+  //
+  // Definition of final parameters and constants
+  //
+  final parameter Boolean computeTransportProperties=
+    heatTransfer.computeTransportProperties or
+    pressureDrop.computeTransportProperties
+    "Compute transport propertiers of heat transfer fluid";
+
+  //
+  // Definition of system information manager
+  //
+protected
+  outer TIL.SystemInformationManager sim
+    "System information manager"
+     annotation(Placement(transformation(extent={{80,80},{100,100}},rotation=0)));
+
+  //
+  // Definition of models
+  //
+// public
+//   replaceable model HeatTransferModel =
+//     TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+//     constrainedby
+//     TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.PartialLiquidHeatTransfer
+//     "Liquid heat transfer model"
+//     annotation(Dialog(tab = "General",
+//                       group = "Heat transfer and pressure drop"),
+//                choices(choice(redeclare model HeatTransferModel =
+//             TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+//                          "Liquid Cell | Constant alpha for one fluid cell"),
+//                        choice(redeclare model HeatTransferModel =
+//             TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+//                          "Liquid Cell | Constant alphaA for one fluid cell")));
+//
+//   replaceable model PressureDropModel =
+//     TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+//     constrainedby
+//     TransHeat.Components.Cells.TransportPhenomena.PressureDrop.BaseClasses.PartialLiquidPressureDrop
+//     "Liquid pressure drop model"
+//     annotation(Dialog(tab = "General",
+//                       group = "Heat transfer and pressure drop"),
+//                choices(choice(redeclare model PressureDropModel =
+//             TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+//                          "Liquid Cell | Zero pressure drop (e.g. 0 Pa)")));
+
+  //
+  // Instantiation of models
+  //
+//    HeatTransferModel heatTransfer
+//      "Heat transfer model for heat transfer between wall and heat transfer fluid"
+//      annotation(Placement(transformation(extent={{-10,20},{10,40}}, rotation=0)));
+//
+//   PressureDropModel pressureDrop
+//      "Pressure drop model for heat transfer fluid"
+//      annotation(Placement(transformation(extent={{-10,-40},{10,-20}}, rotation=0)));
+
+  //
+  // Definition of media models
+  //
+  TILMedia.Liquid_pT liquid(
+    final p = (portA.p + portB.p)/2,
+    final T = T,
+    final xi = xi,
+    final liquidType = liquidType,
+    final computeTransportProperties = computeTransportProperties)
+    "Liquid fluid properties in center of cell"
+     annotation(Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0)));
+
+  //
+  // Definition of inner variables
+  //
+//   inner Modelica.SIunits.MassFlowRate mdotHydraulic(
+//     start = m_flowInitial/cellGeometry.nParallelHydraulicFlows)
+//     "Hydraulic mass flow rate";
+//
+//   inner Modelica.SIunits.HeatFlowRate QdotHydraulic
+//     "Hydraulic heat flow rate";
+//
+//   inner Modelica.SIunits.Temperature wallTemperature
+//     "Wall temperature";
+
+  inner TILMedia.Internals.PropertyRecord properties(
+    final d = liquid.d,
+    final h = liquid.h,
+    final p = liquid.p,
+    final s = 0.0,
+    final T = liquid.T,
+    final cp = liquid.cp,
+    final transp = liquid.transp)
+    "Fluid property record for calculation of transport phenomena"
+    annotation(Placement(transformation(extent={{80,-100},{100,-80}},rotation=0)));
+
+equation
+  //
+  // Momentum balance
+  //
+//   portA.p - portB.p = pressureDrop.pressureDrop
+//     "Momentum balance";
+
+//   //
+//   // Energy balance
+//   //
+//   if steadyStateEnergy then
+// /*
+//     liquid.h = if noEvent(portA.m_flow > 0) then portA.h_outflow else
+//       portB.h_outflow
+//       "Specific enthalpy depends on flow direction";
+// */
+//   else
+//     //
+//     // Energy balance does not depend on flow direction
+//     //
+//     liquid.cp*der(T) = 1/mass*
+//       (portA.m_flow*(noEvent(actualStream(portA.h_outflow)) - liquid.h) +
+//        portB.m_flow*(noEvent(actualStream(portB.h_outflow)) - liquid.h) +
+//        heatPort.Q_flow)
+//       "Energy balance: dpdt*volume neglected.";
+//
+//   end if;
+
+//   //
+//   // Mass balance
+//   //
+//   if steadyStateContinuity then
+//   else
+//     portA.m_flow + portB.m_flow =
+//       -liquid.beta * liquid.d * der(T) * cellGeometry.volume
+//       "Non-steady state balance";
+//   end if;
+
+//   mdotHydraulic = (portA.m_flow/cellGeometry.nParallelHydraulicFlows -
+//     portB.m_flow/cellGeometry.nParallelHydraulicFlows)/2
+//     "Hydraulic mass flow rate: for arithemtic value we use -";
+
+//   wallTemperature = heatPort.T
+//     "Wall temperature";
+//
+//   heatPort.Q_flow = heatTransfer.alphaA*(heatPort.T - T)
+//     "Heat flow rate between fluid and heat port";
+//   QdotHydraulic = heatPort.Q_flow/cellGeometry.nParallelHydraulicFlows
+//     "Hydraulic heat flow rate";
+
+  //
+  // Annotations
+  //
+   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
+        Ellipse(
+          extent={{-100,100},{-80,80}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-100,-20},{-80,-40}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,-80},{-20,-100}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{80,-80},{100,-100}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{20,100},{40,80}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-40,40},{-20,20}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{20,-20},{40,-40}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{80,40},{100,20}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,0,0},
+          fillPattern=FillPattern.Solid),
+        Line(
+          points={{-90,90},{30,90},{90,30},{90,-90},{30,-30},{-90,-30},{-90,90},
+              {-30,30},{-30,-90},{90,-90}},
+          color={0,0,0},
+          thickness=0.5),
+        Line(
+          points={{-30,30},{92,30}},
+          color={0,0,0},
+          thickness=0.5),
+        Line(
+          points={{-90,-30},{-30,-90}},
+          color={0,0,0},
+          thickness=0.5),
+        Line(
+          points={{30,90},{30,-30}},
+          color={0,0,0},
+          thickness=0.5)}),
+    Protection(access=Access.packageDuplicate),
+    Diagram(graphics={Line(
+          points={{-70,-80},{70,-80}},
+          color={0,0,0},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1), Text(
+          extent={{-60,-60},{60,-80}},
+          lineColor={0,0,0},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="Design direction")}));
+end LiquidCell2;

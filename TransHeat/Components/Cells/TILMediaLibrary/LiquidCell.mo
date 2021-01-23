@@ -1,0 +1,83 @@
+within TransHeat.Components.Cells.TILMediaLibrary;
+model LiquidCell
+  "Model of a homogenous liquid cell"
+  extends BaseClasses.partialFluidCell(
+    final state_phxi=false,
+    final type_Media=Internals.Types.MediaModel.TIL_IL,
+    final type_independentMassBalances=
+      Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+    redeclare final Connectors.TILMediaLibrary.LiquidPort_a port_a(
+      final liquidType=liquidType),
+    redeclare final Connectors.TILMediaLibrary.LiquidPort_b port_b(
+      final liquidType=liquidType));
+
+  //
+  // Definition of parameters
+  //
+  replaceable parameter TILMedia.LiquidTypes.TILMedia_Water liquidType
+    constrainedby TILMedia.LiquidTypes.BaseLiquid
+    "Medium modelLiquid media"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+
+  //
+  // Definition of media models
+  //
+  TILMedia.Liquid_pT liquid_pT(
+    final liquidType=liquidType,
+    final p=p,
+    final T=T,
+    final xi=xi)
+    "Liquid media model with independent states p, T, and xi"
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+
+equation
+  //
+  // Assertations
+  //
+  if type_energyBalance ==
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    assert(type_overallMassBalance ==
+      Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+      "Steady-state energy balance for incompressible liquid fluids is only
+       reasonable if also using steady-state mass balance!");
+  end if;
+
+  //
+  // Passing state variables
+  //
+  rho = liquid_pT.d
+    "Density of fluid in cell";
+  h = liquid_pT.h
+    "Specific enthalpy of fluid in cell";
+
+  //
+  // Mass balance
+  //
+  if type_overallMassBalance <>
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    dmass_dtau = -rho*cellGeometry.volume*liquid_pT.beta * der(T)
+      "Derivative of overall mass wrt time";
+  end if;
+
+  //
+  // Energy balance
+  //
+  if type_energyBalance <>
+    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
+    if neglectTermVp then
+      dU_dtau = rho*cellGeometry.volume*liquid_pT.cp*der(T) +
+        cellGeometry.volume*(1-liquid_pT.beta*T)*der(p)
+        "Derivative of enthalpy of fluid in cell wrt time";
+
+    else
+      dU_dtau = cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) +
+        cellGeometry.volume*(liquid_pT.beta*T)*der(p)
+        "Derivative of enthalpy of fluid in cell wrt time";
+
+    end if;
+  end if;
+
+end LiquidCell;

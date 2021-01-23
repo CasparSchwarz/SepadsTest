@@ -466,12 +466,12 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-76,88},{-64,76}},
+          extent={{-78,88},{-66,76}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-50,88},{-38,76}},
+          extent={{-52,88},{-40,76}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
@@ -481,7 +481,7 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-44,72},{-32,60}},
+          extent={{-46,72},{-34,60}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
@@ -491,12 +491,12 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-30,52},{-18,40}},
+          extent={{-32,52},{-20,40}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-24,66},{-12,54}},
+          extent={{-26,66},{-14,54}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
@@ -511,32 +511,32 @@ equation
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-2,84},{10,72}},
+          extent={{-4,84},{8,72}},
           lineColor={244,125,35},
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{12,82},{24,70}},
+          extent={{10,82},{22,70}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{30,72},{42,60}},
+          extent={{28,72},{40,60}},
           lineColor={244,125,35},
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{24,60},{36,48}},
+          extent={{22,60},{34,48}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{10,60},{22,48}},
+          extent={{8,60},{20,48}},
           lineColor={244,125,35},
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{-4,52},{8,40}},
+          extent={{-6,52},{6,40}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
@@ -546,27 +546,27 @@ equation
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{12,44},{24,32}},
+          extent={{10,44},{22,32}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{26,46},{38,34}},
+          extent={{24,46},{36,34}},
           lineColor={244,125,35},
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{42,44},{54,32}},
+          extent={{40,44},{52,32}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{46,56},{58,44}},
+          extent={{44,56},{56,44}},
           lineColor={244,125,35},
           fillColor={244,125,35},
           fillPattern=FillPattern.Solid),
         Ellipse(
-          extent={{60,46},{72,34}},
+          extent={{58,46},{70,34}},
           lineColor={153,204,0},
           fillColor={153,204,0},
           fillPattern=FillPattern.Solid)}),                      Diagram(

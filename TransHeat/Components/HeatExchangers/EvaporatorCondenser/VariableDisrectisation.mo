@@ -49,7 +49,7 @@ model VariableDisrectisation
   //
   // Definition of models
   //
-  PhaseSeperators.Seperators.PureFluid phaseSeparator(
+  WillBeRemoved.PureFluid phaseSeparator(
     final volume=volumeVLE,
     final area=areaVLE,
     final fixed_startValues=fixed_startValues,

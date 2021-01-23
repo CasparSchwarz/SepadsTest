@@ -1,0 +1,51 @@
+within TransHeat.Components.PhaseSeperators.Seperators;
+model BinaryFluid_GE_uvz
+  "Phase seperator of a binary mixture using a GE modell and depending on states u_m, v_m, and z_m"
+  extends BaseClasses.partialBinaryPhaseSeperator_GE(
+    redeclare final model ActivityModel =
+      Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol,
+    redeclare final model FlashCalculation =
+      Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_uvz);
+
+    /*
+  parameter TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1
+    "Type record of the VLE fluid of component 1"
+    annotation(Dialog(tab="General", group="Mixture"));
+  parameter TILMedia.VLEFluidTypes.TILMedia_Ethanol vleFluidType2
+    "Type record of the VLE fluid of component 2"
+    annotation(Dialog(tab="General", group="Mixture"));
+*/
+  //
+  // Definition of parameters describing advanced options
+  //
+  parameter Boolean debug_flash_ptz = false
+    "For debugging: Perform flash calculation based on p, T, and z_m with
+    properties gained from flash calculation based on u_m, v_m, and z_m"
+    annotation(Dialog(tab="Advanced", group="Debug"));
+
+  //
+  // Instanziation of models
+  //
+  TransHeat.Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE.Flash_pTz
+    debug_flash_pTz(
+    final vleFluidType1=vleFluidType1,
+    final vleFluidType2=vleFluidType2,
+    redeclare final model ActivityModel = ActivityModel,
+    final M=M,
+    final p=flash_calculation.p,
+    final T=flash_calculation.T,
+    final z_m=z_m,
+    final K_start=K_start,
+    final q_start=q_start) if debug_flash_ptz
+    "Model to perform flash calculation based on p, T, and z_m"
+    annotation (Placement(transformation(extent={{-16,-54},{16,-22}})));
+equation
+
+  //
+  // Pass through values from flash calculation
+  //
+  p = flash_calculation.p_
+    "Equilibrium pressure";
+  T = flash_calculation.T_
+    "Equilibrium temperature";
+end BinaryFluid_GE_uvz;

@@ -171,7 +171,7 @@ public
             TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ConstantPressureDrop
                          "Liquid heat exchanger | Constant pressure drop for entire tube")));
 
-  TransHeat.Components.Cells.Wall.WallCell[nCells_wall] wallCell(
+  TransHeat.WillBeRemoved.Wall.WallCell[nCells_wall] wallCell(
     redeclare each final model WallMaterial = WallMaterial,
     final TInitial=TInitial_wallCell,
     each final balancingWallElement=balancingWallElement,
@@ -186,7 +186,7 @@ public
       final volume=tubeGeometry.wallVolume*dl_wall)) "Tuber wall"
     annotation (Placement(transformation(extent={{-8,6},{8,14}})));
 
-  TransHeat.Components.Cells.Liquid.LiquidCell[nCells_liquid] liquidCell(
+  TransHeat.WillBeRemoved.Liquid.LiquidCell[nCells_liquid] liquidCell(
     final cellGeometry(
       final length=tubeGeometry.length*dl_liquid,
       final volume=tubeGeometry.innerVolume*dl_liquid,

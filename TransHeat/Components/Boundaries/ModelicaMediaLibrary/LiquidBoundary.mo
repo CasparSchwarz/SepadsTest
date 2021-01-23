@@ -10,7 +10,7 @@ model LiquidBoundary
   //
   // Definition of parameters defining the boundary type
   //
-  replaceable package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater
+  replaceable package Medium = Modelica.Media.Water.WaterIF97_R1pT
     constrainedby Modelica.Media.Interfaces.PartialMedium
     "Medium model"
     annotation (Dialog(tab="General", group="Boundary Type"),

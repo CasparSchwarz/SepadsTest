@@ -1,5 +1,2 @@
 FluidCell
-GasCellGeometry
-LiquidCellGeometry
-VLECellGeometry
-WallCellGeometry
+WallCell

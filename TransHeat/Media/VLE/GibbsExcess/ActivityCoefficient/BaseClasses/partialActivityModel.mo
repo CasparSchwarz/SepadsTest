@@ -7,7 +7,9 @@ partial model partialActivityModel
   //
   parameter Integer no_components = 2
     "Number of components"
-    annotation(Dialog(tab="General", group="Mixture"));
+    annotation (Dialog(tab="General", group="Mixture"),
+                Evaluate=true,
+                HideResult=true);
 
   //
   // Definition of inputs

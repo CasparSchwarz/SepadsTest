@@ -187,12 +187,14 @@ replaceable model MassTransfer_portMR =
       rotation=90,origin={-50,-42})));
 
 protected
-  SplitterJunctions.VLESplitterJunction vLeSplitterJunction_MR(
-    final n=nCells_sorbent,
-    final vleType=vleType) if allow_MassRecovery
-    "VLE splitter and junction model: Used for numerical reasons"
-    annotation (Placement(transformation(extent={{-10,-20},{10,20}},
-      rotation=270,origin={-50,-80})));
+  Fittings.SplitterJunctions.VLESplitterJunction vLeSplitterJunction_MR(final n
+      =nCells_sorbent, final vleType=vleType) if
+                              allow_MassRecovery
+    "VLE splitter and junction model: Used for numerical reasons" annotation (
+      Placement(transformation(
+        extent={{-10,-20},{10,20}},
+        rotation=270,
+        origin={-50,-80})));
 
   //
   // Definition of connectors

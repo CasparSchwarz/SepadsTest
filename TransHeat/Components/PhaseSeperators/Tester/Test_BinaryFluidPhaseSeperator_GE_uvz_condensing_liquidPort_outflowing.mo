@@ -1,7 +1,7 @@
 within TransHeat.Components.PhaseSeperators.Tester;
 model Test_BinaryFluidPhaseSeperator_GE_uvz_condensing_liquidPort_outflowing
   "Tester for phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m: Liquid Port"
-  extends Test_BinaryFluidPhaseSeperator_GE_uvz;
+  extends TILMediaLibrary.Tester.test_binaryPhaseSeperator_GE;
 
   //
   // Definition of boundaries
@@ -24,7 +24,7 @@ equation
   // Connections
   //
   connect(liquidBoundary.port, phaseSeperator.liquidPort) annotation (Line(
-      points={{-40,-40},{0,-40},{0,-17.6}},
+      points={{-40,-40},{0,-40},{0,-18}},
       color={0,140,72},
       thickness=0.5));
 

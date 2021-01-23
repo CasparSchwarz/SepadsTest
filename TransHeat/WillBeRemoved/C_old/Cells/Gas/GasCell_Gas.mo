@@ -99,10 +99,10 @@ public
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel_HeatPortA =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlpha
+            TransHeat.WillBeRemoved.Gas.ConstantAlpha
                          "Gas Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel_HeatPortA =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
+            TransHeat.WillBeRemoved.Gas.ConstantAlphaA
                          "Gas Cell | Constant alphaA for one fluid cell")));
   replaceable model HeatTransferModel_HeatPortB =
     TransHeat.WillBeRemoved.C_old.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
@@ -112,10 +112,10 @@ public
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel_HeatPortB =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlpha
+            TransHeat.WillBeRemoved.Gas.ConstantAlpha
                          "Gas Cell | Constant alpha for one fluid cell"),
                        choice(redeclare model HeatTransferModel_HeatPortB =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Gas.ConstantAlphaA
+            TransHeat.WillBeRemoved.Gas.ConstantAlphaA
                          "Gas Cell | Constant alphaA for one fluid cell")));
   replaceable model PressureDropModel =
     TransHeat.WillBeRemoved.C_old.Cells.TransportPhenomena.PressureDrop.Gas.ZeroPressureDrop
@@ -125,13 +125,13 @@ public
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ZeroPressureDrop
+            TransHeat.WillBeRemoved.PressureDrop.Gas.ZeroPressureDrop
                          "Gas cell | Zero pressure drop (e.g. 0 Pa"),
                        choice(redeclare model PressureDropModel =
-            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ConstantResistanceCoefficient
+            TransHeat.WillBeRemoved.PressureDrop.Gas.ConstantResistanceCoefficient
                          "Gas cell | Constant resistance coefficient for pressure drop calculation"),
                        choice(redeclare model PressureDropModel =
-            TransHeat.Components.Cells.TransportPhenomena.PressureDrop.Gas.ConstantResistanceCoefficient_VDI
+            TransHeat.WillBeRemoved.PressureDrop.Gas.ConstantResistanceCoefficient_VDI
                          "Gas cell | Constant resistance coefficient for pressure drop calculation according to VDI heat atlas")));
 
   //

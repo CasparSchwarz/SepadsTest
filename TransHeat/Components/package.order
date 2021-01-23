@@ -3,9 +3,11 @@ Cells
 ClosedAdsorbers
 Connectors
 Controller
+Fittings
 HeatExchangers
 HeatTransfers
+Machines
 MassTransfers
+Sensors
 PhaseSeperators
-SplitterJunctions
 Valves

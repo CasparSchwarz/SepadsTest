@@ -17,12 +17,13 @@ model test_HeatTransfer_constantAlphaA_AEqualB
   // Definition of boundaries
   //
 protected
-  TIL.OtherComponents.Thermal.MultiPortHeatBoundary multiPortHeatBoundaryA(
-    nPorts=100, TFixed=293.15)
+  Boundaries.Thermal.HeatSource[100] heatSink(
+    each boundaryType=TransHeat.Internals.Types.BoundaryThermal.Temperature)
     "Heat boundary at port A"
     annotation (Placement(transformation(extent={{-44,-6},{-36,6}})));
-  TIL.OtherComponents.Thermal.MultiPortHeatBoundary multiPortHeatBoundaryB(
-    nPorts=100, TFixed=363.15)
+  Boundaries.Thermal.HeatSource[100] heatSource(
+    each boundaryType=TransHeat.Internals.Types.BoundaryThermal.Temperature,
+    each T=363.15)
     "Heat boundary at port B"
     annotation (Placement(transformation(extent={{36,-6},{44,6}})));
 
@@ -30,15 +31,13 @@ equation
   //
   // Connections
   //
-  connect(multiPortHeatBoundaryA.heatPorts, heatTransfer.heatPortA) annotation (
-    Line(
-    points={{-40,0},{-10,0}},
-    color={204,0,0},
-    thickness=0.5));
-  connect(heatTransfer.heatPortB, multiPortHeatBoundaryB.heatPorts) annotation (
-    Line(
-    points={{10,0},{40,0}},
-    color={204,0,0},
-    thickness=0.5));
+  connect(heatSink.port, heatTransfer.heatPort_a) annotation (Line(
+      points={{-40,0},{-10,0}},
+      color={238,46,47},
+      thickness=1));
+  connect(heatTransfer.heatPort_b, heatSource.port) annotation (Line(
+      points={{10,0},{40,0}},
+      color={238,46,47},
+      thickness=1));
 
 end test_HeatTransfer_constantAlphaA_AEqualB;

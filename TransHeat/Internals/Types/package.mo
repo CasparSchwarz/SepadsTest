@@ -24,4 +24,15 @@ package Types "Package containing type definitions"
     Temperature
       "Temperature - Fixed temperature at boundary")
       "Type defining stream variables of media boundary";
+
+  type BalanceEquations = enumeration(
+    Transient_FreeInitial
+      "Transient balance equation - free initial state values",
+    Transient_FixedInitial
+      "Transient balance equation - fixed initial state values",
+    Transient_SteadyStateInitial
+      "Transient balance equation - steady-state initial state values",
+    SteadyState_FreeInitial
+      "Steady-state balance equation - free initial state values")
+    "Type defining balance equations used in control volumes";
 end Types;

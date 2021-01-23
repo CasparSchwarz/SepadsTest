@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses;
 partial model PartiaPlugFlowHeatTransfer
   "Base class for plug flow heat transfer models"
-  extends HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer;
+  extends HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer;
 
   //
   // Definition of parameters

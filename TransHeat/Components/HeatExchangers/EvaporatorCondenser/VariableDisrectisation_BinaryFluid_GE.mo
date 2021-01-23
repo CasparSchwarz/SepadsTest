@@ -83,7 +83,7 @@ model VariableDisrectisation_BinaryFluid_GE
   //
   // Definition of models
   //
-  Components.PhaseSeperators.Seperators.BinaryFluid_GE_uvz phaseSeperator(
+  PhaseSeperators.TILMediaLibrary.BinaryPhaseSeperator_GE phaseSeperator(
     final vleFluidType1=vleType1,
     final vleFluidType2=vleType2,
     redeclare final model ActivityModel = ActivityModel,

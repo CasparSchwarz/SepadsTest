@@ -7,14 +7,20 @@ model HeatTransfer
   //
   parameter Integer n_A(min=1) = 1
     "Number of heat ports A"
-    annotation(Dialog(tab = "General", group = "Discretisation"));
+    annotation (Dialog(tab = "General", group = "Discretisation"),
+                Evaluate=true,
+                HideResulte=true);
   parameter Integer n_B(min=1) = 1
     "Number of heat ports B"
-    annotation(Dialog(tab = "General", group = "Discretisation"));
+    annotation (Dialog(tab = "General", group = "Discretisation"),
+                Evaluate=true,
+                HideResulte=true);
 
   parameter Boolean use_alphaA_input = false
     "= true, if alphaA is given by input; otherwise, "
-    annotation(Dialog(tab = "General", group = "Heat transfer"));
+    annotation (Dialog(tab = "General", group = "Heat transfer"),
+                Evaluate=true,
+                HideResulte=true);
 
   //
   // Definition of models
@@ -22,16 +28,18 @@ model HeatTransfer
   replaceable model HeatTransfer =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model"
-    annotation(Dialog(tab = "General", group = "Heat transfer",
+    annotation (Dialog(tab = "General", group = "Heat transfer",
                enable = not use_alphaA_input),
                choices(choice(redeclare model HeatTransfer =
             TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
                          "Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
                        choice(redeclare model HeatTransfer =
             TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
-                         "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
+                         "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")),
+                Evaluate=true,
+                HideResulte=true);
 
 
   HeatTransfer heatTransfer if not use_alphaA_input
@@ -51,19 +59,21 @@ model HeatTransfer
         rotation=270,
         origin={0,40})));
 
-  TIL.Connectors.HeatPort heatPortA[n_A]
+  Connectors.Thermal.Port_a heatPort_a[n_A]
     "Heat port A"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  TIL.Connectors.HeatPort heatPortB[n_B]
+  Connectors.Thermal.Port_b heatPort_b[n_B]
     "Heat port B"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 
 protected
   Modelica.Blocks.Interfaces.RealInput alphaA_model(final unit="W/K")=
     heatTransfer.alphaA if not use_alphaA_input
-    "AlphaA calculated by heat transfer model";
+    "AlphaA calculated by heat transfer model"
+    annotation (HideResult = true);
   Modelica.Blocks.Interfaces.RealOutput alphaA_internal(final unit="W/K")
-    "AlphaA used for calculations";
+    "AlphaA used for calculations"
+    annotation (HideResult = true);
 
 equation
   //
@@ -87,19 +97,19 @@ equation
     // Number of heat ports A is less than number of heat ports B:
     // Connect multiple heat ports B with one heat port A!
     //
-    0 = sum(heatPortA.Q_flow) + sum(heatPortB.Q_flow)
+    0 =sum(heatPort_a.Q_flow) + sum(heatPort_b.Q_flow)
       "Overall energy balance";
 
     for i in 1:n_A-1 loop
-      0 = heatPortA[i].Q_flow +
-        sum(heatPortB[1+(i-1)*integer(n_B/n_A):i*integer(n_B/n_A)].Q_flow)
+      0 =heatPort_a[i].Q_flow + sum(heatPort_b[1 + (i - 1)*integer(n_B/n_A):i*
+        integer(n_B/n_A)].Q_flow)
         "N-1 energy balances";
     end for;
 
     for i in 1:n_A loop
       for j in 1:integer(n_B/n_A) loop
-        heatPortB[j+(i-1)*integer(n_B/n_A)].Q_flow = alphaA_internal/n_B *
-          (heatPortB[j+(i-1)*integer(n_B/n_A)].T - heatPortA[i].T)
+        heatPort_b[j + (i - 1)*integer(n_B/n_A)].Q_flow = alphaA_internal/n_B*(
+          heatPort_b[j + (i - 1)*integer(n_B/n_A)].T - heatPort_a[i].T)
           "Heat flow calculation depending on discretisation";
       end for;
     end for;
@@ -109,19 +119,19 @@ equation
     // Number of heat ports A is greater than number of heat ports B:
     // Connect multiple heat ports A with one heat port B!
     //
-    0 = sum(heatPortA.Q_flow) + sum(heatPortB.Q_flow)
+    0 =sum(heatPort_a.Q_flow) + sum(heatPort_b.Q_flow)
       "Overall energy balance";
 
     for i in 1:n_B-1 loop
-      0 = heatPortB[i].Q_flow +
-        sum(heatPortA[1+(i-1)*integer(n_A/n_B):i*integer(n_A/n_B)].Q_flow)
+      0 =heatPort_b[i].Q_flow + sum(heatPort_a[1 + (i - 1)*integer(n_A/n_B):i*
+        integer(n_A/n_B)].Q_flow)
         "N-1 energy balances";
     end for;
 
     for i in 1:n_B loop
       for j in 1:integer(n_A/n_B) loop
-        heatPortA[j+(i-1)*integer(n_A/n_B)].Q_flow = alphaA_internal/n_A *
-          (heatPortA[j+(i-1)*integer(n_A/n_B)].T - heatPortB[i].T)
+        heatPort_a[j+(i-1)*integer(n_A/n_B)].Q_flow =alphaA_internal/n_A*(
+          heatPort_a[j + (i - 1)*integer(n_A/n_B)].T - heatPort_b[i].T)
           "Heat flow calculation depending on discretisation";
       end for;
     end for;
@@ -130,18 +140,17 @@ equation
     // Number of heat ports A equals number of heat ports B:
     // Connect one heat port A with one heat port B!
     //
-    0 = sum(heatPortA.Q_flow) + sum(heatPortB.Q_flow)
+    0 =sum(heatPort_a.Q_flow) + sum(heatPort_b.Q_flow)
       "Overall energy balance";
 
     for i in 1:n_A-1 loop
-      0 = heatPortA[i].Q_flow + heatPortB[i].Q_flow
+      0 =heatPort_a[i].Q_flow + heatPort_b[i].Q_flow
         "N-1 energy balances";
     end for;
 
     for i in 1:n_A loop
-      heatPortB[i].Q_flow = alphaA_internal/n_A *
-        (heatPortB[i].T - heatPortA[i].T)
-        "Heat flow calculation depending on discretisation";
+      heatPort_b[i].Q_flow = alphaA_internal/n_A*(heatPort_b[i].T - heatPort_a[
+        i].T) "Heat flow calculation depending on discretisation";
     end for;
 
   end if;
@@ -152,6 +161,9 @@ equation
   connect(alphaA_internal, alphaA_input);
   connect(alphaA_internal, alphaA_model);
 
+  //
+  // Annotations
+  //
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,
             -40},{100,40}}),
                         graphics={Rectangle(

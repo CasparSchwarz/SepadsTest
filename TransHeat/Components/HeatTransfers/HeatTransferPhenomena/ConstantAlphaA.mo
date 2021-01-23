@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatTransfers.HeatTransferPhenomena;
 model ConstantAlphaA
   "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA"
-  extends PartialHeatTransfer(
+  extends BaseClasses.PartialHeatTransfer(
     final computeTransportProperties = false,
     final useAlphaAState = false);
 
