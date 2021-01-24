@@ -161,15 +161,15 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
           constantAlphaA=alphaA_evp),
     final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_NS_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_WE_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (final constantR=1e12),
+        WillBeRemoved.Gas.Wall.ConstantR (
+         final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.05),
     redeclare final model PressureDropModel_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     final nCells_sorbent_adsorber=1,
     final nCells_wall_adsorber=20,
     final nCells_liquid_adsorber=20,
@@ -189,12 +189,14 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
     final c_sorbent=1000,
     redeclare final model WorkingPair = WorkingPair (final use_CharCurveLimiter=true, final A_min=0),
     redeclare final model MassTransfer_portA_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         final m_sorbent=m_sorbent/oneBedAdHT.nCells_sorbent_adsorber,
         final r_sorbent = if use_LanzerathAdsorber then 0.00045 else d_sorbent/2,
         final D=D_des),
     redeclare final model MassTransfer_portB_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         final m_sorbent=m_sorbent/oneBedAdHT.nCells_sorbent_adsorber,
         final r_sorbent = if use_LanzerathAdsorber then 0.00045 else d_sorbent/2,
         final D=D_ads),
@@ -203,15 +205,15 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_adsorber),
     redeclare final model WallHeatTransferModel_NS_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
     redeclare final model WallHeatTransferModel_WE_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (final constantR=1e12),
+        WillBeRemoved.Gas.Wall.ConstantR (
+         final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.033885),
     redeclare final model PressureDropModel_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     TInitial_adsorber=T_med_start,
     xInitial=0.05,
     TInitial_wallCell1_adsorber=T_med_start,
@@ -228,15 +230,15 @@ model OneBedAdHT_2Phases_SG_Water_MUSCOD
           constantAlphaA=alphaA_cond),
     final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_NS_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_WE_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (final constantR=1e12),
+        WillBeRemoved.Gas.Wall.ConstantR (
+         final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
         (                                                                                final coilDiameter=0.05),
     redeclare final model PressureDropModel_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     TInitial_VLE_evap=T_med_start,
     TInitial_wallCell1_evap=T_med_start,
     TInitial_wallCellN_evap=T_med_start,

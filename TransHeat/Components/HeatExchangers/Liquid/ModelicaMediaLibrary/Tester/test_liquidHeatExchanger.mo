@@ -1,0 +1,45 @@
+within TransHeat.Components.HeatExchangers.Liquid.ModelicaMediaLibrary.Tester;
+model test_liquidHeatExchanger "Model to test liquid heat exchanger"
+  extends Modelica.Icons.Example;
+  LiquidHeatExchanger liquidHeatExchanger(
+    no_components=1,
+    no_cells_liquid=20,
+    heatExchangerGeometry(length=7),
+    redeclare model HeatTransferModel_TubeSide =
+        TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+    redeclare model HeatTransferModel_WE =
+        Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model PressureDropModel =
+        TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+    pInitial_liquidCell_1=100000,
+    TInitial_liquidCell_1=303.15,
+    TInitial_liquidCell_N=308.15,
+    TInitial_wallCell_1=373.15,
+    TInitial_wallCell_N=363.15,
+    redeclare package Medium = Modelica.Media.Water.WaterIF97_R1pT)
+    "Heat exchanger model"
+    annotation (Placement(transformation(extent={{-10,-4},{10,4}})));
+  Boundaries.ModelicaMediaLibrary.LiquidBoundary inletBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
+
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    m_flow=-0.001,
+    V_flow=-10/1000/60,
+    T=303.15) "Inlet of heat exchanger"
+    annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
+  Boundaries.ModelicaMediaLibrary.LiquidBoundary outletBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    p=100000,
+    m_flow=0) "Outlet boundary"
+    annotation (Placement(transformation(extent={{30,-10},{50,10}})));
+equation
+  connect(inletBoundary.port, liquidHeatExchanger.port_a) annotation (Line(
+      points={{-40,0},{-10,0}},
+      color={28,108,200},
+      thickness=1));
+  connect(liquidHeatExchanger.port_b, outletBoundary.port) annotation (Line(
+      points={{9.8,0},{40,0}},
+      color={28,108,200},
+      thickness=1));
+end test_liquidHeatExchanger;

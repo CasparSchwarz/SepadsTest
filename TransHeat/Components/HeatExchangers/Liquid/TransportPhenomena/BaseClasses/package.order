@@ -1,4 +1,2 @@
-PartialLiquidHeatTransfer
-PartialWallHeatTransfer
-PartiaPlugFlowHeatTransfer
+partialHeatTransferCoefficient
 PartialPressureDrop

@@ -14,16 +14,16 @@ model Test_Tube_SameDiscretisation_AB
   //
   // Definition of models
   //
-  VariableDisrectisation SorpLibTube(
+  ModelicaMediaLibrary.VariableDisrectisation SorpLibTube(
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
     tubeGeometry(length=10),
     redeclare model TubeSideHeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
+        TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
+
     balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
-    redeclare model HeatTransferModel_NS =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR,
-    redeclare model HeatTransferModel_WE =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model HeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR,
+    redeclare model HeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR (
+          constantR=1e12),
     nCells_liquid=20,
     nCells_wall=20,
     TInitial_wallCell1=303.15,

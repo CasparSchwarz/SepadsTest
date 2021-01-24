@@ -54,12 +54,12 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=150),
     redeclare model WallHeatTransferModel_NS =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
     redeclare model WallHeatTransferModel_WE =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        WillBeRemoved.Gas.Wall.ConstantR (
           constantR=1e12),
     redeclare model TubeSideHeatTransferModel =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     TInitial=303.15,
     xInitial={0.05,0.05},
     vleType1=sim.vleFluidType1,

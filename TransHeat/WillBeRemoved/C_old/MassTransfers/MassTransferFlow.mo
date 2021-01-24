@@ -16,19 +16,19 @@ public
     "Mass transfer model"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_dp =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_ConstantCoefficient
+            TransHeat.WillBeRemoved.dp_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_ConstantSpecificCoefficient
+            TransHeat.WillBeRemoved.dp_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_LaminarFlow
+            TransHeat.WillBeRemoved.dp_LaminarFlow
                          "Mass Transfer | Mass transfer coefficient of laminar flows for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_DarcyPorousMedia
+            TransHeat.WillBeRemoved.dp_DarcyPorousMedia
                          "Mass Transfer | Mass transfer in porous media following Darcy's law for pressure-driven mass transfer"),
                        choice(redeclare model MassTransfer_dp =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dp_DarcyPackedBedSphere
+            TransHeat.WillBeRemoved.dp_DarcyPackedBedSphere
                          "Mass Transfer | Mass transfer in packed beds with spheres following Darcy's law for pressure-driven mass transfer")));
 
 equation

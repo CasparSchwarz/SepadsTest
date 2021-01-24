@@ -18,19 +18,19 @@ model Test_EvpCon_AB_SorpLib
   VariableDisrectisation EvpCon(
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
     redeclare model HeatTransferModel_WE =
-        Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+        WillBeRemoved.Gas.Wall.ConstantR (                     constantR=1e12),
     nCells_liquid=20,
     nCells_wall=20,
     evpConGeometry(length=10),
     redeclare model PressureDropModel =
-        Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     redeclare model VLESideHeatTransferModel =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=250),
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NSandWE,
     redeclare model TubeSideHeatTransferModel =
-        Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
+        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
     redeclare model HeatTransferModel_NS =
-        Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
     TInitial_wallCell1=303.15,
     TInitial_wallCellN=303.15,
     TInitial_liquidCell1=283.15,

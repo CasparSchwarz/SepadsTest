@@ -23,10 +23,26 @@ model LiquidCell
                 Hide=true);
 
   //
+  // Definition of outputs
+  //
+  output Cells.TransportPhenomena.PropertyRecord.FluidCellProperties
+    fluidProperties(
+      final T = T,
+      final rho = rho,
+      final lambda = if calc_propertyRecord then liquid_pT.transp.lambda else -1,
+      final eta = if calc_propertyRecord then liquid_pT.transp.eta else -1,
+      final Pr= if calc_propertyRecord then liquid_pT.transp.Pr else -1,
+      final m_flow_portA = port_a.m_flow,
+      final m_flow_portB = port_b.m_flow)
+    "Record containing fluid properties required by models of transport phenomena"
+    annotation (Dialog(tab = "General", group = "Outputs",enable=false));
+
+  //
   // Definition of media models
   //
   TILMedia.Liquid_pT liquid_pT(
     final liquidType=liquidType,
+    final computeTransportProperties=calc_propertyRecord,
     final p=p,
     final T=T,
     final xi=xi)

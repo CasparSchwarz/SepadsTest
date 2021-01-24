@@ -95,22 +95,26 @@ model TwoBedChiller_SG_WaterEtOH_MUSCOD
     final z_i_start_evap=z_i_start_evap,
     T_guess_evap=T_low_start,
     redeclare final model MassTransfer_comp1_portA_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         final m_sorbent=m_sorbent,
         final r_sorbent(displayUnit="mm") = 0.00045,
         final D=D_des_comp1),
     redeclare final model MassTransfer_comp2_portA_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         final m_sorbent=m_sorbent,
         final r_sorbent(displayUnit="mm") = 0.00045,
         final D=D_des_comp2),
     redeclare final model MassTransfer_comp1_portB_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         final m_sorbent=m_sorbent,
         final r_sorbent(displayUnit="mm") = 0.00045,
         final D=D_ads_comp1),
     redeclare final model MassTransfer_comp2_portB_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         final m_sorbent=m_sorbent,
         final r_sorbent(displayUnit="mm") = 0.00045,
         final D=D_ads_comp2),
@@ -121,15 +125,15 @@ model TwoBedChiller_SG_WaterEtOH_MUSCOD
           constantAlphaA=alphaA_evp),
     final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_NS_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Gas.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_WE_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (final constantR=1e12),
+        Gas.Wall.ConstantR (
+         final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.05),
     redeclare final model PressureDropModel_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     TInitial_wallCell1_evap=T_low_start,
     TInitial_wallCellN_evap=T_low_start,
     TInitial_liquidCell1_evap=T_low_start,
@@ -143,15 +147,15 @@ model TwoBedChiller_SG_WaterEtOH_MUSCOD
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (final
           constantAlphaA=alphaA_adsorber),
     redeclare final model WallHeatTransferModel_NS_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Gas.Wall.LambdaCircular_GeometryBased,
     redeclare final model WallHeatTransferModel_WE_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (final constantR=1e12),
+        Gas.Wall.ConstantR (
+         final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.033885),
     redeclare final model PressureDropModel_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     TInitial_adsorber=T_med_start,
     xInitial={0.1,0.1},
     TInitial_wallCell1_adsorber=T_med_start,
@@ -167,14 +171,14 @@ model TwoBedChiller_SG_WaterEtOH_MUSCOD
           constantAlphaA=alphaA_cond),
     final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_NS_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Gas.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_WE_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (final constantR=1e12),
+        Gas.Wall.ConstantR (
+         final constantR=1e12),
     redeclare final model TubeSideHeatTransferModel_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
     redeclare final model PressureDropModel_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     TInitial_wallCell1_cond=T_med_start,
     TInitial_wallCellN_cond=T_med_start,
     TInitial_liquidCell1_cond=T_med_start,

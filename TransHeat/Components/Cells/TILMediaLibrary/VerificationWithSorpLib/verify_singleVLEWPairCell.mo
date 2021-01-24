@@ -57,11 +57,11 @@ model verify_singleVLEWPairCell
         Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy
         (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
           type_SpecEnthalpySorptive=TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_VLE),
-
     xInitial=WPair_SorpLib.xInitial,
     redeclare TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType,
     nPorts_B=1) "Model as implemented in TransHeat library"
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
+
   Boundaries.TILMediaLibrary.VLEBoundary vLEBoundary(
     boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.MassFlow,
     boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
@@ -108,8 +108,8 @@ equation
       points={{-30,-60},{-7,-60}},
       color={0,140,72},
       thickness=1));
-  connect(stepVLEBoundary1.y, vLEBoundary.m_flow_input) annotation (Line(points
-        ={{-44.5,42},{-38,42},{-38,-56},{-31.2,-56}}, color={0,0,127}));
+  connect(stepVLEBoundary1.y, vLEBoundary.m_flow_input) annotation (Line(points=
+         {{-44.5,42},{-38,42},{-38,-56},{-31.2,-56}}, color={0,0,127}));
   connect(WPair_TH.port_b[1], vLEBoundary1.port) annotation (Line(
       points={{5.2,-60},{30,-60}},
       color={0,140,72},

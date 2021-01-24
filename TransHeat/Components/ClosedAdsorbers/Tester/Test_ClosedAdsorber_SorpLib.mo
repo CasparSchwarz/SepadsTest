@@ -25,18 +25,18 @@ model Test_ClosedAdsorber_SorpLib
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
     redeclare model WallHeatTransferModel_WE =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        WillBeRemoved.Gas.Wall.ConstantR (
           constantR=1e12),
     redeclare model PressureDropModel =
-        HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     redeclare model TubeSideHeatTransferModel =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     redeclare model WorkingPair =
         WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
           type_isotherm=Internals.Types.Isotherm.Classical),
     balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
     redeclare model WallHeatTransferModel_NS =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        WillBeRemoved.Gas.Wall.ConstantR (
           constantR=100),
     nCells_sorbent=1,
     TInitial=303.15,

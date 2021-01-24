@@ -35,4 +35,15 @@ package Types "Package containing type definitions"
     SteadyState_FreeInitial
       "Steady-state balance equation - free initial state values")
     "Type defining balance equations used in control volumes";
+
+  type PositionProperties = enumeration(
+    Average
+      "Calculate average properties",
+    ActualInlet
+      "Use properties of actual inlet port",
+    PortA
+      "Use properties at port A",
+    PortB
+      "Use properties at port B")
+    "Type defining how properties are calculated for models of transport phenomena";
 end Types;

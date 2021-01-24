@@ -25,21 +25,23 @@ model Test_ClosedAdsorber_InternalDiffusion_ExternalDiffusion_SorpLib
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
     redeclare model WallHeatTransferModel_WE =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        WillBeRemoved.Gas.Wall.ConstantR (
           constantR=1e12),
     redeclare model PressureDropModel =
-        HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     redeclare model TubeSideHeatTransferModel =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NSandWE,
     redeclare model WallHeatTransferModel_NS =
-        HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        WillBeRemoved.Gas.Wall.ConstantR (
           constantR=100),
     is_activelyCloseable=true,
     redeclare model MassTransfer_portA =
-        MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
+        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (
+                                                          r_sorbent=0.0007),
     redeclare model MassTransfer_portB =
-        MassTransfers.MassTransferPhenomena.dx_Glueckauf (r_sorbent=0.0007),
+        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (
+                                                          r_sorbent=0.0007),
     nCells_sorbent=1,
     redeclare model WorkingPair_diffusion =
         WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (

@@ -4,13 +4,13 @@ model verify_WallCell
   extends Modelica.Icons.Example;
   WallCell wallCell_TH(
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NoResistances,
-
     redeclare model HeatTransferModel_NS =
         TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
     redeclare model HeatTransferModel_WE =
         TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
     TInitial=323.15) "Wall cell implemented in library TransHeat"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
+
   Boundaries.Thermal.HeatSource heatSource(boundaryType=TransHeat.Internals.Types.BoundaryThermal.HeatFlow)
     annotation (Placement(transformation(extent={{-50,40},{-30,60}})));
   Boundaries.Thermal.HeatSource heatSource1(boundaryType=TransHeat.Internals.Types.BoundaryThermal.HeatFlow,

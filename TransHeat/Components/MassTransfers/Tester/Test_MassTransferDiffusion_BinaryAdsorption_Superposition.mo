@@ -29,7 +29,7 @@ model Test_MassTransferDiffusion_BinaryAdsorption_Superposition
   //
   // Definition of boundaries
   //
-  MassTransferDiffusion_BinaryAdsorption_Superposition massTransfer(
+  TILMediaLibrary.VLEBinaryMassTransfer_Superposition massTransfer(
     is_activelyCloseable=true,
     is_flapValve=true,
     is_flowAB=true,
@@ -40,15 +40,15 @@ model Test_MassTransferDiffusion_BinaryAdsorption_Superposition
     vleType1=sim.vleFluidType1,
     vleType2=sim.vleFluidType2,
     calculate_equilibriumPropertiesInternally=true,
-    redeclare model MassTransfer_comp1_dx = MassTransferPhenomena.dx_Glueckauf
-        (r_sorbent=0.00045),
-    redeclare model MassTransfer_comp2_dx = MassTransferPhenomena.dx_Glueckauf
-        (r_sorbent=0.00045),
+    redeclare model MassTransfer_comp1_dx =
+        TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=0.00045),
+    redeclare model MassTransfer_comp2_dx =
+        TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=0.00045),
     redeclare model WorkingPair_comp1 =
         WillBeRemoved.Media_RS.H2O_Silicagel123_Schawe,
     redeclare model WorkingPair_comp2 =
         WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl)
-                                                      "Mass transfer model"
+    "Mass transfer model"
     annotation (Placement(transformation(extent={{20,20},{-20,-20}})));
 
 protected

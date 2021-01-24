@@ -1,0 +1,20 @@
+within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PropertyRecord;
+record geometry
+  "Record containing all relevant geometric properties to calculate pressure
+  losses and heat transfer coefficients of a liquid heat exchanger"
+  extends Internals.ClassTypes.Record;
+
+  //
+  // Definition of variables
+  //
+  Modelica.SIunits.Temperature T
+    "Temperature of wall cell";
+  Modelica.SIunits.Density rho
+    "Density of wall cell";
+
+  Modelica.SIunits.SpecificHeatCapacity c
+    "Heat capacity of wall cell";
+
+  Modelica.SIunits.ThermalConductivity lambda
+    "Thermal conductivity of wall cell";
+end geometry;

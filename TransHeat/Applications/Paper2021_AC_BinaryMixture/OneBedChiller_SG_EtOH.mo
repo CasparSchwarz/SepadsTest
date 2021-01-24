@@ -31,7 +31,7 @@ model OneBedChiller_SG_EtOH
     "Model of the onr-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
-  Components.Controller.PhaseTimeController.TwoBedAdsorptionChiller_CycleCount
+  Components.Controller.PhaseTimeController.AdsorptionChiller.TwoBedAdsorptionChiller_CycleCount
     cycleController(
     T_low=T_low,
     T_med=T_med,

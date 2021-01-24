@@ -91,7 +91,7 @@ model TwoBedAdHT_6Phases_PDgPH_SG_Water
     "Model of the two-bed adsorption heat transformer"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
-  Components.Controller.PhaseTimeController.TwoBedlAdsorptionHeatTransformer_6Phases_PDgPH_CycleCount
+  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.TwoBedlAdsorptionHeatTransformer_6Phases_PDgPH_CycleCount
     cycleController(
     T_low=T_low,
     T_medium=T_med,

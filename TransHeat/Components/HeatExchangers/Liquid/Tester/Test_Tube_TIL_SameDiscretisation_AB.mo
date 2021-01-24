@@ -14,30 +14,14 @@ model Test_Tube_TIL_SameDiscretisation_AB
   //
   // Definition of models
   //
-  VariableDisrectisation SorpLibTube(
-    redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
-    tubeGeometry(length=10),
-    redeclare model TubeSideHeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
-    balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
-    redeclare model HeatTransferModel_NS =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR,
-    redeclare model HeatTransferModel_WE =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
-    nCells_liquid=20,
-    nCells_wall=20,
-    TInitial_wallCell1=303.15,
-    TInitial_wallCellN=303.15,
-    TInitial_liquidCell1=283.15,
-    TInitial_liquidCellN=283.15)
-    "Model of a tube using finite volume approach for balancing"
-    annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   TIL.LiquidComponents.Tubes.Tube TILTube(
     tubeGeometry(wallThickness=0.001, length=10),
     redeclare model TubeSideHeatTransferModel =
         TIL.LiquidComponents.Tubes.TransportPhenomena.HeatTransfer.ConstantAlphaA
         (constantAlphaA=25),
+    redeclare model PressureDropModel =
+        TIL.LiquidComponents.Tubes.TransportPhenomena.PressureDrop.SwameeJain,
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
     enableHeatPorts=true,
     initLiquid="linearTemperatureDistribution",
@@ -54,25 +38,44 @@ model Test_Tube_TIL_SameDiscretisation_AB
   //
   // Definition of boundaries
   //
-protected
-  TIL.LiquidComponents.Boundaries.Boundary boundary_inlet1(
-    boundaryType="m_flow",
-     m_flowFixed=-0.001)
-     "Boundary at inlet of fluid cell"
-    annotation (Placement(transformation(extent={{-44,40},{-36,60}})));
-  TIL.LiquidComponents.Boundaries.Boundary boundary_outlet1(
-    boundaryType="p")
-    "Boundary at outlet of fluid cell"
-    annotation (Placement(transformation(extent={{36,40},{44,60}})));
-  TIL.OtherComponents.Thermal.HeatBoundary heatBoundary1[20](
-    Q_flowFixed=-100,
-    boundaryType="T",
-    TFixed=373.15) "Heat source boundary of fluid cell" annotation (
-      Placement(transformation(
-        extent={{-4,-6},{4,6}},
-        rotation=90,
-        origin={0,70})));
 
+  TILMediaLibrary.LiquidHeatExchanger liquidHeatExchanger(
+    no_components=1,
+    no_cells_liquid=20,
+    heatExchangerGeometry(length=10),
+    redeclare model HeatTransferModel_TubeSide =
+        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (constantAlphaA=
+            25/20),
+    redeclare model HeatTransferModel_NS =
+        Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR,
+    redeclare model HeatTransferModel_WE =
+        Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model PressureDropModel =
+        TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+    pInitial_liquidCell_1=100000,
+    TInitial_liquidCell_1=283.15,
+    TInitial_liquidCell_N=283.15,
+    TInitial_wallCell_1=303.15,
+    TInitial_wallCell_N=303.15) "Heat exchanger model"
+    annotation (Placement(transformation(extent={{-10,6},{10,14}})));
+  Boundaries.TILMediaLibrary.LiquidBoundary inletBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.MassFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    m_flow=-0.001,
+    V_flow=-10/1000/60,
+    T=298.15) "Inlet of heat exchanger"
+    annotation (Placement(transformation(extent={{-50,0},{-30,20}})));
+  Boundaries.TILMediaLibrary.LiquidBoundary outletBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    p=101300,
+    m_flow=0,
+    T=298.15) "Outlet boundary"
+    annotation (Placement(transformation(extent={{30,0},{50,20}})));
+  Boundaries.Thermal.HeatSource heatSource[20](each boundaryType=TransHeat.Internals.Types.BoundaryThermal.Temperature,
+      each T=373.15)
+    annotation (Placement(transformation(extent={{-18,26},{2,46}})));
+protected
   TIL.LiquidComponents.Boundaries.Boundary boundary_inlet2(
     boundaryType="m_flow",
      m_flowFixed=-0.001)
@@ -95,18 +98,6 @@ equation
   //
   // Connections
   //
-  connect(boundary_inlet1.port,SorpLibTube. portA) annotation (Line(
-      points={{-40,50},{-10,50}},
-      color={0,170,238},
-      thickness=0.5));
-  connect(SorpLibTube.portB, boundary_outlet1.port) annotation (Line(
-      points={{10,50},{40,50}},
-      color={0,170,238},
-      thickness=0.5));
-  connect(heatBoundary1.heatPort,SorpLibTube. heatPort) annotation (Line(
-      points={{0,70},{0,55}},
-      color={204,0,0},
-      thickness=0.5));
   connect(boundary_inlet2.port, TILTube.portA) annotation (Line(
       points={{-40,-50},{-8,-50}},
       color={0,170,238},
@@ -123,5 +114,17 @@ equation
   //
   // Annotations
   //
+  connect(inletBoundary.port, liquidHeatExchanger.port_a) annotation (Line(
+      points={{-40,10},{-10,10}},
+      color={28,108,200},
+      thickness=1));
+  connect(liquidHeatExchanger.port_b, outletBoundary.port) annotation (Line(
+      points={{9.8,10},{40,10}},
+      color={28,108,200},
+      thickness=1));
+  connect(heatSource.port, liquidHeatExchanger.heatPort) annotation (Line(
+      points={{-8,36},{0,36},{0,14}},
+      color={238,46,47},
+      thickness=1));
   annotation (experiment(StopTime=1000));
 end Test_Tube_TIL_SameDiscretisation_AB;

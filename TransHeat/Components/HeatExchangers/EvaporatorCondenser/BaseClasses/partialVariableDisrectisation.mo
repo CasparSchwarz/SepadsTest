@@ -98,72 +98,72 @@ public
                          "VLE Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
 
   replaceable model TubeSideHeatTransferModel =
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+    TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
     constrainedby
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
+    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialLiquidHeatTransfer
     "Tube side heat transfer model"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model TubeSideHeatTransferModel =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
                          "Liquid heat exchanger | Constant alpha for each cell"),
                        choice(redeclare model TubeSideHeatTransferModel =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
                          "Liquid heat exchanger | Constant alphaA for entire tube"),
                        choice(redeclare model TubeSideHeatTransferModel =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
                          "Liquid heat exchanger | Sieder-Tate correlation"),
                        choice(redeclare model TubeSideHeatTransferModel =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
                          "Liquid heat exchanger | Schmidt-Korrelation")));
 
   replaceable model HeatTransferModel_NS =
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+    TransHeat.WillBeRemoved.Gas.Wall.ConstantR
     constrainedby
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction of wall"
     annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.WillBeRemoved.Gas.Wall.ConstantR
                          "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaPlain_GeometryBased
                          "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
                          "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model HeatTransferModel_WE =
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+    TransHeat.WillBeRemoved.Gas.Wall.ConstantR
     constrainedby
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
+    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction of wall"
     annotation(Dialog(tab = "General", group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.WillBeRemoved.Gas.Wall.ConstantR
                          "Liquid heat exchanger wall | Constant heat transfer resistance of entire wall"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaPlain_GeometryBased
                          "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
                          "Liquid heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
 
   replaceable model PressureDropModel =
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+    TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
     constrainedby
-    TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.BaseClasses.PartialPressureDrop
+    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialPressureDrop
     "Pressure drop model"
     annotation(Dialog(tab = "General",
                       group = "Heat transfer and pressure drop"),
                choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop
+            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
                          "Liquid heat exchanger | Zero pressure drop (e.g. 0 Pa)"),
                        choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ConstantPressureDrop
+            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.ConstantPressureDrop
                          "Liquid heat exchanger | Constant pressure drop for entire tube")));
 
-  Liquid.VariableDisrectisation tube(
+  Liquid.ModelicaMediaLibrary.VariableDisrectisation tube(
     final nCells_wall=nCells_wall,
     final nCells_liquid=nCells_liquid,
     final balancingWallElement=balancingWallElement,
@@ -194,8 +194,8 @@ public
     final steadyStateContinuity=steadyStateContinuity,
     final steadyStateEnergy=steadyStateEnergy,
     redeclare final model WallMaterial = WallMaterial,
-    redeclare final model TubeSideHeatTransferModel =
-      TubeSideHeatTransferModel,
+    redeclare final model TubeSideHeatTransferModel = TubeSideHeatTransferModel,
+
     redeclare final model HeatTransferModel_NS = HeatTransferModel_NS,
     redeclare final model HeatTransferModel_WE = HeatTransferModel_WE,
     redeclare final model PressureDropModel = PressureDropModel)

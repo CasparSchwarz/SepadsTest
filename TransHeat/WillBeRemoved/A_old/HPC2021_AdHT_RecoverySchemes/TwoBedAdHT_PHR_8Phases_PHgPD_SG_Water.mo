@@ -95,7 +95,7 @@ model TwoBedAdHT_PHR_8Phases_PHgPD_SG_Water
     "Model of the two-bed adsorption heat transformer"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
-  Components.Controller.PhaseTimeController.TwoBedlAdsorptionHeatTransformer_HR_8Phases_PHgPD_CycleCount
+  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.TwoBedlAdsorptionHeatTransformer_HR_8Phases_PHgPD_CycleCount
     cycleController(
     T_low=T_low,
     T_medium=T_med,
@@ -107,8 +107,7 @@ model TwoBedAdHT_PHR_8Phases_PHgPD_SG_Water
     t_pc_ph=t_pc_ph,
     t_des_ph=t_des_ph,
     t_des_use=t_des_use,
-    t_HR_A2tA1=t_HR_A2tA1)
-    "Model of the cycle controller"
+    t_HR_A2tA1=t_HR_A2tA1) "Model of the cycle controller"
     annotation (Placement(transformation(extent={{-60,-20},{-20,20}})));
 
   //

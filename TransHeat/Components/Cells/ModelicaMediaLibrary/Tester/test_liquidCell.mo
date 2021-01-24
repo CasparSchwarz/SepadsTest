@@ -12,7 +12,7 @@ model test_liquidCell "Model to test liquid cell"
   replaceable package Medium_pT =
     Modelica.Media.Water.WaterIF97_R1pT
     "Medium model for liquid cells based in states p, T, and xi";
-//
+
 //  replaceable package Medium_ph =
 //    Modelica.Media.Water.ConstantPropertyLiquidWater
 //    "Medium model for liquid cells based in states p, h, and xi";

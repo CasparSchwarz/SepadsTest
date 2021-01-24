@@ -28,10 +28,26 @@ model VLECell "Model of a homogenous VLE cell"
                 HideResult = true);
 
   //
+  // Definition of outputs
+  //
+  output Cells.TransportPhenomena.PropertyRecord.FluidCellProperties
+    fluidProperties(
+      final T = T,
+      final rho = rho,
+      final lambda = if calc_propertyRecord then vleFluid_ph.transp.lambda else -1,
+      final eta = if calc_propertyRecord then vleFluid_ph.transp.eta else -1,
+      final Pr= if calc_propertyRecord then vleFluid_ph.transp.Pr else -1,
+      final m_flow_portA = port_a.m_flow,
+      final m_flow_portB = port_b.m_flow)
+    "Record containing fluid properties required by models of transport phenomena"
+    annotation (Dialog(tab = "General", group = "Outputs",enable=false));
+
+  //
   // Definition of media models
   //
   TILMedia.VLEFluid_ph vleFluid_ph(
     final vleFluidType=vleFluidType,
+    final computeTransportProperties=calc_propertyRecord,
     final p=p,
     final h=h,
     final xi=xi)

@@ -26,6 +26,11 @@ partial model partialFluidCell
                 choices(choice=true "p, h, and xi", choice=false "p, T, and xi"),
                 Evaluate=true,
                 HideResult = true);
+  parameter Boolean calc_propertyRecord = false
+    "= true, if property record is calculated for models of transport phenomena"
+    annotation (Dialog(tab="Media", group="General"),
+                Evaluate=true,
+                HideResult = true);
 
   //
   // Definition of parameters describing the initialisation

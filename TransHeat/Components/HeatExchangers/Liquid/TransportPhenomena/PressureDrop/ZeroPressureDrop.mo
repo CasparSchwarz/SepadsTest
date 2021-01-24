@@ -1,8 +1,8 @@
 within TransHeat.Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop;
 model ZeroPressureDrop
-  "Liquid heat exchanger | Zero pressure drop (e.g. 0 Pa)"
+  "Liquid heat exchanger | Zero pressure drop (i.e., 0 Pa)"
   extends BaseClasses.PartialPressureDrop(
-      final computeTransportProperties=false);
+      final calc_propertyRecord=false);
 
 equation
   pressureDrop = 0.0

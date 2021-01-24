@@ -1,0 +1,381 @@
+﻿within TransHeat.Components.MassTransfers.ModelicaMediaLibrary;
+model VLEMassTransferDiffusion "Diffusion driven mass transfer"
+  extends BaseClasses.partialSingleMassTransfer(
+    redeclare final model MassTransfer = MassTransfer_dx,
+    final type_Media=Internals.Types.MediaModel.Modelica_VLE,
+    redeclare final Connectors.ModelicaMediaLibrary.VLEPort_a port_a(
+      redeclare final package Medium = Medium),
+    redeclare final Connectors.ModelicaMediaLibrary.VLEPort_b port_b(
+      redeclare final package Medium = Medium));
+
+  //
+  // Definition of models describing the mass transfer
+  //
+  replaceable model MassTransfer_dx =
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+    constrainedby
+    TransHeat.Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx(
+      final massTransferProperties = massTransferProperties)
+    "Mass transfer model"
+    annotation (Dialog(tab="General",group="Mass Transfer"),
+                choices(choice(redeclare model MassTransfer_dx =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_dx =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer_dx =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_dx =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
+                 Evaluate=true,
+                 HideResult=true);
+
+  replaceable model WorkingPair =
+    Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy
+    constrainedby
+    Media.WorkingPair.SingleComponent.BaseClasses.partialSingleWPair(
+      final use_pInitial= false,
+      final pInitial=pInitial,
+      final c_sorbent=1000,
+      final calculate_caloric_properties=false,
+      final type_isotherm=Internals.Types.Isotherm.Classical)
+    "Working pair model"
+    annotation (Dialog(tab="General",group="Mass Transfer"),
+                choicesAllMatching = true,
+                 Evaluate=true,
+                 HideResult=true);
+
+  //
+  // Definition of parameters describing the medoum
+  //
+  replaceable package Medium = Modelica.Media.Water.WaterIF97_ph
+    constrainedby Modelica.Media.Interfaces.PartialMedium
+    "VLE media"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+
+  //
+  // Definition of inputs
+  //
+  parameter Boolean calculate_equilibriumPropertiesInternally = false
+    "= true, if equilibrium properties at port B are calculated internally;
+    otherwise, properties are given as inputs"
+    annotation (Dialog(tab="General",group="Inputs"),
+                Evaluate=true,
+                Hide=true);
+
+  input Real T_B_theoEqu(unit="K") if
+    not calculate_equilibriumPropertiesInternally
+    "Actual (i.e., theoretical) equilibrium temperature of adsorbate"
+    annotation (Dialog(tab="General",group="Inputs",
+                enable=not calculate_equilibriumPropertiesInternally));
+  input Real x_B_act(unit="kg/kg") if
+    not calculate_equilibriumPropertiesInternally
+    "Actual equilibrium loading of adsorbate"
+    annotation (Dialog(tab="General",group="Inputs",
+                enable=not calculate_equilibriumPropertiesInternally));
+
+  //
+  // Instantiation of models
+  //
+  WorkingPair workingPair_A_theoEqu(
+    final p_adsorpt=port_a.p,
+    final T_adsorpt=T_act_internal,
+    final x_adsorpt=x_A_theEqu)
+    "Working pair model to calculate equilibrium properties at port A"
+    annotation (Placement(transformation(extent={{-70,-10},{-50,10}})));
+  WorkingPair workingPair_B_act(
+    final p_adsorpt=port_b.p,
+    final T_adsorpt=T_act_internal,
+    final x_adsorpt=x_B_act_calc) if
+    calculate_equilibriumPropertiesInternally
+    "Working pair model to calculate equilibrium properties at port B"
+    annotation (Placement(transformation(extent={{50,-10},{70,10}})));
+
+  //
+  // Definition of media models
+  //
+  Medium.ThermodynamicState stateProperties_act_portA = Medium.setState_phX(
+    p = port_a.p,
+    h = if avoid_events then noEvent(actualStream(port_a.h_outflow)) else
+      actualStream(port_a.h_outflow),
+    X = if avoid_events then noEvent(actualStream(port_a.xi_outflow)) else
+      actualStream(port_a.xi_outflow)) if
+    calculate_FluidProperties or massTransfer.calculate_FluidProperties
+    "Current state properties at port A";
+
+  Medium.ThermodynamicState stateProperties_act_portB = Medium.setState_phX(
+    p = port_b.p,
+    h = if avoid_events then noEvent(actualStream(port_b.h_outflow)) else
+      actualStream(port_b.h_outflow),
+    X = if avoid_events then noEvent(actualStream(port_b.xi_outflow)) else
+      actualStream(port_b.xi_outflow)) if
+    calculate_FluidProperties or massTransfer.calculate_FluidProperties
+    "Current state properties at port B";
+
+  Medium.ThermodynamicState stateProperties_instream_portB = Medium.setState_phX(
+    p = port_b.p,
+    h = inStream(port_b.h_outflow),
+    X = inStream(port_b.xi_outflow)) if
+    calculate_equilibriumPropertiesInternally
+    "Current state properties at port B";
+
+  //
+  // Definition of property record
+  //
+  TransportPhenomena.PropertyRecord.MassTransferDiffusionProperties
+    massTransferProperties(
+      T_adsorbate_theoEqu = T_act_internal)
+    "Record containing properties of mass transfer model if required";
+
+  //
+  // Definition of variables
+  //
+protected
+  Real x_A_theEqu(unit="kg/kg")
+    "Theoretical equilibrium loading of adsorbate at port A"
+    annotation (HideResult=true);
+
+  //
+  // Definition of connectors for conditional removed models / variables
+  //
+  Modelica.Blocks.Interfaces.RealInput T_B_theoEqu_input(final unit="K")=
+    T_B_theoEqu if not calculate_equilibriumPropertiesInternally
+    "Equilibrium temperature of adsorbate at port B";
+  Modelica.Blocks.Interfaces.RealInput T_B_theoEqu_calc(final unit="K")=
+    Medium.temperature(stateProperties_instream_portB) if
+    calculate_equilibriumPropertiesInternally
+    "Equilibrium temperature of adsorbate at port B";
+
+  Modelica.Blocks.Interfaces.RealInput x_B_act_input(final unit="kg/kg")=
+    x_B_act if not calculate_equilibriumPropertiesInternally
+    "Actual equilibrium loading of adsorbate at port B";
+  Modelica.Blocks.Interfaces.RealInput x_B_act_calc(final unit="kg/kg") if
+       calculate_equilibriumPropertiesInternally
+    "Actual equilibrium loading of adsorbate at port B";
+
+  Modelica.Blocks.Interfaces.RealOutput T_act_internal(final unit="K")
+    "Equilibrium temperature of adsorbate at port B";
+  Modelica.Blocks.Interfaces.RealOutput x_B_act_internal(final unit="kg/kg")
+    "Actual equilibrium loading of adsorbate at port B";
+
+equation
+  //
+  // Set driving potential
+  //
+  drivingForce_ = x_A_theEqu - x_B_act_internal
+    "Pressure driven mass flow rate: Pressure difference is p_A - p_B";
+
+  //
+  // Connections
+  //
+  connect(T_act_internal, T_B_theoEqu_input);
+  connect(T_act_internal, T_B_theoEqu_calc);
+
+  connect(x_B_act_internal, x_B_act_input);
+  connect(x_B_act_internal, x_B_act_calc);
+
+  //
+  // Annotations
+  //
+  annotation (Icon(graphics={
+        Ellipse(
+          extent={{80,62},{-40,-58}},
+          lineColor={0,0,0},
+          fillColor={175,175,175},
+          fillPattern=FillPattern.Solid),
+        Polygon(
+          points={{-12,56},{-8,48},{-8,40},{-6,34},{-2,28},{6,18},{20,16},{52,16},
+              {50,10},{40,10},{18,12},{16,8},{24,4},{40,2},{46,-2},{48,-8},{46,-18},
+              {42,-24},{38,-32},{28,-36},{18,-38},{12,-38},{2,-34},{4,-30},{10,-34},
+              {18,-34},{26,-32},{32,-26},{38,-20},{40,-12},{38,-6},{32,-4},{26,-2},
+              {22,0},{16,2},{12,6},{14,0},{20,-6},{26,-14},{20,-14},{16,-6},{10,
+              0},{8,4},{10,10},{6,14},{0,18},{-4,20},{-4,16},{-6,12},{-4,10},{-4,
+              4},{-4,2},{-4,0},{-2,-2},{0,-4},{4,-10},{-4,-4},{-4,-8},{-4,-10},{
+              -4,-18},{-10,-24},{-8,-8},{-6,-2},{-10,0},{-24,2},{-30,6},{-28,8},
+              {-16,4},{-8,2},{-8,8},{-10,12},{-14,14},{-22,22},{-28,32},{-22,28},
+              {-10,16},{-8,22},{-10,28},{-14,34},{-10,42},{-12,56}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier),
+        Text(
+          extent={{-40,80},{-20,60}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.None,
+          textString="D",
+          textStyle={TextStyle.Italic}),
+        Line(
+          points={{-24,66},{-18,62},{-12,54}},
+          color={0,140,72},
+          smooth=Smooth.Bezier,
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=0.5),
+        Line(
+          points={{-10,52},{-10,44},{-6,30},{4,18},{14,10},{20,2},{34,-2},{44,-10},
+              {40,-22},{28,-34},{12,-36},{4,-32}},
+          color={0,140,72},
+          thickness=0.5,
+          smooth=Smooth.Bezier,
+          arrow={Arrow.None,Arrow.Filled}),
+        Ellipse(
+          extent={{-12,54},{-10,52}},
+          lineColor={0,140,72},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{4,-30},{6,-32}},
+          lineColor={0,140,72},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-68,52},{-60,60}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,40},{-52,48}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,32},{-66,40}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,20},{-52,28}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-72,12},{-64,20}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,2},{-52,10}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-84,20},{-76,28}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-84,44},{-76,52}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-56,62},{-48,70}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-80,64},{-72,72}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-66,74},{-58,82}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-82,0},{-74,8}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-70,-6},{-62,2}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-56,-18},{-48,-10}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-74,-22},{-66,-14}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-88,-14},{-80,-6}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-86,-34},{-78,-26}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-64,-34},{-56,-26}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-48,-40},{-40,-32}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-76,-50},{-68,-42}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-60,-52},{-52,-44}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-86,-64},{-78,-56}},
+          lineColor={28,108,200},
+          lineThickness=0.5,
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid)}), Diagram(graphics={Line(
+          points={{-80,-40},{80,-40}},
+          color={0,0,0},
+          thickness=0.5,
+          arrow={Arrow.None,Arrow.Filled}), Text(
+          extent={{-80,-20},{80,-40}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={0,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="From gas to sorbent")}));
+end VLEMassTransferDiffusion;

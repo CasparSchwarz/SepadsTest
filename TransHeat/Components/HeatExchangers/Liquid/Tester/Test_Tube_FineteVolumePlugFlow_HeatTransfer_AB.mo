@@ -14,19 +14,22 @@ model Test_Tube_FineteVolumePlugFlow_HeatTransfer_AB
   //
   // Definition of models
   //
-  VariableDisrectisation FiniteVolumeHX(
+  ModelicaMediaLibrary.VariableDisrectisation FiniteVolumeHX(
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
-    redeclare model HeatTransferModel_WE =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model HeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR (
+          constantR=1e12),
     redeclare model PressureDropModel =
-        TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+
     liquidType=sim.liquidType1,
     redeclare model TubeSideHeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA (constantAlphaA=1500),
+        TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+        (constantAlphaA=1500),
     fixed_startValues=true,
-    redeclare model HeatTransferModel_NS =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model HeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR (
+          constantR=1e12),
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NoResistances,
+
     nCells_wall=150,
     nCells_liquid=150,
     tubeGeometry(length=4.67),
@@ -43,14 +46,14 @@ model Test_Tube_FineteVolumePlugFlow_HeatTransfer_AB
     calcPropertiesReference="dynamicInletOutlet",
     liquidType=sim.liquidType1,
     redeclare model TubeSideHeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow (
-          constantAlphaA=1500),
+        TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow
+        (constantAlphaA=1500),
     redeclare model SorbentSideHeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow (
-          constantAlphaA=1e12),
+        TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaAPlugFlow
+        (constantAlphaA=1e12),
     TInitial_liquidInlet=298.15,
     TInitial_liquidOutlet=298.15,
-    tubeGeometry(length=4.67))  "Model of a tube using plug-flow approach"
+    tubeGeometry(length=4.67)) "Model of a tube using plug-flow approach"
     annotation (Placement(transformation(extent={{-10,-58},{10,-42}})));
 
   Modelica.Blocks.Sources.Step stepInletTemperature(

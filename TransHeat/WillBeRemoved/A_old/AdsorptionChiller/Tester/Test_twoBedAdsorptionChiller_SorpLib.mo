@@ -23,18 +23,18 @@ model Test_twoBedAdsorptionChiller_SorpLib
     redeclare model WallMaterial_evap = TILMedia.SolidTypes.TILMedia_Copper,
     redeclare model WallMaterial_cond = TILMedia.SolidTypes.TILMedia_Copper,
     redeclare model HeatTransferModel_NS_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=3.31745e-5),
+        Gas.Wall.ConstantR (
+         constantR=3.31745e-5),
     xInitial=0.1,
     volumeVLE_evap(displayUnit="l") = 0.003,
     redeclare model VLESideHeatTransferModel_evap =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=3000),
     redeclare model HeatTransferModel_WE_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=1e12),
+        Gas.Wall.ConstantR (
+         constantR=1e12),
     redeclare model TubeSideHeatTransferModel_evap =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     evpGeometry(
       length=3,
       d_inner=0.01467,
@@ -45,13 +45,13 @@ model Test_twoBedAdsorptionChiller_SorpLib
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=3000),
     redeclare model HeatTransferModel_NS_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=2.64835e-05),
+        Gas.Wall.ConstantR (
+         constantR=2.64835e-05),
     redeclare model HeatTransferModel_WE_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=1e12),
+        Gas.Wall.ConstantR (
+         constantR=1e12),
     redeclare model TubeSideHeatTransferModel_cond =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
     areaVLE_evap=3*0.017675,
     nCells_wall_adsorber=10,
     nCells_liquid_adsorber=10,
@@ -60,21 +60,23 @@ model Test_twoBedAdsorptionChiller_SorpLib
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=150),
     redeclare model WallHeatTransferModel_NS_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Gas.Wall.LambdaCircular_GeometryBased,
     redeclare model WallHeatTransferModel_WE_adsorber =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=1e12),
+        Gas.Wall.ConstantR (
+         constantR=1e12),
     adsorberGeometry(
       d_inner_hx=0.01288,
       d_outer_hx=0.02086,
       length_hx=7.355),
     redeclare model MassTransfer_portA_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         m_sorbent=2,
         r_sorbent=0.00045,
         D=1.8e-10),
     redeclare model MassTransfer_portB_adsorber =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         m_sorbent=2,
         r_sorbent=0.00045,
         D=1.8e-10),

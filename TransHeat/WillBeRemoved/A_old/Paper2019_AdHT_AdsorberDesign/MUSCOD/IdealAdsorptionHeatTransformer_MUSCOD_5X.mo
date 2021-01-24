@@ -479,7 +479,7 @@ model IdealAdsorptionHeatTransformer_MUSCOD_5X
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=constantAlphaA),
     redeclare final model PressureDropModel =
-        Components.HeatExchangers.Liquid.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     final c_sorbent=1000,
     final adsorberGeometry(
       final d_inner_hx=d_inner,
@@ -490,10 +490,10 @@ model IdealAdsorptionHeatTransformer_MUSCOD_5X
       final nParallelTubes_hx=1),
     final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare model WallHeatTransferModel_NS =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Gas.Wall.LambdaCircular_GeometryBased,
     redeclare model WallHeatTransferModel_WE =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=1e12),
+        Gas.Wall.ConstantR (
+         constantR=1e12),
     TInitial(displayUnit="degC") = 363.15,
     xInitial=0.1,
     TInitial_wallCell1(displayUnit="degC") = 363.15,
@@ -507,17 +507,19 @@ model IdealAdsorptionHeatTransformer_MUSCOD_5X
     is_activelyCloseable=true,
     is_flapValve=false,
     redeclare final model MassTransfer_portA =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         r_sorbent=r_sorbent,
         final D=D,
         final m_sorbent=m_sorbent/nCells_sorbent),
     redeclare final model MassTransfer_portB =
-        Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
         r_sorbent=r_sorbent,
         final D=D,
         final m_sorbent=m_sorbent/nCells_sorbent),
     redeclare final model TubeSideHeatTransferModel =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.027),
     redeclare final model WorkingPair_diffusion =
         WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (

@@ -30,12 +30,12 @@ model Test_VariableDisrectisation_BinaryFluid_GE
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
          constantAlphaA=250),
     redeclare model TubeSideHeatTransferModel =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     redeclare model HeatTransferModel_NS =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
     redeclare model HeatTransferModel_WE =
-        Components.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
-        (constantR=1e12),
+        WillBeRemoved.Gas.Wall.ConstantR (
+         constantR=1e12),
     volumeVLE(displayUnit="l"),
     p_guess(displayUnit="kPa")) "Evaporator model"
     annotation (Placement(transformation(extent={{-10,-6},{10,6}})));

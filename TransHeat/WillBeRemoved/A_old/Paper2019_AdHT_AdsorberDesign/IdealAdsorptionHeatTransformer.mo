@@ -92,7 +92,7 @@ model IdealAdsorptionHeatTransformer
   //
   // Definition of models
   //
-  Components.Controller.PhaseTimeController.IdealAdsorptionHeatTransformer_CycleCount
+  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.IdealAdsorptionHeatTransformer_CycleCount
     phaseTimeController(
     final T_low=T_low,
     final T_medium=T_medium,

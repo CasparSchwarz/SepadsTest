@@ -77,16 +77,16 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     "Mass transfer model of component 1 at port A"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_comp1_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp1_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_comp1_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp1_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
   replaceable model MassTransfer_comp2_portA =
     TransHeat.WillBeRemoved.C_old.MassTransfers.MassTransferPhenomena.dx_Glueckauf
@@ -95,16 +95,16 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     "Mass transfer model of component 2 at port A"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_comp2_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp2_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_comp2_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp2_portA =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   replaceable model MassTransfer_comp1_portB =
@@ -114,16 +114,16 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     "Mass transfer model of component 1 at port B"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_comp1_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp1_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_comp1_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp1_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
   replaceable model MassTransfer_comp2_portB =
     TransHeat.WillBeRemoved.C_old.MassTransfers.MassTransferPhenomena.dx_Glueckauf
@@ -132,16 +132,16 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     "Mass transfer model of component 2 at port B"
     annotation(Dialog(tab="General",group="Mass Transfer"),
                choices(choice(redeclare model MassTransfer_comp2_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp2_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_comp2_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_comp2_portB =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   MassTransfers.MassTransferDiffusion_BinaryAdsorption_Superposition[nCells_sorbent]

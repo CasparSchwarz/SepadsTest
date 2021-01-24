@@ -32,7 +32,7 @@ model TwoBedChiller_SG_WaterEtOH
     COP_min=0.1) "Model of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
-  Components.Controller.PhaseTimeController.TwoBedAdsorptionChiller_CycleCount
+  Components.Controller.PhaseTimeController.AdsorptionChiller.TwoBedAdsorptionChiller_CycleCount
     cycleController(
     T_low=T_low,
     T_med=T_med,

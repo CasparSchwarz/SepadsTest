@@ -11,22 +11,22 @@ model TwoBedAdsorptionHeatTransformer_MR
   // Definition of parameters describing the adsorbers
   //
   replaceable model MassTransfer_portMR_adsorber =
-    TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
     constrainedby
-    TransHeat.Components.MassTransfers.MassTransferPhenomena.BaseClasses.partialMassTransfer
+    TransHeat.Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
                choices(choice(redeclare model MassTransfer_adsorber =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_adsorber =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_adsorber =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_adsorber =
-            TransHeat.Components.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
   //

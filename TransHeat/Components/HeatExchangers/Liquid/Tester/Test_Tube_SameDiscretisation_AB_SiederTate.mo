@@ -14,14 +14,13 @@ model Test_Tube_SameDiscretisation_AB_SiederTate
   //
   // Definition of models
   //
-  VariableDisrectisation SorpLibTube(
+  ModelicaMediaLibrary.VariableDisrectisation SorpLibTube(
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
     tubeGeometry(length=10),
     balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
-    redeclare model HeatTransferModel_NS =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR,
-    redeclare model HeatTransferModel_WE =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model HeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR,
+    redeclare model HeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR (
+          constantR=1e12),
     nCells_liquid=20,
     nCells_wall=20,
     TInitial_wallCell1=303.15,
@@ -29,7 +28,7 @@ model Test_Tube_SameDiscretisation_AB_SiederTate
     TInitial_liquidCell1=283.15,
     TInitial_liquidCellN=283.15,
     redeclare model TubeSideHeatTransferModel =
-        TransportPhenomena.HeatTransfer.Liquid.SiederTate)
+        TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate)
     "Model of a tube using finite volume approach for balancing"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
