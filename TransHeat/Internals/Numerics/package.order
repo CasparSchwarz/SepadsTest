@@ -1,1 +1,6 @@
 regStep_noEvent
+squareFunction_noEvent
+squareFunction_inverse_noEvent
+smoothTransition_noEvent
+smoothTransition_der_noEvent
+smoothTransition_der2_noEvent

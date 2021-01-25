@@ -155,9 +155,7 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     final T_Bequ=workingPairCell.T,
     final x_Bequ=workingPairCell.x,
     redeclare each final model WorkingPair_comp1 = WorkingPair_diffusion_comp1,
-
     redeclare each final model WorkingPair_comp2 = WorkingPair_diffusion_comp2,
-
     each final vleType1=vleType1,
     each final vleType2=vleType2,
     each final m_flowInitial=fill(m_flowInitial, no_components),
@@ -168,7 +166,6 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     each final is_flowAB=is_flowAB_portA,
     each final is_temperature_AB=is_temperature_AB_portA,
     redeclare each final model MassTransfer_comp1_dx = MassTransfer_comp1_portA,
-
     redeclare each final model MassTransfer_comp2_dx = MassTransfer_comp2_portA)
     "Mass transfer due to diffusion at port A" annotation (Placement(
         transformation(
@@ -187,9 +184,7 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     final T_Bequ=workingPairCell.T,
     final x_Bequ=workingPairCell.x,
     redeclare each final model WorkingPair_comp1 = WorkingPair_diffusion_comp1,
-
     redeclare each final model WorkingPair_comp2 = WorkingPair_diffusion_comp2,
-
     each final vleType1=vleType1,
     each final vleType2=vleType2,
     each final m_flowInitial=fill(m_flowInitial, no_components),
@@ -200,7 +195,6 @@ model ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     each final is_flowAB=is_flowAB_portB,
     each final is_temperature_AB=is_temperature_AB_portB,
     redeclare each final model MassTransfer_comp1_dx = MassTransfer_comp1_portB,
-
     redeclare each final model MassTransfer_comp2_dx = MassTransfer_comp2_portB)
     "Mass transfer due to diffusion at port B" annotation (Placement(
         transformation(

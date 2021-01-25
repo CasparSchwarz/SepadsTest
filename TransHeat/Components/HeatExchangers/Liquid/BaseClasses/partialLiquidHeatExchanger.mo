@@ -155,8 +155,8 @@ protected
                 Evaluate=true,
                 HideResult=true);
 
-  final parameter Modelica.SIunits.Pressure[no_cells_wall] pInitial_wallCell=
-    linspace(pInitial_liquidCell_1,pInitial_liquidCell_N,no_cells_wall)
+  final parameter Modelica.SIunits.Pressure[no_cells_liquid] pInitial_wallCell=
+    linspace(pInitial_liquidCell_1,pInitial_liquidCell_N,no_cells_liquid)
     "Initial value for wall temperature of each fluid cell"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
                 Evaluate=true,
@@ -221,6 +221,7 @@ public
     annotation (Placement(transformation(extent={{-6,-16},{6,-4}})));
 
   HeatTransferModel_TubeSide[no_cells_liquid] heatTransferCoefficient_tubeSide(
+    each final no_cells_liquid=no_cells_liquid,
     final cellGeometry(
       each final roughness = heatExchangerGeometry.roughness,
       each final d_inner=heatExchangerGeometry.d_inner,
@@ -241,6 +242,7 @@ public
                 rotation=270, origin={0,8})));
 
   replaceable partialHydraulicResistor hydraulicResistor_portA(
+    final no_cells_liquid=no_cells_liquid,
     redeclare final model PressureDropModel = PressureDropModel,
     final cellGeometry(
       final roughness = heatExchangerGeometry.roughness,
@@ -253,6 +255,7 @@ public
     annotation (Placement(transformation(extent={{-60,-6},{-40,-14}})));
 
   replaceable partialHydraulicResistor[no_cells_liquid-1] hydraulicResistors(
+    each final no_cells_liquid=no_cells_liquid,
     redeclare each final model PressureDropModel = PressureDropModel,
     final cellGeometry(
       each final roughness = heatExchangerGeometry.roughness,
@@ -265,7 +268,8 @@ public
     annotation (Placement(transformation(extent={{10,-26},{-10,-34}})));
 
   replaceable partialHydraulicResistor hydraulicResistor_portB(
-    redeclare final model PressureDropModel = PressureDropModel,
+    final no_cells_liquid=no_cells_liquid,
+    redeclare final model PressureDropModel =  PressureDropModel,
     final cellGeometry(
       final roughness = heatExchangerGeometry.roughness,
       final d_inner=heatExchangerGeometry.d_inner,

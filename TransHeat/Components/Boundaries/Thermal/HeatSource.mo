@@ -6,7 +6,7 @@ model HeatSource
   // Definition of parameters defining the boundary type
   //
   parameter Internals.Types.BoundaryThermal boundaryType=
-    Internals.Types.BoundaryThermal.Temperature
+    TransHeat.Internals.Types.BoundaryThermal.Temperature
     "Boundary type: Temperature or heat flow rate"
     annotation (Dialog(tab="General", group="Boundary Type"),
                 evaluate=true,

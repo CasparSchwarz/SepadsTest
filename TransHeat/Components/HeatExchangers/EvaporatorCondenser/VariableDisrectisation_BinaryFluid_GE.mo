@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.EvaporatorCondenser;
 model VariableDisrectisation_BinaryFluid_GE
   "Heat exchanger models with variable discretisation for liquid and wall cell for binary fluid using GE model"
-  extends BaseClasses.partialVariableDisrectisation;
+  extends BaseClasses.partialEvaporatorCondenser;
 
   //
   // Definition of parameters required internally by Modelica
@@ -128,19 +128,19 @@ equation
   // Connection of fluid ports
   //
   connect(phaseSeperator.liquidPort, liquidPort) annotation (Line(
-      points={{0,11.2},{0,-20}},
+      points={{0,11},{0,-20}},
       color={0,140,72},
       thickness=0.5));
   connect(phaseSeperator.vaporPort, vaporPort) annotation (Line(
-      points={{0,29},{0,40}},
+      points={{0,28.8},{0,40}},
       color={0,140,72},
       thickness=0.5));
   connect(phaseSeperator.vaporPorts_comp2, vaporPorts_comp2) annotation (Line(
-      points={{3,29},{3,32},{30,32},{30,40}},
+      points={{3.2,28.8},{3.2,32},{30,32},{30,40}},
       color={0,140,72},
       thickness=0.5));
   connect(phaseSeperator.vaporPorts_comp1, vaporPorts_comp1) annotation (Line(
-      points={{-3,29},{-3,32},{-30,32},{-30,40}},
+      points={{-3,28.8},{-3,32},{-30,32},{-30,40}},
       color={0,140,72},
       thickness=0.5));
 

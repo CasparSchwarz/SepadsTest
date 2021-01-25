@@ -114,14 +114,14 @@ equation
       points={{5.2,-60},{30,-60}},
       color={0,140,72},
       thickness=1));
-  connect(heatSource.port, heatTransfer1.heatPortB[1]) annotation (Line(
+  connect(heatSource.port, heatTransfer1.heatPort_b[1]) annotation (Line(
       points={{0,-20},{0,-26}},
       color={238,46,47},
       thickness=1));
-  connect(heatTransfer1.heatPortA[1], WPair_TH.heatPort_b) annotation (Line(
+  connect(heatTransfer1.heatPort_a[1], WPair_TH.heatPort_b) annotation (Line(
       points={{0,-46},{0,-54}},
-      color={204,0,0},
-      thickness=0.5));
+      color={238,46,47},
+      thickness=1));
   annotation (
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{
             100,100}})),

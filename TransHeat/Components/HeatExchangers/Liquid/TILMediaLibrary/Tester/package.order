@@ -1,1 +1,4 @@
 test_liquidHeatExchanger
+test_liquidHeatExchanger_nLiqGnWal
+test_liquidHeatExchanger_nLiqLnWal
+test_liquidHeatExchanger_nLiqLnWal_mVar

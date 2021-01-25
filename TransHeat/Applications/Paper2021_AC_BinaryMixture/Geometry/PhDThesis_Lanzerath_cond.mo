@@ -1,7 +1,7 @@
 within TransHeat.Applications.Paper2021_AC_BinaryMixture.Geometry;
 record PhDThesis_Lanzerath_cond
   "Geometry of condenser used by Lanzerath in his PhD thesis"
-  extends Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry(
+  extends Components.HeatExchangers.Geometry.EvaporatorCondenser(
     final d_inner = 0.008,
     final d_outer = 0.01,
     length = 4.55,

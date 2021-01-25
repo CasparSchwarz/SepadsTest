@@ -1,0 +1,206 @@
+within TransHeat.Components.HeatExchangers.EvaporatorCondenser.TILMediaLibrary;
+model EvaporatorCondenser_BinaryMixture_GE
+  "Evaporator or condenser model of a binary mixture using a GE modell"
+  extends BaseClasses.partialEvaporatorCondenser(
+    final no_components = 1,
+    type_overallMassBalance=
+      TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+    final type_independentMassBalances=
+      Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+    final type_Media=Internals.Types.MediaModel.TIL_VLE,
+    redeclare Connectors.TILMediaLibrary.LiquidPort_a port_a(
+      final liquidType=Liquid_Medium),
+    redeclare Connectors.TILMediaLibrary.LiquidPort_b port_b(
+      final liquidType=Liquid_Medium),
+    redeclare Connectors.GenericMediaLibrary.Port_a liquidPort(each final
+        no_components=2),
+    redeclare Connectors.GenericMediaLibrary.Port_a vaporPort(each final
+        no_components=2),
+    redeclare PhaseSeperators.TILMediaLibrary.BinaryPhaseSeperator_GE
+      phaseSeperator(final no_components=2,
+      final M=M,
+      redeclare final model ActivityModel = ActivityModel,
+      final pInitial=pInitial_VLE,
+      final TInitial=TInitial_VLE,
+      final v_mInitial=v_mInitial_VLE,
+      final u_mInitial=u_mInitial_VLE,
+      final z_iInitial=z_iInitial_VLE,
+      final K_start=K_start,
+      final q_start=q_start,
+      final vleFluidType1=VLE_Medium_comp1,
+      final vleFluidType2=VLE_Medium_comp2,
+      nPorts_Vapor_comp1=nPorts_Vapor_comp1,
+      nPorts_Vapor_comp2=nPorts_Vapor_comp2),
+    redeclare Liquid.TILMediaLibrary.LiquidHeatExchanger
+      heatExchangerTubes(
+        redeclare final model WallMaterial = WallMaterial,
+        final liquidType=Liquid_Medium));
+
+  //
+  // Definition of general parameters
+  //
+  parameter Integer nPorts_Vapor_comp1 = 0
+    "Number of vapor ports of component 1"
+    annotation (Dialog(connectorSizing=true),
+                HideResult = true);
+  parameter Integer nPorts_Vapor_comp2 = 0
+    "Number of vapor ports of component 2"
+    annotation (Dialog(connectorSizing=true),
+                HideResult = true);
+
+  //
+  // Definition of parameters describing the medium
+  //
+  parameter Modelica.SIunits.MolarMass[2] M=
+    {0.01801528, 0.04607}
+    "Molar masses of all components"
+    annotation (Dialog(tab="Media", group="General"),
+                Evaluate = true,
+                HideResult = true);
+  replaceable parameter TILMedia.VLEFluidTypes.TILMedia_Water VLE_Medium_comp1
+    constrainedby TILMedia.VLEFluidTypes.BaseVLEFluid
+    "VLE media of component 2 (i.e., used within phase seperator)"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable parameter TILMedia.VLEFluidTypes.TILMedia_Ethanol VLE_Medium_comp2
+    constrainedby TILMedia.VLEFluidTypes.BaseVLEFluid
+    "VLE media of component 1 (i.e., used within phase seperator)"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable parameter TILMedia.LiquidTypes.TILMedia_Water Liquid_Medium
+    constrainedby TILMedia.LiquidTypes.BaseLiquid
+    "Liquid media (i.e., used within heat exchanger tube)"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model WallMaterial =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+
+  replaceable model ActivityModel =
+    Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol
+    constrainedby
+    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
+    "Activity model"
+    annotation (Dialog(tab="Media", group="VLE Model"),
+                choicesAllMatching=true,
+                Evaluate = true,
+                HideResult = true);
+
+  //
+  // Definition of parameters deschribing the initialisation
+  //
+  parameter Modelica.SIunits.Pressure pInitial_VLE = 5000
+    "Initial value for pressure of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values"),
+                HideResult = true);
+  parameter Modelica.SIunits.Temperature TInitial_VLE = 293.15
+    "Initial value for temperature of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values"),
+                HideResult = true);
+  parameter Modelica.SIunits.MolarVolume v_mInitial_VLE = 0.2666245
+    "Start value for molar volume of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values"),
+                HideResult = true);
+  parameter Modelica.SIunits.MolarInternalEnergy u_mInitial_VLE = 23660.6
+    "Start value for molar internal energy of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values"),
+                HideResult = true);
+  parameter Modelica.SIunits.MoleFraction[2-1] z_iInitial_VLE=
+    {0.90901}
+    "Start values for overall molar composition of independent components
+     of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values"),
+                HideResult = true);
+
+  parameter Real K_start[2]=fill(1, 2)
+    "Guess values for K-values"
+    annotation (Dialog(tab="Initialisation", group="Start Values"),
+                HideResult = true);
+  parameter Real q_start=1e-4
+    "Guess value for vaporized fraction"
+    annotation (Dialog(tab="Initialisation", group="Start Values"),
+                HideResult = true);
+
+  //
+  // Definition of ports
+  //
+  Connectors.TILMediaLibrary.VLEPort_a[nPorts_Vapor_comp1]
+    vaporPorts_comp1(each final no_components=1, final vleFluidType=
+        VLE_Medium_comp1)
+    "Individual vapor ports for component 1"
+    annotation (Placement(transformation(extent={{-40,30},{-20,50}}),
+                iconTransformation(extent={{-40,30},{-20,50}})));
+  Connectors.TILMediaLibrary.VLEPort_a[nPorts_Vapor_comp2]
+    vaporPorts_comp2(each final no_components=1, final vleFluidType=
+        VLE_Medium_comp2)
+    "Individual vapor ports for component 2"
+    annotation (Placement(transformation(extent={{20,30},{40,50}}),
+                iconTransformation(extent={{22,30},{42,50}})));
+
+equation
+  //
+  // Connections
+  //
+  connect(vaporPorts_comp1, phaseSeperator.vaporPorts_comp1) annotation (Line(
+      points={{-30,40},{-28,40},{-28,20},{-3,20},{-3,18.8}},
+      color={0,140,72},
+      thickness=1));
+  connect(vaporPorts_comp2, phaseSeperator.vaporPorts_comp2) annotation (Line(
+      points={{30,40},{30,18.8},{3.2,18.8}},
+      color={0,140,72},
+      thickness=1));
+  annotation (Icon(graphics={
+        Ellipse(
+          extent={{-74,24},{-86,12}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-38,14},{-50,2}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{-46,38},{-58,26}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{68,18},{56,6}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{98,38},{86,26}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{26,12},{14,0}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid),
+        Ellipse(
+          extent={{0,30},{-12,18}},
+          lineColor={217,67,180},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid)}));
+end EvaporatorCondenser_BinaryMixture_GE;

@@ -19,7 +19,6 @@ model Test_Tube_TIL_SameDiscretisation_BA
     tubeGeometry(length=10),
     redeclare model TubeSideHeatTransferModel =
         TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
-
     balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
     redeclare model HeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR,
     redeclare model HeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR (

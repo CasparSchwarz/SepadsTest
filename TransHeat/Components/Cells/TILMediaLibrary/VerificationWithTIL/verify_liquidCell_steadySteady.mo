@@ -1,0 +1,153 @@
+within TransHeat.Components.Cells.TILMediaLibrary.VerificationWithTIL;
+model verify_liquidCell_steadySteady
+  "Model to test liquid cells: Steady-state balances"
+  extends Modelica.Icons.Example;
+
+  //
+  // Definition of system information manager
+  //
+  inner TIL.SystemInformationManager sim(redeclare
+    TILMedia.LiquidTypes.TILMedia_Water liquidType1)
+    "System Information Manager"
+    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+
+  //
+  // Definition of models
+  //
+  LiquidCell SorpLibCell(
+    TInitial=283.15,
+    type_overallMassBalance=TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+    type_energyBalance=TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
+    neglectTermVp=true)
+    "Model of a liquid cell using finite volume approach for balancing"
+    annotation (Placement(transformation(extent={{-10,30},{10,50}})));
+
+  TIL.Cells.LiquidCell TILCell(
+    liquidType=sim.liquidType1,
+    cellGeometry(
+      each final finHeatTransferAreaRatio=0,
+      final length=tubeGeometry.length,
+      final volume=tubeGeometry.innerVolume,
+      final heatTransferArea=tubeGeometry.innerHeatTransferArea,
+      each final hydraulicCrossSectionalArea=tubeGeometry.hydraulicCrossSectionalArea,
+      each final nParallelHydraulicFlows=tubeGeometry.nParallelTubes),
+    m_flowStart=1e-4,
+    TStart=283.15,
+    redeclare model HeatTransferModel =
+      TIL.LiquidComponents.Tubes.TransportPhenomena.HeatTransfer.ConstantAlpha(constantAlpha=5),
+    redeclare model PressureDropModel =
+      TIL.LiquidComponents.Tubes.TransportPhenomena.PressureDrop.ZeroPressureDrop,
+    steadyStateContinuity=true,
+    steadyStateEnergyBalance=true)
+    annotation (Placement(transformation(extent={{-10,-30},{10,-50}})));
+
+  //
+  // Definition of boundaries
+  //
+protected
+  Boundaries.TILMediaLibrary.LiquidBoundary liquidBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.MassFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    T=298.15)
+     "Boundary at inlet of fluid cell"
+    annotation (Placement(transformation(extent={{-44,30},{-36,50}})));
+  Boundaries.TILMediaLibrary.LiquidBoundary liquidBoundary1(
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    p=101300,
+    T=298.15)
+    "Boundary at outlet of fluid cell"
+    annotation (Placement(transformation(extent={{36,30},{44,50}})));
+
+  TIL.LiquidComponents.Boundaries.Boundary boundary_inlet2(
+    boundaryType="m_flow",
+    m_flowFixed=0.001)
+    "Boundary at inlet of fluid cell"
+    annotation (Placement(transformation(extent={{-44,-50},{-36,-30}})));
+  TIL.LiquidComponents.Boundaries.Boundary boundary_outlet2(
+    boundaryType="p")
+    "Boundary at outlet of fluid cell"
+    annotation (Placement(transformation(extent={{36,-50},{44,-30}})));
+  TIL.OtherComponents.Thermal.HeatBoundary heatBoundary2(
+    boundaryType="Q_flow",
+    Q_flowFixed=-100)
+    "Heat source boundary of fluid cell"
+    annotation (Placement(transformation(extent={{-4,-6},{4,6}},rotation=90,origin={0,-60})));
+
+  //
+  // Definition of geometry model for TIL cell
+  //
+  inner TIL.LiquidComponents.Tubes.Geometry.TubeGeometry tubeGeometry(
+    wallThickness=0.001,
+    length=1)
+    "Tube geometry for TIL cell"
+    annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
+
+  //
+  // Definition of variables
+  //
+public
+  Real diff_T = SorpLibCell.T - TILCell.T
+    "Difference of calculated liquid temperature";
+  Real diff_wall_T = heatSource.port.T - TILCell.wallTemperature
+    "Difference of calculated wall temperature";
+
+  Real diff_m = SorpLibCell.mass - TILCell.mass
+    "Difference of calculated mass";
+  Real diff_m_flow_A = SorpLibCell.port_a.m_flow - TILCell.portA.m_flow
+    "Difference of calculated mass flow at port A";
+  Real diff_m_flow_B = SorpLibCell.port_b.m_flow - TILCell.portB.m_flow
+    "Difference of calculated mass flow at port B";
+
+  Boundaries.Thermal.HeatSource heatSource(
+    boundaryType=TransHeat.Internals.Types.BoundaryThermal.HeatFlow,
+    T=453.15,
+    Q_flow=-100)
+                annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={40,90})));
+  HeatTransfers.HeatTransfer heatTransfer1(redeclare model HeatTransfer =
+        HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=5))
+    annotation (Placement(transformation(
+        extent={{-10,-4},{10,4}},
+        rotation=90,
+        origin={40,74})));
+equation
+  //
+  // Connections
+  //
+
+  connect(boundary_inlet2.port, TILCell.portA) annotation (Line(
+      points={{-40,-40},{-10,-40}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(TILCell.portB, boundary_outlet2.port) annotation (Line(
+      points={{10,-40},{40,-40}},
+      color={0,170,238},
+      thickness=0.5));
+  connect(heatBoundary2.heatPort, TILCell.heatPort) annotation (Line(
+      points={{0,-60},{0,-49.8}},
+      color={204,0,0},
+      thickness=0.5));
+
+  //
+  // Annotations
+  //
+  connect(SorpLibCell.port_b, liquidBoundary1.port) annotation (Line(
+      points={{5.2,40},{40,40}},
+      color={28,108,200},
+      thickness=1));
+  connect(liquidBoundary.port, SorpLibCell.port_a) annotation (Line(
+      points={{-40,40},{-7,40}},
+      color={28,108,200},
+      thickness=1));
+  connect(heatSource.port, heatTransfer1.heatPort_b[1]) annotation (Line(
+      points={{40,90},{-14,90},{-14,6},{18,6},{18,84},{40,84}},
+      color={238,46,47},
+      thickness=1));
+  connect(heatTransfer1.heatPort_a[1], SorpLibCell.heatPort) annotation (Line(
+      points={{40,64},{20,64},{20,46},{0,46}},
+      color={238,46,47},
+      thickness=1));
+  annotation (experiment(StopTime=1000));
+end verify_liquidCell_steadySteady;

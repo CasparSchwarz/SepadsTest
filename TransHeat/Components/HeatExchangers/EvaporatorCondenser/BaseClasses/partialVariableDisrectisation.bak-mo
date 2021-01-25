@@ -195,7 +195,6 @@ public
     final steadyStateEnergy=steadyStateEnergy,
     redeclare final model WallMaterial = WallMaterial,
     redeclare final model TubeSideHeatTransferModel = TubeSideHeatTransferModel,
-
     redeclare final model HeatTransferModel_NS = HeatTransferModel_NS,
     redeclare final model HeatTransferModel_WE = HeatTransferModel_WE,
     redeclare final model PressureDropModel = PressureDropModel)

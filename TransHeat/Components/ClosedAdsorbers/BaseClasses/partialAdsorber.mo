@@ -203,7 +203,6 @@ public
     final balancingWallElement=balancingWallElement,
     final calc_fluidProperties=true,
     redeclare final model TubeSideHeatTransferModel = TubeSideHeatTransferModel,
-
     redeclare final model HeatTransferModel_NS = WallHeatTransferModel_NS,
     final liquidType=liquidType,
     final fixed_startValues=fixed_startValues,

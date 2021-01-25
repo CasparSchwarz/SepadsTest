@@ -68,12 +68,11 @@ model TwoBedAdsorptionHeatTransformer
     "Base area of VLE component"
     annotation(Dialog(group = "Geometry", tab = "Evaporator"));
   replaceable parameter
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry evpGeometry
-    constrainedby
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry
-    "Evaporator geometry"
-    annotation(Dialog(tab = "Evaporator", group = "Geometry"),
-               choicesAllMatching=true);
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    evpGeometry constrainedby
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    "Evaporator geometry" annotation (Dialog(tab="Evaporator", group="Geometry"),
+      choicesAllMatching=true);
 
   replaceable model VLESideHeatTransferModel_evap =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
@@ -374,12 +373,11 @@ model TwoBedAdsorptionHeatTransformer
     "Base area of VLE component"
     annotation(Dialog(group = "Geometry", tab = "Condenser"));
   replaceable parameter
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry condGeometry
-    constrainedby
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry
-    "Condenser geometry"
-    annotation(Dialog(tab = "Condenser", group = "Geometry"),
-               choicesAllMatching=true);
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    condGeometry constrainedby
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    "Condenser geometry" annotation (Dialog(tab="Condenser", group="Geometry"),
+      choicesAllMatching=true);
 
   replaceable model VLESideHeatTransferModel_cond =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
@@ -492,38 +490,34 @@ protected
   // Definition of models
   //
 public
-  Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
+  Components.HeatExchangers.EvaporatorCondenser.ModelicaMediaLibrary.EvaporatorCondenser
     condenser(
     final use_stateLimiter=true,
     final dh_VLE=10,
-      nPorts_Vapour=2,
-      nPorts_Liquid=1,
-      redeclare final model VLESideHeatTransferModel =
-          VLESideHeatTransferModel_cond,
-      final nCells_wall=nCells_wall_cond,
-      final nCells_liquid=nCells_liquid_cond,
-      final volumeVLE=volumeVLE_cond,
-      final areaVLE=areaVLE_cond,
-      final balancingWallElement=balancingWallElement_cond,
-      final TInitial_VLE=TInitial_VLE_cond,
-      final TInitial_wallCell1=TInitial_wallCell1_cond,
-      final TInitial_wallCellN=TInitial_wallCellN_cond,
-      final TInitial_liquidCell1=TInitial_liquidCell1_cond,
-      final TInitial_liquidCellN=TInitial_liquidCellN_cond,
-      final dInitial_VLE=dInitial_VLE_cond,
-      final evpConGeometry=condGeometry,
-      redeclare final model WallMaterial = WallMaterial_cond,
-      redeclare final model TubeSideHeatTransferModel =
-          TubeSideHeatTransferModel_cond,
-      redeclare final model HeatTransferModel_NS =
-          HeatTransferModel_NS_cond,
-      redeclare final model HeatTransferModel_WE =
-          HeatTransferModel_WE_cond,
-      redeclare final model PressureDropModel =
-          PressureDropModel_cond,
-      final liquidType=liquidType_cond,
-      final vleType=vleType)
-              "Model of the condenser"
+    nPorts_Vapour=2,
+    nPorts_Liquid=1,
+    redeclare final model VLESideHeatTransferModel =
+        VLESideHeatTransferModel_cond,
+    final nCells_wall=nCells_wall_cond,
+    final nCells_liquid=nCells_liquid_cond,
+    final volumeVLE=volumeVLE_cond,
+    final areaVLE=areaVLE_cond,
+    final balancingWallElement=balancingWallElement_cond,
+    final TInitial_VLE=TInitial_VLE_cond,
+    final TInitial_wallCell1=TInitial_wallCell1_cond,
+    final TInitial_wallCellN=TInitial_wallCellN_cond,
+    final TInitial_liquidCell1=TInitial_liquidCell1_cond,
+    final TInitial_liquidCellN=TInitial_liquidCellN_cond,
+    final dInitial_VLE=dInitial_VLE_cond,
+    final evpConGeometry=condGeometry,
+    redeclare final model WallMaterial = WallMaterial_cond,
+    redeclare final model TubeSideHeatTransferModel =
+        TubeSideHeatTransferModel_cond,
+    redeclare final model HeatTransferModel_NS = HeatTransferModel_NS_cond,
+    redeclare final model HeatTransferModel_WE = HeatTransferModel_WE_cond,
+    redeclare final model PressureDropModel = PressureDropModel_cond,
+    final liquidType=liquidType_cond,
+    final vleType=vleType) "Model of the condenser"
     annotation (Placement(transformation(extent={{-16,78},{16,62}})));
 
   Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion adsorberBed1(
@@ -615,38 +609,34 @@ public
     "Model of second adsorber bed"
     annotation (Placement(transformation(extent={{20,-20},{60,20}})));
 
-  Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation
+  Components.HeatExchangers.EvaporatorCondenser.ModelicaMediaLibrary.EvaporatorCondenser
     evaporator(
     use_stateLimiter=true,
     final dh_VLE,
-      nPorts_Vapour=2,
-      nPorts_Liquid=1,
-      redeclare final model VLESideHeatTransferModel =
-          VLESideHeatTransferModel_evap,
-      final nCells_wall=nCells_wall_evap,
-      final nCells_liquid=nCells_liquid_evap,
-      final volumeVLE=volumeVLE_evap,
-      final areaVLE=areaVLE_evap,
-      final balancingWallElement=balancingWallElement_evap,
-      final TInitial_VLE=TInitial_VLE_evap,
-      final TInitial_wallCell1=TInitial_wallCell1_evap,
-      final TInitial_wallCellN=TInitial_wallCellN_evap,
-      final TInitial_liquidCell1=TInitial_liquidCell1_evap,
-      final TInitial_liquidCellN=TInitial_liquidCellN_evap,
-      final dInitial_VLE=dInitial_VLE_evap,
-      final evpConGeometry=evpGeometry,
-      redeclare final model WallMaterial = WallMaterial_evap,
-      redeclare final model TubeSideHeatTransferModel =
-          TubeSideHeatTransferModel_evap,
-      redeclare final model HeatTransferModel_NS =
-          HeatTransferModel_NS_evap,
-      redeclare final model HeatTransferModel_WE =
-          HeatTransferModel_WE_evap,
-      redeclare final model PressureDropModel =
-          PressureDropModel_evap,
-      final liquidType=liquidType_evap,
-      final vleType=vleType)
-    "Model of the evaporator"
+    nPorts_Vapour=2,
+    nPorts_Liquid=1,
+    redeclare final model VLESideHeatTransferModel =
+        VLESideHeatTransferModel_evap,
+    final nCells_wall=nCells_wall_evap,
+    final nCells_liquid=nCells_liquid_evap,
+    final volumeVLE=volumeVLE_evap,
+    final areaVLE=areaVLE_evap,
+    final balancingWallElement=balancingWallElement_evap,
+    final TInitial_VLE=TInitial_VLE_evap,
+    final TInitial_wallCell1=TInitial_wallCell1_evap,
+    final TInitial_wallCellN=TInitial_wallCellN_evap,
+    final TInitial_liquidCell1=TInitial_liquidCell1_evap,
+    final TInitial_liquidCellN=TInitial_liquidCellN_evap,
+    final dInitial_VLE=dInitial_VLE_evap,
+    final evpConGeometry=evpGeometry,
+    redeclare final model WallMaterial = WallMaterial_evap,
+    redeclare final model TubeSideHeatTransferModel =
+        TubeSideHeatTransferModel_evap,
+    redeclare final model HeatTransferModel_NS = HeatTransferModel_NS_evap,
+    redeclare final model HeatTransferModel_WE = HeatTransferModel_WE_evap,
+    redeclare final model PressureDropModel = PressureDropModel_evap,
+    final liquidType=liquidType_evap,
+    final vleType=vleType) "Model of the evaporator"
     annotation (Placement(transformation(extent={{-16,-78},{16,-62}})));
 
 protected

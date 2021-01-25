@@ -12,13 +12,13 @@ partial model partialBoundary
                 HideResult=true);
 
   parameter Internals.Types.BoundaryPotentialFlow boundaryType_PF=
-    Internals.Types.BoundaryPotentialFlow.Pressure
+    TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure
     "Boundary type: Pressure, mass flow, or volume flow"
     annotation (Dialog(tab="General", group="Boundary Type"),
                 evaluate=true,
                 HideResult=true);
   parameter Internals.Types.BoundaryStream boundaryType_S=
-    Internals.Types.BoundaryStream.SpecificEnthalpy
+    TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy
     "Boundary type: Specific enthalpy or temperature"
     annotation (Dialog(tab="General", group="Boundary Type"),
                 evaluate=true,

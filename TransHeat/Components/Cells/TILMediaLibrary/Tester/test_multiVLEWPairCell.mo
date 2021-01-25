@@ -97,8 +97,7 @@ model test_multiVLEWPairCell "Model to test working pair cell describing multi-c
                   HideResult=true);
   Modelica.Blocks.Sources.Sine input_heatSource_1(
     amplitude=1500,
-    freqHz=1/250)
-    "Input for heat source"
+    freqHz=1/250) "Input for heat source"
     annotation (Placement(transformation(extent={{-4,-4},{4,4}},
                 rotation=270,origin={-70,20})),
                 HideResult=true);

@@ -20,13 +20,11 @@ model Test_Tube_FineteVolumePlugFlow_AB
           constantR=1e12),
     redeclare model PressureDropModel =
         TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     liquidType=sim.liquidType1,
     redeclare model TubeSideHeatTransferModel =
         TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
         (constantAlphaA=1500),
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NoResistances,
-
     redeclare model HeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR (
           constantR=1e12),
     tubeGeometry(length=4.77),

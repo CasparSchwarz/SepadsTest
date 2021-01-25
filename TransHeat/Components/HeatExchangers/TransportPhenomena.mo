@@ -10,6 +10,11 @@ package TransportPhenomena
       //
       // Definition of general parameters
       //
+      parameter Integer no_cells_liquid(min=2)=2
+        "Discretization number of liquid cells"
+        annotation (Dialog(tab="General", group="Heat Transfer Correlation"),
+                    Evaluate=true,
+                    HideResult=true);
       parameter Boolean calc_propertyRecord = false
         "= true, if property record is required"
         annotation (Dialog(tab="General", group="Heat Transfer Correlation"),
@@ -58,6 +63,11 @@ package TransportPhenomena
       //
       // Definition of general parameters
       //
+      parameter Integer no_cells_liquid(min=2)=2
+        "Discretization number of liquid cells"
+        annotation (Dialog(tab="General", group="Heat Transfer Correlation"),
+                    Evaluate=true,
+                    HideResult=true);
       parameter Boolean calc_propertyRecord = false
         "= true, if property record is required"
         annotation (Dialog(tab="General", group="Pressure Drop Correlation"),
@@ -143,7 +153,7 @@ package TransportPhenomena
         // Definition of parameters
         //
         parameter Modelica.SIunits.CoefficientOfHeatTransfer constantAlpha = 25
-          "Constant value for alpha for one liquid cell"
+          "Constant value for alpha"
           annotation (Dialog(tab="General",group="Heat Transfer Correlation"));
 
       equation
@@ -164,7 +174,8 @@ package TransportPhenomena
           annotation (Dialog(tab="General",group="Heat Transfer Correlation"));
 
       equation
-        alphaA = constantAlphaA;
+        alphaA = constantAlphaA/no_cells_liquid
+          "Correct value according to discretization number";
 
       end ConstantAlphaA;
 
@@ -213,7 +224,7 @@ package TransportPhenomena
 
         end if;
 
-        Nu = SiederTateConstant*Re^0.8 * fluidProperties.Pr^(1/3)
+        Nu = SiederTateConstant*max(Re,1e-12)^0.8 * fluidProperties.Pr^(1/3)
           "Nusselt-Number";
 
         //
@@ -272,9 +283,9 @@ package TransportPhenomena
 
         end if;
 
-        Nu = (zeta/8*Re*fluidProperties.Pr) /
+        Nu = (zeta/8*max(Re,1e-12)*fluidProperties.Pr) /
           (1 + 12.7*sqrt(abs(zeta/8))*(fluidProperties.Pr^(2/3) - 1));
-        zeta = 0.3164/Re^0.25+0.03 *
+        zeta = 0.3164/max(Re,1e-12)^0.25+0.03 *
           (cellGeometry.d_inner/coilDiameter)^0.5;
 
         //
@@ -298,7 +309,7 @@ package TransportPhenomena
             final calc_propertyRecord=false);
 
       equation
-        pressureDrop = 0.0
+        pressureDrop = 0
           "No pressure drop";
 
       end ZeroPressureDrop;
@@ -319,28 +330,54 @@ package TransportPhenomena
         //
         // Calculation of pressure drop
         //
-        pressureDrop = zeta / (2 * fluidProperties.rho *
-          cellGeometry.innerCrossSectionalArea) * abs(m_flow)^2;
+        pressureDrop = zeta / (2 * no_cells_liquid * fluidProperties.rho *
+          cellGeometry.innerCrossSectionalArea^2) *
+          TransHeat.Internals.Numerics.squareFunction_noEvent(m_flow, 1e-4)
+          "Correct zeta according to number of cells";
 
       end ConstantZeta;
 
-      model Konakov "Liquid heat exchanger | Konakov correlation"
+      model Konakov
+        "Liquid heat exchanger | Konakov correlation"
         extends BaseClasses.PartialPressureDrop(
             final calc_propertyRecord = true);
 
         //
-        // Definition of parameters
+        // Definition of variables
         //
-        parameter Real zeta(unit="1") = 1
-          "Constant zeta"
-          annotation (Dialog(tab="General", group="Pressure Drop Correlation"));
+        Modelica.SIunits.Velocity v
+          "Velocity";
+        Modelica.SIunits.ReynoldsNumber Re
+          "Reynolds-Number";
+        Real lambda
+          "Pipe friction number";
+
+      protected
+        Real weightingFactor=
+          TransHeat.Internals.Numerics.smoothTransition_noEvent(Re, 2300, 100)
+          "Transition factor for change between laminar and turbulent zone";
 
       equation
         //
+        // Calculation of characteristic numbers
+        //
+        v = m_flow / (fluidProperties.rho * cellGeometry.innerCrossSectionalArea)
+          "Velocity of fluid";
+
+        Re = abs(v) * cellGeometry.d_inner / fluidProperties.eta * fluidProperties.rho
+          "Reynolds number of fluid";
+
+        lambda = weightingFactor * 64 / max(Re,1e-12) +
+          (1-weightingFactor) / (1.8 * Modelica.Math.log10(max(Re,1e-12)) - 1.5)^2
+          "Friction number of pipe";
+
+        //
         // Calculation of pressure drop
         //
-        pressureDrop = zeta / (2 * fluidProperties.rho *
-          cellGeometry.innerCrossSectionalArea) * abs(m_flow)^2;
+        pressureDrop = lambda / cellGeometry.d_inner * cellGeometry.length *
+          fluidProperties.rho /2 *
+          TransHeat.Internals.Numerics.squareFunction_noEvent(v, 0.001)
+          "Pressure drop according to Konakov correlation";
 
       end Konakov;
     end Liquid;

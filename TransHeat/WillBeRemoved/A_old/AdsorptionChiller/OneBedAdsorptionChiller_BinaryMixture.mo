@@ -84,12 +84,11 @@ model OneBedAdsorptionChiller_BinaryMixture
     "Fluid volume of VLE (i.e., volume of component)"
     annotation(Dialog(group = "Geometry", tab = "Evaporator"));
   replaceable parameter
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry evpGeometry
-    constrainedby
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry
-    "Evaporator geometry"
-    annotation(Dialog(tab = "Evaporator", group = "Geometry"),
-               choicesAllMatching=true);
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    evpGeometry constrainedby
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    "Evaporator geometry" annotation (Dialog(tab="Evaporator", group="Geometry"),
+      choicesAllMatching=true);
 
   replaceable model VLESideHeatTransferModel_evap =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)
@@ -446,12 +445,11 @@ model OneBedAdsorptionChiller_BinaryMixture
     "Fluid volume of VLE (i.e., volume of component)"
     annotation(Dialog(group = "Geometry", tab = "Condenser"));
   replaceable parameter
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry condGeometry
-    constrainedby
-    TransHeat.Components.HeatExchangers.EvaporatorCondenser.Geometry.EvpConGeometry
-    "Condenser geometry"
-    annotation(Dialog(tab = "Condenser", group = "Geometry"),
-               choicesAllMatching=true);
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    condGeometry constrainedby
+    TransHeat.Components.HeatExchangers.Geometry.EvaporatorCondenser
+    "Condenser geometry" annotation (Dialog(tab="Condenser", group="Geometry"),
+      choicesAllMatching=true);
 
   replaceable model VLESideHeatTransferModel_cond =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA(constantAlphaA=3000)

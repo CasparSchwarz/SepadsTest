@@ -36,9 +36,10 @@ model LiquidHeatExchanger
       each state_phxi=false,
       each singleStateVariable=true,
       each rhoStart=1000,
-      each neglectTermVp=false,
+      each neglectTermVp=true,
       redeclare each final package Medium = Medium,
-      each use_incompressibleEquations=false),
+      each neglectDerivativeP=true,
+      each use_incompressibleEquations=true),
     redeclare Cells.ModelicaMediaLibrary.WallCell wallCells(
       redeclare each final model Solid = Solid),
     heatTransferCoefficient_tubeSide(
@@ -47,7 +48,7 @@ model LiquidHeatExchanger
   //
   // Definition of parameters
   //
-  replaceable package Medium = Modelica.Media.Water.WaterIF97_R1pT
+  replaceable package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater
     constrainedby Modelica.Media.Interfaces.PartialMedium
     "Liquid media"
     annotation (Dialog(tab = "Media", group = "Media Model"),

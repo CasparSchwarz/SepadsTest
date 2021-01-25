@@ -2,6 +2,8 @@ within TransHeat.Components.Cells.TILMediaLibrary;
 model LiquidCell
   "Model of a homogenous liquid cell"
   extends BaseClasses.partialFluidCell(
+    p(stateSelect=if neglectDerivativeP then StateSelect.default else
+      StateSelect.prefer),
     final state_phxi=false,
     final type_Media=Internals.Types.MediaModel.TIL_IL,
     final type_independentMassBalances=
@@ -22,10 +24,17 @@ model LiquidCell
                 Evaluate=true,
                 Hide=true);
 
+  parameter Boolean neglectDerivativeP = false
+    "= true, if derivative der(p) is neglectected and states are p, T, and xi"
+    annotation(Dialog(tab = "Advanced", group = "Conservation Equations",
+                      enable = not state_phxi),
+                Evaluate=true,
+                HideResult = true);
+
   //
   // Definition of outputs
   //
-  output Cells.TransportPhenomena.PropertyRecord.FluidCellProperties
+  output TransportPhenomena.PropertyRecord.FluidCellProperties
     fluidProperties(
       final T = T,
       final rho = rho,
@@ -84,13 +93,17 @@ equation
   if type_energyBalance <>
     Internals.Types.BalanceEquations.SteadyState_FreeInitial then
     if neglectTermVp then
-      dU_dtau = rho*cellGeometry.volume*liquid_pT.cp*der(T) +
+      dU_dtau = if neglectDerivativeP then
+        rho*cellGeometry.volume*liquid_pT.cp*der(T) else
+        rho*cellGeometry.volume*liquid_pT.cp*der(T) +
         cellGeometry.volume*(1-liquid_pT.beta*T)*der(p)
         "Derivative of enthalpy of fluid in cell wrt time";
 
     else
-      dU_dtau = cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) +
-        cellGeometry.volume*(liquid_pT.beta*T)*der(p)
+      dU_dtau = if neglectDerivativeP then
+        cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) else
+        cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) +
+         cellGeometry.volume*(liquid_pT.beta*T)*der(p)
         "Derivative of enthalpy of fluid in cell wrt time";
 
     end if;

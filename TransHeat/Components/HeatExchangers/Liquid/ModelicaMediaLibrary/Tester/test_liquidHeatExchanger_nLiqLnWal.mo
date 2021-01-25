@@ -1,0 +1,67 @@
+within TransHeat.Components.HeatExchangers.Liquid.ModelicaMediaLibrary.Tester;
+model test_liquidHeatExchanger_nLiqLnWal "Model to test liquid heat exchanger"
+  extends Modelica.Icons.Example;
+
+  //
+  // Definition of models
+  //
+  LiquidHeatExchanger liquidHeatExchanger(
+    no_components=1,
+    no_cells_liquid=20,
+    no_cells_wall=40,
+    heatExchangerGeometry(length=7),
+    redeclare model HeatTransferModel_TubeSide =
+        TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+    redeclare model HeatTransferModel_WE =
+        Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+    redeclare model PressureDropModel =
+        TransportPhenomena.PressureDrop.Liquid.Konakov,
+    pInitial_liquidCell_1=100000,
+    TInitial_liquidCell_1=303.15,
+    TInitial_liquidCell_N=308.15,
+    TInitial_wallCell_1=373.15,
+    TInitial_wallCell_N=363.15,
+    redeclare package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater)
+    "Heat exchanger model"
+    annotation (Placement(transformation(extent={{-10,-4},{10,4}})));
+
+  //
+  // Definition of boundaries
+  //
+protected
+  Boundaries.ModelicaMediaLibrary.LiquidBoundary inletBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    m_flow=-0.001,
+    V_flow=-10/1000/60,
+    T=303.15,
+    redeclare package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater)
+    "Inlet of heat exchanger"
+    annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
+
+  Boundaries.ModelicaMediaLibrary.LiquidBoundary outletBoundary(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    p=100000,
+    m_flow=0,
+    redeclare package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater)
+    "Outlet boundary"
+    annotation (Placement(transformation(extent={{30,-10},{50,10}})));
+
+equation
+  //
+  // Connections
+  //
+  connect(inletBoundary.port, liquidHeatExchanger.port_a) annotation (Line(
+      points={{-40,0},{-10,0}},
+      color={28,108,200},
+      thickness=1));
+  connect(liquidHeatExchanger.port_b, outletBoundary.port) annotation (Line(
+      points={{9.8,0},{40,0}},
+      color={28,108,200},
+      thickness=1));
+  //
+  // Annotations
+  //
+  annotation (experiment(StopTime=500));
+end test_liquidHeatExchanger_nLiqLnWal;

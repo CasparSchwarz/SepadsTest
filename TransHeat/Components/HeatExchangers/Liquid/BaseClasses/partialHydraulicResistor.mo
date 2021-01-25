@@ -5,6 +5,11 @@ partial model partialHydraulicResistor
   //
   // Definition of parameters describing the pressure drop model
   //
+  parameter Integer no_cells_liquid(min=2)=2
+    "Discretization number of liquid cells"
+    annotation (Dialog(tab="General", group="Heat Transfer Correlation"),
+                Evaluate=true,
+                HideResult=true);
   replaceable model PressureDropModel =
     TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
     constrainedby
@@ -17,13 +22,13 @@ partial model partialHydraulicResistor
                 Evaluate=true,
                 HideResult = true,
                 choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomenaPressureDrop.Liquid.ZeroPressureDrop
+            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
                           "Liquid heat exchanger | Zero pressure drop (i.e, 0 Pa)"),
                         choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.ConstantZeta
+            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ConstantZeta
                           "Liquid heat exchanger | Constant resistance for each cell (i.e., zeta)"),
                         choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Konakov
+            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.Konakov
                           "Liquid heat exchanger | Konakov correlation")));
 
   //
@@ -40,8 +45,8 @@ partial model partialHydraulicResistor
                 Evaluate=true,
                 HideResult = true);
   parameter Internals.Types.PositionProperties propertiesPosition=
-    Internals.Types.PositionProperties.PortA
-    "Tye defining calculation approach of fluid properties if needed"
+    TransHeat.Internals.Types.PositionProperties.PortA
+    "Tye defining calculation approach for fluid properties if needed"
     annotation (Dialog(tab="Media", group="General"),
                 Evaluate=true,
                 HideResult = true);
@@ -71,13 +76,14 @@ partial model partialHydraulicResistor
     cellGeometry "Record containing geometric data of liquid heat exchanger"
     annotation (Dialog(tab="General", group="Inputs"));
   input Components.Cells.TransportPhenomena.PropertyRecord.FluidCellProperties
-    fluidProperties_portA
-    "Record containing fluid properties at port A"
-    annotation (Dialog(tab = "General", group = "Inputs"));
+     fluidProperties_portA
+     "Record containing fluid properties at port A"
+     annotation (Dialog(tab = "General", group = "Inputs"));
+
   input Components.Cells.TransportPhenomena.PropertyRecord.FluidCellProperties
-    fluidProperties_portB
-    "Record containing fluid properties at port B"
-    annotation (Dialog(tab = "General", group = "Inputs"));
+     fluidProperties_portB
+     "Record containing fluid properties at port B"
+     annotation (Dialog(tab = "General", group = "Inputs"));
 
   //
   // Definition of constants
@@ -105,7 +111,8 @@ protected
   // Instanziation of models
   //
 public
-  PressureDropModel pressureDropModel
+  PressureDropModel pressureDropModel(
+    final no_cells_liquid=no_cells_liquid)
     "Model to calculate the pressure drop"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
@@ -160,17 +167,17 @@ equation
   // Calculate fluid properties
   //
   if propertiesPosition == Internals.Types.PositionProperties.ActualInlet then
-    actualFluidProperties = if avoid_events then
-        (if noEvent(port_a.m_flow > 0) then fluidProperties_portA else
-          fluidProperties_portB) else
-        (if port_a.m_flow > 0 then fluidProperties_portA else
-          fluidProperties_portB);
+   actualFluidProperties = if avoid_events then
+       (if noEvent(port_a.m_flow > 0) then fluidProperties_portA else
+         fluidProperties_portB) else
+       (if port_a.m_flow > 0 then fluidProperties_portA else
+         fluidProperties_portB);
 
   elseif propertiesPosition == Internals.Types.PositionProperties.PortA then
-    actualFluidProperties = fluidProperties_portA;
+   actualFluidProperties = fluidProperties_portA;
 
   elseif propertiesPosition == Internals.Types.PositionProperties.PortB then
-    actualFluidProperties = fluidProperties_portB;
+   actualFluidProperties = fluidProperties_portB;
 
   end if;
 

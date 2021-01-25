@@ -15,10 +15,10 @@ model Test_EvpCon_AB_LiqVap_SorpLib
   //
   // Definition of models
   //
-  VariableDisrectisation EvpCon(
+  ModelicaMediaLibrary.EvaporatorCondenser EvpCon(
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
-    redeclare model HeatTransferModel_WE =
-        WillBeRemoved.Gas.Wall.ConstantR (                     constantR=1e12),
+    redeclare model HeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR (
+          constantR=1e12),
     nCells_liquid=20,
     nCells_wall=20,
     evpConGeometry(length=10),
@@ -26,7 +26,9 @@ model Test_EvpCon_AB_LiqVap_SorpLib
         TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     redeclare model VLESideHeatTransferModel =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=250),
+
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NSandWE,
+
     redeclare model TubeSideHeatTransferModel =
         TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA,
     redeclare model HeatTransferModel_NS =

@@ -35,8 +35,9 @@ model LiquidHeatExchanger
     redeclare Cells.TILMediaLibrary.LiquidCell liquidCellls(
       each singleStateVariable=true,
       each rhoStart=1000,
-      each neglectTermVp=false,
-      each final liquidType=liquidType),
+      each neglectTermVp=true,
+      each final liquidType=liquidType,
+      each neglectDerivativeP=true),
     redeclare Cells.TILMediaLibrary.WallCell wallCells(
       redeclare each final model WallMaterial = WallMaterial),
     heatTransferCoefficient_tubeSide(

@@ -259,12 +259,12 @@ equation
   //
   annotation (Diagram(graphics={
         Rectangle(
-          extent={{2,120},{102,100}},
+          extent={{0,120},{100,100}},
           lineColor={28,108,200},
           fillColor={28,108,200},
           fillPattern=FillPattern.Solid),
         Text(
-          extent={{102,100},{2,120}},
+          extent={{100,100},{0,120}},
           lineColor={0,0,0},
           fillColor={28,108,200},
           fillPattern=FillPattern.None,
