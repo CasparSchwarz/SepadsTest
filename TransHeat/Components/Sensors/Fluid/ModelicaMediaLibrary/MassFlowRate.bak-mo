@@ -1,0 +1,16 @@
+within TransHeat.Components.Sensors.Fluid.ModelicaMediaLibrary;
+model MassFlowRate "Sensor measuring mass flow rate at design inlet (port A)"
+  extends BaseClasses.partialFlowSensor;
+  annotation (Icon(graphics={Text(
+          extent={{-60,60},{60,-20}},
+          lineColor={0,0,0},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString=".
+m"), Line(
+          points={{-40,-30},{38,-30}},
+          color={0,0,0},
+          thickness=1,
+          arrow={Arrow.None,Arrow.Filled})}));
+end MassFlowRate;

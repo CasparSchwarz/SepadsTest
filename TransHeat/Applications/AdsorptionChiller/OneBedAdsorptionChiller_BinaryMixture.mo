@@ -791,22 +791,22 @@ equation
   //
   connect(evaporator.vaporPorts_comp1[1], adsorberBed.vlePortB[1]) annotation (
       Line(
-      points={{-6,-62},{-6,-58},{0,-58},{0,-40},{-40,-40},{-40,-19}},
+      points={{-4.8,-62},{-4.8,-58},{0,-58},{0,-40},{-40,-40},{-40,-19}},
       color={0,140,72},
       thickness=0.5));
   connect(evaporator.vaporPorts_comp2[1], adsorberBed.vlePortB[2]) annotation (
       Line(
-      points={{6,-62},{6,-58},{0,-58},{0,-40},{-40,-40},{-40,-21}},
+      points={{4.8,-62},{4.8,-58},{0,-58},{0,-40},{-40,-40},{-40,-21}},
       color={0,140,72},
       thickness=0.5));
   connect(condenser.vaporPorts_comp1[1], adsorberBed.vlePortA[1]) annotation (
       Line(
-      points={{-6,62},{-6,58},{0,58},{0,40},{-40,40},{-40,19}},
+      points={{-4.8,62},{-4.8,58},{0,58},{0,40},{-40,40},{-40,19}},
       color={0,140,72},
       thickness=0.5));
   connect(condenser.vaporPorts_comp2[1], adsorberBed.vlePortA[2]) annotation (
       Line(
-      points={{6,62},{6,58},{0,58},{0,40},{-40,40},{-40,21}},
+      points={{4.8,62},{4.8,58},{0,58},{0,40},{-40,40},{-40,21}},
       color={0,140,72},
       thickness=0.5));
   connect(returnValve.vlePortB, condenser.liquidPort) annotation (Line(

@@ -18,7 +18,6 @@ model verify_liquidCell_notSteadyNotSteady
     singleStateVariable=true,
     TInitial=283.15,
     type_overallMassBalance=TransHeat.Internals.Types.BalanceEquations.Transient_FixedInitial,
-
     type_energyBalance=TransHeat.Internals.Types.BalanceEquations.Transient_FixedInitial,
     neglectTermVp=true)
     "Model of a liquid cell using finite volume approach for balancing"
@@ -39,7 +38,6 @@ model verify_liquidCell_notSteadyNotSteady
       TIL.LiquidComponents.Tubes.TransportPhenomena.HeatTransfer.ConstantAlpha(constantAlpha=5),
     redeclare model PressureDropModel =
       TIL.LiquidComponents.Tubes.TransportPhenomena.PressureDrop.ZeroPressureDrop,
-
     steadyStateContinuity=false,
     steadyStateEnergyBalance=false)
     annotation (Placement(transformation(extent={{-10,-30},{10,-50}})));

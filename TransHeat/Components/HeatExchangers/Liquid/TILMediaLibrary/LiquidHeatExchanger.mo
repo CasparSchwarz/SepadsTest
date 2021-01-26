@@ -48,7 +48,7 @@ model LiquidHeatExchanger
   //
   replaceable parameter TILMedia.LiquidTypes.TILMedia_Water liquidType
     constrainedby TILMedia.LiquidTypes.BaseLiquid
-    "Medium modelLiquid media"
+    "Liquid media"
     annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,

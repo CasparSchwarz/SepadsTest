@@ -860,42 +860,42 @@ equation
   //
   connect(evaporator.vaporPorts_comp1[1], adsorberBed1.vlePortB[1]) annotation (
       Line(
-      points={{-6,-63},{-6,-58},{0,-58},{0,-40},{-40,-40},{-40,-19}},
+      points={{-4.8,-63},{-4.8,-58},{0,-58},{0,-40},{-40,-40},{-40,-19}},
       color={0,140,72},
       thickness=0.5));
   connect(evaporator.vaporPorts_comp2[1], adsorberBed1.vlePortB[2]) annotation (
       Line(
-      points={{6,-63},{6,-58},{0,-58},{0,-40},{-40,-40},{-40,-21}},
+      points={{4.8,-63},{4.8,-58},{0,-58},{0,-40},{-40,-40},{-40,-21}},
       color={0,140,72},
       thickness=0.5));
   connect(condenser.vaporPorts_comp1[1], adsorberBed1.vlePortA[1]) annotation (
       Line(
-      points={{-6,63},{-6,58},{0,58},{0,40},{-40,40},{-40,19}},
+      points={{-4.8,63},{-4.8,58},{0,58},{0,40},{-40,40},{-40,19}},
       color={0,140,72},
       thickness=0.5));
   connect(condenser.vaporPorts_comp2[1], adsorberBed1.vlePortA[2]) annotation (
       Line(
-      points={{6,63},{6,58},{0,58},{0,40},{-40,40},{-40,21}},
+      points={{4.8,63},{4.8,58},{0,58},{0,40},{-40,40},{-40,21}},
       color={0,140,72},
       thickness=0.5));
   connect(evaporator.vaporPorts_comp1[2], adsorberBed2.vlePortB[1]) annotation (
       Line(
-      points={{-6,-61},{-6,-58},{0,-58},{0,-40},{40,-40},{40,-19}},
+      points={{-4.8,-61},{-4.8,-58},{0,-58},{0,-40},{40,-40},{40,-19}},
       color={0,140,72},
       thickness=0.5));
   connect(evaporator.vaporPorts_comp2[2], adsorberBed2.vlePortB[2]) annotation (
       Line(
-      points={{6,-61},{6,-58},{0,-58},{0,-40},{40,-40},{40,-21}},
+      points={{4.8,-61},{4.8,-58},{0,-58},{0,-40},{40,-40},{40,-21}},
       color={0,140,72},
       thickness=0.5));
   connect(condenser.vaporPorts_comp1[2], adsorberBed2.vlePortA[1]) annotation (
       Line(
-      points={{-6,61},{-6,58},{0,58},{0,40},{40,40},{40,19}},
+      points={{-4.8,61},{-4.8,58},{0,58},{0,40},{40,40},{40,19}},
       color={0,140,72},
       thickness=0.5));
   connect(condenser.vaporPorts_comp2[2], adsorberBed2.vlePortA[2]) annotation (
       Line(
-      points={{6,61},{6,58},{0,58},{0,40},{40,40},{40,21}},
+      points={{4.8,61},{4.8,58},{0,58},{0,40},{40,40},{40,21}},
       color={0,140,72},
       thickness=0.5));
   connect(returnValve.vlePortB, condenser.liquidPort) annotation (Line(
