@@ -84,10 +84,16 @@ model IdealAdsorptionHeatTransformer
   Real dT_ads_mean = dT_ads / (t_use);
   Real dT_des_mean = dT_des / (t_des);
 
-  Real der_Tads = if (phaseTimeController.phase==1) then
-    sum(abs(idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].T-(idealAdsorptionHeatTransformer.adsorber.heatTransfer.heatPortB[(i-1)*1+1].T + idealAdsorptionHeatTransformer.adsorber.heatTransfer.heatPortB[(i-1)*1+2].T)/2) for i in 1:5)/5 else 0;
-  Real der_Tdes = if (phaseTimeController.phase==3) then
-    sum(abs(idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].T-(idealAdsorptionHeatTransformer.adsorber.heatTransfer.heatPortB[(i-1)*1+1].T + idealAdsorptionHeatTransformer.adsorber.heatTransfer.heatPortB[(i-1)*1+2].T)/2) for i in 1:5)/5 else 0;
+  Real der_Tads=if (phaseTimeController.phase == 1) then sum(abs(
+      idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].T - (
+      idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
+      (i - 1)*1 + 1].T + idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
+      (i - 1)*1 + 2].T)/2) for i in 1:5)/5 else 0;
+  Real der_Tdes=if (phaseTimeController.phase == 3) then sum(abs(
+      idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].T - (
+      idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
+      (i - 1)*1 + 1].T + idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
+      (i - 1)*1 + 2].T)/2) for i in 1:5)/5 else 0;
 
   //
   // Definition of models

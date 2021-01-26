@@ -201,13 +201,11 @@ public
     twoBedChiller_SorpLib.condenser.heatTransfer_tube_VLE.heatPortA.Q_flow
     "Heat flow rate difference in condenser";
 
-  Modelica.SIunits.HeatFlowRate dQ_flow_ads1=
-    twoBedAdsorptionChiller.adsorberBed1.heatTransfer.heatPortA[1].Q_flow -
-    twoBedChiller_SorpLib.adsorber1.heatTransfer_1_n_HX.heatPortA.Q_flow
+  Modelica.SIunits.HeatFlowRate dQ_flow_ads1=twoBedAdsorptionChiller.adsorberBed1.heatTransfer_WPair_to_TubeWall.heatPortA[
+      1].Q_flow - twoBedChiller_SorpLib.adsorber1.heatTransfer_1_n_HX.heatPortA.Q_flow
     "Heat flow rate difference in adsorber 1";
-  Modelica.SIunits.HeatFlowRate dQ_flow_ads2=
-    twoBedAdsorptionChiller.adsorberBed2.heatTransfer.heatPortA[1].Q_flow -
-    twoBedChiller_SorpLib.adsorber2.heatTransfer_1_n_HX.heatPortA.Q_flow
+  Modelica.SIunits.HeatFlowRate dQ_flow_ads2=twoBedAdsorptionChiller.adsorberBed2.heatTransfer_WPair_to_TubeWall.heatPortA[
+      1].Q_flow - twoBedChiller_SorpLib.adsorber2.heatTransfer_1_n_HX.heatPortA.Q_flow
     "Heat flow rate difference in adsorber 2";
 
 equation

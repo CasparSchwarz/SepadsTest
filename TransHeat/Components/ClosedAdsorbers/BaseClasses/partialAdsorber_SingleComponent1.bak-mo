@@ -1,8 +1,7 @@
 within TransHeat.Components.ClosedAdsorbers.BaseClasses;
-partial model partialAdsorber_SingleComponent
+partial model partialAdsorber_SingleComponent1
   "Base model for all closed adsorber models based on pure component adsorption"
   extends partialAdsorber;
-
 
   //
   // Definition of parameters
@@ -26,7 +25,6 @@ partial model partialAdsorber_SingleComponent
                choice = sim.vleFluidType1 "VLE 1 as defined in SIM",
                choice = sim.vleFluidType2 "VLE 2 as defined in SIM",
                choice = sim.vleFluidType3 "VLE 3 as defined in SIM"));
-
 
   //
   // Definition of models
@@ -72,7 +70,6 @@ protected
         rotation=270,
         origin={0,-80})));
 
-
   //
   // Definition of connectors
   //
@@ -85,12 +82,12 @@ public
     "VLE port A"
     annotation (Placement(transformation(extent={{-10,90},{10,110}})));
 
-
 equation
   //
   // Connections
   //
-  connect(workingPairCell.heatPortB, heatTransfer.heatPortA) annotation (Line(
+  connect(workingPairCell.heatPortB, heatTransfer_WPair_to_TubeWall.heatPortA)
+    annotation (Line(
       points={{12,0},{30,0}},
       color={204,0,0},
       thickness=0.5));
@@ -103,4 +100,4 @@ equation
       color={153,204,0},
       thickness=0.5));
 
-end partialAdsorber_SingleComponent;
+end partialAdsorber_SingleComponent1;

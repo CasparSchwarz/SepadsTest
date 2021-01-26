@@ -219,12 +219,11 @@ model TwoBedAdsorptionChiller_BinaryMixture
     annotation(Dialog(tab = "Adsorber", group = "Discretisation"));
 
   replaceable parameter
-    TransHeat.Components.ClosedAdsorbers.Geometry.AdsorberGeometry adsorberGeometry
-    constrainedby
-    TransHeat.Components.ClosedAdsorbers.Geometry.AdsorberGeometry
-    "Adsorber geometry"
-    annotation(Dialog(tab = "Adsorber", group = "Geometry"),
-               choicesAllMatching=true);
+    TransHeat.Components.ClosedAdsorbers.Geometry.ClosedAdsorber
+    adsorberGeometry constrainedby
+    TransHeat.Components.ClosedAdsorbers.Geometry.ClosedAdsorber
+    "Adsorber geometry" annotation (Dialog(tab="Adsorber", group="Geometry"),
+      choicesAllMatching=true);
 
   parameter Modelica.SIunits.Mass m_sorbent = 2.5
     "Mass of dry sorbent"

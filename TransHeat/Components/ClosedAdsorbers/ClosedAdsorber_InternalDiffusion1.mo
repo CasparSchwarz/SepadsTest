@@ -1,7 +1,7 @@
 ﻿within TransHeat.Components.ClosedAdsorbers;
-model ClosedAdsorber_InternalDiffusion
+model ClosedAdsorber_InternalDiffusion1
   "Closed adsorber with internal diffusion resistances"
-  extends BaseClasses.partialAdsorber_SingleComponent(
+  extends BaseClasses.partialAdsorber_N1(
     workingPairCell(each final nPorts_B= if allow_MassRecovery then 2 else 1));
 
   //
@@ -167,7 +167,7 @@ replaceable model MassTransfer_portMR =
         transformation(
         extent={{-20,20},{20,-20}},
         rotation=90,
-        origin={0,-42})));
+        origin={36,-58})));
 
   MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion[nCells_sorbent]
     massTransferDiffusion_MR(
@@ -252,15 +252,14 @@ equation
   if is_activelyCloseable then
     for i in 1:nCells_sorbent loop
       connect(activateMassTransfer_B, massTransferDiffusion_B[i].open_input)
-        annotation (Line(points={{-100,-80},{-80,-80},{-80,-66},{-28,-66},{-28,-42},
-              {-20,-42}},
+        annotation (Line(points={{-100,-80},{-80,-80},{-80,-66},{-28,-66},{-28,
+              -58},{16,-58}},
         color={0,0,127}));
       connect(activateMassTransfer_A, massTransferDiffusion_A[i].open_input)
         annotation (Line(points={{-100,80},{-80,80},{-80,42},{-20,42}},
         color={0,0,127}));
     end for;
   end if;
-
 
   if allow_MassRecovery then
     for i in 1:nCells_sorbent loop
@@ -270,4 +269,4 @@ equation
     end for;
   end if;
 
-end ClosedAdsorber_InternalDiffusion;
+end ClosedAdsorber_InternalDiffusion1;

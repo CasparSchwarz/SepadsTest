@@ -15,7 +15,7 @@ model Test_ClosedAdsorber_SorpLib
   //
   // Definition of models
   //
-  ClosedAdsorber closedAdsorber(
+  WillBeRemoved.ClosedAdsorber closedAdsorber(
     nCells_liquid=10,
     enableHeatPort=false,
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
@@ -24,20 +24,20 @@ model Test_ClosedAdsorber_SorpLib
     nCells_wall=10,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
-    redeclare model WallHeatTransferModel_WE =
-        WillBeRemoved.Gas.Wall.ConstantR (
-          constantR=1e12),
+
+    redeclare model WallHeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR
+        (constantR=1e12),
     redeclare model PressureDropModel =
         HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     redeclare model WorkingPair =
-        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
-          type_isotherm=Internals.Types.Isotherm.Classical),
+        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (type_isotherm=
+            Internals.Types.Isotherm.Classical),
     balancingWallElement=Internals.Types.BalancingWallElement.NSandWE,
-    redeclare model WallHeatTransferModel_NS =
-        WillBeRemoved.Gas.Wall.ConstantR (
-          constantR=100),
+    redeclare model WallHeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR
+        (constantR=100),
     nCells_sorbent=1,
     TInitial=303.15,
     TInitial_wallCell1=293.15,

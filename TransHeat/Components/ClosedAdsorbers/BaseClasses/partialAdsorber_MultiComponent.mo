@@ -140,7 +140,8 @@ equation
   //
   // Connections
   //
-  connect(workingPairCell.heatPortB, heatTransfer.heatPortA) annotation (Line(
+  connect(workingPairCell.heatPortB, heatTransfer_WPair_to_TubeWall.heatPortA)
+    annotation (Line(
       points={{12,0},{30,0}},
       color={204,0,0},
       thickness=0.5));

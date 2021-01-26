@@ -1,7 +1,7 @@
 within TransHeat.Components.ClosedAdsorbers;
 model ClosedAdsorber
   "Closed adsorber model"
-  extends BaseClasses.partialAdsorber_SingleComponent(
+  extends BaseClasses.partialAdsorber_N1(
     workingPairCell(each final nPorts_B=1));
 
 equation

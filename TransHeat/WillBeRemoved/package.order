@@ -45,3 +45,6 @@ dp_DarcyPackedBedSphere
 partialMassTransfer_dp
 partialSingleMassTransferVLE
 partialBinaryMassTransferVLE
+ClosedAdsorber
+partialAdsorber1
+partialAdsorber_SingleComponent1

@@ -1,0 +1,21 @@
+within TransHeat.Components.ClosedAdsorbers.ModelicaMediaLibrary;
+model ClosedAdsorber_InternalDiffusion
+  "Closed adsorber model based on the Modelica.Media library"
+  extends BaseClasses.partialAdsorber_N1(
+    redeclare Connectors.ModelicaMediaLibrary.LiquidPort_a liquid_a,
+    redeclare Connectors.ModelicaMediaLibrary.LiquidPort_b liquid_b,
+    redeclare Connectors.ModelicaMediaLibrary.VLEPort_a VLE_evaporator,
+    redeclare Connectors.ModelicaMediaLibrary.VLEPort_a VLE_condenser,
+    redeclare HeatExchangers.Liquid.ModelicaMediaLibrary.LiquidHeatExchanger
+      liquidHeatExchanger,
+    redeclare Cells.ModelicaMediaLibrary.SingleVLEWPairCell WPairCell,
+    redeclare
+      Fittings.SplitterJunctions.ModelicaMediaLibrary.VLESplitterJunction
+      splitterJunction_evaporator,
+    redeclare
+      Fittings.SplitterJunctions.ModelicaMediaLibrary.VLESplitterJunction
+      splitterJunction_condenser,
+    redeclare MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion
+      massTransfer_evap_to_WPair);
+
+end ClosedAdsorber_InternalDiffusion;

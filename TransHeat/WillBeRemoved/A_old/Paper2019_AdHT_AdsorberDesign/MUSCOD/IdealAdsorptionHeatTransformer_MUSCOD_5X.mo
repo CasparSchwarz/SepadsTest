@@ -472,14 +472,15 @@ model IdealAdsorptionHeatTransformer_MUSCOD_5X
   //
   // Definition of models
   //
-  Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion adsorber(
-    redeclare final model WallMaterial =
-        TILMedia.SolidTypes.TILMedia_Aluminum,
+  Components.ClosedAdsorbers.ModelicaMediaLibrary.ClosedAdsorber adsorber(
+    redeclare final model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
+
     redeclare final model WorkingPairHeatTransfer =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=constantAlphaA),
     redeclare final model PressureDropModel =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+
     final c_sorbent=1000,
     final adsorberGeometry(
       final d_inner_hx=d_inner,
@@ -489,11 +490,11 @@ model IdealAdsorptionHeatTransformer_MUSCOD_5X
       final wallVolume_hx=m_alu/rho_alu,
       final nParallelTubes_hx=1),
     final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
+
     redeclare model WallHeatTransferModel_NS =
         Gas.Wall.LambdaCircular_GeometryBased,
-    redeclare model WallHeatTransferModel_WE =
-        Gas.Wall.ConstantR (
-         constantR=1e12),
+    redeclare model WallHeatTransferModel_WE = Gas.Wall.ConstantR (constantR=
+            1e12),
     TInitial(displayUnit="degC") = 363.15,
     xInitial=0.1,
     TInitial_wallCell1(displayUnit="degC") = 363.15,
@@ -522,8 +523,7 @@ model IdealAdsorptionHeatTransformer_MUSCOD_5X
         Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.027),
     redeclare final model WorkingPair_diffusion =
-        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
-                                                    final
+        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (final
           use_CharCurveLimiter=true, final A_min=0),
     redeclare final model WorkingPair =
         WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (

@@ -15,7 +15,7 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
   //
   // Definition of models
   //
-  ClosedAdsorber_InternalDiffusion closedAdsorber(
+  ModelicaMediaLibrary.ClosedAdsorber closedAdsorber(
     nCells_liquid=10,
     enableHeatPort=false,
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
@@ -24,28 +24,29 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
     nCells_wall=10,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
-    redeclare model WallHeatTransferModel_WE =
-        WillBeRemoved.Gas.Wall.ConstantR (
-          constantR=1e12),
+
+    redeclare model WallHeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR
+        (constantR=1e12),
     redeclare model PressureDropModel =
         HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NSandWE,
-    redeclare model WallHeatTransferModel_NS =
-        WillBeRemoved.Gas.Wall.ConstantR (
-          constantR=100),
+
+    redeclare model WallHeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR
+        (constantR=100),
     is_activelyCloseable=true,
     redeclare model MassTransfer_portA =
-        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (
-                                                          r_sorbent=0.0007),
+        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=
+            0.0007),
     redeclare model MassTransfer_portB =
-        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (
-                                                          r_sorbent=0.0007),
+        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=
+            0.0007),
     nCells_sorbent=1,
     redeclare model WorkingPair_diffusion =
-        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
-                                                    type_isotherm=TransHeat.Internals.Types.Isotherm.Classical,
+        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (type_isotherm=
+            TransHeat.Internals.Types.Isotherm.Classical,
           calculate_caloric_properties=false),
     use_state_pT=false,
     calculate_equilibriumPropertiesInternally=true,
@@ -55,8 +56,8 @@ model Test_ClosedAdsorber_InternalDiffusion_InternalProperties_SorpLib
     TInitial_liquidCell1=293.15,
     TInitial_liquidCellN=293.15,
     redeclare model WorkingPair =
-        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
-          type_isotherm=TransHeat.Internals.Types.Isotherm.Classical))
+        WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (type_isotherm=
+            TransHeat.Internals.Types.Isotherm.Classical))
     "Model of closed adsorber"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
 

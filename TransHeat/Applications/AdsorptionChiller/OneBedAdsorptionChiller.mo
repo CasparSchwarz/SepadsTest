@@ -186,12 +186,11 @@ model OneBedAdsorptionChiller
     annotation(Dialog(tab = "Adsorber", group = "Discretisation"));
 
   replaceable parameter
-    TransHeat.Components.ClosedAdsorbers.Geometry.AdsorberGeometry adsorberGeometry
-    constrainedby
-    TransHeat.Components.ClosedAdsorbers.Geometry.AdsorberGeometry
-    "Adsorber geometry"
-    annotation(Dialog(tab = "Adsorber", group = "Geometry"),
-               choicesAllMatching=true);
+    TransHeat.Components.ClosedAdsorbers.Geometry.ClosedAdsorber
+    adsorberGeometry constrainedby
+    TransHeat.Components.ClosedAdsorbers.Geometry.ClosedAdsorber
+    "Adsorber geometry" annotation (Dialog(tab="Adsorber", group="Geometry"),
+      choicesAllMatching=true);
 
   parameter Modelica.SIunits.Mass m_sorbent = 2.5
     "Mass of dry sorbent"
@@ -518,7 +517,7 @@ public
     final vleType=vleType) "Model of the condenser"
     annotation (Placement(transformation(extent={{-16,78},{16,62}})));
 
-  Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion adsorberBed(
+  Components.ClosedAdsorbers.ModelicaMediaLibrary.ClosedAdsorber adsorberBed(
     final liquidType=liquidType_adsorber,
     final vleType=vleType,
     redeclare model WallMaterial = WallMaterial_adsorber,
@@ -544,6 +543,7 @@ public
     final use_stateLimiter=use_stateLimiter_adsorber,
     final p_min=p_min_adsorber,
     redeclare final model WorkingPair = WorkingPair (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+
     redeclare final model WorkingPairHeatTransfer =
         WorkingPairHeatTransfer_adsorber,
     redeclare final model WallHeatTransferModel_NS =
@@ -555,6 +555,7 @@ public
     redeclare final model PressureDropModel = PressureDropModel_adsorber,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false, type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
+
     redeclare final model MassTransfer_portA = MassTransfer_portA_adsorber,
     redeclare final model MassTransfer_portB = MassTransfer_portB_adsorber)
     "Model of adsorber bed"
