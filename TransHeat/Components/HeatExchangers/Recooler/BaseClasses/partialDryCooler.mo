@@ -198,7 +198,7 @@ equation
     (m_flow_nom^2)
     "Pressure drop of liquid stream";
 
-  P_el_fans = ((V_flow_air/V_flow_air_max)^3) * typeDryRecooler.P_fan_max
+  P_el_fans = ((V_flow_air/V_flow_air_max)^3) * P_fan_max
     "Total electrical power consumption of fan unit";
 
   //

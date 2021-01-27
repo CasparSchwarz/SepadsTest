@@ -1,5 +1,5 @@
 within TransHeat.Components.Valves.BaseClasses;
-model partialValve_constantFillingLevel
+partial model partialValve_constantFillingLevel
   "Base model for all valves ensuring a constant filling level at port B"
   extends partialValve;
 

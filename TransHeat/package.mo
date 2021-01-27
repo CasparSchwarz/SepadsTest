@@ -1,5 +1,5 @@
 within ;
-package TransHeat "Package containing models of the project 'TransHeat' and other projects"
+package TransHeat "Package containing models of the project 'TransHeat' and other projects using closed adsorption systems"
   extends Internals.ClassTypes.ModelPackage;
 
 annotation (uses(

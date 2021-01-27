@@ -1,0 +1,122 @@
+﻿within TransHeat.Applications.BasesClasses;
+partial model partialOneBedSystem_N1
+  "Base model for all one-bed adsorption systems based on single component
+   adsorption"
+  extends partialOneBedSystem(
+    redeclare replaceable Components.ClosedAdsorbers.BaseClasses.partialAdsorber_N1
+      adsorberBedOne);
+
+  //
+  // Definition of parameters describing transport phenomena
+  //
+  replaceable model MassTransfer_evaporator =
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    constrainedby
+    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    "Mass transfer model for adsorption phase"
+    annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers"),
+                choices(choice(redeclare model MassTransfer_evaporator =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_evaporator =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer_evaporator =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_evaporator =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
+                 Evaluate=true,
+                 HideResult=true);
+  replaceable model MassTransfer_condenser =
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    constrainedby
+    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    "Mass transfer model for desorption phase"
+    annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers"),
+                choices(choice(redeclare model MassTransfer_condenser =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_condenser =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model MassTransfer_condenser =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model MassTransfer_condenser =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
+                 Evaluate=true,
+                 HideResult=true);
+  replaceable model MassTransfer_massRecovery =
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    constrainedby
+    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    "Mass transfer model for mass recovery phase"
+    annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers",
+                enable=allow_massRecovery),
+                choices(choice(redeclare model TransportPhenomena =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+                         "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
+                       choice(redeclare model TransportPhenomena =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                         "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
+                       choice(redeclare model TransportPhenomena =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                         "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
+                       choice(redeclare model TransportPhenomena =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                         "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
+                 Evaluate=true,
+                 HideResult=true);
+
+  //
+  // Definition of parameters describing the initialisation
+  //
+  parameter Modelica.SIunits.Temperature TInitial_evap_VLE = 283.15
+    "Initial value for temperature of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values - Evaporator"),
+                HideResult = true);
+  parameter Modelica.SIunits.Density rhoInitial_evap_VLE= 200
+    "Initial value for density of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values - Evaporator"),
+                HideResult = true);
+
+  parameter Modelica.SIunits.Temperature TInitial_cond_VLE = 303.15
+    "Initial value for temperature of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values - Condenser"),
+                HideResult = true);
+  parameter Modelica.SIunits.Density rhoInitial_cond_VLE= 350
+    "Initial value for density of fluid in phase seperator"
+    annotation (Dialog(tab="Initialisation", group="Initial Values - Condenser"),
+                HideResult = true);
+
+  parameter Real xInitial_Wpair_ads1(unit="kg/kg") = 0.1
+    "Initial value for equilibrium loading of adsorbate"
+    annotation (Dialog(group = "Initial Values - Adsorber", tab = "Initialisation"),
+                HideResult=true);
+
+  parameter Modelica.SIunits.MassFlowRate m_flowInitial_VLE = 1e-4
+    "Start value for mass flow rate of adsorbate"
+    annotation (Dialog(tab="Initialisation", group="Start Values - Adsorber"),
+                HideResult = true);
+  parameter Modelica.SIunits.Pressure pStart_WPair = 100
+    "Start value for equilibrium pressure of adsorbate"
+    annotation (Dialog(group = "Start Values - Adsorber", tab = "Initialisation"),
+                HideResult=true);
+
+equation
+  //
+  // Connections of signals
+  //
+  if is_activelyCloseable then
+    connect(adsorberBedOne.statusValveEvaporator,statusValveEvaporator_adsorberBedOne);
+    connect(adsorberBedOne.statusValveCondenser,statusValveCondenser_adsorberBedOne);
+  end if;
+
+  if allow_massRecovery then
+    connect(adsorberBedOne.statusValveMassRecovery,statusValveMassRecovery_adsorberBedOne);
+  end if;
+
+end partialOneBedSystem_N1;

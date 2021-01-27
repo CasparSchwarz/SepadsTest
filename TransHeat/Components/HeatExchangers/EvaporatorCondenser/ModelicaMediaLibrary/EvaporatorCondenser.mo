@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.EvaporatorCondenser.ModelicaMediaLibrary;
 model EvaporatorCondenser "Evaporator or condenser model"
   extends BaseClasses.partialEvaporatorCondenser(
-    final no_components = 1,
+    no_components = 1,
     type_overallMassBalance=
       TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
     final type_independentMassBalances=
@@ -65,5 +65,29 @@ model EvaporatorCondenser "Evaporator or condenser model"
     "Initial value for density of fluid in phase seperator"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
                 HideResult = true);
+
+  //
+  // Definition of variables
+  //
+  SummaryRecords.SingleEvaporatorCondenser summary(
+    final rho_VLE=phaseSeperator.rho,
+    final T_VLE=phaseSeperator.T,
+    final p_liq_inlet=heatExchangerTubes.stateProperties_portA.p,
+    final p_liq_outlet=heatExchangerTubes.stateProperties_portB.p,
+    final p_liq_avg=sum(heatExchangerTubes.liquidCellls.stateProperties.p)/
+        heatExchangerTubes.no_cells_liquid,
+    final T_liq_inlet=heatExchangerTubes.stateProperties_portA.T,
+    final T_liq_outlet=heatExchangerTubes.stateProperties_portB.T,
+    final T_liq_avg=sum(heatExchangerTubes.liquidCellls.stateProperties.T)/
+        heatExchangerTubes.no_cells_liquid,
+    final T_wall_avg=sum(heatExchangerTubes.wallCells.T)/heatExchangerTubes.no_cells_wall,
+    final m_flow_hxTwpair=sum(vaporPort.m_flow),
+    final m_flow_hxThx=sum(liquidPort.m_flow),
+    final m_flow_liq_inlet=port_a.m_flow,
+    final m_flow_liq_outlet=port_b.m_flow,
+    final Q_flow_wallTVLE=heatExchangerTubes.Q_flow,
+    final DH_liquid=heatExchangerTubes.DH_flow)
+    "Summary record containing most import variables of model"
+    annotation (Placement(transformation(extent={{-100,20},{-60,60}})));
 
 end EvaporatorCondenser;

@@ -27,6 +27,9 @@ partial model partialAdsorber
     annotation (Dialog(tab="General", group="Geometry"),
                 choicesAllMatching = true);
 
+  //
+  // Definition of parameters describing transport phenomena
+  //
   replaceable model HeatTransfer_WPair_to_TubeWall =
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
     constantAlphaA=100)

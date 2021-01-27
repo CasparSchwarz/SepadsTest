@@ -2,7 +2,7 @@ within TransHeat.Components.HeatExchangers.EvaporatorCondenser.TILMediaLibrary;
 model EvaporatorCondenser_BinaryMixture_GE
   "Evaporator or condenser model of a binary mixture using a GE modell"
   extends BaseClasses.partialEvaporatorCondenser(
-    final no_components = 1,
+    no_components = 1,
     type_overallMassBalance=
       TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
     final type_independentMassBalances=
