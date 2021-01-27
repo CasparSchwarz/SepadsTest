@@ -619,7 +619,8 @@ public
               "Model of the condenser"
     annotation (Placement(transformation(extent={{-16,78},{16,62}})));
 
-  Components.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition adsorberBed(
+  WillBeRemoved.ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
+    adsorberBed(
     final liquidType=liquidType_adsorber,
     redeclare model WallMaterial = WallMaterial_adsorber,
     final is_activelyCloseable=false,
@@ -643,8 +644,10 @@ public
     final use_state_pT=use_state_pT_adsorber,
     final use_stateLimiter=use_stateLimiter_adsorber,
     final p_min=p_min_adsorber,
-    redeclare final model WorkingPair_comp1 = WorkingPair_comp1 (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
-    redeclare final model WorkingPair_comp2 = WorkingPair_comp2 (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+    redeclare final model WorkingPair_comp1 = WorkingPair_comp1 (type_isotherm=
+            TransHeat.Internals.Types.Isotherm.Inverse),
+    redeclare final model WorkingPair_comp2 = WorkingPair_comp2 (type_isotherm=
+            TransHeat.Internals.Types.Isotherm.Inverse),
     redeclare final model WorkingPairHeatTransfer =
         WorkingPairHeatTransfer_adsorber,
     redeclare final model WallHeatTransferModel_NS =
@@ -666,9 +669,8 @@ public
         MassTransfer_comp2_portA_adsorber,
     redeclare final model MassTransfer_comp2_portB =
         MassTransfer_comp2_portB_adsorber,
-      final vleType1=vleType1,
-      final vleType2=vleType2)
-    "Model of adsorber bed"
+    final vleType1=vleType1,
+    final vleType2=vleType2) "Model of adsorber bed"
     annotation (Placement(transformation(extent={{-20,-20},{-60,20}})));
 
   Components.HeatExchangers.EvaporatorCondenser.VariableDisrectisation_BinaryFluid_GE

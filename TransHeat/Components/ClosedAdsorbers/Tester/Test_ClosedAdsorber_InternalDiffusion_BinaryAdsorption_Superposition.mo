@@ -39,7 +39,7 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     T=303.15) "Fluid properties of component 2 at condenser"
     annotation (Placement(transformation(extent={{60,60},{80,80}})));
 
-  ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
+  WillBeRemoved.ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     closedAdsorber(
     adsorberGeometry(length_hx=7),
     nCells_sorbent=1,
@@ -53,11 +53,11 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     redeclare model WallMaterial = TILMedia.SolidTypes.TILMedia_Copper,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=150),
+
     redeclare model WallHeatTransferModel_NS =
         WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased,
-    redeclare model WallHeatTransferModel_WE =
-        WillBeRemoved.Gas.Wall.ConstantR (
-          constantR=1e12),
+    redeclare model WallHeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR
+        (constantR=1e12),
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     TInitial=303.15,
@@ -65,15 +65,14 @@ model Test_ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition
     vleType1=sim.vleFluidType1,
     vleType2=sim.vleFluidType2,
     redeclare model WorkingPair_comp1 =
-        WillBeRemoved.Media_RS.H2O_Silicagel123_Schawe (
-                                                   type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+        WillBeRemoved.Media_RS.H2O_Silicagel123_Schawe (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+
     redeclare model WorkingPair_comp2 =
-        WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl (
-                                                      type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+        WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl (type_isotherm=
+            TransHeat.Internals.Types.Isotherm.Inverse),
     redeclare model WorkingPair_diffusion_comp1 =
         WillBeRemoved.Media_RS.H2O_Silicagel123_Schawe (
-                                                   calculate_caloric_properties=
-           false),
+          calculate_caloric_properties=false),
     redeclare model WorkingPair_diffusion_comp2 =
         WillBeRemoved.Media_RS.EtOH_Silicagel_LambertEtAl (
           calculate_caloric_properties=false)) "Closed adsorber model"

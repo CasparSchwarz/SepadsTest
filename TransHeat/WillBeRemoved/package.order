@@ -48,3 +48,4 @@ partialBinaryMassTransferVLE
 ClosedAdsorber
 partialAdsorber1
 partialAdsorber_SingleComponent1
+ClosedAdsorber_InternalDiffusion_BinaryAdsorption_Superposition

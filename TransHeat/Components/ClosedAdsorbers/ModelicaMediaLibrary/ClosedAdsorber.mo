@@ -34,7 +34,7 @@ model ClosedAdsorber
         redeclare each final package Medium = Medium_VLE),
     redeclare MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion
       massTransfer_evap_to_WPair(
-        each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortB,
+      each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortA,
         redeclare each model MassTransfer_dx = MassTransfer_evaporator,
         redeclare each final model WorkingPair = WorkingPair,
         redeclare each final package Medium = Medium_VLE,
@@ -50,7 +50,7 @@ model ClosedAdsorber
         final x_B_act=WPairCell.x),
     redeclare MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion
       massTransfer_cond_to_WPair(
-        each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortA,
+      each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortB,
         redeclare each final model MassTransfer_dx = MassTransfer_condenser,
       redeclare each final model WorkingPair = WorkingPair,
         redeclare each final package Medium = Medium_VLE,

@@ -1,6 +1,7 @@
 within TransHeat.Components.ClosedAdsorbers.TILMediaLibrary;
 model ClosedAdsorber
-  "Closed adsorber model based on the Modelica.Media library"
+  "Closed adsorber model describing single component adsorption and based on the 
+   TILMedia library"
   extends BaseClasses.partialAdsorber_N1(
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
@@ -31,7 +32,7 @@ model ClosedAdsorber
       splitterJunction_condenser(each final vleFluidType=Medium_VLE),
     redeclare MassTransfers.TILMediaLibrary.VLEMassTransferDiffusion
       massTransfer_evap_to_WPair(
-        each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortB,
+      each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortA,
         redeclare each model MassTransfer_dx = MassTransfer_evaporator,
         redeclare each final model WorkingPair = WorkingPair,
       each final vleFluidType=Medium_VLE,
@@ -47,7 +48,7 @@ model ClosedAdsorber
         final x_B_act=WPairCell.x),
     redeclare MassTransfers.TILMediaLibrary.VLEMassTransferDiffusion
       massTransfer_cond_to_WPair(
-        each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortA,
+      each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortB,
         redeclare each final model MassTransfer_dx = MassTransfer_condenser,
       redeclare each final model WorkingPair = WorkingPair,
       each final vleFluidType=Medium_VLE,

@@ -103,7 +103,7 @@ equation
   //
   // Annotations
   //
-  connect(liquidBoundary.T_input, temperatureInput.y) annotation (Line(points={{
-          61.2,-27},{61.2,-13.5},{79,-13.5},{79,0}}, color={0,0,127}));
+  connect(liquidBoundary.T_input, temperatureInput.y) annotation (Line(points={{61.2,
+          -27},{61.2,-13.5},{79,-13.5},{79,0}},      color={0,0,127}));
   annotation (experiment(StopTime=5000));
 end test_closedAdsorber;

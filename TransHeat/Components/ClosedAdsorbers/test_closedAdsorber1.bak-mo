@@ -14,7 +14,6 @@ model test_closedAdsorber1 "Model to test closed adsorber"
         TransHeat.Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy
         (type_isotherm=Internals.Types.Isotherm.Inverse,
           type_SpecEnthalpySorptive=TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_VLE),
-
     pInitial_liquidCell_1=100000,
     pInitial_liquidCell_N=100000,
     TInitial_liquidCell_1=293.15,
@@ -31,9 +30,9 @@ model test_closedAdsorber1 "Model to test closed adsorber"
             0.0007),
     xInitial_Wpair=0.2,
     massTransfer_evap_to_WPair(calculate_equilibriumPropertiesInternally=true),
-
     massTransfer_cond_to_WPair(calculate_equilibriumPropertiesInternally=true))
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
+
   Boundaries.ModelicaMediaLibrary.VLEBoundary evaporatorBoundary(
     boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
     p(displayUnit="kPa") = 10000,
@@ -87,7 +86,6 @@ model test_closedAdsorber1 "Model to test closed adsorber"
           constantAlphaA=100),
     redeclare model TubeSideHeatTransferModel =
         SorpLib.Internals.AdditionalTransferPhenomena.HeatTransfer_insideTube.SiederTate,
-
     includeDefaultSummary=true,
     xInitial=0.2,
     heatexchanger(redeclare model WallHeatConductionModel =
@@ -102,6 +100,7 @@ model test_closedAdsorber1 "Model to test closed adsorber"
     TInitialCasing=313.15)
     "Model of closed adsorber"
     annotation (Placement(transformation(extent={{138,-96},{112,-76}})));
+
   inner TIL.SystemInformationManager sim(redeclare
       TILMedia.LiquidTypes.TILMedia_Water liquidType1, redeclare
       TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType1)
