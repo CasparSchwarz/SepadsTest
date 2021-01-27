@@ -9,17 +9,17 @@ partial model partialAdsorber_N1
   parameter Boolean is_activelyCloseable = false
     "= true, if valve is actively closeable; otherwise, valve cannot be closed
      actively"
-    annotation (Dialog(tab="General",group="Adsorber's Hydraulic Setup"),
+    annotation (Dialog(tab="General",group="Valve Setup"),
                 Evaluate = true,
                 HideResult=true);
   parameter Boolean is_flapValve = false
     "= true, if valve is flap valve; otherwise, valve is not a flap valve"
-    annotation (Dialog(tab="General",group="Adsorber's Hydraulic Setup"),
+    annotation (Dialog(tab="General",group="Valve Setup"),
                 Evaluate = true,
                 HideResult=true);
   parameter Boolean allow_massRecovery = false
     "= true, if models for mass recovery are introduced"
-    annotation (Dialog(tab="General",group="Adsorber's Hydraulic Setup"),
+    annotation (Dialog(tab="General",group="Valve Setup"),
                 Evaluate = true,
                 HideResult=true);
 
@@ -72,7 +72,8 @@ partial model partialAdsorber_N1
     constrainedby
     Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
     "Mass transfer model for mass recovery phase"
-    annotation (Dialog(tab="Transport Phenomena",group="Mass Transfer"),
+    annotation (Dialog(tab="Transport Phenomena",group="Mass Transfer",
+                enable=allow_massRecovery),
                 choices(choice(redeclare model TransportPhenomena =
             TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
@@ -178,7 +179,6 @@ public
         extent={{-10,10},{10,-10}},
         rotation=90,
         origin={-50,-50})));
-
 
   //
   // Definition of connectors

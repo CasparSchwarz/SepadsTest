@@ -44,7 +44,6 @@ model ClosedAdsorber
       massTransfer_massRecovery(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.ActualInlet,
         redeclare each final model MassTransfer_dx = MassTransfer_massRecovery,
-
       redeclare each final model WorkingPair = WorkingPair,
         redeclare each final package Medium = Medium_VLE,
         final T_B_theoEqu=WPairCell.T,
@@ -90,6 +89,33 @@ model ClosedAdsorber
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
+
+  //
+  // Definition of variables
+  //
+  SummaryRecords.SingleAdsorptionAdsorber summary(
+    final p_adsorpt_avg=sum(WPairCell.p)/no_cells_sorbent,
+    final T_adsorpt_avg=sum(WPairCell.T)/no_cells_sorbent,
+    final x_adsorpt_avg=sum(WPairCell.x)/no_cells_sorbent,
+    final p_liq_inlet=liquidHeatExchanger.stateProperties_portA.p,
+    final p_liq_outlet=liquidHeatExchanger.stateProperties_portB.p,
+    final p_liq_avg=sum(liquidHeatExchanger.liquidCellls.stateProperties.p)/
+        no_cells_liquid,
+    final T_liq_inlet=liquidHeatExchanger.stateProperties_portA.T,
+    final T_liq_outlet=liquidHeatExchanger.stateProperties_portB.T,
+    final T_liq_avg=sum(liquidHeatExchanger.liquidCellls.stateProperties.T)/
+        no_cells_liquid,
+    final T_wall_avg=sum(liquidHeatExchanger.wallCells.T)/no_cells_wall,
+    final m_flow_evapTwpair=sum(WPairCell.port_b[1].m_flow),
+    final m_flow_wpairTcond=sum(WPairCell.port_a.m_flow),
+    final m_flow_massRecovery=
+      if allow_massRecovery then sum(WPairCell.port_b[2].m_flow) else 0,
+    final m_flow_liq_inlet=liquidHeatExchanger.m_flow_A,
+    final m_flow_liq_outlet=liquidHeatExchanger.m_flow_B,
+    final Q_flow_wallTwpair=sum(WPairCell.heatPort_a.Q_flow),
+    final DH_liquid=liquidHeatExchanger.DH_flow)
+    "Record containing most relevant variables of closed adsorber"
+    annotation (Placement(transformation(extent={{60,-100},{100,-60}})));
 
 equation
   //

@@ -24,12 +24,10 @@ model Test_ClosedAdsorber_SorpLib
     nCells_wall=10,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
-
     redeclare model WallHeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR
         (constantR=1e12),
     redeclare model PressureDropModel =
         HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     redeclare model WorkingPair =

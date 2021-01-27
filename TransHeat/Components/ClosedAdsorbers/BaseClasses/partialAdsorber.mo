@@ -28,8 +28,8 @@ partial model partialAdsorber
                 choicesAllMatching = true);
 
   replaceable model HeatTransfer_WPair_to_TubeWall =
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha (
-    constantAlpha=150)
+    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
+    constantAlphaA=100)
     constrainedby
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model for heat transfer coefficient between heat exchanger

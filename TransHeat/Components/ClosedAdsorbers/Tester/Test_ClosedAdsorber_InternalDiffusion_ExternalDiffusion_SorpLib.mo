@@ -24,16 +24,13 @@ model Test_ClosedAdsorber_InternalDiffusion_ExternalDiffusion_SorpLib
     nCells_wall=10,
     redeclare model WorkingPairHeatTransfer =
         HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100),
-
     redeclare model WallHeatTransferModel_WE = WillBeRemoved.Gas.Wall.ConstantR
         (constantR=1e12),
     redeclare model PressureDropModel =
         HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     redeclare model TubeSideHeatTransferModel =
         HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NSandWE,
-
     redeclare model WallHeatTransferModel_NS = WillBeRemoved.Gas.Wall.ConstantR
         (constantR=100),
     is_activelyCloseable=true,

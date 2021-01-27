@@ -264,13 +264,11 @@ model IdealAdsorptionHeatTransformer_MUSCOD
   //
   Components.ClosedAdsorbers.ModelicaMediaLibrary.ClosedAdsorber adsorber(
     redeclare final model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
-
     redeclare final model WorkingPairHeatTransfer =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=constantAlphaA),
     redeclare final model PressureDropModel =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     final c_sorbent=1000,
     final adsorberGeometry(
       final d_inner_hx=d_inner,
@@ -280,7 +278,6 @@ model IdealAdsorptionHeatTransformer_MUSCOD
       final wallVolume_hx=m_alu/rho_alu,
       final nParallelTubes_hx=1),
     final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
-
     redeclare model WallHeatTransferModel_NS =
         Gas.Wall.LambdaCircular_GeometryBased,
     redeclare model WallHeatTransferModel_WE = Gas.Wall.ConstantR (constantR=

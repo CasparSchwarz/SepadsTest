@@ -543,7 +543,6 @@ public
     final use_stateLimiter=use_stateLimiter_adsorber,
     final p_min=p_min_adsorber,
     redeclare final model WorkingPair = WorkingPair (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
-
     redeclare final model WorkingPairHeatTransfer =
         WorkingPairHeatTransfer_adsorber,
     redeclare final model WallHeatTransferModel_NS =
@@ -555,7 +554,6 @@ public
     redeclare final model PressureDropModel = PressureDropModel_adsorber,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false, type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
-
     redeclare final model MassTransfer_portA = MassTransfer_portA_adsorber,
     redeclare final model MassTransfer_portB = MassTransfer_portB_adsorber)
     "Model of first adsorber bed"
@@ -587,7 +585,6 @@ public
     final use_stateLimiter=use_stateLimiter_adsorber,
     final p_min=p_min_adsorber,
     redeclare final model WorkingPair = WorkingPair (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
-
     redeclare final model WorkingPairHeatTransfer =
         WorkingPairHeatTransfer_adsorber,
     redeclare final model WallHeatTransferModel_NS =
@@ -599,7 +596,6 @@ public
     redeclare final model PressureDropModel = PressureDropModel_adsorber,
     redeclare final model WorkingPair_diffusion = WorkingPair (
           calculate_caloric_properties=false, type_isotherm=TransHeat.Internals.Types.Isotherm.Classical),
-
     redeclare final model MassTransfer_portA = MassTransfer_portA_adsorber,
     redeclare final model MassTransfer_portB = MassTransfer_portB_adsorber)
     "Model of second adsorber bed"
