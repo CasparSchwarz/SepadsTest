@@ -138,7 +138,7 @@ equation
       color={28,108,200},
       thickness=1));
   connect(liquidBoundary.port, SorpLibCell.port_a) annotation (Line(
-      points={{-40,40},{-6,40}},
+      points={{-40,40},{-7,40}},
       color={28,108,200},
       thickness=1));
   connect(heatSource.port, heatTransfer1.heatPort_b[1]) annotation (Line(

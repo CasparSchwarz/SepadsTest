@@ -97,6 +97,7 @@ model ClosedAdsorber
     final p_adsorpt_avg=sum(WPairCell.p)/no_cells_sorbent,
     final T_adsorpt_avg=sum(WPairCell.T)/no_cells_sorbent,
     final x_adsorpt_avg=sum(WPairCell.x)/no_cells_sorbent,
+    final mass=summary.x_adsorpt_avg*m_sorbent,
     final p_liq_inlet=liquidHeatExchanger.stateProperties_portA.p,
     final p_liq_outlet=liquidHeatExchanger.stateProperties_portB.p,
     final p_liq_avg=sum(liquidHeatExchanger.liquidCellls.stateProperties.p)/

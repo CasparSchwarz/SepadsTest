@@ -110,22 +110,25 @@ equation
     if neglectTermVp then
       dU_dtau = if (not use_incompressibleEquations and not state_phxi) then
         der(mass*h) else (if neglectDerivativeP then rho*cellGeometry.volume *
-        Medium.specificHeatCapacityCp(stateProperties)*der(T) else
-        rho*cellGeometry.volume *
+        Medium.specificHeatCapacityCp(stateProperties)*der(T) +
+        u*dmass_dtau else rho*cellGeometry.volume *
         Medium.specificHeatCapacityCp(stateProperties)*der(T) +
         cellGeometry.volume*(1 -
-        Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p))
+        Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p) +
+        u*dmass_dtau)
         "Derivative of enthalpy of fluid in cell wrt time";
 
     else
       dU_dtau = if (not use_incompressibleEquations and not state_phxi) then
         der(U) else (if neglectDerivativeP then cellGeometry.volume*(rho *
         Medium.specificHeatCapacityCp(stateProperties)-p*
-        Medium.isobaricExpansionCoefficient(stateProperties))*der(T) else
+        Medium.isobaricExpansionCoefficient(stateProperties))*der(T) +
+        u*dmass_dtau else
         cellGeometry.volume*(rho*Medium.specificHeatCapacityCp(stateProperties) -
-        p*Medium.isobaricExpansionCoefficient(stateProperties))*der(T) +
+        p*Medium.isobaricExpansionCoefficient(stateProperties))*der(T) -
         cellGeometry.volume *
-        (Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p))
+        (Medium.isobaricExpansionCoefficient(stateProperties)*T)*der(p) +
+        u*dmass_dtau)
         "Derivative of enthalpy of fluid in cell wrt time";
 
     end if;

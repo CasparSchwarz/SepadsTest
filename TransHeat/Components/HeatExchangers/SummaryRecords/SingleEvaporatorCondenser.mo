@@ -4,13 +4,20 @@ record SingleEvaporatorCondenser
   extends Internals.ClassTypes.Record;
 
   //
-  // Variables describing the adsorbate
+  // Variables describing the phase seperator
   //
+  Modelica.SIunits.Pressure p_VLE
+    "Average pressure in phase seperator"
+    annotation (Dialog(tab="General", group="Phase Seperator"));
   Modelica.SIunits.Density rho_VLE
-    "Average pressure of adsorpt (i.e., averaged over all working pair cells)"
+    "Average density in phase seperator"
     annotation (Dialog(tab="General", group="Phase Seperator"));
   Modelica.SIunits.Temperature T_VLE
-    "Average temperature of adsorpt (i.e., averaged over all working pair cells)"
+    "Average temperature in phase seperator"
+    annotation (Dialog(tab="General", group="Phase Seperator"));
+
+  Modelica.SIunits.Mass mass
+    "Fluid mass in phase seperator"
     annotation (Dialog(tab="General", group="Phase Seperator"));
 
   //

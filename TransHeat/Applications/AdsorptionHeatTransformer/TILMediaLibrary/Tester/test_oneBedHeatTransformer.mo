@@ -1,0 +1,155 @@
+within TransHeat.Applications.AdsorptionHeatTransformer.TILMediaLibrary.Tester;
+model test_oneBedHeatTransformer
+  "Model to test one-bed adsorption chiller model"
+  extends Modelica.Icons.Example;
+
+  //
+  // Definition of models
+  //
+  OneBedHeatTransformer adsorptionChiller(
+    evaporatorGeometry(length=7),
+    condenserGeometry(length=6),
+    adsorberGeometry(length_hx=10),
+    TInitial_evap_liquidCell_1=363.15,
+    TInitial_evap_liquidCell_N=363.15,
+    TInitial_evap_wallCell_1=363.15,
+    TInitial_evap_wallCell_N=363.15,
+    TInitial_ads_liquidCell_1=363.15,
+    TInitial_ads_liquidCell_N=363.15,
+    TInitial_ads_wallCell_1=363.15,
+    TInitial_ads_wallCell_N=363.15,
+    TInitial_ads_WPair=363.15,
+    TInitial_evap_VLE=363.15) "Model of the one-bed adsorption chiller"
+    annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
+
+  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.OneBedlAdsorptionHeatTransformer_4Phases_CycleCount
+    cycleController(
+    T_low=303.15,
+    T_medium=363.15,
+    T_hot=383.15,
+    t_ph=50,
+    t_use=450,
+    t_des=450,
+    t_pc=50) "Model of the phase time controller"
+    annotation (Placement(transformation(extent={{-20,60},{20,100}})));
+
+  //
+  // Definition of boundaries
+  //
+protected
+  Modelica.Blocks.Sources.RealExpression VFlowInput(y=cycleController.V_flow_A*(
+        -10/1000/60)) "Volume flow input"
+    annotation (Placement(transformation(extent={{-100,-16},{-80,4}})));
+  Modelica.Blocks.Sources.RealExpression TInput(y=cycleController.T_A)
+    "Temperature input"
+    annotation (Placement(transformation(extent={{-100,-10},{-80,-30}})));
+  Modelica.Blocks.Sources.RealExpression CondenserInput(y=cycleController.openCondenser)
+    "Status of condenser valve"
+    annotation (Placement(transformation(extent={{-40,-70},{-20,-50}})));
+  Modelica.Blocks.Sources.RealExpression EvaporatorInput(y=cycleController.openEvaporator)
+    "Status of evaporator valve"
+    annotation (Placement(transformation(extent={{-40,-90},{-20,-70}})));
+
+  Components.Boundaries.TILMediaLibrary.LiquidBoundary      adsorberInlet(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    m_flow=-0.1,
+    use_VFlowInput=true,
+    V_flow(displayUnit="l/min") = -0.00016666666666667,
+    use_TInput=true,
+    T=313.15)
+    "Inlet boundary for adsorber"
+    annotation (Placement(transformation(extent={{-70,-20},{-50,0}})));
+
+  Components.Boundaries.TILMediaLibrary.LiquidBoundary      adsorberOutlet(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    p=1000000,
+    m_flow=-0.1,
+    T=313.15)
+    "Outlet boundary for adsorber"
+    annotation (Placement(transformation(extent={{-70,0},{-50,20}})));
+  Components.Boundaries.TILMediaLibrary.LiquidBoundary      evaporatorInlet(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    m_flow=-0.1,
+    V_flow(displayUnit="l/min") = -0.00016666666666667,
+    use_TInput=false,
+    T=363.15)
+    "Inlet boundary for evaporator"
+    annotation (Placement(transformation(extent={{-70,-50},{-50,-30}})));
+
+  Components.Boundaries.TILMediaLibrary.LiquidBoundary      evaporatorOutlet(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    p=100000,
+    m_flow=-0.1,
+    T=313.15)
+    "Outlet boundary for evaporator"
+    annotation (Placement(transformation(extent={{50,-50},{70,-30}})));
+  Components.Boundaries.TILMediaLibrary.LiquidBoundary      condenserInlet(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    m_flow=-0.1,
+    V_flow(displayUnit="l/min") = -0.00016666666666667,
+    use_TInput=false,
+    T=303.15)
+    "Inlet boundary for condenser"
+    annotation (Placement(transformation(extent={{-70,30},{-50,50}})));
+
+  Components.Boundaries.TILMediaLibrary.LiquidBoundary      condenserOutlet(
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    p=100000,
+    m_flow=-0.1,
+    T=313.15)
+    "Outlet boundary for condenser"
+    annotation (Placement(transformation(extent={{50,30},{70,50}})));
+
+equation
+  //
+  // Connection of fluid ports
+  //
+  connect(evaporatorInlet.port, adsorptionChiller.evaporator_in) annotation (
+      Line(
+      points={{-60,-40},{-40,-40},{-40,-21},{-30,-21}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorptionChiller.evaporator_out, evaporatorOutlet.port) annotation (
+      Line(
+      points={{30,-21},{40,-21},{40,-40},{60,-40}},
+      color={28,108,200},
+      thickness=1));
+  connect(condenserInlet.port, adsorptionChiller.condenser_in) annotation (Line(
+      points={{-60,40},{-40,40},{-40,21},{-30,21}},
+      color={28,108,200},
+      thickness=1));
+  connect(condenserOutlet.port, adsorptionChiller.condenser_out) annotation (
+      Line(
+      points={{60,40},{40,40},{40,21},{30,21}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorberInlet.port, adsorptionChiller.adsorberBedOne_in) annotation (
+      Line(
+      points={{-60,-10},{-40,-10},{-40,-3.6},{-30,-3.6}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorberOutlet.port, adsorptionChiller.adsorberBedOne_out)
+    annotation (Line(
+      points={{-60,10},{-40,10},{-40,4.2},{-30,4.2}},
+      color={28,108,200},
+      thickness=1));
+  connect(CondenserInput.y, adsorptionChiller.statusValveCondenser_adsorberBedOne)
+    annotation (Line(points={{-19,-60},{-15,-60},{-15,-33}}, color={0,0,127}));
+  connect(EvaporatorInput.y, adsorptionChiller.statusValveEvaporator_adsorberBedOne)
+    annotation (Line(points={{-19,-80},{-9,-80},{-9,-33}}, color={0,0,127}));
+  connect(TInput.y, adsorberInlet.T_input) annotation (Line(points={{-79,-20},{-70,
+          -20},{-70,-17},{-61.2,-17}}, color={0,0,127}));
+  connect(VFlowInput.y, adsorberInlet.V_flow_input) annotation (Line(points={{-79,
+          -6},{-70,-6},{-70,-9},{-61.2,-9}}, color={0,0,127}));
+
+  //
+  // Annotations
+  //
+  annotation (experiment(StopTime=10000));
+end test_oneBedHeatTransformer;

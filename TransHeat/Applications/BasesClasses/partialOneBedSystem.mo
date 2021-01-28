@@ -584,7 +584,7 @@ partial model partialOneBedSystem
 
   replaceable Components.Valves.BaseClasses.partialValve_constantFillingLevel
     returnValve(
-      final no_components=no_components_liquid,
+    final no_components=no_components_VLE,
       kp=0.1,
       setPoint_fillingLevel=0.15,
       restrictFlow_BA=false,

@@ -23,6 +23,12 @@ record BinaryAdsorptionAdsorber
     "Average loadings of adsorpts (i.e., averaged over all working pair cells)"
     annotation (Dialog(tab="General", group="Adsorbate"));
 
+  Modelica.SIunits.Mass mass = sum(mass_i)
+    "Overall fluid mass";
+  Modelica.SIunits.Mass[2] mass_i
+    "Overall mass of components"
+    annotation (Dialog(tab="General", group="Adsorbate"));
+
   //
   // Variables describing the heat exchanger
   //

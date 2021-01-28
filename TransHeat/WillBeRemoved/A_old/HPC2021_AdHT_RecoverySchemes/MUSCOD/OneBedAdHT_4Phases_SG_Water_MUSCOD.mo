@@ -564,7 +564,7 @@ equation
         points={{-79,-16},{-72,-16},{-72,-10},{-60.48,-10}},
                                                           color={0,0,127}));
   connect(indicator_m_flow_ads.y, liquidBoundaryInlet_ads.m_flow_input)
-    annotation (Line(points={{-79,-4},{-72,-4},{-72,-7},{-60.48,-7}},
+    annotation (Line(points={{-79,-4},{-72,-4},{-72,-6},{-60.48,-6}},
                                                                    color={0,0,127}));
   connect(indicator_valveEvap.y, oneBedAdHT.adsorber_evap) annotation (Line(
         points={{-10,-39},{-10,-34},{-4,-34},{-4,-22}}, color={0,0,127}));

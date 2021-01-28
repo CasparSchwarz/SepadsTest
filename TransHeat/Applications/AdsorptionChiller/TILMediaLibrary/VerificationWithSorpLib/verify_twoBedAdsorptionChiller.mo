@@ -33,7 +33,6 @@ model verify_twoBedAdsorptionChiller
           constantR=3.31745e-5),
     redeclare model PressureDropModel_evap =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     redeclare model HeatTransfer_cond_VLESide =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=3000),
@@ -42,18 +41,15 @@ model verify_twoBedAdsorptionChiller
           constantR=2.64835e-05),
     redeclare model PressureDropModel_cond =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     redeclare model HeatTransfer_ads_WPair_to_TubeWall =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=150),
     redeclare model PressureDropModel_ads =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
-
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.TIL_VLE.H2O_Silicagel123_Schawe (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
           type_SpecEnthalpySorptive=TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_VLE),
-
     m_sorbent=2,
     redeclare model MassTransfer_evaporator =
         Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf

@@ -1,5 +1,5 @@
 within TransHeat.Components.Boundaries.BaseClasses;
-model partialBoundaryTester
+partial model partialBoundaryTester
   "Base model for all test models to test boundaries"
   extends Modelica.Icons.Example;
 

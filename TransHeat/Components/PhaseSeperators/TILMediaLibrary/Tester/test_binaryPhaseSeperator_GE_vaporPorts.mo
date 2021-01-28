@@ -3,6 +3,7 @@ model test_binaryPhaseSeperator_GE_vaporPorts
   "Tester for phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m: Vapor Port"
   extends test_binaryPhaseSeperator_GE(phaseSeperator(nPorts_Vapor_comp1=1,
         nPorts_Vapor_comp2=1));
+
   //
   // Definition of parameters / models to define instreaming mixture
   //

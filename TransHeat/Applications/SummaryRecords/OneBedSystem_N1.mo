@@ -1,25 +1,119 @@
 within TransHeat.Applications.SummaryRecords;
-record OneBedSystem_N1
+model OneBedSystem_N1
   "Record containing most import variables of a one-bed adsorption system based 
    on single-component adsorption"
-  extends Internals.ClassTypes.Record;
 
   //
-  // Definining summary records
+  // Definition of summary records
   //
-  Components.HeatExchangers.SummaryRecords.SingleEvaporatorCondenser
+  input Components.HeatExchangers.SummaryRecords.SingleEvaporatorCondenser
     evaporator
     "Record sumarizing most important variables of the evaporator"
     annotation (Dialog(tab="General",group="General"));
 
-  Components.HeatExchangers.SummaryRecords.SingleEvaporatorCondenser
+  input Components.HeatExchangers.SummaryRecords.SingleEvaporatorCondenser
     condenser
     "Record sumarizing most important variables of the condenser"
     annotation (Dialog(tab="General",group="General"));
 
-  Components.ClosedAdsorbers.SummaryRecords.SingleAdsorptionAdsorber
+  input Components.ClosedAdsorbers.SummaryRecords.SingleAdsorptionAdsorber
     adsorber
     "Record sumarizing most important variables of the adsorber"
     annotation (Dialog(tab="General",group="General"));
 
+  //
+  // Definition of variables to evaluate mass
+  //
+  Modelica.SIunits.Mass mass_refrigerant=
+    evaporator.mass + condenser.mass + adsorber.mass
+    "Overall mass of refrigerant in the system";
+  input Modelica.SIunits.Mass mass_sorbent
+    "Overall sorbent mass in the system"
+    annotation (Dialog(tab="General", group="Mass Evaluation"));
+  input Modelica.SIunits.Mass mass_hx_ads
+    "Overall metallic mass of adsorber heat exchangers"
+    annotation (Dialog(tab="General", group="Mass Evaluation"));
+  input Modelica.SIunits.Mass mass_hx_evap
+    "Overall metallic mass of evaporator heat exchangers"
+    annotation (Dialog(tab="General", group="Mass Evaluation"));
+  input Modelica.SIunits.Mass mass_hx_cond
+    "Overall metallic mass of condenser heat exchangers"
+    annotation (Dialog(tab="General", group="Mass Evaluation"));
+
+  //
+  // Definition of variables to evaluate energy
+  //
+  input Modelica.SIunits.HeatFlowRate Q_flow_ads1_input
+    "Heat flow rate provided for desorption of adsorber bed one"
+    annotation (Dialog(tab="General", group="Energetic Evaluation"));
+  input Modelica.SIunits.HeatFlowRate Q_flow_ads1_output
+    "Heat flow rate released during adsorption of adsorber bed one"
+    annotation (Dialog(tab="General", group="Energetic Evaluation"));
+
+  Modelica.SIunits.Energy Q_E(start=0, fixed=true)
+    "Integrated heat flow rate of evaporator";
+  Modelica.SIunits.Energy Q_C(start=0, fixed=true)
+    "Integrated heat flow rate of condenser";
+  Modelica.SIunits.Energy Q_A(start=0, fixed=true)
+    "Integrated heat flow rate of adsorber";
+
+  Modelica.SIunits.Energy Q_A_ads1_input(start=0, fixed=true)
+    "Integrated heat flow rate provided for desorption of adsorber bed one";
+  Modelica.SIunits.Energy Q_A_ads1_output(start=0, fixed=true)
+    "Integrated heat flow rate released during adsorption of adsorber bed one";
+
+  //
+  // Definition of characteristic numbers
+  //
+  input Real COP(unit="J/J")
+    "Coefficient of performance"
+    annotation (Dialog(tab="General", group="Characteristic Numbers"));
+
+  input Real SP_sor(unit="W/kg")
+    "Specific power: Useful energy related to sorbent mass"
+    annotation (Dialog(tab="General", group="Characteristic Numbers"));
+  input Real SH_sor_ads(unit="W/kg")
+    "Specific power: Useful energy related to sorbent mass and mass of adsorber
+     heat exchanger"
+    annotation (Dialog(tab="General", group="Characteristic Numbers"));
+  input Real SP_sor_ads_evp_cond(unit="W/kg")
+    "Specific power: Useful energy related to sorbent mass and masses of adsorber,
+     evaporator, and condenser heat exchanger"
+    annotation (Dialog(tab="General", group="Characteristic Numbers"));
+
+equation
+  //
+  // Calculation of energies
+  //
+  der(Q_E) = evaporator.DH_liquid;
+  der(Q_A) = adsorber.DH_liquid;
+  der(Q_C) = condenser.DH_liquid;
+
+  der(Q_A_ads1_input) = Q_flow_ads1_input;
+  der(Q_A_ads1_output) = Q_flow_ads1_output;
+
+  //
+  // Annotations
+  //
+  annotation (Icon(graphics={
+      Rectangle(
+        extent={{-92,70},{88,-70}},
+        lineColor={0,0,0},
+        fillColor={255,255,255},
+        fillPattern=FillPattern.Solid),
+      Line(points={{-82,50},{78,50}}, color={0,0,0}),
+      Line(points={{-62,30},{58,30}}, color={0,0,0}),
+      Line(points={{-62,10},{58,10}}, color={0,0,0}),
+      Line(points={{-62,-10},{58,-10}}, color={0,0,0}),
+      Line(points={{-62,-30},{58,-30}}, color={0,0,0}),
+      Line(points={{-62,-50},{58,-50}}, color={0,0,0}),
+      Line(points={{-2,50},{-2,-50}},
+                                    color={0,0,0}),
+        Text(
+          extent={{-100,100},{100,80}},
+          lineColor={0,0,0},
+          lineThickness=0.5,
+          fillColor={217,67,180},
+          fillPattern=FillPattern.Solid,
+          textString="Summary")}));
 end OneBedSystem_N1;

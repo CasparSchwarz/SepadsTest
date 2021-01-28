@@ -154,7 +154,7 @@ equation
       color={28,108,200},
       thickness=1));
   connect(liquidBoundary.port, SorpLibCell.port_a) annotation (Line(
-      points={{-40,40},{-6,40}},
+      points={{-40,40},{-7,40}},
       color={28,108,200},
       thickness=1));
   connect(heatSource.port, heatTransfer1.heatPort_b[1]) annotation (Line(
@@ -165,12 +165,12 @@ equation
       points={{40,64},{20,64},{20,46},{0,46}},
       color={238,46,47},
       thickness=1));
-  connect(m_flow_input.y, liquidBoundary.m_flow_input) annotation (Line(points=
-          {{-49,-12},{-44,-12},{-44,44},{-40,44}}, color={0,0,127}));
-  connect(m_flow_input.y, boundary_inlet2.m_flow_in) annotation (Line(points={{
-          -49,-12},{-46,-12},{-46,-38},{-42,-38}}, color={0,0,127}));
-  connect(m_flow_input1.y, heatSource.Q_flow_input) annotation (Line(points={{
-          -37,66},{4,66},{4,88},{44,88}}, color={0,0,127}));
+  connect(m_flow_input.y, liquidBoundary.m_flow_input) annotation (Line(points={{-49,-12},
+          {-44,-12},{-44,44},{-40.48,44}},         color={0,0,127}));
+  connect(m_flow_input.y, boundary_inlet2.m_flow_in) annotation (Line(points={{-49,-12},
+          {-46,-12},{-46,-38},{-44,-38}},          color={0,0,127}));
+  connect(m_flow_input1.y, heatSource.Q_flow_input) annotation (Line(points={{-37,66},
+          {4,66},{4,89},{45,89}},         color={0,0,127}));
   connect(m_flow_input1.y, heatBoundary2.Q_flow_in) annotation (Line(points={{
           -37,66},{-18,66},{-18,-64},{2,-64}}, color={0,0,127}));
   annotation (experiment(StopTime=1000));

@@ -249,17 +249,17 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model of component 1 at condenser"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
-               choices(choice(redeclare model MassTransfer_comp1_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+               choices(choice(redeclare model MassTransfer_comp1_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp1_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                       choice(redeclare model MassTransfer_comp1_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
-                       choice(redeclare model MassTransfer_comp1_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                       choice(redeclare model MassTransfer_comp1_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp1_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                       choice(redeclare model MassTransfer_comp1_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
   replaceable model MassTransfer_comp2_portA_adsorber =
     TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
@@ -267,17 +267,17 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model of component 2 at condenser"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
-               choices(choice(redeclare model MassTransfer_comp2_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+               choices(choice(redeclare model MassTransfer_comp2_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp2_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                       choice(redeclare model MassTransfer_comp2_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
-                       choice(redeclare model MassTransfer_comp2_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                       choice(redeclare model MassTransfer_comp2_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp2_portA_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                       choice(redeclare model MassTransfer_comp2_portA_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
   replaceable model MassTransfer_comp1_portB_adsorber =
     TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
@@ -285,17 +285,17 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model of component 1 at evaporator"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
-               choices(choice(redeclare model MassTransfer_comp1_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+               choices(choice(redeclare model MassTransfer_comp1_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp1_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                       choice(redeclare model MassTransfer_comp1_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
-                       choice(redeclare model MassTransfer_comp1_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                       choice(redeclare model MassTransfer_comp1_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp1_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                       choice(redeclare model MassTransfer_comp1_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
   replaceable model MassTransfer_comp2_portB_adsorber =
     TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
@@ -303,17 +303,17 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer
     "Mass transfer model of component 2 at evaporator"
     annotation(Dialog(tab="Adsorber",group="Working Pair"),
-               choices(choice(redeclare model MassTransfer_comp2_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+               choices(choice(redeclare model MassTransfer_comp2_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp2_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+                       choice(redeclare model MassTransfer_comp2_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
-                       choice(redeclare model MassTransfer_comp2_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+                       choice(redeclare model MassTransfer_comp2_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
-                       choice(redeclare model MassTransfer_comp2_portB_adsorber
-          = TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+                       choice(redeclare model MassTransfer_comp2_portB_adsorber =
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")));
 
  parameter Internals.Types.BalancingWallElement balancingWallElement_adsorber=
@@ -326,11 +326,11 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
     "Heat transfer model between working pair and heat exchanger"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber
-          = TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+               choices(choice(redeclare model WorkingPairHeatTransfer_adsorber =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
                          "WP heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
-                       choice(redeclare model WorkingPairHeatTransfer_adsorber
-          = TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+                       choice(redeclare model WorkingPairHeatTransfer_adsorber =
+            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
                          "WP heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")));
   replaceable model WallHeatTransferModel_NS_adsorber =
     TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
@@ -338,14 +338,14 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
     "Heat transfer model for north-south direction of adsorber wall"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber
-          = TransHeat.WillBeRemoved.Gas.Wall.ConstantR
+               choices(choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.WillBeRemoved.Gas.Wall.ConstantR
                          "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
-                       choice(redeclare model WallHeatTransferModel_NS_adsorber
-          = TransHeat.WillBeRemoved.Gas.Wall.LambdaPlain_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaPlain_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
-                       choice(redeclare model WallHeatTransferModel_NS_adsorber
-          = TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_NS_adsorber =
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model WallHeatTransferModel_WE_adsorber =
     TransHeat.WillBeRemoved.Gas.Wall.ConstantR (                                              constantR=1e12)
@@ -353,14 +353,14 @@ model TwoBedAdsorptionChiller_BinaryMixture
     TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialWallHeatTransfer
      "Heat transder model for west-east direction of adsorber wall"
     annotation(Dialog(tab = "Adsorber", group = "Heat transfer and pressure drop"),
-               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber
-          = TransHeat.WillBeRemoved.Gas.Wall.ConstantR
+               choices(choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.WillBeRemoved.Gas.Wall.ConstantR
                          "Heat exchanger wall | Constant heat transfer resistance of entire wall"),
-                       choice(redeclare model WallHeatTransferModel_WE_adsorber
-          = TransHeat.WillBeRemoved.Gas.Wall.LambdaPlain_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaPlain_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for plain heat flow"),
-                       choice(redeclare model WallHeatTransferModel_WE_adsorber
-          = TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
+                       choice(redeclare model WallHeatTransferModel_WE_adsorber =
+            TransHeat.WillBeRemoved.Gas.Wall.LambdaCircular_GeometryBased
                          "Heat exchanger wall | Geometry-based heat transfer coefficient for circular heat flow")));
   replaceable model TubeSideHeatTransferModel_adsorber =
     TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate

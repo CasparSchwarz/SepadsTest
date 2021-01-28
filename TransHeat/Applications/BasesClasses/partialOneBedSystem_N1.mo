@@ -3,6 +3,7 @@ partial model partialOneBedSystem_N1
   "Base model for all one-bed adsorption systems based on single component
    adsorption"
   extends partialOneBedSystem(
+    final allow_massRecovery=false,
     redeclare replaceable Components.ClosedAdsorbers.BaseClasses.partialAdsorber_N1
       adsorberBedOne);
 

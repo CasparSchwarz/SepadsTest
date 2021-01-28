@@ -115,6 +115,7 @@ public
     final T_adsorpt_avg=sum(WPairCell.T)/no_cells_sorbent,
     final x_adsorpt_total_avg=sum(summary.x_adsorpt_avg),
     final x_adsorpt_avg={sum(WPairCell.x[i])/no_cells_sorbent for i in 1:2},
+    final mass_i=summary.x_adsorpt_avg.*m_sorbent,
     final p_liq_inlet=liquidHeatExchanger.stateProperties_portA.p,
     final p_liq_outlet=liquidHeatExchanger.stateProperties_portB.p,
     final p_liq_avg=sum(liquidHeatExchanger.liquidCellls.liquid_pT.p)/

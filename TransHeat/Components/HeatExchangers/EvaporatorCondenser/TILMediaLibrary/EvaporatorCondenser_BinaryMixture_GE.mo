@@ -136,17 +136,47 @@ model EvaporatorCondenser_BinaryMixture_GE
   // Definition of ports
   //
   Connectors.TILMediaLibrary.VLEPort_a[nPorts_Vapor_comp1]
-    vaporPorts_comp1(each final no_components=1, final vleFluidType=
+    vaporPorts_comp1(each final no_components=1, each final vleFluidType=
         VLE_Medium_comp1)
     "Individual vapor ports for component 1"
     annotation (Placement(transformation(extent={{-40,30},{-20,50}}),
                 iconTransformation(extent={{-40,30},{-20,50}})));
   Connectors.TILMediaLibrary.VLEPort_a[nPorts_Vapor_comp2]
-    vaporPorts_comp2(each final no_components=1, final vleFluidType=
+    vaporPorts_comp2(each final no_components=1, each final vleFluidType=
         VLE_Medium_comp2)
     "Individual vapor ports for component 2"
     annotation (Placement(transformation(extent={{20,30},{40,50}}),
                 iconTransformation(extent={{22,30},{42,50}})));
+
+  //
+  // Definition of variables
+  //
+  SummaryRecords.BinaryEvaporatorCondenser summary(
+    final p_VLE=phaseSeperator.p,
+    final rho_VLE=phaseSeperator.rho,
+    final T_VLE=phaseSeperator.T,
+    final z_m=phaseSeperator.flash_calculation.z_m,
+    final x_m=phaseSeperator.flash_calculation.x_m,
+    final y_m=phaseSeperator.flash_calculation.y_m,
+    final Dh_vap=phaseSeperator.Dh_vap,
+    final mass_i=phaseSeperator.mass_i,
+    final p_liq_inlet=heatExchangerTubes.stateProperties_portA.p,
+    final p_liq_outlet=heatExchangerTubes.stateProperties_portB.p,
+    final p_liq_avg=sum(heatExchangerTubes.liquidCellls.liquid_pT.p)/
+        heatExchangerTubes.no_cells_liquid,
+    final T_liq_inlet=heatExchangerTubes.stateProperties_portA.T,
+    final T_liq_outlet=heatExchangerTubes.stateProperties_portB.T,
+    final T_liq_avg=sum(heatExchangerTubes.liquidCellls.liquid_pT.T)/
+        heatExchangerTubes.no_cells_liquid,
+    final T_wall_avg=sum(heatExchangerTubes.wallCells.T)/heatExchangerTubes.no_cells_wall,
+    final m_flow_hxTwpair=sum(vaporPort.m_flow),
+    final m_flow_hxThx=sum(liquidPort.m_flow),
+    final m_flow_liq_inlet=port_a.m_flow,
+    final m_flow_liq_outlet=port_b.m_flow,
+    final Q_flow_wallTVLE=heatExchangerTubes.Q_flow,
+    final DH_liquid=heatExchangerTubes.DH_flow)
+    "Summary record containing most import variables of model"
+    annotation (Placement(transformation(extent={{-100,20},{-60,60}})));
 
 equation
   //

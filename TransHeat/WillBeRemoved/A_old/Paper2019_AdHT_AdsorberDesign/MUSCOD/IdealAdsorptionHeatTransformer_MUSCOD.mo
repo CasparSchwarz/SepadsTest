@@ -536,7 +536,7 @@ equation
   connect(indicator_valveEvaporatorAdsorber.y, adsorber.activateMassTransfer_B)
     annotation (Line(points={{-39,-16},{-20,-16}}, color={0,0,127}));
   connect(indicator_m_flow_ads.y, adsorberHeatExchanger_inlet.m_flow_input)
-    annotation (Line(points={{59,-2},{52,-2},{52,-7},{40.48,-7}}, color={0,0,
+    annotation (Line(points={{59,-2},{52,-2},{52,-6},{40.48,-6}}, color={0,0,
           127}));
   connect(indicator_T_ads.y, adsorberHeatExchanger_inlet.T_input) annotation (
       Line(points={{59,-16},{52,-16},{52,-10},{40.48,-10}}, color={0,0,127}));

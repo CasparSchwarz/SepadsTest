@@ -10,8 +10,7 @@ model test_oneBedAdsorptionChiller
     evaporatorGeometry(length=7),
     condenserGeometry(length=6),
     adsorberGeometry(length_hx=10),
-    is_flapValve=true)
-    "Model of the one-bed adsorption chiller"
+    is_flapValve=true) "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
 
   //

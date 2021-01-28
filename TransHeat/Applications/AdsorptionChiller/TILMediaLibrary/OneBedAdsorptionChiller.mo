@@ -3,4 +3,35 @@ model OneBedAdsorptionChiller
   "One-bed adsorption chiller model based on the TILMedia library"
   extends BasesClasses.partialOneBedSystem_N1_TILMediaLibrary;
 
+  //
+  // Definition of variables
+  //
+  SummaryRecords.OneBedSystem_N1 summary(
+    final evaporator=evaporator.summary,
+    final condenser=condenser.summary,
+    final adsorber=adsorberBedOne.summary,
+    final mass_sorbent=m_sorbent,
+    final mass_hx_ads=sum(adsorberBedOne.liquidHeatExchanger.wallCells.mass),
+    final mass_hx_evap=sum(evaporator.heatExchangerTubes.wallCells.mass),
+    final mass_hx_cond=sum(condenser.heatExchangerTubes.wallCells.mass),
+    final Q_flow_ads1_input=if avoid_events then
+      (if noEvent(summary.adsorber.DH_liquid > 0) then summary.adsorber.DH_liquid else 0)
+      else
+      (if summary.adsorber.DH_liquid > 0 then summary.adsorber.DH_liquid else 0),
+    final Q_flow_ads1_output=if avoid_events then
+      (if noEvent(summary.adsorber.DH_liquid < 0) then summary.adsorber.DH_liquid else 0)
+      else
+      (if summary.adsorber.DH_liquid < 0 then summary.adsorber.DH_liquid else 0),
+    final COP=
+      max(0,summary.Q_E/(summary.Q_A_ads1_input + Modelica.Constants.small)),
+    final SP_sor=
+      max(0,summary.Q_E/(time*summary.mass_sorbent+Modelica.Constants.small)),
+    final SH_sor_ads=max(0,summary.Q_E/
+      (time*(summary.mass_sorbent+summary.mass_hx_ads)+Modelica.Constants.small)),
+    final SP_sor_ads_evp_cond=max(0,summary.Q_E/
+      (time*(summary.mass_sorbent+summary.mass_hx_ads+summary.mass_hx_evap+
+       summary.mass_hx_cond)+Modelica.Constants.small)))
+    "Record summarizing most important variables of the one-bed adsorption chiller"
+    annotation (Placement(transformation(extent={{-20,100},{20,140}})));
+
 end OneBedAdsorptionChiller;

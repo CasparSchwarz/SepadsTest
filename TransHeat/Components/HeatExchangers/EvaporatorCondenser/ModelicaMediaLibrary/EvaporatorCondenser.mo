@@ -70,8 +70,10 @@ model EvaporatorCondenser "Evaporator or condenser model"
   // Definition of variables
   //
   SummaryRecords.SingleEvaporatorCondenser summary(
+    final p_VLE=phaseSeperator.p,
     final rho_VLE=phaseSeperator.rho,
     final T_VLE=phaseSeperator.T,
+    final mass=phaseSeperator.mass,
     final p_liq_inlet=heatExchangerTubes.stateProperties_portA.p,
     final p_liq_outlet=heatExchangerTubes.stateProperties_portB.p,
     final p_liq_avg=sum(heatExchangerTubes.liquidCellls.stateProperties.p)/

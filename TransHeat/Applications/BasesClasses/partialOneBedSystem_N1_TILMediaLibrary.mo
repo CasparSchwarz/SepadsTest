@@ -3,7 +3,6 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
   "Base model for all one-bed adsorption systems based on single component
    adsorption and the TILMedia library"
   extends BasesClasses.partialOneBedSystem_N1(
-    final allow_massRecovery=false,
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
         type_isotherm=Internals.Types.Isotherm.Inverse),
@@ -91,7 +90,7 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
     TILMedia.SolidTypes.TILMedia_Copper
     constrainedby TILMedia.SolidTypes.BaseSolid
     "Solid media"
-    annotation (Dialog(tab = "Media", group = "Media Model "),
+    annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -99,7 +98,7 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
     TILMedia.SolidTypes.TILMedia_Copper
     constrainedby TILMedia.SolidTypes.BaseSolid
     "Solid media"
-    annotation (Dialog(tab = "Media", group = "Media Model "),
+    annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -107,20 +106,10 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
     TILMedia.SolidTypes.TILMedia_Aluminum
     constrainedby TILMedia.SolidTypes.BaseSolid
     "Solid media"
-    annotation (Dialog(tab = "Media", group = "Media Model "),
+    annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
-
-  //
-  // Definition of variables
-  //
-  SummaryRecords.OneBedSystem_N1 summary(
-    final evaporator=evaporator.summary,
-    final condenser=condenser.summary,
-    final adsorber=adsorberBedOne.summary)
-    "Record summarizing most important variables of the one-bed adsorption chiller"
-    annotation (Placement(transformation(extent={{-20,100},{20,140}})));
 
 equation
   //

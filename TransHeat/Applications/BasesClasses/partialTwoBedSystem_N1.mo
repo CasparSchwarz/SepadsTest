@@ -111,6 +111,18 @@ partial model partialTwoBedSystem_N1 "Base model for all two-bed adsorption syst
     annotation (Dialog(group = "Start Values - Adsorber", tab = "Initialisation"),
                 HideResult=true);
 
+  //
+  // Definition of models
+  //
+protected
+  replaceable Components.Cells.BaseClasses.partialFluidCell volumeMassRecovery(
+    cellGeometry(volume(displayUnit="l") = 0.0001),
+    final no_components=no_components_VLE,
+    pInitial(displayUnit="kPa"),
+    final avoid_events=avoid_events) if allow_massRecovery
+    "Dummy volume to break algebraic loop when allowing mass recovery schemes"
+    annotation (Placement(transformation(extent={{-30,-50},{-10,-30}})));
+
 equation
   //
   // Connection of fluid ports
@@ -136,4 +148,14 @@ equation
     connect(adsorberBedTwo.statusValveMassRecovery,statusValveMassRecovery_adsorberBedTwo);
   end if;
 
+  //
+  // Annotations
+  //
+  annotation (Diagram(graphics={                              Line(
+          points={{-26,-40},{-50,-40},{-50,-22}},
+          color={0,140,72},
+          thickness=1), Line(
+          points={{50,-22},{50,-40},{-14,-40}},
+          color={0,140,72},
+          thickness=1)}));
 end partialTwoBedSystem_N1;

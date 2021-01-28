@@ -1,4 +1,0 @@
-within TransHeat.Components.Cells;
-package VerificationWithSorpLib "Package containing verification models to ensure that new models return same results as old models"
-extends Internals.ClassTypes.ApplicationPackage;
-end VerificationWithSorpLib;

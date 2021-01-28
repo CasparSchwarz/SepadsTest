@@ -318,14 +318,14 @@ equation
   else
     if avoid_events then
       dU_dtau = heatPort.Q_flow +
-        port_a.m_flow*(noEvent(actualStream(port_a.h_outflow))-u) +
-        port_b.m_flow*(noEvent(actualStream(port_b.h_outflow))-u)
+        port_a.m_flow*noEvent(actualStream(port_a.h_outflow)) +
+        port_b.m_flow*noEvent(actualStream(port_b.h_outflow))
         "Transient energy balance";
 
     else
       dU_dtau = heatPort.Q_flow +
-        port_a.m_flow*(actualStream(port_a.h_outflow)-u) +
-        port_b.m_flow*(actualStream(port_b.h_outflow)-u)
+        port_a.m_flow*actualStream(port_a.h_outflow) +
+        port_b.m_flow*actualStream(port_b.h_outflow)
         "Transient energy balance";
 
     end if;

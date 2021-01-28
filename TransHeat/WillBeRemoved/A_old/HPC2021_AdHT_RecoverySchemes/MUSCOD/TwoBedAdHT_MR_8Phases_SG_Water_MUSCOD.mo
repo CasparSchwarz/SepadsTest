@@ -728,7 +728,7 @@ equation
         points={{-79,-16},{-72,-16},{-72,-10},{-60.48,-10}},
                                                           color={0,0,127}));
   connect(indicator_m_flow_ads1.y, liquidBoundaryInlet_ads1.m_flow_input)
-    annotation (Line(points={{-79,-4},{-72,-4},{-72,-7},{-60.48,-7}},
+    annotation (Line(points={{-79,-4},{-72,-4},{-72,-6},{-60.48,-6}},
                                                                    color={0,0,127}));
   connect(indicator_valveEvap_ads1.y, twoBedAdHT.adsorber1_evap) annotation (
       Line(points={{-24,-39},{-24,-28},{-8,-28},{-8,-22}}, color={0,0,127}));
@@ -740,7 +740,7 @@ equation
   connect(twoBedAdHT.adsorber2_evap, indicator_valveEvap_ads2.y) annotation (
       Line(points={{8,-22},{8,-28},{24,-28},{24,-39}}, color={0,0,127}));
   connect(indicator_m_flow_ads2.y, liquidBoundaryInlet_ads2.m_flow_input)
-    annotation (Line(points={{79,-4},{72,-4},{72,-7},{60.48,-7}},
+    annotation (Line(points={{79,-4},{72,-4},{72,-6},{60.48,-6}},
                                                                color={0,0,127}));
   connect(indicator_T_ads2.y, liquidBoundaryInlet_ads2.T_input) annotation (Line(
         points={{79,-16},{72,-16},{72,-10},{60.48,-10}},

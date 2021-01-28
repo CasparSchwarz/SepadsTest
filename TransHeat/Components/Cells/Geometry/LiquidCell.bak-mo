@@ -1,8 +1,0 @@
-within TransHeat.Components.Cells.Geometry;
-record LiquidCell
-  "Record containing all relevant information of a liquid cell"
-  extends BaseClasses.partialCellGeometry;
-
-  parameter Real nParallelHydraulicFlows(min=1) = 1
-    "Number of parallel flows";
-end LiquidCell;

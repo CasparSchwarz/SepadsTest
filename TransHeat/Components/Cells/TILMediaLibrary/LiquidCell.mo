@@ -94,16 +94,16 @@ equation
     Internals.Types.BalanceEquations.SteadyState_FreeInitial then
     if neglectTermVp then
       dU_dtau = if neglectDerivativeP then
-        rho*cellGeometry.volume*liquid_pT.cp*der(T) else
+        rho*cellGeometry.volume*liquid_pT.cp*der(T) + u*dmass_dtau else
         rho*cellGeometry.volume*liquid_pT.cp*der(T) +
-        cellGeometry.volume*(1-liquid_pT.beta*T)*der(p)
+        cellGeometry.volume*(1-liquid_pT.beta*T)*der(p) + u*dmass_dtau
         "Derivative of enthalpy of fluid in cell wrt time";
 
     else
-      dU_dtau = if neglectDerivativeP then
+      dU_dtau = if neglectDerivativeP then u*dmass_dtau +
         cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) else
-        cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) +
-         cellGeometry.volume*(liquid_pT.beta*T)*der(p)
+        cellGeometry.volume*(rho*liquid_pT.cp-p*liquid_pT.beta)*der(T) -
+         cellGeometry.volume*(liquid_pT.beta*T)*der(p) + u*dmass_dtau
         "Derivative of enthalpy of fluid in cell wrt time";
 
     end if;

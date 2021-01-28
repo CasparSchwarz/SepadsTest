@@ -98,7 +98,7 @@ protected
     annotation (Placement(transformation(extent={{70,-20},{50,0}})));
 
   Modelica.Blocks.Sources.Pulse temperatureInput_bed2(
-    amplitude=60,
+    amplitude=30,
     period=1000,
     offset=273.15 + 30) "Temperature input for adsorber heat exchanger"
     annotation (Placement(transformation(extent={{100,-18},{80,2}})));

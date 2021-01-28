@@ -36,18 +36,6 @@ partial model partialTwoBedSystem
     "Model of the second adsorber bed"
     annotation (Placement(transformation(extent={{40,-20},{80,20}})));
 
-protected
-  replaceable Components.Cells.BaseClasses.partialFluidCell volumeMassRecovery(
-    cellGeometry(volume(displayUnit="l") = 0.0001),
-    final no_components=no_components_VLE,
-    pInitial(displayUnit="kPa") = 15000,
-    hInitial=250e3,
-    rhoStart=500000,
-    final neglectTermVp=true,
-    final avoid_events=avoid_events) if allow_massRecovery
-    "Dummy volume to break algebraic loop when allowing mass recovery schemes"
-    annotation (Placement(transformation(extent={{-30,-50},{-10,-30}})));
-
   //
   // Definition of connectors
   //
@@ -488,11 +476,5 @@ equation
           lineColor={244,125,35},
           lineThickness=1,
           fillColor={244,125,35},
-          fillPattern=FillPattern.Solid)}), Diagram(graphics={Line(
-          points={{-26,-40},{-50,-40},{-50,-22}},
-          color={0,140,72},
-          thickness=1), Line(
-          points={{50,-22},{50,-40},{-14,-40}},
-          color={0,140,72},
-          thickness=1)}));
+          fillPattern=FillPattern.Solid)}));
 end partialTwoBedSystem;

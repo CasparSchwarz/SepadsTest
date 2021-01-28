@@ -16,7 +16,7 @@ partial model partialAdsorber_N2
                 Evaluate = true,
                 HideResult=true);
   parameter Boolean is_individualFlapValve = false
-    "= true, if valve is flap valve for each component individually. Thus, one
+    "= false, if valve is not a flap valve for each component individually. Thus, one
     component could flow from A to B, while the other component could flow from
     B to A. Still, total pressure difference determines status of opening!"
     annotation (Dialog(tab="General",group="Valve Setup",
