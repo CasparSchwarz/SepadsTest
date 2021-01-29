@@ -41,7 +41,7 @@ equation
   //
   // Definition of fluid properties at port
   //
-  if boundaryType == Internals.Types.Boundary.Pressure then
+  if boundaryType == Internals.Types.BoundaryPotentialFlow.Pressure then
     port.p = p_internal
       "Potential variable: pressure";
   else

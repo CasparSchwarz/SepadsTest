@@ -25,7 +25,7 @@ partial model partialIdealHeatTransformer_IP
   Real COP(unit="J/J", start=0) = -Q_A_use /
     (Q_E+Q_A_input+Modelica.Constants.small)
     "Coefficient of performance";
-  Real COP_num(unit="J/J", start=0)
+  Real COP_num(unit="J/J", start=0, fixed=true)
     "Numerical calculated coefficient of performance";
 
   Real SHP_sor(unit="W/kg", start=0) = -Q_A_use /
@@ -38,11 +38,11 @@ partial model partialIdealHeatTransformer_IP
     ((Modelica.Constants.small + time) * (geometryModel.m_sor +
     geometryModel.m_hx + geometryModel.m_hx_fluid))
     "Specific heating power";
-  Real SHP_sor_num(unit="W/kg", start=0)
+  Real SHP_sor_num(unit="W/kg", start=0, fixed=true)
     "Numerical calculated specific heating power";
-  Real SHP_sor_hx_num(unit="W/kg", start=0)
+  Real SHP_sor_hx_num(unit="W/kg", start=0, fixed=true)
     "Numerical calculated specific heating power";
-  Real SHP_sor_hx_fl_num(unit="W/kg", start=0)
+  Real SHP_sor_hx_fl_num(unit="W/kg", start=0, fixed=true)
     "Numerical calculated specific heating power";
 
   //

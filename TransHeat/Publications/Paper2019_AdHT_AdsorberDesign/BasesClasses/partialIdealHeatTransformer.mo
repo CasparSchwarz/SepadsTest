@@ -106,10 +106,11 @@ public
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=geometryModel.alphaA),
     redeclare final model HeatTransferModel_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+        (d_inner=geometryModel.d_inner, d_outer=geometryModel.d_outer),
     redeclare final model HeatTransferModel_WE =
         Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
-          constantR=1e12),
+          constantR=1e12*nCells_wall),
     redeclare final model HeatTransferModel_TubeSide =
         Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
     redeclare final model PressureDropModel =

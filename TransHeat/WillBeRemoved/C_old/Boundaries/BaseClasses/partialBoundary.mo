@@ -5,8 +5,8 @@ partial model partialBoundary
   //
   // Definition of parameters
   //
-  parameter Internals.Types.Boundary boundaryType=
-    Internals.Types.Boundary.Pressure
+  parameter TransHeat.Internals.Types.BoundaryPotentialFlow boundaryType=
+    TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure
     "Boundary type: pressure or mass flow"
     annotation (Dialog(tab="General", group="Boundary Type"));
   parameter Boolean use_h=true
@@ -17,21 +17,21 @@ partial model partialBoundary
   parameter Boolean use_pInput = false
     "=true, if p is defined by input"
     annotation(Dialog(tab="General",group="Pressure and Mass Flow",
-      enable=(boundaryType == Internals.Types.Boundary.Pressure)));
+      enable=(boundaryType == TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure)));
   parameter Modelica.SIunits.Pressure p = 1.01325e5
     "Pressure at boundary"
     annotation(Dialog(tab="General",group="Pressure and Mass Flow",
-      enable=(boundaryType == Internals.Types.Boundary.Pressure) and not
+      enable=(boundaryType == TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure) and not
           use_pInput));
 
   parameter Boolean use_mFlowInput = false
     "=true, if m_flow is defined by input"
     annotation(Dialog(tab="General",group="Pressure and Mass Flow",
-      enable=not (boundaryType == Internals.Types.Boundary.Pressure)));
+      enable=not (boundaryType == TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure)));
   parameter Modelica.SIunits.MassFlowRate m_flow = 0.001
     "Mass flow at boundary"
     annotation(Dialog(tab="General",group="Pressure and Mass Flow",
-      enable=not (boundaryType == Internals.Types.Boundary.Pressure) and not
+      enable=not (boundaryType == TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure) and not
           use_mFlowInput));
 
   parameter Boolean use_hInput = false

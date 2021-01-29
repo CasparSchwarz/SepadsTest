@@ -262,13 +262,13 @@ model IdealAdsorptionHeatTransformer_MUSCOD
   //
   // Definition of models
   //
-  Components.ClosedAdsorbers.ModelicaMediaLibrary.ClosedAdsorber adsorber(
+  C_old.ClosedAdsorbers.ClosedAdsorber_InternalDiffusion         adsorber(
     redeclare final model WallMaterial = TILMedia.SolidTypes.TILMedia_Aluminum,
     redeclare final model WorkingPairHeatTransfer =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
+        C_old.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
           constantAlphaA=constantAlphaA),
     redeclare final model PressureDropModel =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        TransHeat.WillBeRemoved.C_old.Cells.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     final c_sorbent=1000,
     final adsorberGeometry(
       final d_inner_hx=d_inner,
@@ -279,8 +279,10 @@ model IdealAdsorptionHeatTransformer_MUSCOD
       final nParallelTubes_hx=1),
     final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare model WallHeatTransferModel_NS =
-        Gas.Wall.LambdaCircular_GeometryBased,
-    redeclare model WallHeatTransferModel_WE = Gas.Wall.ConstantR (constantR=
+        C_old.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare model WallHeatTransferModel_WE =
+        C_old.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Wall.ConstantR
+        (                                                                                                                  constantR=
             1e12),
     TInitial(displayUnit="degC") = 363.15,
     xInitial=0.1,
@@ -295,19 +297,19 @@ model IdealAdsorptionHeatTransformer_MUSCOD
     is_activelyCloseable=true,
     is_flapValve=false,
     redeclare final model MassTransfer_portA =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        TransHeat.WillBeRemoved.C_old.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
         (
         r_sorbent=r_sorbent,
         final D=D,
         final m_sorbent=m_sorbent/nCells_sorbent),
     redeclare final model MassTransfer_portB =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        TransHeat.WillBeRemoved.C_old.MassTransfers.MassTransferPhenomena.dx_GlueckaufArrhenius
         (
         r_sorbent=r_sorbent,
         final D=D,
         final m_sorbent=m_sorbent/nCells_sorbent),
     redeclare final model TubeSideHeatTransferModel =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        TransHeat.WillBeRemoved.C_old.HeatExchangers.Liquid.TransportPhenomena.HeatTransfer.Liquid.SiederTate
         (final SiederTateConstant=0.027),
     redeclare final model WorkingPair =
         WillBeRemoved.Media_RS.H2O_AQSOAZ02_Goldsworthy (
@@ -357,7 +359,8 @@ protected
     "Input for molume flow of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{80,-12},{60,8}})));
 
-  VLEBoundary evaporator(
+  C_old.Boundaries.VLEBoundary
+                    evaporator(
     final boundaryType=Internals.Types.Boundary.Pressure,
     final h=h_evaporator_v,
     final p=p_evaporator) "Boundary for evaporator fluid properties"
@@ -365,7 +368,8 @@ protected
         extent={{-4,-10},{4,10}},
         rotation=90,
         origin={0,-60})));
-  VLEBoundary condenser(
+  C_old.Boundaries.VLEBoundary
+                    condenser(
     final boundaryType=Internals.Types.Boundary.Pressure,
     final h=h_condenser,
     final p=p_condenser) "Boundary for condenser fluid properties" annotation (
@@ -374,13 +378,15 @@ protected
         rotation=90,
         origin={0,60})));
 
-  LiquidBoundary adsorberHeatExchanger_inlet(
+  C_old.Boundaries.LiquidBoundary
+                       adsorberHeatExchanger_inlet(
     final boundaryType=Internals.Types.Boundary.MassFlow,
     final use_TInput=true,
     final use_mFlowInput=true,
     use_h=false) "Fluid properties at inlet of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{44,-20},{36,0}})));
-  LiquidBoundary adsorberHeatExchanger_outlet(final boundaryType=Internals.Types.Boundary.Pressure,
+  C_old.Boundaries.LiquidBoundary
+                       adsorberHeatExchanger_outlet(final boundaryType=Internals.Types.Boundary.Pressure,
       final p=1000000) "Fluid properties at outlet of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{36,20},{44,0}})));
 
@@ -536,7 +542,7 @@ equation
   connect(indicator_valveEvaporatorAdsorber.y, adsorber.activateMassTransfer_B)
     annotation (Line(points={{-39,-16},{-20,-16}}, color={0,0,127}));
   connect(indicator_m_flow_ads.y, adsorberHeatExchanger_inlet.m_flow_input)
-    annotation (Line(points={{59,-2},{52,-2},{52,-6},{40.48,-6}}, color={0,0,
+    annotation (Line(points={{59,-2},{52,-2},{52,-7},{40.48,-7}}, color={0,0,
           127}));
   connect(indicator_T_ads.y, adsorberHeatExchanger_inlet.T_input) annotation (
       Line(points={{59,-16},{52,-16},{52,-10},{40.48,-10}}, color={0,0,127}));

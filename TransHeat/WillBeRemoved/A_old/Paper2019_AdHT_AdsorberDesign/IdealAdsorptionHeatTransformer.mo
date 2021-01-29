@@ -1,4 +1,4 @@
-﻿within TransHeat.WillBeRemoved.A_old.Paper2019_AdHT_AdsorberDesign;
+within TransHeat.WillBeRemoved.A_old.Paper2019_AdHT_AdsorberDesign;
 model IdealAdsorptionHeatTransformer
   "Model of ideal adsorption heat transformer used with MUSCOD"
 
@@ -31,74 +31,34 @@ model IdealAdsorptionHeatTransformer
     "Mass flow of adsorber heat exchanger during desorption"
     annotation (Dialog(tab="General", group="Settings"));
 
-   parameter Modelica.SIunits.Time t_ph = 5.813346554
+   parameter Modelica.SIunits.Time t_ph = 5
      "Adsorption-based pre-heating time 3.291831277"
      annotation (Dialog(tab="General", group="Control"));
-   parameter Modelica.SIunits.Time t_use = 80.1132368
+   parameter Modelica.SIunits.Time t_use = 400
      "Use time 260.9243054"
      annotation (Dialog(tab="General", group="Control"));
-   parameter Modelica.SIunits.Time t_pc = 5.973011144
+   parameter Modelica.SIunits.Time t_pc = 600
      "Use time 84.51133625"
      annotation (Dialog(tab="General", group="Control"));
-   parameter Modelica.SIunits.Time t_des = 101.5246242
+   parameter Modelica.SIunits.Time t_des = 5
      "Desorption 1500"
      annotation (Dialog(tab="General", group="Control"));
 
-  parameter Real n_fin_outer=642.6882821
+  parameter Real n_fin_outer=250
     "Number of fins"
     annotation (Dialog(tab="General", group="Geometry"));
-  parameter Modelica.SIunits.Length t_fin_outer=3.90830255e-05
+  parameter Modelica.SIunits.Length t_fin_outer=0.1/100
     "Thickness of fins"
     annotation (Dialog(tab="General", group="Geometry"));
-  parameter Modelica.SIunits.Length h_fin_outer=0.004157851605
+  parameter Modelica.SIunits.Length h_fin_outer=0.0075
     "Length of fins"
     annotation (Dialog(tab="General", group="Geometry"));
 
-  //
-  // Mittelwerte für Transheat-Paper
-  //
-  Integer integrate(start=0);
-
-  Real dx_ads(start=0);
-  Real dx_des(start=0);
-  Real dx_ads_mean = dx_ads / (t_ph+t_use);
-  Real dx_des_mean = dx_des / (t_pc+t_des);
-
-  Real der_ads = if (phaseTimeController.phase<=1) then
-    sum(abs(idealAdsorptionHeatTransformer.adsorber.massTransferDiffusion_B[i].x_Bequ-idealAdsorptionHeatTransformer.adsorber.massTransferDiffusion_B[i].workingPair_AEqu.x_adsorpt) for i in 1:5)/5 else 0;
-  Real der_des = if (phaseTimeController.phase>1) then
-    sum(abs(idealAdsorptionHeatTransformer.adsorber.massTransferDiffusion_A[i].x_Bequ-idealAdsorptionHeatTransformer.adsorber.massTransferDiffusion_A[i].workingPair_AEqu.x_adsorpt) for i in 1:5)/5 else 0;
-
-  Real dp_ads(start=0);
-  Real dp_des(start=0);
-  Real dp_ads_mean = dp_ads / (t_ph+t_use);
-  Real dp_des_mean = dp_des / (t_pc+t_des);
-
-  Real der_p_ads = if (phaseTimeController.phase<=1) then
-    sum(abs(idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].p-idealAdsorptionHeatTransformer.p_evaporator) for i in 1:5)/5 else 0;
-  Real der_p_des = if (phaseTimeController.phase>1) then
-    sum(abs(idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].p-idealAdsorptionHeatTransformer.p_condenser) for i in 1:5)/5 else 0;
-
-  Real dT_ads(start=0);
-  Real dT_des(start=0);
-  Real dT_ads_mean = dT_ads / (t_use);
-  Real dT_des_mean = dT_des / (t_des);
-
-  Real der_Tads=if (phaseTimeController.phase == 1) then sum(abs(
-      idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].T - (
-      idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
-      (i - 1)*1 + 1].T + idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
-      (i - 1)*1 + 2].T)/2) for i in 1:5)/5 else 0;
-  Real der_Tdes=if (phaseTimeController.phase == 3) then sum(abs(
-      idealAdsorptionHeatTransformer.adsorber.workingPairCell[i].T - (
-      idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
-      (i - 1)*1 + 1].T + idealAdsorptionHeatTransformer.adsorber.heatTransfer_WPair_to_TubeWall.heatPortB[
-      (i - 1)*1 + 2].T)/2) for i in 1:5)/5 else 0;
 
   //
   // Definition of models
   //
-  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.IdealAdsorptionHeatTransformer_CycleCount
+  C_old.Controller.PhaseTimeController.IdealAdsorptionHeatTransformer_CycleCount
     phaseTimeController(
     final T_low=T_low,
     final T_medium=T_medium,
@@ -111,7 +71,7 @@ model IdealAdsorptionHeatTransformer
     final t_des=t_des) "Phase time controller for adsorption heat transformer"
     annotation (Placement(transformation(extent={{-70,-30},{-10,30}})));
 
-  MUSCOD.IdealAdsorptionHeatTransformer_MUSCOD idealAdsorptionHeatTransformer(
+  MUSCOD.IdealAdsorptionHeatTransformer_MUSCOD1 idealAdsorptionHeatTransformer(
     final T_low=T_low,
     final T_medium=T_medium,
     T_hot=T_hot,
@@ -129,31 +89,6 @@ model IdealAdsorptionHeatTransformer
          else 0) "Adsorption heat transformer"
     annotation (Placement(transformation(extent={{10,-30},{70,30}})));
 
-algorithm
-
-  when (phaseTimeController.cou==100) then
-    integrate :=1;
-  end when;
-  when not
-          (phaseTimeController.cou==100) then
-    integrate :=0;
-  end when;
-equation
-  if (integrate==1) then
-    der(dx_ads) = der_ads;
-    der(dx_des) = der_des;
-    der(dp_ads) = der_p_ads;
-    der(dp_des) = der_p_des;
-    der(dT_ads) = der_Tads;
-    der(dT_des) = der_Tdes;
-  else
-    der(dx_ads) = 0;
-    der(dx_des) = 0;
-    der(dp_ads) = 0;
-    der(dp_des) = 0;
-    der(dT_ads) = 0;
-    der(dT_des) = 0;
-  end if;
   //
   // Annotations
   //

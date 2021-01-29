@@ -267,7 +267,7 @@ partial model partialAdsorber
   replaceable Cells.BaseClasses.partialWorkingPairCell[no_cells_sorbent]
     WPairCell(
     each final no_components=no_components_VLE,
-    each final m_sorbent=m_sorbent,
+    each final m_sorbent=m_sorbent/no_cells_sorbent,
     each final TInitial=TInitial_WPair,
     each final avoid_events=avoid_events)
     "Model of the working pair cell"
