@@ -1,4 +1,4 @@
-within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign;
+within TransHeat.WillBeRemoved;
 model IdealAdsorptionHeatTransformer_5X
   "Model of ideal adsorption heat transformer used with MUSCOD"
 
@@ -70,7 +70,7 @@ model IdealAdsorptionHeatTransformer_5X
     final t_des=t_des) "Phase time controller for adsorption heat transformer"
     annotation (Placement(transformation(extent={{-70,-30},{-10,30}})));
 
-  MUSCOD.IdealAdsorptionHeatTransformer_MUSCOD_5X
+  WillBeRemoved.IdealAdsorptionHeatTransformer_MUSCOD_5X
     idealAdsorptionHeatTransformer(
     final T_low=T_low,
     final T_medium=T_medium,
@@ -83,10 +83,10 @@ model IdealAdsorptionHeatTransformer_5X
     nCells_sorbent=nCells_sorbent,
     nCells_wall=nCells_wall,
     nCells_liquid=nCells_liquid,
-    final openEvaporator=if noEvent(phaseTimeController.openEvaporator) then
-        1 else 0,
+    final openEvaporator=if noEvent(phaseTimeController.openEvaporator) then 1
+         else 0,
     final openCondenser=if noEvent(phaseTimeController.openCondenser) then 1
-         else 0)                 "Adsorption heat transformer"
+         else 0) "Adsorption heat transformer"
     annotation (Placement(transformation(extent={{10,-30},{70,30}})));
 
   //

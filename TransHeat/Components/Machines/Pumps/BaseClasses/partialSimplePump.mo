@@ -40,15 +40,35 @@ partial model partialSimplePump "Base model for all simple pump models"
   //
   // Definition of inputs
   //
-  parameter Boolean use_m_flow_input = false
-    "= true, if mass flow rate is given by input"
+  parameter Boolean use_m_flow = false
+    "= true, if mass flow rate is given by input; otherwise, volume flow is given"
     annotation (Dialog(tab="General", group="Inputs"),
+                Evaluate=true,
+                HideResult=true);
+
+  parameter Boolean use_m_flow_input = false
+    "= true, if mass flow rate is given by user input"
+    annotation (Dialog(tab="General", group="Inputs",
+                enable=use_m_flow),
                 Evaluate=true,
                 HideResult=true);
   parameter Modelica.SIunits.MassFlowRate m_flow_fixed = 0.15
     "Fixed prescribed mass flow rate"
     annotation (Dialog(tab="General", group="Inputs",
-                enable = not use_m_flow_input),
+                enable = not use_m_flow_input and use_m_flow),
+                Evaluate=true,
+                HideResult=true);
+
+  parameter Boolean use_V_flow_input = false
+    "= true, if volume flow rate is given by user input"
+    annotation (Dialog(tab="General", group="Inputs",
+                enable= not use_m_flow),
+                Evaluate=true,
+                HideResult=true);
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_fixed = 10/60/1000
+    "Fixed prescribed volume flow rate"
+    annotation (Dialog(tab="General", group="Inputs",
+                enable = not use_V_flow_input and not use_m_flow),
                 Evaluate=true,
                 HideResult=true);
 
@@ -99,8 +119,18 @@ public
     "Outlet fluid port at design direction"
     annotation (Placement(transformation(extent={{88,-10},{108,10}})));
 
-  Modelica.Blocks.Interfaces.RealInput m_flow_input if use_m_flow_input
+  Modelica.Blocks.Interfaces.RealInput m_flow_input if use_m_flow_input and
+    use_m_flow
     "Input for prescribed mass flow rate" annotation (Placement(transformation(
+        extent={{-20,-20},{20,20}},
+        rotation=90,
+        origin={0,-100}), iconTransformation(
+        extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={0,-100})));
+  Modelica.Blocks.Interfaces.RealInput V_flow_input if use_V_flow_input and
+    not use_m_flow
+    "Input for prescribed volume flow rate" annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         rotation=90,
         origin={0,-100}), iconTransformation(
@@ -112,19 +142,36 @@ public
   // Definition of connectors for conditional removed variables / models
   //
 protected
+  Modelica.Blocks.Interfaces.RealInput m_flow_dummy(final unit="kg/s")=
+    0 if not use_m_flow
+    "Fixed mass flow given by parameter input";
   Modelica.Blocks.Interfaces.RealInput m_flow_parameter(final unit="kg/s")=
-    m_flow_fixed if not use_m_flow_input
+    m_flow_fixed if not use_m_flow_input and use_m_flow
     "Fixed mass flow given by parameter input";
 
+  Modelica.Blocks.Interfaces.RealInput V_flow_dummy(final unit="m3/s")=
+    0 if use_m_flow
+    "Fixed volume flow given by parameter input";
+  Modelica.Blocks.Interfaces.RealInput V_flow_parameter(final unit="m3/s")=
+    V_flow_fixed if not use_V_flow_input and not use_m_flow
+    "Fixed volume flow given by parameter input";
+
   Modelica.Blocks.Interfaces.RealOutput m_flow_(final unit="kg/s")
-    "Prescribed mass flow rate";
+    "Prescribed volume flow rate";
+  Modelica.Blocks.Interfaces.RealOutput V_flow_(final unit="m3/s")
+    "Prescribed volume flow rate";
 
 equation
   //
   // Connectors
   //
+  connect(m_flow_, m_flow_dummy);
   connect(m_flow_, m_flow_input);
   connect(m_flow_, m_flow_parameter);
+
+  connect(V_flow_, V_flow_dummy);
+  connect(V_flow_, V_flow_input);
+  connect(V_flow_, V_flow_parameter);
 
   //
   // Momentum balance
@@ -143,13 +190,13 @@ equation
   port_b.xi_outflow = inStream(port_a.xi_outflow)
     "Stream variable: Trivial equation since no change of mass fractions";
 
-  port_a.m_flow = m_flow_
+  port_a.m_flow = if use_m_flow then m_flow_ else V_flow_ * rho_in
     "Prescribed mass flow rate";
 
   //
   // Energy balance
   //
-  V_flow = port_a.m_flow / rho_in
+  V_flow = if use_m_flow then V_flow_ else port_a.m_flow / rho_in
     "Volume flow of fluid";
 
   P_hydraulic = - V_flow * dp

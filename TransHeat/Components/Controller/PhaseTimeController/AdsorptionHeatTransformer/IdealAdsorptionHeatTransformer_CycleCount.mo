@@ -14,11 +14,8 @@ model IdealAdsorptionHeatTransformer_CycleCount
   parameter Modelica.SIunits.Temperature T_hot = 273.15 + 110
     "Fixed value for hot temperature"
     annotation (Dialog(tab="General", group="Settings"));
-  parameter Modelica.SIunits.MassFlowRate m_flow_ads = 0.158352
-    "Mass flow of adsorber heat exchanger during adsorption"
-    annotation (Dialog(tab="General", group="Settings"));
-  parameter Modelica.SIunits.MassFlowRate m_flow_des = 0.160948
-    "Mass flow of adsorber heat exchanger during desorption"
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
+    "Volume flow of adsorber heat exchanger"
     annotation (Dialog(tab="General", group="Settings"));
 
   parameter Modelica.SIunits.Time t_ph = 5
@@ -48,16 +45,16 @@ model IdealAdsorptionHeatTransformer_CycleCount
   //
   // Definition of outputs
   //
-  output Boolean openEvaporator
+  output Real openEvaporator
     "Status of valve between evaporator and adsorber"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
-  output Boolean openCondenser
+  output Real openCondenser
     "Status of valve between adsorber and condenser"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
-  output Real m_flow_A
+  output Modelica.SIunits.VolumeFlowRate V_flow_A
     "Volume flow of adsorber heat exchanger"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
-  output Real T_A
+  output Modelica.SIunits.Temperature T_A
     "Inlet temperature of adsorber heat exchanger"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
   output Real cycle(start=0, fixed=true)
@@ -100,36 +97,36 @@ equation
     //
     // Pre-heating
     //
-    openEvaporator = true;
-    openCondenser = false;
-    m_flow_A = -0;
+    openEvaporator = 1;
+    openCondenser = 0;
+    V_flow_A = -0;
     T_A = T_medium;
 
   elseif phase==1 then
     //
     // Use phase
     //
-    openEvaporator = true;
-    openCondenser = false;
-    m_flow_A = -m_flow_ads;
+    openEvaporator = 1;
+    openCondenser = 0;
+    V_flow_A = -V_flow_ads;
     T_A = T_hot;
 
   elseif phase==2 then
     //
     // Pre-cooling
     //
-    openEvaporator = false;
-    openCondenser = true;
-    m_flow_A = -0;
+    openEvaporator = 0;
+    openCondenser = 1;
+    V_flow_A = -0;
     T_A = T_medium;
 
   else
     //
     // Desorption
     //
-    openEvaporator = false;
-    openCondenser = true;
-    m_flow_A = -m_flow_des;
+    openEvaporator = 0;
+    openCondenser = 1;
+    V_flow_A = -V_flow_ads;
     T_A = T_medium;
 
   end if;

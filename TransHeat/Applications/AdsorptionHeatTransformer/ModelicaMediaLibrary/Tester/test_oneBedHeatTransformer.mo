@@ -6,7 +6,7 @@ model test_oneBedHeatTransformer
   //
   // Definition of models
   //
-  OneBedHeatTransformer adsorptionChiller(
+  OneBedHeatTransformer adsorptionHeatTransformer(
     evaporatorGeometry(length=7),
     condenserGeometry(length=6),
     adsorberGeometry(length_hx=10),
@@ -19,7 +19,8 @@ model test_oneBedHeatTransformer
     TInitial_ads_wallCell_1=363.15,
     TInitial_ads_wallCell_N=363.15,
     TInitial_ads_WPair=363.15,
-    TInitial_evap_VLE=363.15) "Model of the one-bed adsorption chiller"
+    TInitial_evap_VLE=363.15)
+    "Model of the one-bed adsorption heat transformer"
     annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
 
   Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.OneBedlAdsorptionHeatTransformer_4Phases_CycleCount
@@ -116,38 +117,39 @@ equation
   //
   // Connection of fluid ports
   //
-  connect(evaporatorInlet.port, adsorptionChiller.evaporator_in) annotation (
-      Line(
+  connect(evaporatorInlet.port, adsorptionHeatTransformer.evaporator_in)
+    annotation (Line(
       points={{-60,-40},{-40,-40},{-40,-21},{-30,-21}},
       color={28,108,200},
       thickness=1));
-  connect(adsorptionChiller.evaporator_out, evaporatorOutlet.port) annotation (
-      Line(
+  connect(adsorptionHeatTransformer.evaporator_out, evaporatorOutlet.port)
+    annotation (Line(
       points={{30,-21},{40,-21},{40,-40},{60,-40}},
       color={28,108,200},
       thickness=1));
-  connect(condenserInlet.port, adsorptionChiller.condenser_in) annotation (Line(
+  connect(condenserInlet.port, adsorptionHeatTransformer.condenser_in)
+    annotation (Line(
       points={{-60,40},{-40,40},{-40,21},{-30,21}},
       color={28,108,200},
       thickness=1));
-  connect(condenserOutlet.port, adsorptionChiller.condenser_out) annotation (
-      Line(
+  connect(condenserOutlet.port, adsorptionHeatTransformer.condenser_out)
+    annotation (Line(
       points={{60,40},{40,40},{40,21},{30,21}},
       color={28,108,200},
       thickness=1));
-  connect(adsorberInlet.port, adsorptionChiller.adsorberBedOne_in) annotation (
-      Line(
+  connect(adsorberInlet.port, adsorptionHeatTransformer.adsorberBedOne_in)
+    annotation (Line(
       points={{-60,-10},{-40,-10},{-40,-3.6},{-30,-3.6}},
       color={28,108,200},
       thickness=1));
-  connect(adsorberOutlet.port, adsorptionChiller.adsorberBedOne_out)
+  connect(adsorberOutlet.port, adsorptionHeatTransformer.adsorberBedOne_out)
     annotation (Line(
       points={{-60,10},{-40,10},{-40,4.2},{-30,4.2}},
       color={28,108,200},
       thickness=1));
-  connect(CondenserInput.y, adsorptionChiller.statusValveCondenser_adsorberBedOne)
+  connect(CondenserInput.y, adsorptionHeatTransformer.statusValveCondenser_adsorberBedOne)
     annotation (Line(points={{-19,-60},{-15,-60},{-15,-33}}, color={0,0,127}));
-  connect(EvaporatorInput.y, adsorptionChiller.statusValveEvaporator_adsorberBedOne)
+  connect(EvaporatorInput.y, adsorptionHeatTransformer.statusValveEvaporator_adsorberBedOne)
     annotation (Line(points={{-19,-80},{-9,-80},{-9,-33}}, color={0,0,127}));
   connect(TInput.y, adsorberInlet.T_input) annotation (Line(points={{-79,-20},{-70,
           -20},{-70,-17},{-61.2,-17}}, color={0,0,127}));
