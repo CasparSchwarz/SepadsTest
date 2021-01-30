@@ -26,7 +26,7 @@ with np.load('IAST_H2O_CH3OH.npz',allow_pickle=True) as data:
     for var in data:
         exec('{} = data[var].tolist()'.format(var))
 
-del data,var
+# del data,var
 
 
 T=np.asarray(T)
