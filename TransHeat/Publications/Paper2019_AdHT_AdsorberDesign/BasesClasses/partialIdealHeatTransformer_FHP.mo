@@ -2,6 +2,7 @@ within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.BasesClasses;
 partial model partialIdealHeatTransformer_FHP
   "Base model for alle ideal, one-bed adsorption heat transformer models used 
    to optimize the flex-hand Pareto Frontier"
+  extends partialIdealHeatTransformer;
 
   //
   // Definition of inputs
@@ -9,8 +10,6 @@ partial model partialIdealHeatTransformer_FHP
   input Real cycle(start=0)
     "Actual cycle"
     annotation(Dialog(tab="General",group="Inputs"));
-
-  extends partialIdealHeatTransformer;
 
   //
   // Definition of parameters for transition stages
@@ -24,7 +23,7 @@ partial model partialIdealHeatTransformer_FHP
   parameter Real p_1_7 = 363.15;  // Wall cell
   parameter Real p_1_8 = 363.15;  // Wall cell
   parameter Real p_1_9 = 363.15;  // Wall cell
-  parameter Real p_1_10 = 363.15;  // Wall cell;
+  parameter Real p_1_10 = 363.15;  // Wall cell
   parameter Real p_1_11 = 363.15;  // Fluid cell
   parameter Real p_1_12 = 363.15;  // Fluid cell
   parameter Real p_1_13 = 363.15;  // Fluid cell
@@ -75,7 +74,7 @@ partial model partialIdealHeatTransformer_FHP
   parameter Real p_2_7 = 363.15;  // Wall cell
   parameter Real p_2_8 = 363.15;  // Wall cell
   parameter Real p_2_9 = 363.15;  // Wall cell
-  parameter Real p_2_10 = 363.15;  // Wall cell;
+  parameter Real p_2_10 = 363.15;  // Wall cell
   parameter Real p_2_11 = 363.15;  // Fluid cell
   parameter Real p_2_12 = 363.15;  // Fluid cell
   parameter Real p_2_13 = 363.15;  // Fluid cell
@@ -126,7 +125,7 @@ partial model partialIdealHeatTransformer_FHP
   parameter Real p_3_7 = 363.15;  // Wall cell
   parameter Real p_3_8 = 363.15;  // Wall cell
   parameter Real p_3_9 = 363.15;  // Wall cell
-  parameter Real p_3_10 = 363.15;  // Wall cell;
+  parameter Real p_3_10 = 363.15;  // Wall cell
   parameter Real p_3_11 = 363.15;  // Fluid cell
   parameter Real p_3_12 = 363.15;  // Fluid cell
   parameter Real p_3_13 = 363.15;  // Fluid cell
@@ -177,7 +176,7 @@ partial model partialIdealHeatTransformer_FHP
   parameter Real p_4_7 = 363.15;  // Wall cell
   parameter Real p_4_8 = 363.15;  // Wall cell
   parameter Real p_4_9 = 363.15;  // Wall cell
-  parameter Real p_4_10 = 363.15;  // Wall cell;
+  parameter Real p_4_10 = 363.15;  // Wall cell
   parameter Real p_4_11 = 363.15;  // Fluid cell
   parameter Real p_4_12 = 363.15;  // Fluid cell
   parameter Real p_4_13 = 363.15;  // Fluid cell
@@ -289,10 +288,6 @@ partial model partialIdealHeatTransformer_FHP
     ((Modelica.Constants.small + time) * (geometryModel.m_sor +
     geometryModel.m_hx + geometryModel.m_hx_fluid))
     "Specific heating power";
-  Real SHP_sor_num(unit="W/kg", start=0, fixed=true)
-    "Numerical calculated specific heating power";
-  Real SHP_sor_hx_num(unit="W/kg", start=0, fixed=true)
-    "Numerical calculated specific heating power";
   Real SHP_sor_hx_fl_num(unit="W/kg", start=0, fixed=true)
     "Numerical calculated specific heating power";
   Real SHP_sor_hx_fl_num1(unit="W/kg", start=0, fixed=true)
@@ -387,12 +382,6 @@ equation
     (Q_flow_A_use - Q_A_use4/(Q_E4+Q_A_input4+Modelica.Constants.small) *
     (Q_flow_E + Q_flow_A_input));
 
-  der(SHP_sor_num) = -Q_flow_A_use /
-    ((Modelica.Constants.small+time) * (geometryModel.m_sor)) + Q_A_use /
-    ((Modelica.Constants.small+time)^2 * (geometryModel.m_sor)) * der(time);
-  der(SHP_sor_hx_num) = -Q_flow_A_use /
-    ((Modelica.Constants.small+time) * (geometryModel.m_sor + geometryModel.m_hx)) + Q_A_use /
-    ((Modelica.Constants.small+time)^2 * (geometryModel.m_sor + geometryModel.m_hx)) * der(time);
   der(SHP_sor_hx_fl_num) = -Q_flow_A_use /
     ((Modelica.Constants.small+time) * (geometryModel.m_sor + geometryModel.m_hx + geometryModel.m_hx_fluid)) + Q_A_use /
     ((Modelica.Constants.small+time)^2 * (geometryModel.m_sor + geometryModel.m_hx + geometryModel.m_hx_fluid)) * der(time);

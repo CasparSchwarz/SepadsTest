@@ -166,7 +166,7 @@ model CalcGeometry_FinnedTubedHeatExchanger
     phi*(d_outer/2)*sqrt(max(((2*alpha)/(lambda_hx*t_fin_outer)),0))
     "First factor of fin efficiency";
   final parameter Real eta_fin(unit="1")=
-    Modelica.Math.tanh(X)/X
+    Modelica.Math.tanh(max(X,1e-12))/max(X,1e-12)
     "Fin efficiency";
 
   final parameter Modelica.SIunits.ThermalConductance k_outer=

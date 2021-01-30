@@ -535,7 +535,6 @@ colors = [set_rwth_color('blue'),
 for ind_y, val_y in enumerate(y_water_unique):
     # Create new figure for each molar fraction of water and iteratre over temperatures
     #
-
     fig, (ax1, ax2, ax3) = plt.subplots(3, 1, sharex=True)
 
     for ind_T, val_T  in enumerate(T_unique):

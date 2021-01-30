@@ -1,0 +1,74 @@
+within TransHeat.Publications.Paper2021_AC_BinaryMixture.BasesClasses;
+partial model partialAdsorptionChiller_N1
+  "Base model for all two-bed adsorption chillers based on pure component adsorption"
+  extends partialAdsorptionChiller(redeclare
+      Applications.AdsorptionChiller.TILMediaLibrary.TwoBedAdsorptionChiller
+      adsorptionChiller(
+      final no_components_VLE=1,
+      final no_components_liquid=1,
+      redeclare final model MassTransfer_evaporator =
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+          (
+          m_sorbent=m_sorbent,
+          r_sorbent=0.00045,
+          D=D_ads),
+      redeclare final model MassTransfer_condenser =
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+          (
+          m_sorbent=m_sorbent,
+          r_sorbent=0.00045,
+          D=D_des),
+      TInitial_evap_VLE=T_low_start,
+      TInitial_cond_VLE=T_med_start,
+      redeclare final TILMedia.LiquidTypes.TILMedia_Propylenglykol_40
+        Medium_evap_Liquid,
+      redeclare final TILMedia.LiquidTypes.TILMedia_Water Medium_cond_Liquid,
+      redeclare final TILMedia.LiquidTypes.TILMedia_Water Medium_ads_Liquid,
+      redeclare final model Solid_evap = TILMedia.SolidTypes.TILMedia_Copper,
+      redeclare final model Solid_cond = TILMedia.SolidTypes.TILMedia_Copper,
+      redeclare final model Solid_ads = TILMedia.SolidTypes.TILMedia_Aluminum));
+
+equation
+  //
+  // Connections
+  //
+  connect(evaporatorInlet.port, adsorptionChiller.evaporator_in) annotation (
+      Line(
+      points={{-60,-40},{-40,-40},{-40,-21},{-30,-21}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorptionChiller.evaporator_out, evaporatorOutlet.port) annotation (
+      Line(
+      points={{30,-21},{40,-21},{40,-40},{60,-40}},
+      color={28,108,200},
+      thickness=1));
+  connect(condenserInlet.port, adsorptionChiller.condenser_in) annotation (Line(
+      points={{-60,40},{-40,40},{-40,21},{-30,21}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorptionChiller.condenser_out, condenserOutlet.port) annotation (
+      Line(
+      points={{30,21},{34,21},{34,22},{40,22},{40,40},{60,40}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorberInlet_bed1.port, adsorptionChiller.adsorberBedOne_in)
+    annotation (Line(
+      points={{-60,-10},{-40,-10},{-40,-3.6},{-30,-3.6}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorptionChiller.adsorberBedOne_out, adsorberOutlet_bed1.port)
+    annotation (Line(
+      points={{-30,4.2},{-40,4.2},{-40,10},{-60,10}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorberInlet_bed2.port, adsorptionChiller.adsorberBedTwo_in)
+    annotation (Line(
+      points={{60,-10},{40,-10},{40,-3},{30,-3}},
+      color={28,108,200},
+      thickness=1));
+  connect(adsorptionChiller.adsorberBedTwo_out, adsorberOutlet_bed2.port)
+    annotation (Line(
+      points={{30,4.8},{34,4.8},{34,4},{40,4},{40,10},{60,10}},
+      color={28,108,200},
+      thickness=1));
+end partialAdsorptionChiller_N1;
