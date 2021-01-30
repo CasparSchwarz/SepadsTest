@@ -28,7 +28,31 @@ partial model partialAdsorptionChiller_N1
       redeclare final model Solid_cond = TILMedia.SolidTypes.TILMedia_Copper,
       redeclare final model Solid_ads = TILMedia.SolidTypes.TILMedia_Aluminum));
 
+  //
+  // Definition of variables
+  //
+  Real Q_E_SCP_sor(unit="J/kg", start=0, fixed=true)
+    "Integrated heat flow of evaporator for SCP_sor";
+  Real Q_E_SCP_sor_ads(unit="J/kg", start=0, fixed=true)
+    "Integrated heat flow of evaporator for SCP_sor_ads";
+  Real Q_E_SCP_sor_ads_evp_cond(unit="J/kg", start=0, fixed=true)
+    "Integrated heat flow of evaporator for SCP_sor_ads_evp_cond";
+
 equation
+  //
+  // Calculation of energies
+  //
+  der(Q_E_SCP_sor) = adsorptionChiller.summary.evaporator.DH_liquid/
+    (2*m_sorbent);
+  der(Q_E_SCP_sor_ads) = adsorptionChiller.summary.evaporator.DH_liquid/
+    (2*m_sorbent +
+    adsorptionChiller.summary.mass_hx_ads);
+  der(Q_E_SCP_sor_ads_evp_cond) = adsorptionChiller.summary.evaporator.DH_liquid/
+    (2*m_sorbent +
+    adsorptionChiller.summary.mass_hx_ads +
+    adsorptionChiller.summary.mass_hx_evap +
+    adsorptionChiller.summary.mass_hx_cond);
+
   //
   // Connections
   //

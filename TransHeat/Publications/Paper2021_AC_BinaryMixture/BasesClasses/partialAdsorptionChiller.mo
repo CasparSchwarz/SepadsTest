@@ -19,33 +19,33 @@ partial model partialAdsorptionChiller
     "Minimum coefficient of performance"
     annotation (Dialog(tab="General", group="Evaluation"));
 
-  parameter Modelica.SIunits.Temperature T_low=283.15
+  parameter Modelica.SIunits.Temperature T_low=278.15
     "Start value for low-temperature level";
   parameter Modelica.SIunits.Temperature T_med=273.15+20
     "Start value for medium-temperature level";
   parameter Modelica.SIunits.Temperature T_hot=273.15+85
     "Start value for hot-temperature level";
 
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 2.5*11.5/60/1000
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_evp = 7.6/60/1000
     "Volume flow rate of evaporator";
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 9/60/1000
     "Volume flow rate of adsorbers";
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_cond = 2.5*6.7/60/1000
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_cond = 12/60/1000
     "Volume flow rate of condenser";
 
   parameter Modelica.SIunits.Mass m_sorbent=2.236
     "Mass of dry sorbent per adsorber";
 
-  parameter Modelica.SIunits.ThermalConductance alphaA_evp=2.5*176
+  parameter Modelica.SIunits.ThermalConductance alphaA_evp=2156
     "Constant value for alphaA at VLE-side in evaporator";
-  parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=331
+  parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=184
     "Constant value for alphaA at sorbent-side in adsorbers";
-  parameter Modelica.SIunits.ThermalConductance alphaA_cond=2.5*3174
+  parameter Modelica.SIunits.ThermalConductance alphaA_cond=2179
     "Constant value for alphaA at VLE-side in condenser";
 
-  parameter Real D_des=1.8e-10
+  parameter Real D_des=8.0055e-11
     "Diffusion coefficient during desorption";
-  parameter Real D_ads=1.8e-10
+  parameter Real D_ads=3.105e-10
     "Diffusion coefficient during adsorption";
 
   parameter Modelica.SIunits.Temperature T_low_start=T_low
@@ -64,9 +64,9 @@ partial model partialAdsorptionChiller
     final no_ads_cells_liquid=20,
     final no_ads_cells_wall=20,
     final no_ads_cells_sorbent=1,
-    redeclare final Geometry.PhDThesis_Lanzerath_evp evaporatorGeometry,
-    redeclare final Geometry.PhDThesis_Lanzerath_cond condenserGeometry,
-    redeclare final Geometry.PhDThesis_Lanzerath_ads adsorberGeometry,
+    redeclare final Geometry.PhDThesis_Bau_evp evaporatorGeometry,
+    redeclare final Geometry.PhDThesis_Bau_cond condenserGeometry,
+    redeclare final Geometry.PhDThesis_Bau_ads adsorberGeometry,
     final is_activelyCloseable=false,
     final is_flapValve=true,
     final allow_massRecovery=false,
@@ -94,7 +94,8 @@ partial model partialAdsorptionChiller
         Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_cond_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt,
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+        (coilDiameter=0.075),
     redeclare final model PressureDropModel_cond =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
     redeclare final model HeatTransfer_ads_WPair_to_TubeWall =

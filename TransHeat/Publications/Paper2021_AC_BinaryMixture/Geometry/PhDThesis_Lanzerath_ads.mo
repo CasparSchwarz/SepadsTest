@@ -4,7 +4,7 @@ record PhDThesis_Lanzerath_ads
   extends Components.ClosedAdsorbers.Geometry.ClosedAdsorber(
     final d_inner_hx = 0.01285,
     final d_outer_hx = 0.02086,
-    length_hx = 7.355,
+    final length_hx = 7.355,
     final nParallelTubes_hx = 1);
 
 end PhDThesis_Lanzerath_ads;
