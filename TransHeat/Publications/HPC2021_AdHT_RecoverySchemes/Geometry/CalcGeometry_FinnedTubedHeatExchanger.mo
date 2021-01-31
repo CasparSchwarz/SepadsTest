@@ -48,16 +48,16 @@ model CalcGeometry_FinnedTubedHeatExchanger
     "Specific heat capacity of heat transfer fluid"
     annotation (Dialog(tab="General", group="Heat exchanger materials"));
 
-  parameter Modelica.SIunits.Density rho_bulk = 761
+  parameter Modelica.SIunits.Density rho_bulk = 849.777
     "Bulk density of sorbent"
     annotation (Dialog(tab="General", group="Working Pair"));
-  parameter Modelica.SIunits.Diameter d_sorbent=0.9/1000
+  parameter Modelica.SIunits.Diameter d_sorbent=0.7/1000
     "Diameter of sorbent"
     annotation (Dialog(tab="General", group="Working Pair"));
   final parameter Modelica.SIunits.Radius r_sorbent=d_sorbent/2
     "Radius of sorbent";
 
-  parameter Modelica.SIunits.CoefficientOfHeatTransfer alpha=153
+  parameter Modelica.SIunits.CoefficientOfHeatTransfer alpha=130
     "Constant coefficient of heat transfer between heat exchanger wall and sorbent"
     annotation (Dialog(tab="General", group="Working Pair"));
 
@@ -157,16 +157,16 @@ model CalcGeometry_FinnedTubedHeatExchanger
     "Heat transfer area of fins";
 
   final parameter Real phi_star=
-    1.28*(d_outer+2*h_fin_outer)/d_outer*sqrt(noEvent(max((((d_outer+2*h_fin_outer)/(d_outer+2*h_fin_outer))-0.2),0)))
+    1.28*(d_outer+2*h_fin_outer)/d_outer*sqrt(max((((d_outer+2*h_fin_outer)/(d_outer+2*h_fin_outer))-0.2),0))
     "Third factor of fin efficiency";
   final parameter Real phi=
     (phi_star-1)*(1+0.35*log(phi_star))
     "Second factor of fin efficiency";
   final parameter Real X=
-    phi*(d_outer/2)*sqrt(noEvent(max(((2*alpha)/(lambda_hx*t_fin_outer)),0)))
+    phi*(d_outer/2)*sqrt(max(((2*alpha)/(lambda_hx*t_fin_outer)),0))
     "First factor of fin efficiency";
   final parameter Real eta_fin(unit="1")=
-    Modelica.Math.tanh(X)/X
+    Modelica.Math.tanh(max(X,1e-12))/max(X,1e-12)
     "Fin efficiency";
 
   final parameter Modelica.SIunits.ThermalConductance k_outer=

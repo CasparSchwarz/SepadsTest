@@ -1,0 +1,31 @@
+within TransHeat.StudentTheses.MA2021_Merlin.Tester.ModelicaMediaLibrary;
+model TwoBedAdHT_PreHeating_Greater_PreDesorption
+  "Test model for a two-bed adsorption heat transformer"
+  extends BaseClasses.partialModelicaTester(
+     redeclare MUSCOD.ModelicaMediaLibrary.TwoBedAdHT
+      twoBedAdHT(
+      activateAdsorberVolumeFlow_ads1=cycleController.V_flow_A1,
+      openEvaporator_ads1=cycleController.openEvaporator_ads1,
+      openCondenser_ads1=cycleController.openCondenser_ads1,
+      T_input_ads1=cycleController.T_A1,
+      activateAdsorberVolumeFlow_ads2=cycleController.V_flow_A2,
+      openEvaporator_ads2=cycleController.openEvaporator_ads2,
+      openCondenser_ads2=cycleController.openCondenser_ads2,
+      T_input_ads2=cycleController.T_A2,
+      T_low=cycleController.T_low,
+      T_med=cycleController.T_medium,
+      T_hot=cycleController.T_hot));
+
+  //
+  // Definition of models
+  //
+  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.TwoBedlAdsorptionHeatTransformer_6Phases_PHgPD_CycleCount
+    cycleController
+    "Model of the phase time controller"
+    annotation (Placement(transformation(extent={{-80,-30},{-20,30}})));
+
+  //
+  // Annotations
+  //
+  annotation (experiment(StopTime=25000));
+end TwoBedAdHT_PreHeating_Greater_PreDesorption;

@@ -1,0 +1,55 @@
+within TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.BaseClasses;
+model partialAdsorptionHeatTransformer
+  "Base model for all adsorption heat transformer models"
+  annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
+        Rectangle(
+          extent={{-60,60},{60,-60}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Text(
+          extent={{-50,50},{50,-50}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.None,
+          textString="Adsorption
+Heat
+Transforner"),
+        Line(
+          points={{-110,0},{-70,0}},
+          color={244,125,35},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1),
+        Line(
+          points={{0,70},{0,110}},
+          color={238,46,47},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1),
+        Line(
+          points={{0,-70},{0,-110}},
+          color={28,108,200},
+          arrow={Arrow.None,Arrow.Filled},
+          thickness=1),
+        Text(
+          extent={{-120,30},{-60,10}},
+          lineColor={244,125,35},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="T_m"),
+        Text(
+          extent={{0,-80},{60,-100}},
+          lineColor={28,108,200},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="T_l"),
+        Text(
+          extent={{0,100},{60,80}},
+          lineColor={238,46,47},
+          lineThickness=1,
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid,
+          textString="T_h")}), Diagram(coordinateSystem(preserveAspectRatio=
+            false)));
+end partialAdsorptionHeatTransformer;

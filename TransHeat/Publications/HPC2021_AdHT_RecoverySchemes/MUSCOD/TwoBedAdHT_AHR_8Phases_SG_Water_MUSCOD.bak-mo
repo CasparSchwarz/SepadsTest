@@ -1,6 +1,6 @@
 within TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.MUSCOD;
-model TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD
-  "Two-bed adsorption heat transformer with mass recovery with 8 phases using working pair silica gel / water for MUSCOD"
+model TwoBedAdHT_AHR_8Phases_SG_Water_MUSCOD
+  "Two-bed adsorption heat transformer with active heat recovery with 8 phases using working pair silica gel / water for MUSCOD"
 
   //
   // Definition of inputs
@@ -29,10 +29,6 @@ model TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD
     annotation(Dialog(tab="General",group="Inputs"));
   input Real V_input_ads2(start=0)
     "Status of input volume flow rate of adsorber 2"
-    annotation(Dialog(tab="General",group="Inputs"));
-
-  input Real openMassRecoveryValves(start=0)
-    "Status of valves between adsorber 1 and adsorber 2"
     annotation(Dialog(tab="General",group="Inputs"));
 
   //
@@ -104,8 +100,6 @@ model TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD
     "Diffusion coefficient during desorption";
   parameter Real D_ads=1.8e-10
     "Diffusion coefficient during adsorption";
-  parameter Real D_MR=1.8e-10
-    "Diffusion coefficient during adsorption";
 
   parameter Modelica.SIunits.Temperature T_low_start=T_low
     "Start value for low-temperature level";
@@ -160,8 +154,7 @@ model TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD
     "Parameter model that calculates all parameters of a finned-tube adsorber heat exchanger"
     annotation (Placement(transformation(extent={{-100,60},{-60,100}})));
 
-  Applications.AdsorptionHeatTransformer.TwoBedAdsorptionHeatTransformer_MR
-    twoBedAdHT(
+  Applications.AdsorptionHeatTransformer.TwoBedAdsorptionHeatTransformer twoBedAdHT(
     final vleType=sim.vleFluidType1,
     liquidType_adsorber=sim.liquidType2,
     redeclare final model WallMaterial_adsorber =
@@ -231,13 +224,6 @@ model TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD
         final r_sorbent=if use_LanzerathAdsorber then 0.00045 else
             d_sorbent/2,
         final D=D_ads),
-    redeclare final model MassTransfer_portMR_adsorber =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
-        final m_sorbent=m_sorbent/twoBedAdHT.nCells_sorbent_adsorber,
-        final r_sorbent=if use_LanzerathAdsorber then 0.00045 else
-            d_sorbent/2,
-        final D=D_MR),
     final balancingWallElement_adsorber=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model WorkingPairHeatTransfer_adsorber =
         Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
@@ -293,6 +279,19 @@ model TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD
   // Definition of boundaries
   //
 protected
+  TILMedia.Liquid_pT liquid_ads1_in(
+    liquidType=sim.liquidType2,
+    p=1000000,
+    T=T_input_ads1)
+    "Media object to calculate specific enthalpy at inlet of adsorber 1"
+    annotation (Placement(transformation(extent={{-80,-60},{-60,-40}})));
+  TILMedia.Liquid_pT liquid_ads2_in(
+    liquidType=sim.liquidType2,
+    p=1000000,
+    T=T_input_ads2)
+    "Media object to calculate specific enthalpy at inlet of adsorber 2"
+    annotation (Placement(transformation(extent={{60,-60},{80,-40}})));
+
   Modelica.Blocks.Sources.RealExpression indicator_valveEvap_ads1(y=
         openEvaporator_ads1) "Input for status of evaporator-adsorber1 valve"
     annotation (Placement(transformation(
@@ -305,12 +304,18 @@ protected
         extent={{-10,10},{10,-10}},
         rotation=90,
         origin={-16,-50})));
-  Modelica.Blocks.Sources.RealExpression indicator_T_ads1(y=T_input_ads1)
-    "Input for inlet temperature of adsorber 1"
+  Modelica.Blocks.Sources.RealExpression indicator_h_ads1(y=if noEvent((
+        openEvaporator_ads1 < 0.5) and (openCondenser_ads1 < 0.5)) then noEvent(
+        actualStream(liquidBoundaryOutlet_ads2.port.h_outflow)) else
+        liquid_ads1_in.h)
+    "Input for inlet speific enthalpy of adsorber 1"
     annotation (Placement(transformation(extent={{-100,-6},{-80,-26}})));
-  Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads1(y=if noEvent(
+  Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads1(y=if noEvent((
+        openEvaporator_ads1 < 0.5) and (openCondenser_ads1 < 0.5)) then -
+        V_input_ads1*(d_ads_hot + d_ads_med)/2*V_flow_ads else (if noEvent(
         openEvaporator_ads1 >= 0.5) then -V_input_ads1*d_ads_hot*V_flow_ads else -
-        V_input_ads1*d_ads_med*V_flow_ads) "Input for inlet mass flow rate of adsorber 1"
+        V_input_ads1*d_ads_med*V_flow_ads))
+                                "Input for inlet mass flow rate of adsorber 1"
     annotation (Placement(transformation(extent={{-100,-14},{-80,6}})));
 
   Modelica.Blocks.Sources.RealExpression indicator_valveEvap_ads2(y=
@@ -325,21 +330,19 @@ protected
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={16,-50})));
-  Modelica.Blocks.Sources.RealExpression indicator_T_ads2(y=T_input_ads2)
-    "Input for inlet temperature of adsorber 2"
+  Modelica.Blocks.Sources.RealExpression indicator_h_ads2(y=if noEvent((
+        openEvaporator_ads2 < 0.5) and (openCondenser_ads2 < 0.5)) then noEvent(
+        actualStream(liquidBoundaryOutlet_ads1.port.h_outflow)) else
+        liquid_ads2_in.h)
+    "Input for inlet specific enthalpy of adsorber 2"
     annotation (Placement(transformation(extent={{100,-6},{80,-26}})));
-  Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads2(y=if noEvent(
+  Modelica.Blocks.Sources.RealExpression indicator_m_flow_ads2(y=if noEvent((
+        openEvaporator_ads2 < 0.5) and (openCondenser_ads2 < 0.5)) then -
+        V_input_ads2*(d_ads_hot + d_ads_med)/2*V_flow_ads else (if noEvent(
         openEvaporator_ads2 >= 0.5) then -V_input_ads2*d_ads_hot*V_flow_ads else -
-        V_input_ads2*d_ads_med*V_flow_ads) "Input for inlet mass flow rate of adsorber 2"
+        V_input_ads2*d_ads_med*V_flow_ads))
+                                "Input for inlet mass flow rate of adsorber 2"
     annotation (Placement(transformation(extent={{100,-14},{80,6}})));
-
-  Modelica.Blocks.Sources.RealExpression indicator_valveMR(y=
-        openMassRecoveryValves)
-        "Input for status of adsorber1-adsorber2 valve"
-    annotation (Placement(transformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={0,-84})));
 
   WillBeRemoved.LiquidBoundary liquidBoundaryOutlet_evap(
     boundaryType=TransHeat.Internals.Types.Boundary.Pressure,
@@ -371,9 +374,10 @@ protected
 
   WillBeRemoved.LiquidBoundary liquidBoundaryInlet_ads1(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
-    use_h=false,
+    use_h=true,
     use_mFlowInput=true,
-    use_TInput=true,
+    use_hInput=true,
+    use_TInput=false,
     liquidType=sim.liquidType2) "Fluid properties at inlet port of adsorber 1"
     annotation (Placement(transformation(extent={{-64,-20},{-56,0}})));
   WillBeRemoved.LiquidBoundary liquidBoundaryOutlet_ads1(
@@ -387,9 +391,10 @@ protected
 
   WillBeRemoved.LiquidBoundary liquidBoundaryInlet_ads2(
     boundaryType=TransHeat.Internals.Types.Boundary.MassFlow,
-    use_h=false,
+    use_h=true,
     use_mFlowInput=true,
-    use_TInput=true,
+    use_hInput=true,
+    use_TInput=false,
     liquidType=sim.liquidType2) "Fluid properties at inlet port of adsorber 2"
     annotation (Placement(transformation(extent={{64,-20},{56,0}})));
   WillBeRemoved.LiquidBoundary liquidBoundaryOutlet_ads2(
@@ -740,11 +745,11 @@ equation
       color={0,170,238},
       thickness=0.5));
 
-  connect(indicator_T_ads1.y, liquidBoundaryInlet_ads1.T_input) annotation (Line(
-        points={{-79,-16},{-72,-16},{-72,-10},{-60.48,-10}},
+  connect(indicator_h_ads1.y, liquidBoundaryInlet_ads1.h_input) annotation (Line(
+        points={{-79,-16},{-72,-16},{-72,-14},{-60.48,-14}},
                                                           color={0,0,127}));
   connect(indicator_m_flow_ads1.y, liquidBoundaryInlet_ads1.m_flow_input)
-    annotation (Line(points={{-79,-4},{-72,-4},{-72,-7},{-60.48,-7}},
+    annotation (Line(points={{-79,-4},{-72,-4},{-72,-6},{-60.48,-6}},
                                                                    color={0,0,127}));
   connect(indicator_valveEvap_ads1.y, twoBedAdHT.adsorber1_evap) annotation (
       Line(points={{-24,-39},{-24,-28},{-8,-28},{-8,-22}}, color={0,0,127}));
@@ -756,13 +761,11 @@ equation
   connect(twoBedAdHT.adsorber2_evap, indicator_valveEvap_ads2.y) annotation (
       Line(points={{8,-22},{8,-28},{24,-28},{24,-39}}, color={0,0,127}));
   connect(indicator_m_flow_ads2.y, liquidBoundaryInlet_ads2.m_flow_input)
-    annotation (Line(points={{79,-4},{72,-4},{72,-7},{60.48,-7}},
+    annotation (Line(points={{79,-4},{72,-4},{72,-6},{60.48,-6}},
                                                                color={0,0,127}));
-  connect(indicator_T_ads2.y, liquidBoundaryInlet_ads2.T_input) annotation (Line(
-        points={{79,-16},{72,-16},{72,-10},{60.48,-10}},
+  connect(indicator_h_ads2.y, liquidBoundaryInlet_ads2.h_input) annotation (Line(
+        points={{79,-16},{72,-16},{72,-14},{60.48,-14}},
                                                       color={0,0,127}));
-  connect(indicator_valveMR.y, twoBedAdHT.adsorbers_MR)
-    annotation (Line(points={{0,-73},{0,-22}}, color={0,0,127}));
 
   //
   // Annotations
@@ -818,4 +821,4 @@ Transforner"),
           fillPattern=FillPattern.Solid,
           textString="T_h")}),                                   Diagram(
         coordinateSystem(preserveAspectRatio=false)));
-end TwoBedAdHT_MR_8Phases_SG_Water_MUSCOD;
+end TwoBedAdHT_AHR_8Phases_SG_Water_MUSCOD;

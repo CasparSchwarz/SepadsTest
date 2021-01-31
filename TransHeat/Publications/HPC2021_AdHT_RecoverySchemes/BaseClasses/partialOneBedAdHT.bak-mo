@@ -1,0 +1,149 @@
+within TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.BaseClasses;
+partial model partialOneBedAdHT
+  "Base model for all one-bed adsorption heat transformer models"
+  extends partialAdHT;
+
+  //
+  // Definition of models
+  //
+  replaceable Applications.BasesClasses.partialOneBedSystem_N1 AdHT(
+    redeclare final Geometry.PhDThesis_Lanzerath_evp evaporatorGeometry(
+      final length=2.31*scale_evap),
+    redeclare final Geometry.PhDThesis_Lanzerath_cond condenserGeometry(
+      final length=4.55*scale_cond),
+    final adsorberGeometry=if use_LanzerathAdsorber > 0.5 then
+        adsorberGeometryLanzerath else adsorberGeometryFinnedTube,
+    redeclare final model HeatTransfer_evap_VLESide =
+        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
+          constantAlphaA=alphaA_evp),
+    final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
+    redeclare final model HeatTransferModel_evap_NS =
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare final model HeatTransferModel_evap_WE =
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+          constantR=1e12),
+    redeclare final model HeatTransferModel_evap_TubeSide =
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        (SiederTateConstant=0.05),
+    redeclare final model PressureDropModel_evap =
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+    redeclare final model HeatTransfer_cond_VLESide =
+        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
+          constantAlphaA=alphaA_cond),
+    final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
+    redeclare final model HeatTransferModel_cond_NS =
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare final model HeatTransferModel_cond_WE =
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+          constantR=1e12),
+    redeclare final model HeatTransferModel_cond_TubeSide =
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+        (coilDiameter=0.075),
+    redeclare final model PressureDropModel_cond =
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+    redeclare final model HeatTransfer_ads_WPair_to_TubeWall =
+        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
+          constantAlphaA=alphaA_adsorber),
+    final balancingWallElement_ads=TransHeat.Internals.Types.BalancingWallElement.NS,
+    redeclare final model HeatTransferModel_ads_NS =
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+    redeclare final model HeatTransferModel_ads_WE =
+        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+          constantR=1e12),
+    redeclare final model HeatTransferModel_ads_TubeSide =
+        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        (SiederTateConstant=0.033885),
+    redeclare final model PressureDropModel_ads =
+        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+    final no_components_VLE=1,
+    final no_components_liquid=1,
+    redeclare model WorkingPair =
+        Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_Silicagel123_Schawe
+        (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),
+    final m_sorbent=m_sorbent,
+    final pInitial_evap_liquidCell_1=100000,
+    final pInitial_evap_liquidCell_N=100000,
+    TInitial_evap_liquidCell_1=T_med,
+    TInitial_evap_liquidCell_N=T_med,
+    TInitial_evap_wallCell_1=T_med,
+    TInitial_evap_wallCell_N=T_med,
+    final pInitial_cond_liquidCell_1=100000,
+    final pInitial_cond_liquidCell_N=100000,
+    TInitial_cond_liquidCell_1=T_low,
+    TInitial_cond_liquidCell_N=T_low,
+    TInitial_cond_wallCell_1=T_low,
+    TInitial_cond_wallCell_N=T_low,
+    final pInitial_ads_liquidCell_1=1000000,
+    final pInitial_ads_liquidCell_N=1000000,
+    TInitial_ads_liquidCell_1=(T_med + T_hot)/2,
+    TInitial_ads_liquidCell_N=(T_med + T_hot)/2,
+    TInitial_ads_wallCell_1=(T_med + T_hot)/2,
+    TInitial_ads_wallCell_N=(T_med + T_hot)/2,
+    TInitial_ads_WPair=(T_med + T_hot)/2,
+    redeclare final model MassTransfer_evaporator =
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
+        m_sorbent=m_sorbent,
+        r_sorbent=geometryModel.r_sorbent,
+        D=D_ads),
+    redeclare final model MassTransfer_condenser =
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+        (
+        m_sorbent=m_sorbent,
+        r_sorbent=geometryModel.r_sorbent,
+        D=D_des),
+    TInitial_evap_VLE=T_med,
+    rhoInitial_evap_VLE=300,
+    TInitial_cond_VLE=T_low,
+    rhoInitial_cond_VLE=300,
+    xInitial_Wpair_ads1=0.125,
+    pStart_WPair=50000) "Model of the adsorption heat transformer"
+    annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
+
+  //
+  // Definition of boundaries
+  //
+protected
+  Modelica.Blocks.Sources.RealExpression VFlowInput
+    "Volume flow input"
+    annotation (Placement(transformation(extent={{-100,-16},{-80,4}})));
+  Modelica.Blocks.Sources.RealExpression TInput
+    "Temperature input"
+    annotation (Placement(transformation(extent={{-100,-10},{-80,-30}})));
+  Modelica.Blocks.Sources.RealExpression CondenserInput
+    "Status of condenser valve"
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}},
+        rotation=90,
+        origin={-24,-60})));
+  Modelica.Blocks.Sources.RealExpression EvaporatorInput
+    "Status of evaporator valve"
+    annotation (Placement(transformation(extent={{-10,10},{10,-10}},
+        rotation=90,
+        origin={-16,-60})));
+
+equation
+  //
+  // Connection of fluid ports
+  //
+  connect(evaporatorInlet.port, AdHT.evaporator_in) annotation (Line(points={{-60,
+          -40},{-40,-40},{-40,-21},{-30,-21}}, color={0,0,0}));
+  connect(evaporatorOutlet.port, AdHT.evaporator_out) annotation (Line(points={{
+          60,-40},{40,-40},{40,-21},{30,-21}}, color={0,0,0}));
+  connect(condenserInlet.port, AdHT.condenser_in) annotation (Line(points={{-60,
+          40},{-40,40},{-40,21},{-30,21}}, color={0,0,0}));
+  connect(condenserOutlet.port, AdHT.condenser_out)
+    annotation (Line(points={{60,40},{40,40},{40,21},{30,21}}, color={0,0,0}));
+  connect(adsorberBedInlet.port, AdHT.adsorberBedOne_in) annotation (Line(
+        points={{-60,-14},{-40,-14},{-40,-3.6},{-30,-3.6}}, color={0,0,0}));
+  connect(adsorberBedOutlet.port, AdHT.adsorberBedOne_out) annotation (Line(
+        points={{-60,14},{-40,14},{-40,4.2},{-30,4.2}}, color={0,0,0}));
+
+  //
+  // Connection of signals
+  //
+  connect(VFlowInput.y, adsorberBedInlet.V_flow_input) annotation (Line(points={{-79,-6},
+          {-76,-6},{-76,-13},{-61.2,-13}},        color={0,0,127}));
+  connect(TInput.y, adsorberBedInlet.T_input) annotation (Line(points={{-79,-20},
+          {-76,-20},{-76,-21},{-61.2,-21}}, color={0,0,127}));
+
+end partialOneBedAdHT;
