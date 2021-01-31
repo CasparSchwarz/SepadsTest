@@ -31,6 +31,9 @@ partial model partialAdsorptionChiller_N1
   //
   // Definition of variables
   //
+  Real aux = adsorptionChiller.summary.evaporator.DH_liquid * COP_min
+    "Auxillary variable to see COP_min in MoBA MUSCOD";
+
   Real Q_E_SCP_sor(unit="J/kg", start=0, fixed=true)
     "Integrated heat flow of evaporator for SCP_sor";
   Real Q_E_SCP_sor_ads(unit="J/kg", start=0, fixed=true)
