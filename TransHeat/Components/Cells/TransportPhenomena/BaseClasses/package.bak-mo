@@ -1,5 +1,0 @@
-within TransHeat.Components.Cells.TransportPhenomena;
-package BaseClasses "Package containing base classes"
-  extends Internals.ClassTypes.PartialPackage;
-
-end BaseClasses;
