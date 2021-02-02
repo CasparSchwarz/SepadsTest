@@ -1,0 +1,10 @@
+Kuhn et al. (2009):
+-------------------
+
+- Hydrophobes Silikagel
+
+- Reinstoffe: D_Wasser ~ 1e-10 | D_MeOH ~ 1e-11 | D_EtOH ~ 1e-14
+--> Größe Reinstoff für Wasser wie bei unseren Fits
+
+- Gemisch H2O&MeOH: D_Wasser Faktor 2-3 schlechter; D_MeOH unverändert
+- Gemisch H2O&EtOH: D_Wasser 1 Größenordnung schlechter; D_EtOH unverändert

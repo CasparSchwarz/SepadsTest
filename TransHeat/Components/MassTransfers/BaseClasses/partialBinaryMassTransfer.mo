@@ -57,7 +57,7 @@ partial model partialBinaryMassTransfer
     "Mass transfer model of component 1"
     annotation (Placement(transformation(extent={{-10,6},{10,26}})));
 
-  MassTransfer_comp1 massTransfer_comp2
+  MassTransfer_comp2 massTransfer_comp2
     "Mass transfer model of component 2"
     annotation (Placement(transformation(extent={{-10,-26},{10,-6}})));
 

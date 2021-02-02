@@ -25,25 +25,25 @@ partial model partialAdsorptionChiller_N2
           (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
-          D=D_ads),
+          D=D_ads_comp1),
       redeclare final model MassTransfer_evaporator_comp2 =
           Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
           (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
-          D=D_ads),
+          D=D_ads_comp2),
       redeclare final model MassTransfer_condenser_comp1 =
           Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
           (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
-          D=D_des),
+          D=D_des_comp1),
       redeclare final model MassTransfer_condenser_comp2 =
           Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
           (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
-          D=D_des),
+          D=D_des_comp2),
       final M_VLE={0.01801528,0.04607},
       redeclare final model ActivityModel =
           TransHeat.Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol,

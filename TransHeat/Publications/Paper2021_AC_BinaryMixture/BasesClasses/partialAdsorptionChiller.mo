@@ -36,17 +36,37 @@ partial model partialAdsorptionChiller
   parameter Modelica.SIunits.Mass m_sorbent=2.236
     "Mass of dry sorbent per adsorber";
 
-  parameter Modelica.SIunits.ThermalConductance alphaA_evp=2156
+  parameter Modelica.SIunits.ThermalConductance alphaA_evp=2156 *
+    scale_alphaA_evp
     "Constant value for alphaA at VLE-side in evaporator";
   parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=184
     "Constant value for alphaA at sorbent-side in adsorbers";
-  parameter Modelica.SIunits.ThermalConductance alphaA_cond=2179
+  parameter Modelica.SIunits.ThermalConductance alphaA_cond=2179 *
+    scale_alphaA_cond
     "Constant value for alphaA at VLE-side in condenser";
 
-  parameter Real D_des=8.0055e-11
+  parameter Real D_des_comp1=8.0055e-11 * scale_D_des_comp1
     "Diffusion coefficient during desorption";
-  parameter Real D_ads=3.105e-10
+  parameter Real D_ads_comp1=3.105e-10 * scale_D_ads_comp1
     "Diffusion coefficient during adsorption";
+  parameter Real D_des_comp2=8.0055e-11 * scale_D_des_comp2
+    "Diffusion coefficient during desorption";
+  parameter Real D_ads_comp2=3.105e-10 * scale_D_ads_comp2
+    "Diffusion coefficient during adsorption";
+
+  parameter Real scale_alphaA_evp = 1
+    "Scaling factor for alphaA at VLE-side in evaporator";
+  parameter Real scale_alphaA_cond = 1
+    "Scaling factor for alphaA at VLE-side in condenser";
+
+  parameter Real scale_D_des_comp1 = 1
+    "Scaling factor for diffusion coefficient of component 1 during desorption";
+  parameter Real scale_D_ads_comp1 = 1
+    "Scaling factor for diffusion coefficient of component 1 during adsorption";
+  parameter Real scale_D_des_comp2 = 1
+    "Scaling factor for diffusion coefficient of component 2 during desorption";
+  parameter Real scale_D_ads_comp2 = 1
+    "Scaling factor for diffusion coefficient of component 2 during adsorption";
 
   parameter Modelica.SIunits.Temperature T_low_start=T_low
     "Start value for low-temperature level";

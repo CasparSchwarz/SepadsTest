@@ -11,13 +11,13 @@ partial model partialAdsorptionChiller_N1
           (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
-          D=D_ads),
+          D=D_ads_comp1),
       redeclare final model MassTransfer_condenser =
           Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
           (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
-          D=D_des),
+          D=D_des_comp1),
       TInitial_evap_VLE=T_low_start,
       TInitial_cond_VLE=T_med_start,
       redeclare final TILMedia.LiquidTypes.TILMedia_Propylenglykol_40

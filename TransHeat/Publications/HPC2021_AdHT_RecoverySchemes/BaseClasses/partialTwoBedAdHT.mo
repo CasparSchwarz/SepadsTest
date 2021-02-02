@@ -162,8 +162,8 @@ equation
       thickness=1));
   connect(adsorberBedOneInlet.port, AdHT.adsorberBedOne_in) annotation (Line(
         points={{-60,-14},{-40,-14},{-40,-3.6},{-30,-3.6}}, color={28,108,200},
-
       thickness=1));
+
   connect(adsorberBedOneOutlet.port, AdHT.adsorberBedOne_out) annotation (
       Line(points={{-60,14},{-40,14},{-40,4.2},{-30,4.2}}, color={28,108,200},
       thickness=1));
