@@ -329,17 +329,43 @@ H2O_25EtOH__10_20_85 = [pickle.load(open("04_SG_25EtOH\\10_20_85\\COP_SCP_100_60
                         pickle.load(open("04_SG_25EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
 
 
+H2O_40EtOH__5_20_85 = [pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
+                       pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
+                       pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
+                       pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+
+H2O_40EtOH__10_20_85 = [pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
+                        pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
+                        pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
+                        pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+
+
+H2O_55EtOH__5_20_85 = [pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
+                       pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
+                       pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
+                       pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+
+H2O_55EtOH__10_20_85 = [pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
+                        pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
+                        pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
+                        pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+
+
 #%% Combine data
 #
 PF__H2O__5_20_85 = list_pareto_frontier(H2O__5_20_85)
 PF__EtOH__5_20_85 = list_pareto_frontier(EtOH__5_20_85)
 PF__10EtOH__5_20_85 = list_pareto_frontier(H2O_10EtOH__5_20_85)
 PF__25EtOH__5_20_85 = list_pareto_frontier(H2O_25EtOH__5_20_85)
+PF__40EtOH__5_20_85 = list_pareto_frontier(H2O_40EtOH__5_20_85)
+PF__45EtOH__5_20_85 = list_pareto_frontier(H2O_55EtOH__5_20_85)
 
 PF__H2O__10_20_85 = list_pareto_frontier(H2O__10_20_85)
 PF__EtOH__10_20_85 = list_pareto_frontier(EtOH__10_20_85)
 PF__10EtOH__10_20_85 = list_pareto_frontier(H2O_10EtOH__10_20_85)
 PF__25EtOH__10_20_85 = list_pareto_frontier(H2O_25EtOH__10_20_85)
+PF__40EtOH__10_20_85 = list_pareto_frontier(H2O_40EtOH__10_20_85)
+PF__55EtOH__10_20_85 = list_pareto_frontier(H2O_55EtOH__10_20_85)
 
 
 #%% Plot data
@@ -372,6 +398,18 @@ ax1.plot(PF__25EtOH__10_20_85[0],
          ls=':',
          label='H2O & 25-mol% EtOH')
 
+ax1.plot(PF__40EtOH__10_20_85[0],
+         PF__40EtOH__10_20_85[1],
+         c=set_rwth_color('black'),
+         ls='-',
+         label='H2O & 40-mol% EtOH')
+
+ax1.plot(PF__55EtOH__10_20_85[0],
+         PF__55EtOH__10_20_85[1],
+         c=set_rwth_color('yellow'),
+         ls='--',
+         label='H2O & 55-mol% EtOH')
+
 
 ax2.plot(PF__H2O__5_20_85[0],
          PF__H2O__5_20_85[1],
@@ -397,6 +435,18 @@ ax2.plot(PF__25EtOH__5_20_85[0],
          ls=':',
          label='H2O & 25-mol% EtOH')
 
+ax2.plot(PF__40EtOH__5_20_85[0],
+         PF__40EtOH__5_20_85[1],
+         c=set_rwth_color('black'),
+         ls='-',
+         label='H2O & 40-mol% EtOH')
+
+ax2.plot(PF__55EtOH__10_20_85[0],
+         PF__55EtOH__10_20_85[1],
+         c=set_rwth_color('yellow'),
+         ls='--',
+         label='H2O & 55-mol% EtOH')
+
 # Plot setup
 #
 ax1.spines['top'].set_visible(False)
@@ -410,9 +460,9 @@ ax1.yaxis.set_tick_params(width=0.5)
 
 ax1.set_xlabel(r'COP / W W$^{-1} \longrightarrow$')
 ax1.set_ylabel(r'SCP / W kg$^{-1} \longrightarrow$')
-ax1.legend(bbox_to_anchor=(0.05,0.25), loc='lower left',
-           labelspacing  = 0.05,
-           frameon=False)
+#ax1.legend(bbox_to_anchor=(0.05,0.25), loc='lower left',
+#           labelspacing  = 0.05,
+#           frameon=False)
 
 ax2.spines['top'].set_visible(False)
 ax2.spines['right'].set_visible(False)
@@ -424,6 +474,6 @@ ax2.xaxis.set_tick_params(width=0.5)
 ax2.yaxis.set_tick_params(width=0.5)
 
 ax2.set_xlabel(r'COP / W W$^{-1} \longrightarrow$')
-ax2.legend(bbox_to_anchor=(0.05,0.8), loc='lower left',
+ax2.legend(bbox_to_anchor=(0.05,0.75), loc='lower left',
            labelspacing  = 0.05,
            frameon=False)
