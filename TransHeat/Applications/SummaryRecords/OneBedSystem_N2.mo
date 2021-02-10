@@ -41,7 +41,7 @@ model OneBedSystem_N2
   Modelica.SIunits.MassFraction[2] z = mass_i ./ mass_refrigerant
     "Overall mass fractions of components in the system";
   Modelica.SIunits.MoleFraction[2] z_m=
-    mass_i .* M / sum(mass_i .* M)
+    mass_i ./ M / sum(mass_i ./ M)
     "Overall molar fractions of components in the system";
 
   input Modelica.SIunits.Mass mass_sorbent
