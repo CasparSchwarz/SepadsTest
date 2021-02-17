@@ -392,4 +392,55 @@ equation
   connect(dh_ads_,dh_ads_Bonding);
   connect(dh_ads_,dh_ads_CC);
 
+  annotation (Documentation(revisions="<html>
+<ul>
+  <li>
+  December 14, 2020, by Mirko Engelpracht:<br/>
+  Major reivisions (e.g., object-oriented approach, functionaliy) due to restructuring of the library.
+  </li>
+  <li>
+  November 17, 2017, by Uwe Bau:<br/> 
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+<p>This partial model provides the basic equations to describe equilibrium data for the working pair according to the Dubinin (1967) model.</p><p>The partial model needs to be extended by the specific functions based on the characteristic curve: W = f(A) and h<sub>bond</sub>. </p>
+<h4>Main equations</h4>
+<p align=\"center\"><i>W = x / <code>&rho;</code><sub>ad</sub>(T) , </i></p>
+<p>where <i>W</i> is the specific volume of the adsorbate, <i>x</i> is the loading, <code><i>&rho;</i></code><sub>ad</sub> is the density of the adsorbate, and <i>T</i> is the temperature. </p>
+<p align=\"center\"><i>p = p<sub>s</sub>(T) exp(-A / (R T)) , </i></p>
+<p>where <i>A</i> is the adsorption potential, <i>p</i><sub>s</sub>(<i>T</i>) is the saturation pressure at temperature <i>T</i>, and <i>R</i> is the specific gas constant of water.</p>
+<p><br><i>h</i><sub>ads</sub> describes the specific enthalpy of the adsorbate given the specific enthalpy of water as reference state. </p>
+<p align=\"center\"><i>h<sub>ads</sub> = h<sub>l</sub> + h<sub>bond</sub> , </i></p>
+<p>where <i>h</i><sub>l</sub> is specific enthalpy of liquid water and <i>h</i><sub>bond</sub> is the specific bonding enthalpy. </p>
+<h4>Assumptions and limitations</h4>
+<p>
+Main assumptions and limitations (e.g., ideal mixture).
+</p>
+<h4>Typical use</h4>
+<p>
+Typical use of model (e.g., to calculate mass transfer within sorbent).
+</p>
+<h4>Important parameters and options</h4>
+<p>
+Main parameters and options of the model (e.g., description of most important flags).
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>References</h4>
+<ul>
+<li>Dubinin, M.M. Adsorption in micropores. J. Colloid Interface Sci., 1967, 23(4), 487-499. </li>
+<li>N&uacute;&ntilde;ez, T. Charakterisierung und Bewertung von Adsorbentien f&uuml;r W&auml;rmetransformationsanwendungen. PhD Thesis. Freiburg, 2001. </li>
+</ul>
+</html>"));
 end partialSingleWPair_Volumetric;

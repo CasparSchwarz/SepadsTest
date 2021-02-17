@@ -57,6 +57,7 @@ equation
   //
   annotation (experiment(
       StopTime=25000,
+      Interval=1,
       Tolerance=0.001,
       __Dymola_Algorithm="Dassl"));
 end TwoBedAdsorptionChiller_SG_H2O;

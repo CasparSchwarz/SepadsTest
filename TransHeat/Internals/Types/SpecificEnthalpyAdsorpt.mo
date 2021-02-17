@@ -4,4 +4,48 @@ type SpecificEnthalpyAdsorpt = enumeration(
     "Adsorption enthalpy - Use definition of adsorption enthalpy: dh_ads = h_sorptive - h_adsorpt",
     BondEnthalpy
     "Bonding enthalpy - Use definition of bonding enthalpy: dh_bond = h_adsorpt - h_sat_liquid")
-  "Type defining calculation approach for specific enthalpy of adsorpt";
+  "Type defining calculation approach for specific enthalpy of adsorpt"
+  annotation (Documentation(revisions="<html>
+<ul>
+  <li>
+  December 10, 2020, by Mirko Engelpracht:<br/>
+  First implementation.
+  </li>
+</ul>
+</html>", info="<html>
+<p>
+A short introduction.
+</p>
+<h4>Main equations</h4>
+<p>
+Most important equations (e.g., mass and energy balances).
+</p>
+<h4>Assumptions and limitations</h4>
+<p>
+Main assumptions and limitations (e.g., ideal mixture).
+</p>
+<h4>Typical use</h4>
+<p>
+Typical use of model (e.g., to calculate mass transfer within sorbent).
+</p>
+<h4>Important parameters and options</h4>
+<p>
+Main parameters and options of the model (e.g., description of most important flags).
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));

@@ -4,11 +4,10 @@ package Components "Package containing models of different components"
 
 annotation (Documentation(revisions="<html>
 <ul>
-<li>
-May 07, 2018, by Mirko Engelpracht:<br/>
-First implementation. See
-<a href=\"https://git.rwth-aachen.de/ltt_group/LTT_SorptionEnergySystems_library/issues/30\">issue 30</a>.
-</li>
+  <li>
+  January 11, 2021, by Mirko Engelpracht:<br/>
+  First implementation after restructuring of the library.
+  </li>
 </ul>
 </html>", info="<html>
 <p>

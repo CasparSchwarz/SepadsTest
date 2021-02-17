@@ -148,5 +148,58 @@ equation
           fillColor={217,67,180},
           fillPattern=FillPattern.Solid,
           textStyle={TextStyle.Bold},
-          textString="Single")}));
+          textString="Single")}), Documentation(revisions="<html>
+<ul>
+  <li>
+  December 14, 2020, by Mirko Engelpracht:<br/>
+  Major reivisions (e.g., object-oriented approach, functionaliy) due to restructuring of the library.
+  </li>
+  <li>
+  November 17, 2017, by Uwe Bau:<br/> 
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+<p>
+This partial model contains all necessary variables and the basic equations to describe equilibrium data
+</p>
+<p>
+The partial model needs to be extended by the specific functions for each working pair
+</p>
+<h4>Main equations</h4>
+<p align=\"center\"><i>u<sub>ads</sub> = h<sub>ads</sub> - p<sub>ad</sub> / <code>&rho;</code><sub>ad</sub> </i></p>
+<p>where <i>u</i><sub>ads</sub> is the specific internal energy of the adsorbate, <i>h</i><sub>ads</sub> is the specific enthalpy of the adsorbate of the adsorbate, <i>p</i><sub>ad</sub> is the
+pressure and <i><code>&rho;</code></i><sub>ad</sub> is the density of the adsorbate</p>
+<p align=\"center\"><i>dudT_x = c<sub>sor</sub> + x * c<sub>ad</sub> , </i></p>
+<p>where <i>dudT_x</i> is the specific heat capacity of adsorbent and adsorbate, <i>c</i><sub>sor</sub> is the specific heat capacity of the adsorbent, <i>x</i> is the loading and 
+<i>c</i><sub>ad</sub> is the specific heat capacity of the adsorbate (approximated by the specific heat capacity of liquid water).</p>
+<h4>Assumptions and limitations</h4>
+<p>
+Main assumptions and limitations (e.g., ideal mixture).
+</p>
+<h4>Typical use</h4>
+<p>
+Typical use of model (e.g., to calculate mass transfer within sorbent).
+</p>
+<h4>Important parameters and options</h4>
+<p>
+Main parameters and options of the model (e.g., description of most important flags).
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>References</h4>
+<ul>
+<li>N&uacute;&ntilde;ez, T. Charakterisierung und Bewertung von Adsorbentien f&uuml;r W&auml;rmetransformationsanwendungen. PhD Thesis. Freiburg, 2001. </li>
+</ul>
+</html>"));
 end partialSingleWPair;

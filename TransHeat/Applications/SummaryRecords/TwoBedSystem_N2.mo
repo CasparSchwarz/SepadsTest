@@ -7,8 +7,7 @@ model TwoBedSystem_N2
   // Definition of parameters
   //
   parameter Modelica.SIunits.MolarMass[2] M
-    "Molar masses of components"
-    annotation (HideResult=true);
+    "Molar masses of components";
 
   //
   // Definition of summary records
