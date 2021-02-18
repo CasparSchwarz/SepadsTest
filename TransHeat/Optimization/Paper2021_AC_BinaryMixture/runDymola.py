@@ -31,13 +31,13 @@ PATH_DYMOLA_LIBS = ["C:\\Program Files (x86)\\TLK\\Modelica\\TILMedia 3.9.1\\pac
                     "D:\\Engelpracht\\01-Modelica\\01-Bib\\TransHeat\\TransHeat\\package.mo"]
 
 NAME_MODELICA_MODEL = \
-    "TransHeat.Publications.Paper2021_AC_BinaryMixture.Tester.TwoBedAdsorptionChiller_SG_H2O"
+    "TransHeat.Publications.Paper2021_AC_BinaryMixture.Tester.TwoBedAdsorptionChiller_SG_H2O_10EtOH"
 
-IS_PURE_FLUID = True
+IS_PURE_FLUID = False
 SAVE_DATA_FRAME = True
 
 PATH_PYTHON_WORKING_DIRECTORY = \
-    "D:\\Engelpracht\\02-Python\\SG_H2O__10_20_85__SAA_1__SC1_1__SC2_1"
+    "D:\\Engelpracht\\02-Python\\SG_H2O_10EtOH__10_20_85__SAA_1__SC1_1__SC2_1"
 
 FIXED_PARAMETERS = {"cycleController.T_low": 283.15,
                     "cycleController.T_med": 293.15,
@@ -49,7 +49,7 @@ FIXED_PARAMETERS = {"cycleController.T_low": 283.15,
                     "twoBedAdsorptionChiller.scale_D_des_comp2": 1,
                     "twoBedAdsorptionChiller.scale_D_ads_comp2": 1}
 
-HALF_CYCLE_TIME = {"cycleController.t_firstHalfe": [i for i in range(250, 1605, 5)]}
+HALF_CYCLE_TIME = {"cycleController.t_firstHalfe": [i for i in range(125, 1905, 5)]}
 
 
 # %% Definition of functions
@@ -359,7 +359,11 @@ def simulate_extended_model(PATH_DYMOLA: str,
     """
     # Initiate Dymola interface to start dymola
     #
-    DYMOLA = DymolaInterface(PATH_DYMOLA)
+    DYMOLA = None
+    COUNTER = 0
+    while DYMOLA == None and COUNTER < 100:
+        DYMOLA = DymolaInterface(PATH_DYMOLA)
+        COUNTER += 1
 
     # Load libraries and change working directory
     #
@@ -404,7 +408,7 @@ def simulate_extended_model(PATH_DYMOLA: str,
                                               stopTime=(2*val)*(CYCLICSTEADYSTATE+1),
                                               outputInterval=1.0,
                                               method="Dassl",
-                                              tolerance=0.0005,
+                                              tolerance=0.001,
                                               resultFile=\
                                                   os.path.join(PATHS_WDRED["RES"],
                                                               "HalfCycleTime__"+str(val)),
@@ -443,7 +447,7 @@ def simulate_extended_model(PATH_DYMOLA: str,
                                               startTime=0,
                                               stopTime=(2*val)*(CYCLICSTEADYSTATE+1),
                                               method="Dassl",
-                                              tolerance=0.0005,
+                                              tolerance=0.001,
                                               resultFile=\
                                                   os.path.join(PATHS_WDRED["RES"],
                                                               "HalfCycleTime__"+str(val)),
@@ -1881,12 +1885,12 @@ def summarize_results_multi_adsorption(PATH_PYTHON_WORKING_DIRECTORY: str,
                   DF_CSS['x_adsorpt_ads1_comp1_avg'].to_list(),
                   ls='--',
                   c=set_rwth_color('blue'),
-                  label = 'Adsorber 1 - Gesamt')
+                  label = 'Adsorber 1 - Komponente 1')
     ax[1, 1].plot(DF_CSS['COP'].to_list(),
                   DF_CSS['x_adsorpt_ads1_comp2_avg'].to_list(),
                   ls='-.',
                   c=set_rwth_color('blue'),
-                  label = 'Adsorber 1 - Gesamt')
+                  label = 'Adsorber 1 - Komponente 2')
     ax[1, 1].plot(DF_CSS['COP'].to_list(),
                   DF_CSS['x_adsorpt_ads2_avg'].to_list(),
                   ls='-',
@@ -1896,12 +1900,12 @@ def summarize_results_multi_adsorption(PATH_PYTHON_WORKING_DIRECTORY: str,
                   DF_CSS['x_adsorpt_ads2_comp1_avg'].to_list(),
                   ls='--',
                   c=set_rwth_color('red'),
-                  label = 'Adsorber 2 - Gesamt')
+                  label = 'Adsorber 2 - Komponente 1')
     ax[1, 1].plot(DF_CSS['COP'].to_list(),
                   DF_CSS['x_adsorpt_ads2_comp2_avg'].to_list(),
                   ls='-.',
                   c=set_rwth_color('red'),
-                  label = 'Adsorber 2 - Gesamt')
+                  label = 'Adsorber 2 - Komponente 2')
 
     ax[2, 0].plot(DF_CSS['COP'].to_list(),
                   DF_CSS['x_m_evap_comp1_avg'].to_list(),
@@ -2216,9 +2220,9 @@ if __name__ == '__main__':
                                                   VARIABLES_DATA_FRAME = VARIABLES)
 
     RESULTS = delete_directories(NO_CORES,
-                                  REAL_CORES,
-                                  PATH_PYTHON_WORKING_DIRECTORY,
-                                  PATHS_WDRED)
+                                 REAL_CORES,
+                                 PATH_PYTHON_WORKING_DIRECTORY,
+                                 PATHS_WDRED)
 
     PF = delete_results(PATH_PYTHON_WORKING_DIRECTORY,
                         RESULTS,

@@ -128,56 +128,51 @@ equation
     experiment(StopTime=1000),
     __Dymola_experimentSetupOutput,
     Documentation(info="<html>
-  <p>
-    This model is a cell model combining adsorbent and adsorbate. This cell model consists of an energy and a mass balance, combined with equilibrium data for the adsorbent/adsorbate working pair 
-    (<a href=\"modelica://SorpLib.Media.Functions.CharCurve1Arctan\">SorpLib.Media.SorbentWater.Partial.PartialSorbentWater</a>). <br>
-    For a cell, a lumped model approach is used with equal temperature of adsorbent/adsorbate.
-    By combining more cells with a finite volume approach, a distributed adsorbent model can be built, with a spatial loading and temperature distribution. 
-    To create a full adsorber, this adsorbent cell model can be connected to some kind of heat exchanger model.
-  </p>
-  <h4>Main equations</h4>
-  <p>
-    The main equations are an energy and a mass balance.<br>
-    Mass balance:
-    <p align=\"center\">
-      <i><code>x&#775;</code></i> = 1 / <i>m</i><sub>sor</sub> * (<i><code>m&#775;</code></i><sub>ad,in</sub> - <i><code>m&#775;</code></i><sub>ad,out</sub>)
-    </p>
-    where <i>x</i> is the loading of the adsorbent defined as <i>x = m</i><sub>ad</sub> / <i>m</i><sub>sor</sub>. <i>m</i><sub>sor</sub> is the mass of dry adsorbent and <i>m</i><sub>ad</sub> is the mass of adsorbate. <br>
-    Energy balance:
-    <p align=\"center\">
-      (<i>c</i><sub>sor</sub> + <i>x</i> <i>c</i><sub>ad</sub>) <i><code>T&#775;</code></i> + <i>u</i><sub>ad</sub> <i><code>x&#775;</code></i> = 
-      1 / <i>m</i><sub>sor</sub> * (<i><code>m&#775;</code></i><sub>ad,in</sub> * <i>h</i><sub>in</sub> - <i><code>m&#775;</code></i><sub>ad,out</sub> * <i>h</i><sub>out</sub> + <code>&sum;</code> <i>Q</i> )
-    </p>
-    where <i>c</i> is the specific heat capacity, <i>u</i><sub>ad</sub> is the specific internal energy of the adsorbate at the current loading and temperature, 
-    <i>h</i> is the specific enthalpy of the incoming and outflowing adsorbate strem, and <i>Q</i> is the heat flow. <br>
-    The specific enthalpy of the incoming adsorbate stream is determined by the component, where the adsorbate is coming from (normally the evaporator).
-    The specific enthalpy of the outflowing enthalpy is set the saturation enthalpy of adsorbate in vapour state.
-  </p>
-  <h4>Assumptions and limitations</h4>
-  <p>
-    The model uses the following main assumptions:
-    <ul>
-      <li>All adsorbate is in adsorbed state.</li>
-      <li>Adsorbent and adsorbate have the same temperature.</li>
-      <li>Note: the pressure at the VLE ports is set to the equilibrium pressure of the equilibrium model. --> A mass transfer model has to be connected to the adsorbent model.
-    </ul>
-  </p>
-  <h4>Typical use and important parameters</h4>
-  <p>
-    The adsorbent cell model is at the heart of all adsorption models: closed adsorber (adsorption heat pumps and chiller) and open adsorber (desiccant).
-  </p>
-  <h4>Dynamics</h4>
-  <p>
-    The adsorbent model has two differential states: the loading <i>x</i> and the temperature <T>.
-  </p>
-  <h4>Author Information</h4>
-  <p>
-    <ul>
-      <li>
-        November 18, 2017, by Uwe Bau:<br>
-        Tidy up implementation and enhance documentation for publication of library.<br>
-      </li>
-    </ul>
-  </p>
+<p>
+A short introduction.
+</p>
+<h4>Main equations</h4>
+<p>
+xxx
+</p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>", revisions="<html>
+<ul>
+  <li>
+  January 12, 2021, by Mirko Engelpracht:<br/>
+  First implementation.
+  </li>
+</ul>
 </html>"));
 end verify_singleVLEWPairCell;

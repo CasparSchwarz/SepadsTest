@@ -28,9 +28,9 @@ model test_oneBedHeatTransformer
     T_low=303.15,
     T_medium=363.15,
     T_hot=383.15,
-    t_ph=50,
-    t_use=450,
-    t_des=450,
+    t_ph=150,
+    t_use=500,
+    t_des=950,
     t_pc=50) "Model of the phase time controller"
     annotation (Placement(transformation(extent={{-20,60},{20,100}})));
 
@@ -38,8 +38,9 @@ model test_oneBedHeatTransformer
   // Definition of boundaries
   //
 protected
-  Modelica.Blocks.Sources.RealExpression VFlowInput(y=cycleController.V_flow_A*(
-        -10/1000/60)) "Volume flow input"
+  Modelica.Blocks.Sources.RealExpression VFlowInput(y=cycleController.V_flow_A*
+        (-10/1000/60))
+                      "Volume flow input"
     annotation (Placement(transformation(extent={{-100,-16},{-80,4}})));
   Modelica.Blocks.Sources.RealExpression TInput(y=cycleController.T_A)
     "Temperature input"
@@ -159,5 +160,52 @@ equation
   //
   // Annotations
   //
-  annotation (experiment(StopTime=10000));
+  annotation (experiment(StopTime=10000), Documentation(revisions="<html>
+<ul>
+  <li>
+  January 27, 2021, by Mirko Engelpracht:<br/>
+  First implementation.
+  </li>
+</ul>
+</html>", info="<html>
+<p>
+A short introduction.
+</p>
+<h4>Main equations</h4>
+<p>
+xxx
+</p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));
 end test_oneBedHeatTransformer;

@@ -164,5 +164,73 @@ equation
   // Annotations
   //
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(revisions="<html>
+<ul>
+  <li>
+  January 18, 2021, by Mirko Engelpracht:<br/>
+  Major revisions (e.g., object-oriented approach) after restructuring of the library.
+  </li>
+  <li>
+  November 30, 2017, by Uwe Bau:<br/>
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+  <p>
+    The mass transfer models are used to connect the adsorbent cell to an evaporator, a condenser, or a moist air cell (or any other adsorbate source or sink). 
+    The mass transfer models are modeled as an isenthalpic valve with no volume. 
+    Depending on the chosen Transport Phenomena, the Mass Transfer model represents diffusion in the particle and also pressure drop due to friction in pipes, connceting the adsorbent to other models.
+    The partial model includes the main equations, used for all Mass Transfer models including:
+    <ul>
+      <li>2 vle ports</li>
+      <li>Parameters and connectors to model an activly closable and a flap valve (opens only in one direction)</li>
+      <li>Mass balance</li>
+      <li>Energy balance</li>
+    </ul>
+  </p>
+<h4>Main equations</h4>
+  <p>
+    The mass transfer model is modelled as an isenthalpic valve with no storage volume. 
+    Thus, the mass balance reads:
+    <p align=\"center\"><i><code>m&#775;</code></i><sub>in</sub> = <i><code>m&#775;</code></i><sub>out</sub> </p>
+    The energy balance boils down to equal specific enthalpies:
+    <p align=\"center\"><i>h</i><sub>in</sub> = <i>h</i><sub>out</sub> </p>
+  </p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+  <p>
+    For more information see:
+    <ul>
+    <li>Lanzerath, F.; Bau, U.; Seiler, J.; Bardow, A. Optimal design of adsorption chillers based on a validated dynamic object-oriented model. Science and Technology for the Built Environment, 2015, 21(3), 248-257. </li>
+    </ul>
+  </p>
+</html>"));
 end partialSingleMassTransfer;

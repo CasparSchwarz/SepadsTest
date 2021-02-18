@@ -36,8 +36,8 @@ model verify_closedAdsorber "Model to test closed adsorber"
     redeclare model MassTransfer_condenser =
         MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=0.0007),
     xInitial_Wpair=0.1,
-    massTransfer_evap_to_WPair(calculate_equilibriumPropertiesInternally=true),
-    massTransfer_cond_to_WPair(calculate_equilibriumPropertiesInternally=true))
+    massTransfer_evap_to_WPair(each calculate_equilibriumPropertiesInternally=true),
+    massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=true))
                         "Model of the closed adsorber"
     annotation (Placement(transformation(extent={{-90,-20},{-50,20}})));
 
@@ -257,5 +257,52 @@ equation
   connect(temperatureInput.y, liquidBoundaryA2.T_in) annotation (Line(points={{
           -6.66134e-16,37},{-6.66134e-16,-18},{14,-18}},
                                         color={0,0,127}));
-  annotation (experiment(StopTime=5000));
+  annotation (experiment(StopTime=5000), Documentation(revisions="<html>
+<ul>
+  <li>
+  January 19, 2021, by Mirko Engelpracht:<br/>
+  First implementation.
+  </li>
+</ul>
+</html>", info="<html>
+<p>
+A short introduction.
+</p>
+<h4>Main equations</h4>
+<p>
+xxx
+</p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));
 end verify_closedAdsorber;

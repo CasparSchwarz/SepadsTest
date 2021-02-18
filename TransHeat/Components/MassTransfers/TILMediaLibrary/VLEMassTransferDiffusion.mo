@@ -387,5 +387,65 @@ equation
           lineThickness=0.5,
           fillColor={0,255,255},
           fillPattern=FillPattern.Solid,
-          textString="From gas to sorbent")}));
+          textString="From gas to sorbent")}),
+    Documentation(revisions="<html>
+<ul>
+  <li>
+  January 18, 2021, by Mirko Engelpracht:<br/>
+  Major revisions (e.g., object-oriented approach) after restructuring of the library.
+  </li>
+  <li>
+  November 30, 2017, by Uwe Bau:<br/>
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+  <p>
+    The Mass Transfer Diffusion model extends the <a href=\"modelica://SorpLib.Components.MassTransfer.Partial.PartialMassTransfer\">SorpLib.Components.MassTransfer.Partial.PartialMassTransfer</a>.<br>
+    The Mass Transfer Diffusion model describes the mass transfer resistance caused by intra-particle resistances.<br>
+    The Mass Transfer Diffusion model can be used to model an effective mass transfer resistance (e.g. LDF approach) but also to model detailled diffusion process (e.g., Knudsen diffsion or surface diffusion) 
+    with spatial distribution of the particle using a finite volume approach. 
+  </p>
+<h4>Main equations</h4>
+  <p>
+    The mass flow <code>m&#775;</code> can be proportional to a pressure drop <code>&Delta;</code>p or to a loading difference (<i>x</i>-<i>x</i><sub>eq</sub>):
+    <p align=\"center\"><i><code>m&#775;</code></i><sub>in</sub> = <i><code>&beta;</code></i> <i><code>&Delta;</code>p</i></p>
+    <p align=\"center\"><i><code>m&#775;</code></i><sub>in</sub> = <i><code>&beta;</code></i> (<i>x</i>-<i>x</i><sub>eq</sub>)</p>
+    For the mass transfer coefficient <i><code>&beta;</code></i>, different correlations are implemented based on the partial models
+    <a href=\"modelica://SorpLib.Components.MassTransfer.MassTransferPhenomena.Partial.PartialMassTransfer_dp\">SorpLib.Components.MassTransfer.MassTransferPhenomena.Partial.PartialMassTransfer_dp</a>
+    and <a href=\"modelica://SorpLib.Components.MassTransfer.MassTransferPhenomena.Partial.PartialMassTransfer_dx\">SorpLib.Components.MassTransfer.MassTransferPhenomena.Partial.PartialMassTransfer_dx</a>.
+  </p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+  <p>
+    Two adsorbent/adsorbate equilibrium models are used in Mass Transfer Diffusion model to determine the loading <i>x</i> and the equilibirum loading <i>x</i><sub>eq</sub>.
+  </p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));
 end VLEMassTransferDiffusion;

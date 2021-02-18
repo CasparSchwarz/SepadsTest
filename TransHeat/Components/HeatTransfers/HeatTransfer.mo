@@ -177,5 +177,72 @@ equation
           fillPattern=FillPattern.None,
           textString="k * (T_A-T_b)")}),
                          Diagram(coordinateSystem(preserveAspectRatio=false,
-          extent={{-100,-40},{100,40}})));
+          extent={{-100,-40},{100,40}})),
+    Documentation(revisions="<html>
+<ul>
+  <li>
+  January 13, 2021, by Mirko Engelpracht:<br/>
+  Major revision allowing different discretizations for both ports.
+  </li>
+  <li>
+  December 06, 2017, by Andrej Gibelhaus:<br/>
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+  <p>
+    The heat transfer model is used to thermally connect models which can exchange heat. 
+    The heat transfer model represents a thermal resistance betweed two models. 
+    Depending on the attached temperatures (attached potential) and the chosen transport phenomena, the heat transfer model determines the heat flow rate between the connected models. 
+    The heat transfer model itself does not have a thermal capacity.<br>
+
+    The model has two heat ports, whereby one heat port (B) is scalable. 
+    The number of heat ports B is automatically adapted depending on connected models. 
+    The scalable heat port B enables the connection of various models to a single heat source or sink. 
+    For example, this enables to connect a discretized model to a lumped model.
+    If two discretized models are connected, the heat transfer model itself can be disctretized in 1-1 configuration.
+  </p>
+<h4>Main equations</h4>
+  <p>
+    The heat transfer model is modelled as thermal resistance with no thermal capacity. 
+    Thus, the energy balance reads:
+    <p align=\"center\"><i>Q</i><sub>in</sub> = <i>Q</i><sub>out</sub> </p>
+    where <i>Q</i> ist the heat flow. 
+    The heat flow is proportional to the attached temperature difference (potential) according to the following equation:
+    <p align=\"center\"><i>Q</i><sub>in</sub> = <i><code>&alpha;</code> A</i> (<i>T</i><sub>in</sub> - <i>T</i><sub>out</sub>) </p>
+    where <i><code>&alpha;</code> A</i> is the heat transfer coefficient multiplied with the heat transfer area, calculated in the internal heat transfer model, and <i>T</i> is the temperature.
+  </p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));
 end HeatTransfer;

@@ -227,5 +227,64 @@ equation
           extent={{-100,100},{100,-100}},
           lineColor={0,0,0},
           fillColor={255,255,255},
-          fillPattern=FillPattern.Forward)}));
+          fillPattern=FillPattern.Forward)}),
+    Documentation(revisions="<html>
+<ul>
+  <li>
+  January 12, 2021, by Mirko Engelpracht:<br/>
+  Revisions (e.g., object-oriented approach) after restructering of the library.
+  </li>
+  <li>
+  November 23, 2017, by Andrej Gibelhaus:<br/>
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+  <p>
+    This model represents a wall cell. For a cell, a lumped model approach is used with an uniform Temperatur. By combining more cells with a finite volume approach, a distributed model can be built, with a spatial and temperature distribution. The model has four heat ports to exchange heat with connected components. <br>
+    
+  </p>
+  <h4>Main equations</h4>
+  <p>    
+    <p>Energy balance: </p>
+    <p align=\"center\"> <i>m</i> <i>c</i> <i>dT/dt</i> = <code>&sum;</code> <i>Q</i> </p>
+    <p>where <i>m</i> is the mass, <i>c</i> is the specific heat capacity, <i>T</i> is the temperature and <i>Q</i> is the heat flow. </p>
+    The temperature at each heat port is set equal to the wall temperature <i>T</i>.
+  </p>
+
+  <h4>Assumptions and limitations</h4>
+
+  <p>
+    The model uses the following main assumptions:
+    <ul>
+      <li>The wall cell has a uniform temperature --> heat conduction is not considered</li>
+    </ul>
+  </p>
+<h4>Typical use and important parameters</h4>
+  <p>
+    In heat exchangers the wall cell represents the thermal capacity of the metal mass. 
+  </p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+  <p>
+    The model has one state: the temperature <i>T</i>.
+  </p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));
 end partialWallCell;

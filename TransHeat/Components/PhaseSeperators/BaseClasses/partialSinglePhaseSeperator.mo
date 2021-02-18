@@ -1,4 +1,4 @@
-within TransHeat.Components.PhaseSeperators.BaseClasses;
+﻿within TransHeat.Components.PhaseSeperators.BaseClasses;
 partial model partialSinglePhaseSeperator
   "Base model for all phase seperators of a pure fluid"
   extends partialPhaseSeperator(
@@ -157,4 +157,72 @@ equation
   l_liq = mass_liq / (rho_liq*A)
     "Liquid filling height";
 
+  annotation (Documentation(revisions="<html>
+<ul>
+  <li>
+  January 13, 2021, by Mirko Engelpracht:<br/>
+  Major revisions (e.g., object-oriented approach, options) after restructuring of the library.
+  </li>
+  <li>
+  November 22, 2017, by Uwe Bau:<br/>
+  Tidy up implementation and enhance documentation for publication of library.
+  </li>
+</ul>
+</html>", info="<html>
+  <p>
+    This model represents an ideal vapour liquid equilibrium (VLE) phase separator. The model has three ports: a VLE vapour port, a VLE liquid port, and a heat port. <br>
+    
+  </p>
+<h4>Main equations</h4>
+  <p>
+    <p>Mass balance: </p>
+    <p align=\"center\"><i>V</i> <i>d<code>&rho;</code>/dt</i> = <code>&sum;</code> <i><code>&#7745;</code></i> </p>
+    <p>where <i>V</i> is the volume, <i>&rho;</i> is the density of the VLE fluid, and <i><code>&#7745;</code></i> are the mass flow rates at the VLE vapour ports, and the VLE liquid ports.</p>
+    <p>Energy balance: </p>
+    <p align=\"center\"><i>V u</i> <i>d<code>&rho;</code>/dt</i> + <i>m</i> <i>c</i><sub>v</sub> <i>dT/dt</i> + <i>m du/d<code>&rho;</code> d<code>&rho;</code>/dt</i> = 
+    <code>&sum;</code> <i><code>&#7745;</code> h </i> + <code>&sum;</code> <i>Q</i> </p>
+    <p>where <i>c</i><sub>v</sub> is the specific heat capacity at constant volume, <i>u</i> is the specific internal energy at the current density and temperature, <i>h</i> is the specific enthalpy of the incoming and outflowing VLE streams, and <i>Q</i> is the heat flow.</p>
+    <p>The partial derivative <i>du/d<code>&rho;</code></i> can be expressed as:</p>
+    <p align=\"center\"><i>du/d<code>&rho;</code></i> = 1/<i><code>&rho;</code></i><sup>2</sup> <i>( -p + T dpdT )</i> </p>
+    <p>where <i>dpdT</i> can be substituted with the equation of Clausius-Clayperon: <i>dpdT = (h<sup>v</sup> - h<sup>l</sup>) / (T (v<sup>v</sup> - v<sup>l</sup>)</i>. <br>
+    For more information see Gräber (2011) and Tummescheit (2002). <br></p>
+    The VLE phase seperator has two VLE ports, a liquid and a vapour VLE port. At the liquid VLE port, the specific enthalpy of the leaving fluid is slightly subccoled, at the vapour VLE port, the specific enthalpy of the leaving fluid is slightly superheated.
+  </p>
+<h4>Assumptions and limitations</h4>
+  <p>
+    The model uses the following main assumptions:
+    <ul>
+      <li>Liquid and vapour phase are in chemical equilibrium --> same pressure and temperature</li>
+    </ul>
+  </p>
+<h4>Typical use and important parameters</h4>
+  <p>
+    For adsorption systems, the VLE phase separator is a core part of the the evaporator/condenser component.
+  </p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+  <p>
+    The model has two states: the temperature <i>T</i> and the density <i><code>&rho;</code></i>.
+  </p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+  <p>
+    <ul>
+      <li>Tummescheit, H. Design and Implementation of Object-Oriented Model Libraries using Modelica. PhD Thesis. Lund, 2002.</li>
+      <li>Gräber, M.; Kirches, C.; Bock, H.G.; Schlöder, J.P.; Tegethoff, W.; Köhler, J. Determining the optimum cyclic operation of adsorption chillers by a direct method for periodic optimal control. Int. J. Refrig., 2011, 34(4), 902-913.</li>
+    </ul>
+  </p>
+</html>"));
 end partialSinglePhaseSeperator;
