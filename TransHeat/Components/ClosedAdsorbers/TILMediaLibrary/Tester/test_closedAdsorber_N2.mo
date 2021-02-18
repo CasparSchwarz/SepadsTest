@@ -1,5 +1,5 @@
 within TransHeat.Components.ClosedAdsorbers.TILMediaLibrary.Tester;
-model verify_closedAdsorber_N2
+model test_closedAdsorber_N2
   "Test for closed adsorber with internal diffusion model of binary mixture"
   extends Modelica.Icons.Example;
 
@@ -271,4 +271,4 @@ xxx
 xxx
 </p>
 </html>"));
-end verify_closedAdsorber_N2;
+end test_closedAdsorber_N2;

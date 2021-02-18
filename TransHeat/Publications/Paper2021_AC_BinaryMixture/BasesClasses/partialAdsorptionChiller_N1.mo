@@ -5,7 +5,9 @@ partial model partialAdsorptionChiller_N1
       Applications.AdsorptionChiller.TILMediaLibrary.TwoBedAdsorptionChiller
       adsorptionChiller(
       final no_components_VLE=1,
-      final no_components_liquid=1,
+      final no_components_liquid_evap=1,
+      final no_components_liquid_cond=1,
+      final no_components_liquid_ads=1,
       redeclare final model MassTransfer_evaporator =
           Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
           (

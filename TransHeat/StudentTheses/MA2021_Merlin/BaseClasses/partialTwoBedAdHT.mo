@@ -59,7 +59,9 @@ partial model partialTwoBedAdHT
     redeclare final model PressureDropModel_ads =
         Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.Konakov,
     final no_components_VLE=1,
-    final no_components_liquid=1,
+    final no_components_liquid_evap=1,
+    final no_components_liquid_cond=1,
+    final no_components_liquid_ads=1,
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_Silicagel123_Schawe
         (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse),

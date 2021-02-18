@@ -5,7 +5,9 @@ partial model partialAdsorptionChiller_N2
       Applications.AdsorptionChiller.TILMediaLibrary.TwoBedAdsorptionChiller_N2
       adsorptionChiller(
       final no_components_VLE=2,
-      final no_components_liquid=1,
+      final no_components_liquid_evap=1,
+      final no_components_liquid_cond=1,
+      final no_components_liquid_ads=1,
       redeclare final model WorkingPair =
           TransHeat.Media.WorkingPair.MultiComponent.TIL_VLE.H2O_EtOH_Silicagel_LambertEtAl_MultiSips
           (

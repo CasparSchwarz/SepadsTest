@@ -19,7 +19,6 @@ model EvaporatorCondenser "Evaporator or condenser model"
       each final no_components=1),
     redeclare PhaseSeperators.ModelicaMediaLibrary.SinglePhaseSeperator
       phaseSeperator(
-      final no_components=no_components,
       final TInitial=TInitial_VLE,
       final rhoInitial=rhoInitial_VLE,
       redeclare each final package Medium = VLE_Medium),

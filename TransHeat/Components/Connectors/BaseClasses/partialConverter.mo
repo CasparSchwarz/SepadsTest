@@ -132,7 +132,6 @@ states of the two media models may be different!
 
 For this purpose, thermal properties are calculated using the first medium.
 Then, the thermal properties are used to calculate the specific enthalpy of the second medium.")}),
-
     Documentation(revisions="<html>
 <ul>
   <li>

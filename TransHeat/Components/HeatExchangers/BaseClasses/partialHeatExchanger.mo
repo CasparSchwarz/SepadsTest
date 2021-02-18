@@ -6,7 +6,7 @@ partial model partialHeatExchanger
   // Definition of parameters describing the medium
   //
   parameter Integer no_components = 1
-    "Number of components"
+    "Number of components in the heat transfer fluid (i.e., secondary side)"
     annotation (Dialog(tab="Media", group="General"),
                 Evaluate=true,
                 HideResult = true);

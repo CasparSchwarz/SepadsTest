@@ -68,12 +68,12 @@ model verify_twoBedAdsorptionChiller
     rhoInitial_cond_VLE=351,
     xInitial_Wpair_ads2=0.1,
     adsorberBedTwo(massTransfer_evap_to_WPair(
-          calculate_equilibriumPropertiesInternally=true),
-        massTransfer_cond_to_WPair(calculate_equilibriumPropertiesInternally=
+          each calculate_equilibriumPropertiesInternally=true),
+        massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=
             true)),
     adsorberBedOne(massTransfer_evap_to_WPair(
-          calculate_equilibriumPropertiesInternally=true),
-        massTransfer_cond_to_WPair(calculate_equilibriumPropertiesInternally=
+          each calculate_equilibriumPropertiesInternally=true),
+        massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=
             true)))
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-30,-30},{30,30}})));

@@ -21,7 +21,7 @@ partial model partialTwoBedSystem
         HeatTransferModel_ads_TubeSide,
     redeclare final model PressureDropModel = PressureDropModel_ads,
     final no_components_VLE=no_components_VLE,
-    final no_components_liquid=no_components_liquid,
+    final no_components_liquid=no_components_liquid_ads,
     redeclare final model WorkingPair = WorkingPair,
     final m_sorbent=m_sorbent,
     final pInitial_liquidCell_1=pInitial_ads_liquidCell_1,
@@ -41,10 +41,11 @@ partial model partialTwoBedSystem
   //
 public
   replaceable Components.Connectors.BaseClasses.partialMediaConnector adsorberBedTwo_in(final
-      no_components=no_components_liquid) "Design inlet of second adsorber bed"
+      no_components=no_components_liquid_ads)
+                                          "Design inlet of second adsorber bed"
     annotation (Placement(transformation(extent={{90,-20},{110,0}})));
   replaceable Components.Connectors.BaseClasses.partialMediaConnector adsorberBedTwo_out(final
-      no_components=no_components_liquid)
+      no_components=no_components_liquid_ads)
     "Design outlet of second adsorber bed"
     annotation (Placement(transformation(extent={{90,6},{110,26}})));
 

@@ -3,6 +3,7 @@ model EvaporatorCondenser_BinaryMixture_GE
   "Evaporator or condenser model of a binary mixture using a GE modell"
   extends BaseClasses.partialEvaporatorCondenser(
     no_components = 1,
+    no_components_phaseSeperator = 2,
     type_overallMassBalance=
       TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
     final type_independentMassBalances=
@@ -17,7 +18,7 @@ model EvaporatorCondenser_BinaryMixture_GE
     redeclare Connectors.GenericMediaLibrary.Port_a vaporPort(each final
         no_components=2),
     redeclare PhaseSeperators.TILMediaLibrary.BinaryPhaseSeperator_GE
-      phaseSeperator(final no_components=2,
+      phaseSeperator(
       final M=M,
       redeclare final model ActivityModel = ActivityModel,
       final pInitial=pInitial_VLE,
@@ -51,7 +52,7 @@ model EvaporatorCondenser_BinaryMixture_GE
   //
   // Definition of parameters describing the medium
   //
-  parameter Modelica.SIunits.MolarMass[2] M=
+  parameter Modelica.SIunits.MolarMass[no_components_phaseSeperator] M=
     {0.01801528, 0.04607}
     "Molar masses of all components"
     annotation (Dialog(tab="Media", group="General"),
@@ -116,14 +117,15 @@ model EvaporatorCondenser_BinaryMixture_GE
     "Start value for molar internal energy of fluid in phase seperator"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
                 HideResult = true);
-  parameter Modelica.SIunits.MoleFraction[2-1] z_iInitial_VLE=
-    {0.90901}
+  parameter Modelica.SIunits.MoleFraction[no_components_phaseSeperator-1]
+    z_iInitial_VLE={0.90901}
     "Start values for overall molar composition of independent components
      of fluid in phase seperator"
     annotation (Dialog(tab="Initialisation", group="Initial Values"),
                 HideResult = true);
 
-  parameter Real K_start[2]=fill(1, 2)
+  parameter Real K_start[no_components_phaseSeperator]=
+    fill(1, no_components_phaseSeperator)
     "Guess values for K-values"
     annotation (Dialog(tab="Initialisation", group="Start Values"),
                 HideResult = true);

@@ -395,8 +395,18 @@ partial model partialOneBedSystem
     annotation (Dialog(tab="Media", group="General"),
                 Evaluate=true,
                 HideResult = true);
-  parameter Integer no_components_liquid = 1
-    "Number of components in liquid medium"
+  parameter Integer no_components_liquid_evap = 1
+    "Number of components in liquid heat transfer fluid of evaporator"
+    annotation (Dialog(tab="Media", group="General"),
+                Evaluate=true,
+                HideResult = true);
+  parameter Integer no_components_liquid_cond = 1
+    "Number of components in liquid heat transfer fluid of condenser"
+    annotation (Dialog(tab="Media", group="General"),
+                Evaluate=true,
+                HideResult = true);
+  parameter Integer no_components_liquid_ads = 1
+    "Number of components in liquid heat transfer fluid of adsorber"
     annotation (Dialog(tab="Media", group="General"),
                 Evaluate=true,
                 HideResult = true);
@@ -533,7 +543,7 @@ partial model partialOneBedSystem
   replaceable
     Components.HeatExchangers.EvaporatorCondenser.BaseClasses.partialEvaporatorCondenser
     evaporator(
-      final no_components=no_components_liquid,
+    final no_components=no_components_liquid_evap,
       final no_cells_liquid=no_evap_cells_liquid,
       final no_cells_wall=no_evap_cells_wall,
       final heatExchangerGeometry=evaporatorGeometry,
@@ -544,6 +554,7 @@ partial model partialOneBedSystem
       redeclare final model HeatTransferModel_NS = HeatTransferModel_evap_NS,
       redeclare final model HeatTransferModel_WE = HeatTransferModel_evap_WE,
       redeclare final model PressureDropModel = PressureDropModel_evap,
+    final no_components_phaseSeperator=no_components_VLE,
       final pInitial_liquidCell_1=pInitial_evap_liquidCell_1,
       final pInitial_liquidCell_N=pInitial_evap_liquidCell_N,
       final TInitial_liquidCell_1=TInitial_evap_liquidCell_1,
@@ -559,7 +570,7 @@ partial model partialOneBedSystem
   replaceable
     Components.HeatExchangers.EvaporatorCondenser.BaseClasses.partialEvaporatorCondenser
     condenser(
-      final no_components=no_components_liquid,
+    final no_components=no_components_liquid_cond,
       final no_cells_liquid=no_cond_cells_liquid,
       final no_cells_wall=no_cond_cells_wall,
       final heatExchangerGeometry=condenserGeometry,
@@ -570,6 +581,7 @@ partial model partialOneBedSystem
       redeclare final model HeatTransferModel_NS = HeatTransferModel_cond_NS,
       redeclare final model HeatTransferModel_WE = HeatTransferModel_cond_WE,
       redeclare final model PressureDropModel = PressureDropModel_cond,
+    final no_components_phaseSeperator=no_components_VLE,
       final pInitial_liquidCell_1=pInitial_cond_liquidCell_1,
       final pInitial_liquidCell_N=pInitial_cond_liquidCell_N,
       final TInitial_liquidCell_1=TInitial_cond_liquidCell_1,
@@ -608,7 +620,7 @@ partial model partialOneBedSystem
           HeatTransferModel_ads_TubeSide,
       redeclare final model PressureDropModel = PressureDropModel_ads,
       final no_components_VLE=no_components_VLE,
-      final no_components_liquid=no_components_liquid,
+    final no_components_liquid=no_components_liquid_ads,
       redeclare final model WorkingPair = WorkingPair,
       final m_sorbent=m_sorbent,
       final pInitial_liquidCell_1=pInitial_ads_liquidCell_1,
@@ -627,33 +639,29 @@ partial model partialOneBedSystem
   // Definition of connectors
   //
   replaceable Components.Connectors.BaseClasses.partialMediaConnector
-    evaporator_in(
-      final  no_components=no_components_liquid) "Design inlet of evaporator"
+    evaporator_in(final no_components=no_components_liquid_evap)
+                                                 "Design inlet of evaporator"
     annotation (Placement(transformation(extent={{-110,-80},{-90,-60}})));
   replaceable Components.Connectors.BaseClasses.partialMediaConnector
-    evaporator_out(
-      final no_components=no_components_liquid) "Design outlet of evaporator"
+    evaporator_out(final no_components=no_components_liquid_evap)
+                                                "Design outlet of evaporator"
     annotation (Placement(transformation(extent={{90,-80},{110,-60}})));
 
   replaceable Components.Connectors.BaseClasses.partialMediaConnector
-    condenser_in(
-      final no_components=no_components_liquid)
+    condenser_in(final no_components=no_components_liquid_cond)
       "Design inlet of condenser"
     annotation (Placement(transformation(extent={{-110,60},{-90,80}})));
   replaceable Components.Connectors.BaseClasses.partialMediaConnector
-    condenser_out(
-      final no_components=no_components_liquid)
+    condenser_out(final no_components=no_components_liquid_cond)
       "Design outlet of condenser"
     annotation (Placement(transformation(extent={{90,60},{110,80}})));
 
   replaceable Components.Connectors.BaseClasses.partialMediaConnector
-    adsorberBedOne_in(
-      final no_components=no_components_liquid)
+    adsorberBedOne_in(final no_components=no_components_liquid_ads)
       "Design inlet of first adsorber bed"
     annotation (Placement(transformation(extent={{-110,-22},{-90,-2}})));
   replaceable Components.Connectors.BaseClasses.partialMediaConnector
-    adsorberBedOne_out(
-      final no_components=no_components_liquid)
+    adsorberBedOne_out(final no_components=no_components_liquid_ads)
       "Design outlet of first adsorber bed"
     annotation (Placement(transformation(extent={{-110,4},{-90,24}})));
 

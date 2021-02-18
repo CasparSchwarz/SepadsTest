@@ -135,6 +135,15 @@ partial model partialEvaporatorCondenser
                           "Liquid heat exchanger | Konakov correlation")));
 
   //
+  // Definition of parameters describing the medium
+  //
+  parameter Integer no_components_phaseSeperator = 1
+    "Number of components in the phase seperator (i.e., primary side)"
+    annotation (Dialog(tab="Media", group="General"),
+                Evaluate=true,
+                HideResult = true);
+
+  //
   // Definition of parameters describing the initialisation
   //
   parameter Modelica.SIunits.Pressure pInitial_liquidCell_1=1e5+25000
@@ -220,6 +229,7 @@ partial model partialEvaporatorCondenser
   replaceable PhaseSeperators.BaseClasses.partialPhaseSeperator phaseSeperator(
     final V=heatExchangerGeometry.refrigerantVolume,
     final A=heatExchangerGeometry.refrigerantArea,
+    final no_components=no_components_phaseSeperator,
     final m_flowInitial=m_flowInitial,
     final avoid_events=avoid_events,
     nPorts_Liquid=nPorts_Liquid,
@@ -231,12 +241,12 @@ partial model partialEvaporatorCondenser
   // Definition of connectors
   //
   replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_Liquid] liquidPort(
-    each no_components=no_components,
+    each no_components=no_components_phaseSeperator,
     each m_flow(start = m_flowInitial))
     "Liquid VLE port"
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
   replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_Vapor] vaporPort(
-    each no_components=no_components,
+    each no_components=no_components_phaseSeperator,
     each m_flow(start = -m_flowInitial))
     "Vapor VLE port"
     annotation (Placement(transformation(extent={{-10,30},{10,50}})));
