@@ -16,13 +16,13 @@ model verify_BLEMassTransferDiffusion_InternalEquilibriumProperties_2
   //
 
 public
-  VLEMassTransferDiffusion massTransferDiffusion_Extern(
+  MassTransfer_VLE_dx massTransferDiffusion_Extern(
+    propertiesPosition=TransHeat.Internals.Types.PositionProperties.ActualInlet,
     redeclare model MassTransfer_dx =
-        TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius (Ea=2500e3),
+        TransportPhenomena.LoadingDriven.GlueckaufArrhenius (   Ea=2500e3),
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.TIL_VLE.H2O_AQSOAZ02_Goldsworthy,
-    calculate_equilibriumPropertiesInternally=true)
-                    "Mass transfer model"
+    calculate_equilibriumPropertiesInternally=true) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   SorpLib.Components.MassTransfer.MassTransferDiffusion

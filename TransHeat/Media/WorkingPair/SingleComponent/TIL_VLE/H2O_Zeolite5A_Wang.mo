@@ -8,6 +8,9 @@ model H2O_Zeolite5A_Wang
         redeclare final TILMedia.VLEFluidTypes.TILMedia_Water vleType),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

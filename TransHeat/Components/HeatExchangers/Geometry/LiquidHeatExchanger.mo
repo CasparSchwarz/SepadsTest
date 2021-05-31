@@ -50,6 +50,9 @@ record LiquidHeatExchanger
   parameter Real nParallelTubes(min=1) = 1
     "Number of parallel tubes";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

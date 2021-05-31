@@ -9,6 +9,9 @@ record PhDThesis_Lanzerath_cond
     final refrigerantVolume=3.373677811/1000,
     final nParallelTubes = 1);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

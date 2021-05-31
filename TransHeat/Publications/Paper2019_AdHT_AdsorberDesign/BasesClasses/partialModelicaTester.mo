@@ -1,5 +1,5 @@
 within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.BasesClasses;
-partial model partialModelicaTester
+partial model PartialModelicaTester
   "Base model to execute MUSCOD models in Modelica"
   extends Modelica.Icons.Example;
 
@@ -10,7 +10,7 @@ partial model partialModelicaTester
     cycleController
     "Cycle controller for phase times"
     annotation (Placement(transformation(extent={{-80,-30},{-20,30}})));
-  replaceable partialIdealHeatTransformer idealHeatTransformer(
+  replaceable PartialIdealHeatTransformer idealHeatTransformer(
     final openEvaporator=cycleController.openEvaporator,
     final openCondenser=cycleController.openCondenser,
     final V_flow_ads=cycleController.V_flow_A,
@@ -21,6 +21,9 @@ partial model partialModelicaTester
     "Ideal heat transformer model"
     annotation (Placement(transformation(extent={{20,-30},{80,30}})));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -69,4 +72,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialModelicaTester;
+end PartialModelicaTester;

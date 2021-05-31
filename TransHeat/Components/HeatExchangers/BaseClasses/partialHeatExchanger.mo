@@ -1,6 +1,5 @@
 within TransHeat.Components.HeatExchangers.BaseClasses;
-partial model partialHeatExchanger
-  "Base model for all heat exchanger models"
+partial model PartialHeatExchanger "Base model for all heat exchanger models"
 
   //
   // Definition of parameters describing the medium
@@ -70,12 +69,12 @@ protected
   // Definition of connectors
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_a(
     final no_components=no_components,
     m_flow(start = m_flowInitial))
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_b(
     final no_components=no_components,
     m_flow(start = -m_flowInitial))
     "Outlet fluid port at design direction"
@@ -135,4 +134,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialHeatExchanger;
+end PartialHeatExchanger;

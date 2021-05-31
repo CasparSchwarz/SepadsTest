@@ -1,8 +1,7 @@
 within TransHeat.Applications.BasesClasses;
-partial model partialOneBedSystem_N1_TILMediaLibrary
-  "Base model for all one-bed adsorption systems based on single component
+partial model PartialOneBedSystem_N1_TILMediaLibrary "Base model for all one-bed adsorption systems based on single component
    adsorption and the TILMedia library"
-  extends BasesClasses.partialOneBedSystem_N1(
+  extends PartialOneBedSystem_N1(
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
         type_isotherm=Internals.Types.Isotherm.Inverse),
@@ -12,6 +11,7 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
       final VLE_Medium=Medium_VLE,
       final Liquid_Medium=Medium_cond_Liquid,
       redeclare final model WallMaterial = Solid_cond,
+      redeclare final model CasingMaterial = CasingMaterial_cond,
         final TInitial_VLE=TInitial_cond_VLE,
         final rhoInitial_VLE=rhoInitial_cond_VLE,
       nPorts_Vapor=1),
@@ -21,6 +21,7 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
       final VLE_Medium=Medium_VLE,
       final Liquid_Medium=Medium_evap_Liquid,
       redeclare final model WallMaterial = Solid_evap,
+      redeclare final model CasingMaterial = CasingMaterial_evap,
         final TInitial_VLE=TInitial_evap_VLE,
         final rhoInitial_VLE=rhoInitial_evap_VLE,
       nPorts_Vapor=1),
@@ -38,7 +39,8 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
         final pStart_WPair=pStart_WPair,
       final Medium_VLE=Medium_VLE,
       final Medium_Liquid=Medium_ads_Liquid,
-      redeclare final model Solid = Solid_ads),
+      redeclare final model Solid = Solid_ads,
+      redeclare final model SolidCasing = CasingMaterial_ads),
     redeclare
       Components.Valves.TILMediaLibrary.VLEvalve_constantFillingLevel
       returnValve(final Medium=Medium_VLE),
@@ -110,6 +112,33 @@ partial model partialOneBedSystem_N1_TILMediaLibrary
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
+  replaceable model CasingMaterial_evap =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_evap),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model CasingMaterial_cond =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_cond),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model CasingMaterial_ads =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_ads),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
 
 equation
   //
@@ -126,6 +155,9 @@ equation
       color={0,140,72},
       thickness=1));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -174,4 +206,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialOneBedSystem_N1_TILMediaLibrary;
+end PartialOneBedSystem_N1_TILMediaLibrary;

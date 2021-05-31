@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.EvaporatorCondenser.TILMediaLibrary;
 model EvaporatorCondenser_BinaryMixture_GE
   "Evaporator or condenser model of a binary mixture using a GE modell"
-  extends BaseClasses.partialEvaporatorCondenser(
+  extends BaseClasses.PartialEvaporatorCondenser(
     no_components = 1,
     no_components_phaseSeperator = 2,
     type_overallMassBalance=
@@ -35,7 +35,9 @@ model EvaporatorCondenser_BinaryMixture_GE
     redeclare Liquid.TILMediaLibrary.LiquidHeatExchanger
       heatExchangerTubes(
         redeclare final model WallMaterial = WallMaterial,
-        final liquidType=Liquid_Medium));
+        final liquidType=Liquid_Medium),
+    redeclare Cells.TILMediaLibrary.WallCell casing(
+        redeclare final model WallMaterial = CasingMaterial));
 
   //
   // Definition of general parameters
@@ -87,11 +89,20 @@ model EvaporatorCondenser_BinaryMixture_GE
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
+  replaceable model CasingMaterial =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
 
   replaceable model ActivityModel =
     Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol
     constrainedby
-    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
+    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.PartialActivityModel
     "Activity model"
     annotation (Dialog(tab="Media", group="VLE Model"),
                 choicesAllMatching=true,
@@ -192,6 +203,10 @@ equation
       points={{30,40},{30,18.8},{3.2,18.8}},
       color={0,140,72},
       thickness=1));
+
+  //
+  // Annotations
+  //
   annotation (Icon(graphics={
         Ellipse(
           extent={{-74,24},{-86,12}},

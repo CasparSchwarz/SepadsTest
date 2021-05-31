@@ -7,7 +7,7 @@ model WallCell
   //
   replaceable model Solid =
     Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
-    constrainedby Media.SolidMediaDefinition.BaseClasses.partialSolidMedia
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
     "Model calculating properties of wall material"
     annotation (Dialog(tab="Media", group="Media Model"),
                 choicesAllMatching = true,
@@ -17,7 +17,7 @@ model WallCell
   //
   // Extensions
   //
-  extends BaseClasses.partialWallCell;
+  extends BaseClasses.PartialWallCell;
 
   //
   // Instanziation of models
@@ -39,6 +39,9 @@ equation
   lambda = solid.lambda
     "Thermal conductivity of wall cell";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

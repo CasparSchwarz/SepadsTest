@@ -14,6 +14,9 @@ model N2_ActivatedCarbon_Dantas
           Modelica.Media.IdealGases.SingleGases.N2),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

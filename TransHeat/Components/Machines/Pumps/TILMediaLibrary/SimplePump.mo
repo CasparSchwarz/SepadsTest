@@ -1,7 +1,7 @@
 within TransHeat.Components.Machines.Pumps.TILMediaLibrary;
 model SimplePump
   "Model of a simple steady-state pump with constant efficiencies based on the Modelica.Media library"
-  extends BaseClasses.partialSimplePump(
+  extends BaseClasses.PartialSimplePump(
     final type_Media=Internals.Types.MediaModel.TIL_IL,
     redeclare final Connectors.TILMediaLibrary.LiquidPort_a port_a(
       final liquidType=liquidType),
@@ -38,6 +38,9 @@ equation
   rho_in = stateProperties_portA_instream.d
     "Density of fluid at inlet";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

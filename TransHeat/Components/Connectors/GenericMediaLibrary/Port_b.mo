@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.GenericMediaLibrary;
 connector Port_b
   "Connector for generic media at design outlet"
-  extends BaseClasses.partialMediaConnector(
+  extends BaseClasses.PartialMediaConnector(
     final type_Media=Internals.Types.MediaModel.Generic);
 
   //

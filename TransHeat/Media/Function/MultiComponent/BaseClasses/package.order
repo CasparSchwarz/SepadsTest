@@ -1,4 +1,4 @@
-partialSurfaceFunction
-partialSurfaceFunction_dT
-partialSurfaceFunction_inverse
-partial_dhAds_ClausiusClapeyron
+PartialSurfaceFunction
+PartialSurfaceFunction_dT
+PartialSurfaceFunction_inverse
+Partial_dhAds_ClausiusClapeyron

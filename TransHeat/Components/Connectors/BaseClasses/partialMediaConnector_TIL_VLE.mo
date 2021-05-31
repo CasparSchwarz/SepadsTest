@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.BaseClasses;
-partial connector partialMediaConnector_TIL_VLE
+partial connector PartialMediaConnector_TIL_VLE
   "Base model for all VLE ports using the TILMedia library"
-  extends partialMediaConnector(
+  extends PartialMediaConnector(
     final type_Media=Internals.Types.MediaModel.TIL_VLE);
 
   //
@@ -15,6 +15,9 @@ partial connector partialMediaConnector_TIL_VLE
                 HideResult=true,
                 choicesAllMatching=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -63,4 +66,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMediaConnector_TIL_VLE;
+end PartialMediaConnector_TIL_VLE;

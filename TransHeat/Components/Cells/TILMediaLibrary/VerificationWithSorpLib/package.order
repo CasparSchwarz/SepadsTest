@@ -1,2 +1,3 @@
-verify_WallCell
+verify_condensingGasCell
+verify_wallCell
 verify_singleVLEWPairCell

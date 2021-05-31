@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm__dxdT
   "Derivative of Toth isotherm with respect to temperature at constant pressure"
-  extends BaseClasses.partialSurfaceFunction_dT;
+  extends BaseClasses.PartialSurfaceFunction_dT;
 
   //
   // Definition of variables

@@ -2,7 +2,7 @@ within TransHeat.Components.Cells.TILMediaLibrary;
 model MultiVLEWPairCell_N2
   "Model of a homogenoeus working pair cell describing binary component adsorption
    and using a VLE fluid"
-  extends BaseClasses.partialMultiWPairCell(
+  extends BaseClasses.PartialMultiWPairCell(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare replaceable model MultiWPair =
       Media.WorkingPair.MultiComponent.TIL_VLE.H2O_EtOH_Silicagel_LambertEtAl_Superposition,

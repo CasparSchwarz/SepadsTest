@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.BaseClasses;
-partial connector partialMediaConnector_Modelica
+partial connector PartialMediaConnector_Modelica
   "Base model for all ports using the Modelica.Media library"
-  extends partialMediaConnector;
+  extends PartialMediaConnector;
 
   //
   // Definition of parameters
@@ -12,6 +12,9 @@ partial connector partialMediaConnector_Modelica
     annotation (Dialog(tab="General", group="Medium"),
                 choicesAllMatching=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -60,4 +63,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMediaConnector_Modelica;
+end PartialMediaConnector_Modelica;

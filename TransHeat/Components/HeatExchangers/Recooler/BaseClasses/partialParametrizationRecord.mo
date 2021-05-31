@@ -1,5 +1,5 @@
 within TransHeat.Components.HeatExchangers.Recooler.BaseClasses;
-partial record partialParametrizationRecord
+partial record PartialParametrizationRecord
   "Base record for all parametrization records"
   extends Internals.ClassTypes.Record;
 
@@ -20,6 +20,9 @@ partial record partialParametrizationRecord
   parameter Modelica.SIunits.Power  P_fan_max = 16.2*10^3
     "Maximum power consumption of the fan units";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -68,4 +71,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialParametrizationRecord;
+end PartialParametrizationRecord;

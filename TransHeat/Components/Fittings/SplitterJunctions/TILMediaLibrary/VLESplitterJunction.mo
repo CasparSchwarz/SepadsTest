@@ -1,7 +1,7 @@
 within TransHeat.Components.Fittings.SplitterJunctions.TILMediaLibrary;
 model VLESplitterJunction
   "Splitter and junction model for VLE fluids"
-  extends BaseClasses.partialSplitterJunction(
+  extends BaseClasses.PartialSplitterJunction(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare final Connectors.TILMediaLibrary.VLEPort_a port_a(final
         vleFluidType=vleFluidType),
@@ -19,6 +19,9 @@ model VLESplitterJunction
                 HideResult=true,
                 choicesAllMatching=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

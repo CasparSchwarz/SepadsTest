@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.TILMediaLibrary;
 connector VLEPort_a
   "Connector for VLE media basend on the Modelica.Media library at design inlet"
-  extends BaseClasses.partialMediaConnector_TIL_VLE;
+  extends BaseClasses.PartialMediaConnector_TIL_VLE;
 
   //
   // Annotations

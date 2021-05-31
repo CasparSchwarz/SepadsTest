@@ -16,6 +16,10 @@ record WallCellProperties
 
   Modelica.SIunits.ThermalConductivity lambda
     "Thermal conductivity of wall cell";
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

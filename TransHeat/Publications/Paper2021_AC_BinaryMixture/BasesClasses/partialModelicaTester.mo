@@ -1,12 +1,12 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.BasesClasses;
-partial model partialModelicaTester
+partial model PartialModelicaTester
   "Base model for all Modelica testers"
   extends Modelica.Icons.Example;
 
   //
   // Definition of models
   //
-  replaceable partialAdsorptionChiller twoBedAdsorptionChiller(
+  replaceable PartialAdsorptionChiller twoBedAdsorptionChiller(
     final T_input_ads1=cycleController.T_input_ads1,
     final T_input_ads2=cycleController.T_input_ads2,
     final T_low=cycleController.T_low,
@@ -24,6 +24,9 @@ partial model partialModelicaTester
     "Model of the phase time controller"
     annotation (Placement(transformation(extent={{-80,-30},{-20,30}})));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -72,4 +75,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialModelicaTester;
+end PartialModelicaTester;

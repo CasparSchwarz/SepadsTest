@@ -1,12 +1,12 @@
 within TransHeat.Components.Boundaries.BaseClasses;
-partial model partialBoundaryTester
+partial model PartialBoundaryTester
   "Base model for all test models to test boundaries"
   extends Modelica.Icons.Example;
 
   //
   // Definition of boundaries
   //
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryA_pConst_hConst(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -16,7 +16,7 @@ partial model partialBoundaryTester
     final use_hInput=false)
     "Left boundary A: Constant pressure and constant sprecific enthalpy"
     annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryA_mConst_hConst(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.MassFlow,
@@ -26,7 +26,7 @@ partial model partialBoundaryTester
     final use_hInput=false)
     "Right boundary A: Constant mass flow and constant sprecific enthalpy"
     annotation (Placement(transformation(extent={{40,60},{20,80}})));
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryB_pVar_hConst(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -36,7 +36,7 @@ partial model partialBoundaryTester
     final use_hInput=false)
     "Left boundary B: Variable pressure and constant sprecific enthalpy"
     annotation (Placement(transformation(extent={{-40,30},{-20,50}})));
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryB_mVar_hVar(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.MassFlow,
@@ -142,4 +142,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialBoundaryTester;
+end PartialBoundaryTester;

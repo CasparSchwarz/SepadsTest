@@ -1,11 +1,14 @@
 within TransHeat.Media.SolidMediaDefinition.SimpleSolidMediaDefinition;
 model StainlessSteel
   "Simple model of stainless steel with constant properties"
-  extends BaseClasses.partialSimpleSolidMedia(
+  extends BaseClasses.PartialSimpleSolidMedia(
     final rho = 7900,
-    final c_nom = 455,
-    final lambda_nom = 14.6);
+    final c_ref = 455,
+    final lambda_ref = 14.6);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

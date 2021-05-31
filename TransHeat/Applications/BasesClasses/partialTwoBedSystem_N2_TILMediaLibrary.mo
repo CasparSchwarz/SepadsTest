@@ -1,7 +1,7 @@
 within TransHeat.Applications.BasesClasses;
-partial model partialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed adsorption systems based on binary component
+partial model PartialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed adsorption systems based on binary component
   adsorption and the TILMedia library"
-  extends BasesClasses.partialTwoBedSystem_N2(
+  extends PartialTwoBedSystem_N2(
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.MultiComponent.TIL_VLE.H2O_EtOH_Silicagel_LambertEtAl_MultiSips
         (type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
@@ -24,6 +24,7 @@ partial model partialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed
         final VLE_Medium_comp2=Medium_VLE_comp2,
         final Liquid_Medium=Medium_cond_Liquid,
         redeclare final model WallMaterial = Solid_cond,
+      redeclare final model CasingMaterial = CasingMaterial_cond,
         redeclare final model ActivityModel = ActivityModel,
         final pInitial_VLE=pInitial_cond_VLE,
         final TInitial_VLE=TInitial_cond_VLE,
@@ -42,6 +43,7 @@ partial model partialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed
         final VLE_Medium_comp2=Medium_VLE_comp2,
         final Liquid_Medium=Medium_evap_Liquid,
         redeclare final model WallMaterial = Solid_evap,
+      redeclare final model CasingMaterial = CasingMaterial_evap,
         redeclare final model ActivityModel = ActivityModel,
         final pInitial_VLE=pInitial_evap_VLE,
         final TInitial_VLE=TInitial_evap_VLE,
@@ -71,9 +73,10 @@ partial model partialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed
         final Medium_VLE_comp1=Medium_VLE_comp1,
         final Medium_VLE_comp2=Medium_VLE_comp2,
         final Medium_Liquid=Medium_ads_Liquid,
-        redeclare final model Solid = Solid_ads),
+        redeclare final model Solid = Solid_ads,
+      redeclare final model SolidCasing = CasingMaterial_ads),
     redeclare
-      Components.Valves.GenericMediaLibrary.valve_constantFillingLevel
+      Components.Valves.GenericMediaLibrary.Valve_constantFillingLevel
       returnValve,
     redeclare Components.Connectors.TILMediaLibrary.LiquidPort_a
       evaporator_in(final liquidType=Medium_evap_Liquid),
@@ -110,7 +113,8 @@ partial model partialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed
         final Medium_VLE_comp1=Medium_VLE_comp1,
         final Medium_VLE_comp2=Medium_VLE_comp2,
         final Medium_Liquid=Medium_ads_Liquid,
-        redeclare final model Solid = Solid_ads));
+        redeclare final model Solid = Solid_ads,
+      redeclare final model SolidCasing = CasingMaterial_ads));
 
   //
   // Definition of parameters describing the medium
@@ -174,6 +178,33 @@ partial model partialTwoBedSystem_N2_TILMediaLibrary "Base model for all two-bed
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
+  replaceable model CasingMaterial_evap =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_evap),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model CasingMaterial_cond =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_cond),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model CasingMaterial_ads =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_ads),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
 
 equation
   //
@@ -181,47 +212,49 @@ equation
   //
   connect(evaporator.vaporPorts_comp1[1], adsorberBedOne.VLE_evaporator[1])
      annotation (Line(
-       points={{-7.2,-60},{-60,-60},{-60,-21}},
+       points={{-7.2,-60},{-60,-60},{-60,-20}},
        color={0,140,72},
        thickness=1));
   connect(evaporator.vaporPorts_comp2[1], adsorberBedOne.VLE_evaporator[2])
      annotation (Line(
-       points={{7.68,-60},{-60,-60},{-60,-19}},
+       points={{7.68,-60},{-60,-60},{-60,-20}},
        color={0,140,72},
        thickness=1));
   connect(condenser.vaporPorts_comp1[1], adsorberBedOne.VLE_condenser[1])
      annotation (Line(
-       points={{-7.2,60},{-60,60},{-60,19}},
+       points={{-7.2,60},{-60,60},{-60,20}},
        color={0,140,72},
        thickness=1));
   connect(condenser.vaporPorts_comp2[1], adsorberBedOne.VLE_condenser[2])
      annotation (Line(
-       points={{7.68,60},{-60,60},{-60,21}},
+       points={{7.68,60},{-60,60},{-60,20}},
        color={0,140,72},
        thickness=1));
 
   connect(evaporator.vaporPorts_comp1[2], adsorberBedTwo.VLE_evaporator[1])
      annotation (Line(
-       points={{-7.2,-60},{60,-60},{60,-21}},
+       points={{-7.2,-60},{60,-60},{60,-20}},
        color={0,140,72},
        thickness=1));
   connect(evaporator.vaporPorts_comp2[2], adsorberBedTwo.VLE_evaporator[2])
      annotation (Line(
-       points={{7.68,-60},{60,-60},{60,-19}},
+       points={{7.68,-60},{60,-60},{60,-20}},
        color={0,140,72},
        thickness=1));
   connect(condenser.vaporPorts_comp1[2], adsorberBedTwo.VLE_condenser[1])
      annotation (Line(
-       points={{-7.2,60},{60,60},{60,19}},
+       points={{-7.2,60},{60,60},{60,20}},
        color={0,140,72},
        thickness=1));
   connect(condenser.vaporPorts_comp2[2], adsorberBedTwo.VLE_condenser[2])
      annotation (Line(
-       points={{7.68,60},{60,60},{60,21}},
+       points={{7.68,60},{60,60},{60,20}},
        color={0,140,72},
        thickness=1));
 
-
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -270,4 +303,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialTwoBedSystem_N2_TILMediaLibrary;
+end PartialTwoBedSystem_N2_TILMediaLibrary;

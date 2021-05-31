@@ -3,7 +3,7 @@ model MultiMediaModel_Surface_N2_TIL_VLE
   "Media model required by adsorption equilibrium models of multi-component 
    adsorption (i.e., 2 components) based on the surface approach and using the
    TILMedia library to calculate fluid properties"
-  extends BaseClasses.partialMultiMediaModel_Surface;
+  extends BaseClasses.PartialMultiMediaModel_Surface;
 
   //
   // Definition of parameters

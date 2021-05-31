@@ -1,6 +1,5 @@
 within TransHeat.Media.Function.SingleComponent.BaseClasses;
-partial function partialSurfaceFunction_inverse_dT
-  "Base function for all partial darivatives with respect to temperature of 
+partial function PartialSurfaceFunction_inverse_dT "Base function for all partial darivatives with respect to temperature of 
    inverse functions of equilibrium functions based on the surface approach"
   extends Modelica.Icons.Function;
 
@@ -24,6 +23,9 @@ partial function partialSurfaceFunction_inverse_dT
     "Derivative of equilibrium pressure of adsorpt wrt. temperature"
     annotation (Dialog(tab="General", group="Outputs", enable=false));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -68,4 +70,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSurfaceFunction_inverse_dT;
+end PartialSurfaceFunction_inverse_dT;

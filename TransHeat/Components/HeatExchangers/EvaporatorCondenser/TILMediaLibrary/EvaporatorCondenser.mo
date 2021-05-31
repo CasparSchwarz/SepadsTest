@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.EvaporatorCondenser.TILMediaLibrary;
 model EvaporatorCondenser "Evaporator or condenser model"
-  extends BaseClasses.partialEvaporatorCondenser(
+  extends BaseClasses.PartialEvaporatorCondenser(
     no_components = 1,
     type_overallMassBalance=
       TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
@@ -25,7 +25,9 @@ model EvaporatorCondenser "Evaporator or condenser model"
     redeclare Liquid.TILMediaLibrary.LiquidHeatExchanger
       heatExchangerTubes(
         redeclare final model WallMaterial = WallMaterial,
-        final liquidType=Liquid_Medium));
+        final liquidType=Liquid_Medium),
+    redeclare Cells.TILMediaLibrary.WallCell casing(
+        redeclare final model WallMaterial = CasingMaterial));
 
   //
   // Definition of parameters
@@ -47,8 +49,17 @@ model EvaporatorCondenser "Evaporator or condenser model"
   replaceable model WallMaterial =
     TILMedia.SolidTypes.TILMedia_Aluminum
     constrainedby TILMedia.SolidTypes.BaseSolid
-    "Solid media"
+    "Solid media of tubes"
     annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model CasingMaterial =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -88,6 +99,9 @@ model EvaporatorCondenser "Evaporator or condenser model"
     "Summary record containing most import variables of model"
     annotation (Placement(transformation(extent={{-100,20},{-60,60}})));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

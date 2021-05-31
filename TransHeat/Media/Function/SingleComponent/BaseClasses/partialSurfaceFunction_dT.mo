@@ -1,6 +1,5 @@
 within TransHeat.Media.Function.SingleComponent.BaseClasses;
-partial function partialSurfaceFunction_dT
-  "Base function for all partial darivatives with respect to temperature of 
+partial function PartialSurfaceFunction_dT "Base function for all partial darivatives with respect to temperature of 
    equilibrium functions based on the surface approach"
   extends Modelica.Icons.Function;
 
@@ -24,6 +23,9 @@ partial function partialSurfaceFunction_dT
     "Derivative of loading wrt. temperature in kg/kg/K"
     annotation (Dialog(tab="General", group="Outputs", enable=false));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -68,4 +70,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSurfaceFunction_dT;
+end PartialSurfaceFunction_dT;

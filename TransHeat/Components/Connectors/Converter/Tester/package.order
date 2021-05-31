@@ -1,3 +1,3 @@
-test_converter_ModelicaAndGeneric
-test_converter_TILAndGeneric
-test_converter_ModelicaAndTil
+TestConverter_ModelicaAndGeneric
+TestConverter_TILAndGeneric
+TestConverter_ModelicaAndTil

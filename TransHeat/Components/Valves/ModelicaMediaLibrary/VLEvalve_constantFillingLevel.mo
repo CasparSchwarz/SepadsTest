@@ -1,7 +1,7 @@
 within TransHeat.Components.Valves.ModelicaMediaLibrary;
 model VLEvalve_constantFillingLevel
   "Valve model ensuring a constant filling level at port B"
-  extends BaseClasses.partialValve_constantFillingLevel(
+  extends BaseClasses.PartialValve_constantFillingLevel(
     final type_Media= Internals.Types.MediaModel.Modelica_VLE,
     redeclare final Connectors.ModelicaMediaLibrary.VLEPort_b port_b(
       redeclare final package Medium=Medium),

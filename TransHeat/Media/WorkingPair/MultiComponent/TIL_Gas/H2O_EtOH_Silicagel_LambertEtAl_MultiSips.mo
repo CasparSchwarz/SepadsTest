@@ -17,6 +17,9 @@ model H2O_EtOH_Silicagel_LambertEtAl_MultiSips
         redeclare final Media.TILMediaDefinition.Gas.TILMedia_EtOH gasType_comp2),
     final avoid_events = true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

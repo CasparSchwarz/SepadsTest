@@ -11,6 +11,9 @@ model H2O_AQSOAZ02_Goldsworthy
     final use_stateLimiter=true,
     final p_min=611.657 + 1);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

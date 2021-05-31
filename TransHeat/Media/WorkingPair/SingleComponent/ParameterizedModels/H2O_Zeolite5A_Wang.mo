@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.ParameterizedModels;
 partial model H2O_Zeolite5A_Wang
   "H2O / Zeolite 5A, published by Wang (2009)"
-  extends BaseClasses.partialSingleWPair_Surface(
+  extends BaseClasses.PartialSingleWPair_Surface(
     final M_adsorpt = 0.018015267,
     final no_coefficients = 3,
     redeclare final function func_x_pT =
@@ -47,6 +47,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,0 +1,49 @@
+within TransHeat.Components.OpenAdsorbers.TILMediaLibrary.Tester;
+model TestOpenAdsorber_CondensingGas_N1
+  "Tester for open adsorber model with a condensing gas mixture"
+  extends Modelica.Icons.Example;
+  OpenAdsorber_CondensingGas_N1 openAdsorber(
+    propertiesPosition_pressureDrop=TransHeat.Internals.Types.PositionProperties.PortA,
+
+    redeclare model PressureDropModel =
+        Fittings.HydraulicResistors.TransportPhenomena.OpenAdsorber.ZeroPressureDrop,
+
+    type_overallMassBalance=TransHeat.Internals.Types.BalanceEquations.Transient_FreeInitial)
+    "Model of an open adsorber"
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+  Boundaries.TILMediaLibrary.GasBoundary gasBoundary_inlet(
+    no_components=2,
+    boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.MassFlow,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    use_mFlowInput=true,
+    xi={0.05},
+    T=303.15,
+    redeclare TILMedia.GasTypes.TILMedia_MoistAir Medium)
+    "Inlet of gas mixture"
+    annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
+  Boundaries.TILMediaLibrary.GasBoundary gasBoundary_outlet(
+    no_components=2,
+    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
+    T=433.15,
+    redeclare TILMedia.GasTypes.TILMedia_MoistAir Medium)
+    "Inlet of gas mixture"
+    annotation (Placement(transformation(extent={{30,-10},{50,10}})));
+protected
+  Modelica.Blocks.Sources.Pulse massFlowInput(
+    amplitude=05,
+    period=1000,
+    offset=0) "Mass flow  input for adsorber"
+    annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
+equation
+  connect(gasBoundary_inlet.port, openAdsorber.gas_a) annotation (Line(
+      points={{-40,0},{-8,0}},
+      color={244,125,35},
+      thickness=1));
+  connect(openAdsorber.gas_b, gasBoundary_outlet.port) annotation (Line(
+      points={{8,0},{40,0}},
+      color={244,125,35},
+      thickness=1));
+  connect(massFlowInput.y, gasBoundary_inlet.m_flow_input) annotation (Line(
+        points={{-59,0},{-50,0},{-50,4},{-41.2,4}}, color={0,0,127}));
+  annotation (experiment(StopTime=10000, __Dymola_Algorithm="Dassl"));
+end TestOpenAdsorber_CondensingGas_N1;

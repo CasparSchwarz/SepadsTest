@@ -9,15 +9,17 @@ model verify_closedAdsorber "Model to test closed adsorber"
     no_cells_liquid=20,
     adsorberGeometry(length_hx=10),
     redeclare model HeatTransfer_WPair_to_TubeWall =
-        HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=150),
+        HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA (
+          constantAlphaA=150),
     redeclare model HeatTransferModel_NS =
-        Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare model HeatTransferModel_WE =
-        Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+        HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (constantR=
+            1e12),
     redeclare model HeatTransferModel_TubeSide =
-        HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate,
     redeclare model PressureDropModel =
-        HeatExchangers.TransportPhenomena.PressureDrop.Liquid.Konakov,
+        Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.Konakov,
     redeclare model WorkingPair =
         TransHeat.Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy
         (type_isotherm=TransHeat.Internals.Types.Isotherm.Classical,
@@ -32,13 +34,16 @@ model verify_closedAdsorber "Model to test closed adsorber"
     is_activelyCloseable=false,
     is_flapValve=true,
     redeclare model MassTransfer_evaporator =
-        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=0.0007),
+        MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (r_sorbent=
+            0.0007),
     redeclare model MassTransfer_condenser =
-        MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf (r_sorbent=0.0007),
+        MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (r_sorbent=
+            0.0007),
     xInitial_Wpair=0.1,
-    massTransfer_evap_to_WPair(each calculate_equilibriumPropertiesInternally=true),
-    massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=true))
-                        "Model of the closed adsorber"
+    massTransfer_evap_to_WPair(each calculate_equilibriumPropertiesInternally=
+          true),
+    massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=
+          true)) "Model of the closed adsorber"
     annotation (Placement(transformation(extent={{-90,-20},{-50,20}})));
 
   //

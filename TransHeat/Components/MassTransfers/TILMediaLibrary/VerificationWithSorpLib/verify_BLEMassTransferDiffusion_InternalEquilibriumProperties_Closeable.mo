@@ -16,19 +16,18 @@ model verify_BLEMassTransferDiffusion_InternalEquilibriumProperties_Closeable
   //
 
 public
-  VLEMassTransferDiffusion massTransferDiffusion_Extern(
+  MassTransfer_VLE_dx massTransferDiffusion_Extern(
     is_activelyCloseable=true,
     is_flapValve=true,
     is_flowAB=false,
     redeclare model MassTransfer_dx =
-        TransportPhenomena.LoadingDriven.dx_Glueckauf (
+        TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=2,
         r_sorbent=0.0007,
         D=1.8e-8),
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.TIL_VLE.H2O_AQSOAZ02_Goldsworthy,
-    calculate_equilibriumPropertiesInternally=true)
-                    "Mass transfer model"
+    calculate_equilibriumPropertiesInternally=true) "Mass transfer model"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
   SorpLib.Components.MassTransfer.MassTransferDiffusion

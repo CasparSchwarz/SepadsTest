@@ -1,6 +1,5 @@
 within TransHeat.Media.WorkingPair.BaseClasses;
-partial model partialMediaModel
-  "Base model for all models calculating fluid properties required by 
+partial model PartialMediaModel "Base model for all models calculating fluid properties required by 
    adsorption equilibrium models"
 
   //
@@ -164,4 +163,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialMediaModel;
+end PartialMediaModel;

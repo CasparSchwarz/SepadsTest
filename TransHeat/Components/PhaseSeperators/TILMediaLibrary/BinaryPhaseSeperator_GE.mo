@@ -2,7 +2,7 @@ within TransHeat.Components.PhaseSeperators.TILMediaLibrary;
 model BinaryPhaseSeperator_GE
   "Phase seperator of a binary mixture using a GE modell, using the TILMedia
    library, and depending on states u_m, v_m, and z_m"
-  extends BaseClasses.partialBinaryPhaseSeperator_GE(
+  extends BaseClasses.PartialBinaryPhaseSeperator_GE(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     v_m(stateSelect=StateSelect.always),
     u_m(stateSelect=StateSelect.always),
@@ -125,6 +125,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

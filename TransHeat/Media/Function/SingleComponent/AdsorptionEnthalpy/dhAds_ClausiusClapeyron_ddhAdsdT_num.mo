@@ -79,6 +79,9 @@ algorithm
     ddh_ads_dT_pdT*dT_pdT_dT)
    "Calculation of derivative of adsorption enthalpy wrt temperature";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(info="<html>
 <p>
 A short introduction.

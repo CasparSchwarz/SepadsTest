@@ -17,6 +17,9 @@ model H2O_EtOH_Silicagel_LambertEtAl_MultiSips
     no_integral=25,
     dx_adsorpt=1e-6);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -2,7 +2,7 @@ within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.MUSCOD.ModelicaMedia
 model IdealHeatTransformer_IP
   "Ideal, one-bed adsorption heat transformer models used to optimize ideal 
   Pareto Frontiers and based on the Modelica.Media library"
-  extends BasesClasses.partialIdealHeatTransformer_IP(
+  extends BasesClasses.PartialIdealHeatTransformer_IP(
     final h_evp_l=Modelica.Media.Water.WaterIF97_ph.bubbleEnthalpy(
         Modelica.Media.Water.WaterIF97_ph.setSat_T(T_medium)),
     final h_evp_v=Modelica.Media.Water.WaterIF97_ph.dewEnthalpy(
@@ -44,6 +44,9 @@ model IdealHeatTransformer_IP
       redeclare final model Solid =
           Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,7 +1,7 @@
 within TransHeat.Components.Boundaries.TILMediaLibrary;
 model VLEBoundary
   "Boundary model for a VLE medium of the TILMedia library"
-  extends BaseClasses.partialMediaLibraryBoundary(
+  extends BaseClasses.PartialMediaLibraryBoundary(
     redeclare final Connectors.TILMediaLibrary.VLEPort_a port(
       final no_components=no_components,
       final vleFluidType=Medium),

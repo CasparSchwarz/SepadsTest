@@ -16,6 +16,9 @@ equation
   alphaA = constantAlphaA
     "Calculation of heat transfer coefficient";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,7 +1,7 @@
-partialSingleWPair
-partialSingleWPair_Surface
-partialSingleWPair_Volumetric
-partialSingleMediaModel
-partialSingleMediaModel_Surface
-partialSingleMediaModel_Volumetric
-partialTester
+PartialSingleWPair
+PartialSingleWPair_Surface
+PartialSingleWPair_Volumetric
+PartialSingleMediaModel
+PartialSingleMediaModel_Surface
+PartialSingleMediaModel_Volumetric
+PartialTester

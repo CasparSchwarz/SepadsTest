@@ -1,2 +1,3 @@
-test_VLEMassTransferDiffusion_ExternallyClosed
-test_VLEBinaryMassTransfer_Superposition
+TestMassTransfer_VLE_dp
+TestMassTransfer_VLE_dx
+TestMassTransfer_Superposition_VLE_dx

@@ -1,7 +1,7 @@
 within TransHeat.Components.Boundaries.BaseClasses;
-partial model partialMediaLibraryBoundary
+partial model PartialMediaLibraryBoundary
   "Base model for all boundary models using a specific media library"
-  extends partialBoundary;
+  extends PartialBoundary;
 
   //
   // Definition of parameters defining potential and flow variables
@@ -38,7 +38,6 @@ partial model partialMediaLibraryBoundary
                 Internals.Types.BoundaryStream.Temperature
                 and not use_TInput)),
                 HideResult=use_TInput);
-
 
   parameter Boolean avoid_events = true
     "= true, if events are avoid by using noEvent()-operator"
@@ -91,7 +90,6 @@ protected
   Modelica.Blocks.Interfaces.RealInput h_pT_dummy(final unit="J/kg") = -1 if
     boundaryType_S <> Internals.Types.BoundaryStream.Temperature
     "Fixed calculated specific enthalpy input";
-
 
   Modelica.Blocks.Interfaces.RealOutput V_flow_(final unit="m3/s")
     "Volume flow at boundary";
@@ -163,6 +161,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -211,4 +212,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMediaLibraryBoundary;
+end PartialMediaLibraryBoundary;

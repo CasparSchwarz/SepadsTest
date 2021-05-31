@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.ModelicaMediaLibrary;
 connector GasPort_b
   "Connector for gas media basend on the Modelica.Media library at design outlet"
-  extends BaseClasses.partialMediaConnector_Modelica(
+  extends BaseClasses.PartialMediaConnector_Modelica(
     final type_Media=Internals.Types.MediaModel.Modelica_IG);
 
   //

@@ -1,5 +1,5 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialTester
+partial model PartialTester
   "Base test model for working pairs describing single component adsorption"
   extends Modelica.Icons.Example;
 
@@ -7,7 +7,7 @@ partial model partialTester
   // Definition of parameters
   //
   replaceable model WorkingPair =
-    partialSingleWPair constrainedby partialSingleWPair
+    PartialSingleWPair constrainedby PartialSingleWPair
     "Model of single-component working pair"
     annotation(choicesAllMatching = true);
 
@@ -38,6 +38,9 @@ equation
   x_adsorpt = 1e-3 + 0.01*time;
   T_adsorpt = (273.15 + 30) + 0.25*time^2;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -82,4 +85,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialTester;
+end PartialTester;

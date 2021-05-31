@@ -14,6 +14,9 @@ model EtOH_Silicagel_LambertEtAl
         redeclare final Media.TILMediaDefinition.Gas.TILMedia_EtOH gasType),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,3 +1,6 @@
-partialMassTransfer
-partialSingleMassTransfer
-partialBinaryMassTransfer
+PartialMassTransfer
+PartialSingleMassTransfer
+PartialSingleMassTransfer_dp
+PartialSingleMassTransfer_dx
+PartialBinaryMassTransfer
+PartialBinaryMassTransfer_dx

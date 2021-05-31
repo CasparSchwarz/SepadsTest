@@ -7,6 +7,9 @@ record PhDThesis_Bau_ads
     final length_hx = 6.8,
     final nParallelTubes_hx = 1);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.Converter;
 model Generic__TIL_Gas
   "Converter between fluid ports: Generic medium to TIL gas medium"
-  extends BaseClasses.partialGenericConverter(
+  extends BaseClasses.PartialGenericConverter(
     redeclare final GenericMediaLibrary.Port_a port_mediaLibraryA(
       final no_components=no_components),
     redeclare final TILMediaLibrary.GasPort_a port_mediaLibraryB(

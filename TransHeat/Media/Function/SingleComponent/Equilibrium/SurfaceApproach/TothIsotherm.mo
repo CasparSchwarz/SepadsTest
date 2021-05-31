@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm
   "Toth isotherm"
-  extends BaseClasses.partialSurfaceFunction;
+  extends BaseClasses.PartialSurfaceFunction;
 
   //
   // Definition of outputs

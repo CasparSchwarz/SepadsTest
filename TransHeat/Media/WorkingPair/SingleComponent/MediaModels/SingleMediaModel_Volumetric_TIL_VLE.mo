@@ -3,7 +3,7 @@ model SingleMediaModel_Volumetric_TIL_VLE
   "Media model required by adsorption equilibrium models of single component 
    adsorption based on the volumetric approach and using the TILMedia library 
    to calculate fluid properties"
-  extends BaseClasses.partialSingleMediaModel_Volumetric;
+  extends BaseClasses.PartialSingleMediaModel_Volumetric;
 
   //
   // Definition of parameters

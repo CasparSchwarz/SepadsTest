@@ -1,7 +1,7 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.MUSCOD;
 model TwoBedAdsorptionChiller_SG_H2O_85EtOH
   "Two-bed adsorption chiller with silicagel / water+ethanol workingpair / 85-mol% ethanol"
-  extends BasesClasses.partialAdsorptionChiller_N2(adsorptionChiller(
+  extends BasesClasses.PartialAdsorptionChiller_N2(adsorptionChiller(
       u_mInitial_evap_VLE=10000,
       u_mInitial_cond_VLE=11000,
       pInitial_evap_VLE = 3000,
@@ -17,6 +17,9 @@ model TwoBedAdsorptionChiller_SG_H2O_85EtOH
       final xInitial_Wpair_ads1={0.04655,0.125},
       final xInitial_Wpair_ads2={0.04655,0.125}));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

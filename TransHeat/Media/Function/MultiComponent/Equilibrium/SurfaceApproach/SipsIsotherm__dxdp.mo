@@ -2,7 +2,7 @@ within TransHeat.Media.Function.MultiComponent.Equilibrium.SurfaceApproach;
 function SipsIsotherm__dxdp
   "Derivative of Multi-Sips isotherm with respect to total pressure at constant
    vapor molar fractions and temperature"
-  extends BaseClasses.partialSurfaceFunction;
+  extends BaseClasses.PartialSurfaceFunction;
 
   //
   // Definition of outputs

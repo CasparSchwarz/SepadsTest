@@ -1,6 +1,6 @@
 within TransHeat.Components.HeatExchangers.EvaporatorCondenser.ModelicaMediaLibrary;
 model EvaporatorCondenser "Evaporator or condenser model"
-  extends BaseClasses.partialEvaporatorCondenser(
+  extends BaseClasses.PartialEvaporatorCondenser(
     no_components = 1,
     type_overallMassBalance=
       TransHeat.Internals.Types.BalanceEquations.SteadyState_FreeInitial,
@@ -25,7 +25,9 @@ model EvaporatorCondenser "Evaporator or condenser model"
     redeclare Liquid.ModelicaMediaLibrary.LiquidHeatExchanger
       heatExchangerTubes(
         redeclare final model Solid = Solid,
-        redeclare final package Medium = Liquid_Medium));
+        redeclare final package Medium = Liquid_Medium),
+    redeclare Cells.ModelicaMediaLibrary.WallCell casing(
+        redeclare final model Solid = SolidCasing));
 
   //
   // Definition of parameters
@@ -49,9 +51,18 @@ model EvaporatorCondenser "Evaporator or condenser model"
                 Hide=true);
   replaceable model Solid =
     Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
-    constrainedby Media.SolidMediaDefinition.BaseClasses.partialSolidMedia
-    "Solid media"
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of tubes"
     annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model SolidCasing =
+    Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -91,6 +102,9 @@ model EvaporatorCondenser "Evaporator or condenser model"
     "Summary record containing most import variables of model"
     annotation (Placement(transformation(extent={{-100,20},{-60,60}})));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

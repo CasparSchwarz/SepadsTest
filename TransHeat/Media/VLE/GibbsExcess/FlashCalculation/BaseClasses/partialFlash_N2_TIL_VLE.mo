@@ -1,6 +1,5 @@
 within TransHeat.Media.VLE.GibbsExcess.FlashCalculation.BaseClasses;
-partial model partialFlash_N2_TIL_VLE
-  "Base model for all binary flash models using the TILMedia library for fluid  
+partial model PartialFlash_N2_TIL_VLE "Base model for all binary flash models using the TILMedia library for fluid  
   property calculations"
 
   //
@@ -20,7 +19,7 @@ partial model partialFlash_N2_TIL_VLE
   //
   // Definition of parameters describing media models
   //
-  extends VLE.BaseClasses.partialFlash(
+  extends TransHeat.Media.VLE.BaseClasses.PartialFlash(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     q(start=q_start));
 
@@ -38,9 +37,8 @@ partial model partialFlash_N2_TIL_VLE
                 HideResult=true);
 
   replaceable model ActivityModel =
-    ActivityCoefficient.Ideal.idealActivities_N2
-    constrainedby
-    GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
+    ActivityCoefficient.Ideal.IdealActivities_N2
+    constrainedby ActivityCoefficient.BaseClasses.PartialActivityModel
     "Model to calculate activity coefficients"
     annotation (Dialog(tab="General", group="Vapor-Liquid-Equilibrium"),
                 choicesAllMatching=true,
@@ -176,6 +174,9 @@ equation
   u_vap_m = u_vap .* M
     "Molar onternal energies in vapor phase";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -220,4 +221,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialFlash_N2_TIL_VLE;
+end PartialFlash_N2_TIL_VLE;

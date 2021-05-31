@@ -3,7 +3,7 @@ model MultiMediaModel_Surface_N2_Modelica_Gas
   "Media model required by adsorption equilibrium models of multi-component 
    adsorption (i.e., 2 components) based on the surface approach and using the
    Modelica.Media library to calculate fluid properties"
-  extends BaseClasses.partialMultiMediaModel_Surface(
+  extends BaseClasses.PartialMultiMediaModel_Surface(
     use_SpecVolumeAdsorpt=false,
     type_SpecEnthalpySorptive=
       Internals.Types.SpecificEnthalpySorptive.Media_pT,

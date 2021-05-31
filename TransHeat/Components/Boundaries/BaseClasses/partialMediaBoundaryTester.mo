@@ -1,12 +1,12 @@
 within TransHeat.Components.Boundaries.BaseClasses;
-partial model partialMediaBoundaryTester
+partial model PartialMediaBoundaryTester
   "Base model for all test models to test boundaries"
-  extends partialBoundaryTester(boundaryA_mConst_hConst);
+  extends PartialBoundaryTester(boundaryA_mConst_hConst);
 
   //
   // Definition of boundaries
   //
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryC_pConst_TConst(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -15,7 +15,7 @@ partial model partialMediaBoundaryTester
     final use_xiInput=false)
     "Left boundary C: Constant pressure and constant temperature"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryC_VConst_TConst(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
@@ -23,7 +23,7 @@ partial model partialMediaBoundaryTester
     final use_xiInput=false)
     "Right boundary C: Constant volume flow and constant temperature"
     annotation (Placement(transformation(extent={{40,-40},{20,-20}})));
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryD_pVar_TConst(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -32,7 +32,7 @@ partial model partialMediaBoundaryTester
     final use_xiInput=false)
     "Left boundary D: Variable pressure and constant temperature"
     annotation (Placement(transformation(extent={{-40,-50},{-20,-70}})));
-  replaceable TransHeat.Components.Boundaries.BaseClasses.partialBoundary
+  replaceable TransHeat.Components.Boundaries.BaseClasses.PartialBoundary
     boundaryD_VVar_TVar(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
@@ -123,4 +123,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMediaBoundaryTester;
+end PartialMediaBoundaryTester;

@@ -1,7 +1,7 @@
 within TransHeat.Components.Valves.BaseClasses;
-partial model partialValve_constantFillingLevel
+partial model PartialValve_constantFillingLevel
   "Base model for all valves ensuring a constant filling level at port B"
-  extends partialValve;
+  extends PartialValve;
 
   //
   // Definition of parameters
@@ -109,4 +109,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialValve_constantFillingLevel;
+end PartialValve_constantFillingLevel;

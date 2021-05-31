@@ -41,6 +41,9 @@ equation
     TransHeat.Internals.Numerics.squareFunction_noEvent(v, 0.001)
     "Pressure drop according to Konakov correlation";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

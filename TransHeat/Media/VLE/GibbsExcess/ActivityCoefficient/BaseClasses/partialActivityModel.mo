@@ -1,6 +1,5 @@
 within TransHeat.Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses;
-partial model partialActivityModel
-  "Base model for all activity models"
+partial model PartialActivityModel "Base model for all activity models"
 
   //
   // Definition of parameters
@@ -375,4 +374,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialActivityModel;
+end PartialActivityModel;

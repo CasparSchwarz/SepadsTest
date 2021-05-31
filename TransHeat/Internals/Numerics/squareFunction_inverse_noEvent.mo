@@ -38,6 +38,9 @@ algorithm
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation(smoothOrder=1, Documentation(revisions="<html>
 <ul>
   <li>

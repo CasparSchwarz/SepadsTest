@@ -4,7 +4,7 @@ partial model H2O_EtOH_Silicagel_LambertEtAl
    individually fitted by Postweiler (2020), multi-component equilibrium 
    calculated via IAST by Postweiler (2020), and finally fitted by Engelpracht
    (2020)"
-  extends BaseClasses.partialMultiWPair_Surface(
+  extends BaseClasses.PartialMultiWPair_Surface(
     final no_components=2,
     final M_adsorpt={0.018015267,0.04606844},
     final no_multi_coefficients=3,
@@ -183,6 +183,10 @@ equation
        temperature";
 
   end if;
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

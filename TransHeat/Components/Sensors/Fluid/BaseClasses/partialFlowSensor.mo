@@ -1,6 +1,5 @@
 within TransHeat.Components.Sensors.Fluid.BaseClasses;
-partial model partialFlowSensor
-  "Base model for all flow sensors"
+partial model PartialFlowSensor "Base model for all flow sensors"
 
   //
   // Definition of parameters
@@ -30,11 +29,11 @@ protected
   // Definition of connectors
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_a(
     final no_components=no_components)
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-70,-10},{-50,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_b(
     final no_components=no_components)
     "Outlet fluid port at design direction"
     annotation (Placement(transformation(extent={{50,-10},{70,10}})));
@@ -112,4 +111,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialFlowSensor;
+end PartialFlowSensor;

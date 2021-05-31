@@ -2,7 +2,7 @@ within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.MUSCOD.TILMediaLibra
 model IdealHeatTransformer_IP
   "Ideal, one-bed adsorption heat transformer models used to optimize ideal 
   Pareto Frontiers and based on the TILMedia library"
-  extends BasesClasses.partialIdealHeatTransformer_IP(
+  extends BasesClasses.PartialIdealHeatTransformer_IP(
     final h_evp_l=TILMedia.VLEFluidFunctions.bubbleSpecificEnthalpy_Txi(T=
           T_medium, vleFluidType=Medium_VLE),
     final h_evp_v=TILMedia.VLEFluidFunctions.dewSpecificEnthalpy_Txi(T=
@@ -44,6 +44,9 @@ model IdealHeatTransformer_IP
                 Evaluate=true,
                 Hide=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

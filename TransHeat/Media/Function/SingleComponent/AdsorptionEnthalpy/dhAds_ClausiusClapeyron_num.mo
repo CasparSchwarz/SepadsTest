@@ -35,6 +35,9 @@ algorithm
   dh_ads := -R_adsorpt*log(p_mdT/p_pdT)/(1/(T_mdT)-1/(T_pdT))
    "Calculation of adsorption enthalpy";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(info="<html>
 <p>
 A short introduction.

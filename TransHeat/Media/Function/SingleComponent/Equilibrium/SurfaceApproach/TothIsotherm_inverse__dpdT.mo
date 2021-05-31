@@ -2,7 +2,7 @@ within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm_inverse__dpdT
   "Derivative of inverse of Toth isotherm with respect to temperature at constant
    loading"
-  extends BaseClasses.partialSurfaceFunction_inverse_dT;
+  extends BaseClasses.PartialSurfaceFunction_inverse_dT;
 
   //
   // Definition of variables

@@ -1,6 +1,5 @@
 within TransHeat.Components.Cells.BaseClasses;
-partial model partialFluidCell
-  "Base model for all fluid cell models"
+partial model PartialFluidCell "Base model for all fluid cell models"
 
   //
   // Definition of general parameters
@@ -158,17 +157,16 @@ public
   //
   // Definition of connectors
   //
-  Connectors.Thermal.Port_a heatPort
-    "Heat port of cell"
+  Connectors.Thermal.Port_a heatPort "Heat port of cell"
     annotation (Placement(transformation(extent={{-10,50},{10,70}}),
                 iconTransformation(extent={{-10,50},{10,70}})));
 
-  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_a(
     final no_components=no_components,
     m_flow(start = m_flowInitial))
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_b(
     final no_components=no_components,
     m_flow(start = -m_flowInitial))
     "Outlet fluid port at design direction"
@@ -236,54 +234,8 @@ equation
   mass = rho*cellGeometry.volume
     "Overall fluid mass in cell";
 
-  if type_overallMassBalance ==
-    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
-    dmass_dtau = 0
-      "No change of fluid mass wrt. time";
-    port_a.m_flow + port_b.m_flow = 0
-      "Steady-state overall mass balance";
-
-  else
-    port_a.m_flow + port_b.m_flow = dmass_dtau
-      "Transient overall mass balance";
-
-  end if;
-
   mass_i = mass * xi
     "Masses of independent components of fluid in cell";
-
-  if type_independentMassBalances ==
-    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
-    if avoid_events then
-      zeros(no_components-1) =
-        port_a.m_flow*noEvent(actualStream(port_a.xi_outflow)) +
-        port_b.m_flow*noEvent(actualStream(port_b.xi_outflow))
-        "Steady-state mass balances of independent components";
-
-    else
-      zeros(no_components-1) =
-        port_a.m_flow*actualStream(port_a.xi_outflow) +
-        port_b.m_flow*actualStream(port_b.xi_outflow)
-        "Steady-state mass balances of independent components";
-
-    end if;
-
-  else
-    if avoid_events then
-      der(xi) = 1/mass*(
-        port_a.m_flow*(noEvent(actualStream(port_a.xi_outflow))-xi) +
-        port_b.m_flow*(noEvent(actualStream(port_b.xi_outflow))-xi))
-        "Steady-state mass balances of independent components";
-
-    else
-      der(xi) = 1/mass*(
-        port_a.m_flow*(actualStream(port_a.xi_outflow)-xi) +
-        port_b.m_flow*(actualStream(port_b.xi_outflow)-xi))
-        "Steady-state mass balances of independent components";
-
-    end if;
-
-  end if;
 
   port_a.xi_outflow = xi
     "Mass fractions leaving port A (i.e., homogenous volume)";
@@ -295,42 +247,6 @@ equation
   //
   U = mass*u
     "Internal energy of fluid in cell";
-
-  if type_energyBalance ==
-    Internals.Types.BalanceEquations.SteadyState_FreeInitial then
-    dU_dtau = 0
-      "No change of internal energy wrt. time";
-
-    if avoid_events then
-      0 = heatPort.Q_flow +
-        port_a.m_flow*noEvent(actualStream(port_a.h_outflow)) +
-        port_b.m_flow*noEvent(actualStream(port_b.h_outflow))
-        "Steady-state energy balance";
-
-    else
-      0 = heatPort.Q_flow +
-        port_a.m_flow*actualStream(port_a.h_outflow) +
-        port_b.m_flow*actualStream(port_b.h_outflow)
-        "Steady-state energy balance";
-
-    end if;
-
-  else
-    if avoid_events then
-      dU_dtau = heatPort.Q_flow +
-        port_a.m_flow*noEvent(actualStream(port_a.h_outflow)) +
-        port_b.m_flow*noEvent(actualStream(port_b.h_outflow))
-        "Transient energy balance";
-
-    else
-      dU_dtau = heatPort.Q_flow +
-        port_a.m_flow*actualStream(port_a.h_outflow) +
-        port_b.m_flow*actualStream(port_b.h_outflow)
-        "Transient energy balance";
-
-    end if;
-
-  end if;
 
   u = if neglectTermVp then h else h - p/rho
     "Specific internal energy of fluid in cell";
@@ -463,4 +379,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialFluidCell;
+end PartialFluidCell;

@@ -1,6 +1,5 @@
 within TransHeat.Components.Cells.BaseClasses;
-partial model partialWallCell
-  "Base model of a wall cells"
+partial model PartialWallCell "Base model of a wall cells"
 
   //
   // Definition of general parameters
@@ -18,38 +17,38 @@ partial model partialWallCell
                 Evaluate=true,
                 HideResult = true);
   replaceable model HeatTransferModel_NS =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.partialWallHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalWallHeatTransfer
     "Heat transfer model for north-south direction (e.g., perpendicular to flow 
      direction of a 1D tube)"
     annotation (Dialog(tab = "General", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")),
                 Evaluate=true,
                 HideResult = true);
   replaceable model HeatTransferModel_WE =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.partialWallHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalWallHeatTransfer
     "Heat transder model for west-east direction (e.g., in flow direction of a
      1D tube)"
     annotation (Dialog(tab = "General", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")),
                 Evaluate=true,
                 HideResult = true);
@@ -105,15 +104,14 @@ partial model partialWallCell
   Modelica.SIunits.Mass mass = rho*cellGeometry.volume
     "Mass of wall cell";
 
-  TransportPhenomena.PropertyRecord.WallCellProperties cellProperties(
-    final T = T,
-    final rho = rho,
-    final c = c,
-    final lambda = lambda)
-    "Wall property record for calculation of transport phenomena"
-    annotation (Placement(transformation(extent={{-100,-100},{-80,-80}},
-                                                                      rotation=0)),
-                HideResult=true);
+  PropertyRecord.WallCellProperties cellProperties(
+    final T=T,
+    final rho=rho,
+    final c=c,
+    final lambda=lambda)
+    "Wall property record for calculation of transport phenomena" annotation (
+      Placement(transformation(extent={{-100,-100},{-80,-80}}, rotation=0)),
+      HideResult=true);
 
   //
   // Definition of connectors
@@ -287,4 +285,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialWallCell;
+end PartialWallCell;

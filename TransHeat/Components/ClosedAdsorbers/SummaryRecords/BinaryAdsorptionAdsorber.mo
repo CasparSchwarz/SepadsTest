@@ -87,6 +87,9 @@ record BinaryAdsorptionAdsorber
     "Difference enthalpy flow of liquid in heat exchanger"
     annotation (Dialog(tab="General", group="Balance Equations"));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

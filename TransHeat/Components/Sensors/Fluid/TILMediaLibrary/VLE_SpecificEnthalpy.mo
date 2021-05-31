@@ -1,7 +1,7 @@
 within TransHeat.Components.Sensors.Fluid.TILMediaLibrary;
 model VLE_SpecificEnthalpy
   "Sensor measuring specific enthalpy at desig inlet (port A)"
-  extends BaseClasses.partialFlowSensor(
+  extends BaseClasses.PartialFlowSensor(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare Connectors.TILMediaLibrary.VLEPort_a port_a(final
         vleFluidType=Medium),

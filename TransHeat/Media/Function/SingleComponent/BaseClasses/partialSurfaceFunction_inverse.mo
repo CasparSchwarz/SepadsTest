@@ -1,6 +1,5 @@
 within TransHeat.Media.Function.SingleComponent.BaseClasses;
-partial function partialSurfaceFunction_inverse
-  "Base function for all inverse functions of equilibrium functions based on the
+partial function PartialSurfaceFunction_inverse "Base function for all inverse functions of equilibrium functions based on the
    surface approach"
   extends Modelica.Icons.Function;
 
@@ -14,6 +13,9 @@ partial function partialSurfaceFunction_inverse
     "Coefficients of isotherm"
     annotation (Dialog(tab="General", group="Inputs"));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -58,4 +60,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSurfaceFunction_inverse;
+end PartialSurfaceFunction_inverse;

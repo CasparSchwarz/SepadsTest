@@ -9,6 +9,9 @@ record PhDThesis_Bau_cond
     final refrigerantVolume=2.126465527/1000,
     final nParallelTubes = 1);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

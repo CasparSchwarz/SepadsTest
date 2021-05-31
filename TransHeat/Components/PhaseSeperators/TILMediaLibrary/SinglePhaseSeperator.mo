@@ -1,7 +1,7 @@
 within TransHeat.Components.PhaseSeperators.TILMediaLibrary;
 model SinglePhaseSeperator
   "Phase seperator of pure fluid using the TILMedia library"
-  extends BaseClasses.partialSinglePhaseSeperator(
+  extends BaseClasses.PartialSinglePhaseSeperator(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare final Connectors.TILMediaLibrary.VLEPort_a liquidPort(
       each final vleFluidType=vleFluidType),
@@ -67,6 +67,9 @@ equation
   h_vap = stateProperties.VLE.h_v
     "Dew density of fluid in phase seperator";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

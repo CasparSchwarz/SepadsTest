@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid;
 model Schmidt
   "Liquid heat exchanger | Schmidt-Korrelation"
-  extends BaseClasses.partialHeatTransferCoefficient(
+  extends HeatTransfers.BaseClasses.PartialExternalHeatTransferCoefficientLiquidTube(
       final calc_propertyRecord = true);
 
   //
@@ -58,6 +58,9 @@ equation
   alpha = Nu*fluidProperties.lambda/cellGeometry.d_inner;
   alphaA = alpha*cellGeometry.innerHeatTransferArea;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

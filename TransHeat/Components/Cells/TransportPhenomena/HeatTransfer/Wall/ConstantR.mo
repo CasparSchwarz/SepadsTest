@@ -1,7 +1,7 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall;
 model ConstantR
   "Wall cell | Constant heat transfer resistance of cell"
-  extends BaseClasses.partialWallHeatTransfer;
+  extends BaseClasses.PartialWallHeatTransfer;
 
   //
   // Definition of parameters
@@ -19,6 +19,9 @@ equation
     "Calculation of heat transfer coefficient: From cell center to heat port 
      (e.g., N or E)";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

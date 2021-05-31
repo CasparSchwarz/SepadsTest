@@ -1,7 +1,7 @@
 within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.Tester.ModelicaMediaLibrary;
 model IdealHeatTransformer_IP
   "Tester for ideal heat transformer models used to optimize ideal Pareto frontiers"
-  extends BasesClasses.partialModelicaTester(redeclare
+  extends BasesClasses.PartialModelicaTester(redeclare
       MUSCOD.ModelicaMediaLibrary.IdealHeatTransformer_IP idealHeatTransformer);
 
   //

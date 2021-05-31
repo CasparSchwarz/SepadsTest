@@ -2,7 +2,7 @@ within TransHeat.Components.ClosedAdsorbers.TILMediaLibrary;
 model ClosedAdsorber
   "Closed adsorber model describing single component adsorption and based on the 
    TILMedia library"
-  extends BaseClasses.partialAdsorber_N1(
+  extends BaseClasses.PartialAdsorber_N1(
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
         type_isotherm=Internals.Types.Isotherm.Inverse),
@@ -30,35 +30,38 @@ model ClosedAdsorber
     redeclare
       Fittings.SplitterJunctions.TILMediaLibrary.VLESplitterJunction
       splitterJunction_condenser(each final vleFluidType=Medium_VLE),
-    redeclare MassTransfers.TILMediaLibrary.VLEMassTransferDiffusion
+    redeclare MassTransfers.TILMediaLibrary.MassTransfer_VLE_dx
       massTransfer_evap_to_WPair(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortA,
-        redeclare each model MassTransfer_dx = MassTransfer_evaporator,
-        redeclare each final model WorkingPair = WorkingPair,
+      redeclare each model MassTransfer_dx = MassTransfer_evaporator,
+      redeclare each final model WorkingPair = WorkingPair,
       each final vleFluidType=Medium_VLE,
-        final T_B_theoEqu=WPairCell.T,
-        final x_B_act=WPairCell.x),
-    redeclare MassTransfers.TILMediaLibrary.VLEMassTransferDiffusion
+      final T_B_theoEqu=WPairCell.T,
+      final x_B_act=WPairCell.x),
+    redeclare MassTransfers.TILMediaLibrary.MassTransfer_VLE_dx
       massTransfer_massRecovery(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.ActualInlet,
-        redeclare each final model MassTransfer_dx = MassTransfer_massRecovery,
+      redeclare each final model MassTransfer_dx = MassTransfer_massRecovery,
       redeclare each final model WorkingPair = WorkingPair,
       each final vleFluidType=Medium_VLE,
-        final T_B_theoEqu=WPairCell.T,
-        final x_B_act=WPairCell.x),
-    redeclare MassTransfers.TILMediaLibrary.VLEMassTransferDiffusion
+      final T_B_theoEqu=WPairCell.T,
+      final x_B_act=WPairCell.x),
+    redeclare MassTransfers.TILMediaLibrary.MassTransfer_VLE_dx
       massTransfer_cond_to_WPair(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortB,
-        redeclare each final model MassTransfer_dx = MassTransfer_condenser,
+      redeclare each final model MassTransfer_dx = MassTransfer_condenser,
       redeclare each final model WorkingPair = WorkingPair,
       each final vleFluidType=Medium_VLE,
-        final T_B_theoEqu=WPairCell.T,
-        final x_B_act=WPairCell.x),
+      final T_B_theoEqu=WPairCell.T,
+      final x_B_act=WPairCell.x),
     redeclare
       Fittings.SplitterJunctions.TILMediaLibrary.VLESplitterJunction
       splitterJunction_massRecovery(each final vleFluidType=Medium_VLE),
     redeclare Connectors.TILMediaLibrary.VLEPort_a      VLE_massRecovery(final
-        vleFluidType=Medium_VLE));
+        vleFluidType=Medium_VLE),
+    heatTransfer_CasingPhaseSeperator(final n_B=no_cells_sorbent),
+    redeclare Cells.TILMediaLibrary.WallCell casing(redeclare final model
+        WallMaterial = SolidCasing));
 
   //
   // Definition of parameters describing the medium
@@ -80,8 +83,17 @@ model ClosedAdsorber
   replaceable model Solid =
     TILMedia.SolidTypes.TILMedia_Aluminum
     constrainedby TILMedia.SolidTypes.BaseSolid
-    "Solid media"
+    "Solid media of tubes"
     annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model SolidCasing =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -127,7 +139,15 @@ equation
   connect(massTransfer_massRecovery.port_b,  WPairCell.port_b[2])
     annotation (Line(points={{-50,-40},{-50,-26},{0,-26},{0,-10.4}},color={0,140,72},
       thickness=1));
+  connect(heatTransfer_CasingPhaseSeperator.heatPort_b, WPairCell.heatPort_b)
+    annotation (Line(
+      points={{-50,0},{-12,0}},
+      color={238,46,47},
+      thickness=1));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

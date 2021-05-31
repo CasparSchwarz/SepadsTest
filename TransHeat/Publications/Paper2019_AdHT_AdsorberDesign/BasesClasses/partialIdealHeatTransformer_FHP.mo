@@ -1,8 +1,7 @@
 within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.BasesClasses;
-partial model partialIdealHeatTransformer_FHP
-  "Base model for alle ideal, one-bed adsorption heat transformer models used 
+partial model PartialIdealHeatTransformer_FHP "Base model for alle ideal, one-bed adsorption heat transformer models used 
    to optimize the flex-hand Pareto Frontier"
-  extends partialIdealHeatTransformer;
+  extends PartialIdealHeatTransformer;
 
   //
   // Definition of inputs
@@ -398,12 +397,14 @@ equation
     ((Modelica.Constants.small+time-(1-1e-12)*time4) * (geometryModel.m_sor + geometryModel.m_hx + geometryModel.m_hx_fluid)) + Q_A_use4 /
     ((Modelica.Constants.small+time-(1-1e-12)*time4)^2 * (geometryModel.m_sor + geometryModel.m_hx + geometryModel.m_hx_fluid)) * der(time);
 
-
   der(time1) = if noEvent(cycle < 0.5) then der(time) else 0;
   der(time2) = if noEvent(cycle < 1.5) then der(time) else 0;
   der(time3) = if noEvent(cycle < 2.5) then der(time) else 0;
   der(time4) = if noEvent(cycle < 3.5) then der(time) else 0;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -452,4 +453,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialIdealHeatTransformer_FHP;
+end PartialIdealHeatTransformer_FHP;

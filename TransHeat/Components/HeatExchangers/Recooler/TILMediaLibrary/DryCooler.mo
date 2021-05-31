@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.Recooler.TILMediaLibrary;
 model DryCooler
   "Model of a simple steady-state dry cooler based on the TILMedia library"
-  extends BaseClasses.partialDryCooler(
+  extends BaseClasses.PartialDryCooler(
     final type_Media=Internals.Types.MediaModel.TIL_IL,
     redeclare final Connectors.TILMediaLibrary.LiquidPort_a port_a(
       final liquidType=Medium_Liquid),
@@ -124,6 +124,9 @@ equation
   cp_air_in = airProperties_inlet.cp
     "Specific heat capacity of air at inlet";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

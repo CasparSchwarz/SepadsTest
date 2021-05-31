@@ -78,8 +78,8 @@ model verify_singleVLEWPairCell
         rotation=90,
         origin={0,-20})));
   HeatTransfers.HeatTransfer heatTransfer1(redeclare model HeatTransfer =
-        HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=100))
-    annotation (Placement(transformation(
+        HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA (
+          constantAlphaA=100)) annotation (Placement(transformation(
         extent={{-10,-4},{10,4}},
         rotation=90,
         origin={0,-36})));

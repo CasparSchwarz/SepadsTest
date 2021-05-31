@@ -26,40 +26,38 @@ model verify_twoBedAdsorptionChiller
       length_hx=7.355),
     is_flapValve=true,
     redeclare model HeatTransfer_evap_VLESide =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=3000),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=3000),
     redeclare model HeatTransferModel_evap_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=3.31745e-5),
     redeclare model PressureDropModel_evap =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare model HeatTransfer_cond_VLESide =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=3000),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=3000),
     redeclare model HeatTransferModel_cond_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=2.64835e-05),
     redeclare model PressureDropModel_cond =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare model HeatTransfer_ads_WPair_to_TubeWall =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=150),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=150),
     redeclare model PressureDropModel_ads =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare model WorkingPair =
         Media.WorkingPair.SingleComponent.TIL_VLE.H2O_Silicagel123_Schawe (
           type_isotherm=TransHeat.Internals.Types.Isotherm.Inverse,
           type_SpecEnthalpySorptive=TransHeat.Internals.Types.SpecificEnthalpySorptive.Media_VLE),
     m_sorbent=2,
     redeclare model MassTransfer_evaporator =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=2,
         r_sorbent(displayUnit="mm") = 0.00045,
         D=1.8e-10),
     redeclare model MassTransfer_condenser =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=2,
         r_sorbent(displayUnit="mm") = 0.00045,
         D=1.8e-10),
@@ -67,14 +65,14 @@ model verify_twoBedAdsorptionChiller
     rhoInitial_evap_VLE=175,
     rhoInitial_cond_VLE=351,
     xInitial_Wpair_ads2=0.1,
-    adsorberBedTwo(massTransfer_evap_to_WPair(
-          each calculate_equilibriumPropertiesInternally=true),
-        massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=
-            true)),
-    adsorberBedOne(massTransfer_evap_to_WPair(
-          each calculate_equilibriumPropertiesInternally=true),
-        massTransfer_cond_to_WPair(each calculate_equilibriumPropertiesInternally=
-            true)))
+    adsorberBedTwo(massTransfer_evap_to_WPair(each
+          calculate_equilibriumPropertiesInternally=true),
+        massTransfer_cond_to_WPair(each
+          calculate_equilibriumPropertiesInternally=true)),
+    adsorberBedOne(massTransfer_evap_to_WPair(each
+          calculate_equilibriumPropertiesInternally=true),
+        massTransfer_cond_to_WPair(each
+          calculate_equilibriumPropertiesInternally=true)))
     "Model of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
 

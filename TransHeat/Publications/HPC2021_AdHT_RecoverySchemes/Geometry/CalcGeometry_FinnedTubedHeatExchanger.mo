@@ -189,6 +189,9 @@ model CalcGeometry_FinnedTubedHeatExchanger
     if d_sorbent > d_sor_max then true else false
     "= true, if sorbent does not fit between fins anymore";
 
+  //
+  // Annotations
+  //
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
           extent={{-100,100},{100,-100}},

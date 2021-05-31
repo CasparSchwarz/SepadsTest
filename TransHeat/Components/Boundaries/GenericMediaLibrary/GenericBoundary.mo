@@ -1,7 +1,7 @@
 within TransHeat.Components.Boundaries.GenericMediaLibrary;
 model GenericBoundary
   "Boundary model for an abitrary medium"
-  extends BaseClasses.partialBoundary(
+  extends BaseClasses.PartialBoundary(
     redeclare final Connectors.GenericMediaLibrary.Port_a port(
       final no_components=no_components));
 

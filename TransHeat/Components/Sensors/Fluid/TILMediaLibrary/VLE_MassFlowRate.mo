@@ -1,7 +1,7 @@
 within TransHeat.Components.Sensors.Fluid.TILMediaLibrary;
 model VLE_MassFlowRate
   "Sensor measuring mass flow rate at design inlet (port A)"
-  extends BaseClasses.partialFlowSensor(
+  extends BaseClasses.PartialFlowSensor(
     final type_Media=Internals.Types.MediaModel.TIL_VLE,
     redeclare Connectors.TILMediaLibrary.VLEPort_a port_a(final
         vleFluidType=Medium),

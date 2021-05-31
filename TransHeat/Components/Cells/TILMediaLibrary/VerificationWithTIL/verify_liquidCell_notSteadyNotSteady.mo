@@ -108,8 +108,8 @@ public
         rotation=90,
         origin={40,90})));
   HeatTransfers.HeatTransfer heatTransfer1(redeclare model HeatTransfer =
-        HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (constantAlphaA=5))
-    annotation (Placement(transformation(
+        HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA (
+          constantAlphaA=5)) annotation (Placement(transformation(
         extent={{-10,-4},{10,4}},
         rotation=90,
         origin={40,74})));

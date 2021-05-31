@@ -1,7 +1,7 @@
 within TransHeat.Applications.AdsorptionChiller.TILMediaLibrary;
 model OneBedAdsorptionChiller
   "One-bed adsorption chiller model based on the TILMedia library"
-  extends BasesClasses.partialOneBedSystem_N1_TILMediaLibrary;
+  extends BasesClasses.PartialOneBedSystem_N1_TILMediaLibrary;
 
   //
   // Definition of variables
@@ -34,6 +34,9 @@ model OneBedAdsorptionChiller
     "Record summarizing most important variables of the one-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,100},{20,140}})));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

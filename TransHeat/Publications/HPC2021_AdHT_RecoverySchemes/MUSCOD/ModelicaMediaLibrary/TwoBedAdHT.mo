@@ -34,7 +34,7 @@ model TwoBedAdHT
   //
   // Definition of the AdHT model
   //
-  extends BaseClasses.partialTwoBedAdHT(
+  extends BaseClasses.PartialTwoBedAdHT(
     EvaporatorInput_ads1(y=openEvaporator_ads1),
     CondenserInput_ads1(y=openCondenser_ads1),
     redeclare
@@ -244,6 +244,9 @@ equation
   connect(TInput_ads2.y, adsorberBedTwoInlet.T_input) annotation (Line(points=
          {{79,-24},{74,-24},{74,-21},{61.2,-21}}, color={0,0,127}));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

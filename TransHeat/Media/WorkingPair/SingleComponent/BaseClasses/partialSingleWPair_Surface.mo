@@ -1,8 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialSingleWPair_Surface
-  "Base model for all working pairs models describing single component 
+partial model PartialSingleWPair_Surface "Base model for all working pairs models describing single component 
   adsorption based on surface approach (e.g., Langmuir, Toth, Sips)"
-  extends partialSingleWPair(
+  extends PartialSingleWPair(
     final type_SpecEnthalpyAdsorpt=
       Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy,
     final type_AdsorptionEnthalpy=
@@ -18,7 +17,7 @@ partial model partialSingleWPair_Surface
                 HideResult = true);
   replaceable function func_x_pT =
     Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm
-    constrainedby Function.SingleComponent.BaseClasses.partialSurfaceFunction
+    constrainedby Function.SingleComponent.BaseClasses.PartialSurfaceFunction
     "Classical form of isotherm: Calculates x_adsorpt from p_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
                 choicesAllMatching=true,
@@ -27,7 +26,7 @@ partial model partialSingleWPair_Surface
   replaceable function func_p_xT =
     Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm_inverse
     constrainedby
-    Function.SingleComponent.BaseClasses.partialSurfaceFunction_inverse
+    Function.SingleComponent.BaseClasses.PartialSurfaceFunction_inverse
     "Inverse form of isotherm: Calculates p_adsorpt from x_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
                 choicesAllMatching=true,
@@ -35,7 +34,7 @@ partial model partialSingleWPair_Surface
                 HideResult = true);
   replaceable function func_dx_dp_pT =
     Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp
-    constrainedby Function.SingleComponent.BaseClasses.partialSurfaceFunction
+    constrainedby Function.SingleComponent.BaseClasses.PartialSurfaceFunction
     "Classical form of isotherm: Calculates partial derivative of x_adsorpt wrt.
      p_adsorpt from p_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -45,7 +44,7 @@ partial model partialSingleWPair_Surface
   replaceable function func_dx_dT_pT =
     Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdT
     constrainedby
-    Function.SingleComponent.BaseClasses.partialSurfaceFunction_dT
+    Function.SingleComponent.BaseClasses.PartialSurfaceFunction_dT
     "Classical form of isotherm: Calculates partial derivative of x_adsorpt wrt.
      T_adsorpt from p_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -53,9 +52,8 @@ partial model partialSingleWPair_Surface
                 Evaluate=true,
                 HideResult = true);
 
-
-  replaceable model MediaModel = partialSingleMediaModel_Surface
-    constrainedby partialSingleMediaModel_Surface
+  replaceable model MediaModel = PartialSingleMediaModel_Surface
+    constrainedby PartialSingleMediaModel_Surface
     "Model containing media models to calculate fluid properties required by 
      adsorption equilibrium models"
     annotation (Dialog(tab = "Media", group = "Media Model"),
@@ -171,6 +169,9 @@ equation
     func_dx_dp_pT(p_adsorpt, c_isotherm)) else -1
     "Calculation of specific adsorption enthalpy";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -215,4 +216,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSingleWPair_Surface;
+end PartialSingleWPair_Surface;

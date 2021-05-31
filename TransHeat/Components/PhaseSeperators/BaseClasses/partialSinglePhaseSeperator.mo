@@ -1,7 +1,7 @@
 ﻿within TransHeat.Components.PhaseSeperators.BaseClasses;
-partial model partialSinglePhaseSeperator
+partial model PartialSinglePhaseSeperator
   "Base model for all phase seperators of a pure fluid"
-  extends partialPhaseSeperator(
+  extends PartialPhaseSeperator(
     T(start=TInitial, stateSelect=StateSelect.prefer),
     rho(start=rhoInitial, stateSelect=StateSelect.prefer));
 
@@ -157,6 +157,9 @@ equation
   l_liq = mass_liq / (rho_liq*A)
     "Liquid filling height";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -225,4 +228,4 @@ xxx
     </ul>
   </p>
 </html>"));
-end partialSinglePhaseSeperator;
+end PartialSinglePhaseSeperator;

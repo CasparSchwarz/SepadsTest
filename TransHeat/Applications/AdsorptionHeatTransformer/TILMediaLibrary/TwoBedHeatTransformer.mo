@@ -1,7 +1,7 @@
 within TransHeat.Applications.AdsorptionHeatTransformer.TILMediaLibrary;
 model TwoBedHeatTransformer
   "Two-bed adsorption chiller model based on the TILMedia library"
-  extends BasesClasses.partialTwoBedSystem_N1_TILMediaLibrary(
+  extends BasesClasses.PartialTwoBedSystem_N1_TILMediaLibrary(
     final is_activelyCloseable = true,
     final is_flapValve = false);
 
@@ -55,6 +55,9 @@ model TwoBedHeatTransformer
     "Record summarizing most important variables of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-20,100},{20,140}})));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

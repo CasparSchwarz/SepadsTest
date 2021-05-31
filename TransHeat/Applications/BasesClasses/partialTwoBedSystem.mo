@@ -1,17 +1,18 @@
 within TransHeat.Applications.BasesClasses;
-partial model partialTwoBedSystem
+partial model PartialTwoBedSystem
   "Base model for all two-bed adsorption systems"
-  extends partialOneBedSystem;
+  extends PartialOneBedSystem;
 
   //
   // Definition of models
   //
-  replaceable Components.ClosedAdsorbers.BaseClasses.partialAdsorber
+  replaceable Components.ClosedAdsorbers.BaseClasses.PartialAdsorber
     adsorberBedTwo(
     final no_cells_liquid=no_ads_cells_liquid,
     final no_cells_wall=no_ads_cells_wall,
     final no_cells_sorbent=no_ads_cells_sorbent,
     final adsorberGeometry=adsorberGeometry,
+    final use_casing=use_casing_ads,
     redeclare final model HeatTransfer_WPair_to_TubeWall =
         HeatTransfer_ads_WPair_to_TubeWall,
     final balancingWallElement=balancingWallElement_ads,
@@ -19,6 +20,7 @@ partial model partialTwoBedSystem
     redeclare final model HeatTransferModel_WE = HeatTransferModel_ads_WE,
     redeclare final model HeatTransferModel_TubeSide =
         HeatTransferModel_ads_TubeSide,
+    redeclare final model HeatTransfer_Casing = HeatTransfer_Casing_ads,
     redeclare final model PressureDropModel = PressureDropModel_ads,
     final no_components_VLE=no_components_VLE,
     final no_components_liquid=no_components_liquid_ads,
@@ -31,6 +33,7 @@ partial model partialTwoBedSystem
     final TInitial_wallCell_1=TInitial_ads_wallCell_1,
     final TInitial_wallCell_N=TInitial_ads_wallCell_N,
     final TInitial_WPair=TInitial_ads_WPair,
+    final TInitial_casing=TInitial_ads_casing,
     final m_flowInitial_Liquid=m_flowInitial_ads_Liquid,
     final avoid_events=avoid_events)
     "Model of the second adsorber bed"
@@ -40,11 +43,11 @@ partial model partialTwoBedSystem
   // Definition of connectors
   //
 public
-  replaceable Components.Connectors.BaseClasses.partialMediaConnector adsorberBedTwo_in(final
+  replaceable Components.Connectors.BaseClasses.PartialMediaConnector adsorberBedTwo_in(final
       no_components=no_components_liquid_ads)
                                           "Design inlet of second adsorber bed"
     annotation (Placement(transformation(extent={{90,-20},{110,0}})));
-  replaceable Components.Connectors.BaseClasses.partialMediaConnector adsorberBedTwo_out(final
+  replaceable Components.Connectors.BaseClasses.PartialMediaConnector adsorberBedTwo_out(final
       no_components=no_components_liquid_ads)
     "Design outlet of second adsorber bed"
     annotation (Placement(transformation(extent={{90,6},{110,26}})));
@@ -525,4 +528,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialTwoBedSystem;
+end PartialTwoBedSystem;

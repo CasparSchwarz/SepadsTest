@@ -1,7 +1,7 @@
 ﻿within TransHeat.Components.ClosedAdsorbers.BaseClasses;
-partial model partialAdsorber_N1
+partial model PartialAdsorber_N1
   "Base model for all closed adsorbers modelling pure component adsorption"
-  extends partialAdsorber;
+  extends PartialAdsorber;
 
   //
   // Definition of general parameters
@@ -27,63 +27,63 @@ partial model partialAdsorber_N1
   // Definition of parameters describing transport phenomena
   //
   replaceable model MassTransfer_evaporator =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for adsorption phase"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfer"),
                 choices(choice(redeclare model MassTransfer_evaporator =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_evaporator =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_evaporator =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_evaporator =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
   replaceable model MassTransfer_condenser =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for desorption phase"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfer"),
                 choices(choice(redeclare model MassTransfer_condenser =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_condenser =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_condenser =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_condenser =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
   replaceable model MassTransfer_massRecovery =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for mass recovery phase"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfer",
                 enable=allow_massRecovery),
                 choices(choice(redeclare model TransportPhenomena =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model TransportPhenomena =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model TransportPhenomena =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model TransportPhenomena =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
@@ -109,21 +109,21 @@ partial model partialAdsorber_N1
   // Definition of models
   //
 protected
-  replaceable Fittings.SplitterJunctions.BaseClasses.partialSplitterJunction
+  replaceable Fittings.SplitterJunctions.BaseClasses.PartialSplitterJunction
     splitterJunction_evaporator(
       final no_ports_b=no_cells_sorbent,
       final no_components=no_components_VLE)
     "Splitter / Junction model for evaporator port"
     annotation (Placement(transformation(extent={{-6,-10},{6,10}},
                 rotation=270,origin={0,-78})));
-  replaceable Fittings.SplitterJunctions.BaseClasses.partialSplitterJunction
+  replaceable Fittings.SplitterJunctions.BaseClasses.PartialSplitterJunction
     splitterJunction_condenser(
       final no_ports_b=no_cells_sorbent,
       final no_components=no_components_VLE)
     "Splitter / Junction model for condenser port"
     annotation (Placement(transformation(extent={{6,-10},{-6,10}},
                 rotation=270, origin={0,78})));
-  replaceable Fittings.SplitterJunctions.BaseClasses.partialSplitterJunction
+  replaceable Fittings.SplitterJunctions.BaseClasses.PartialSplitterJunction
     splitterJunction_massRecovery(
       final no_ports_b=no_cells_sorbent,
       final no_components=no_components_VLE) if
@@ -135,7 +135,7 @@ protected
         origin={-50,-78})));
 
 public
-  replaceable MassTransfers.BaseClasses.partialSingleMassTransfer[no_cells_sorbent]
+  replaceable MassTransfers.BaseClasses.PartialSingleMassTransfer[no_cells_sorbent]
     massTransfer_evap_to_WPair(
       each final is_activelyCloseable=is_activelyCloseable,
       each final is_flapValve=is_flapValve,
@@ -149,7 +149,7 @@ public
         extent={{-10,10},{10,-10}},
         rotation=90,
         origin={0,-50})));
-  replaceable MassTransfers.BaseClasses.partialSingleMassTransfer[no_cells_sorbent]
+  replaceable MassTransfers.BaseClasses.PartialSingleMassTransfer[no_cells_sorbent]
     massTransfer_cond_to_WPair(
       each final is_activelyCloseable=is_activelyCloseable,
       each final is_flapValve=is_flapValve,
@@ -164,7 +164,7 @@ public
         rotation=90,
         origin={0,50})));
 
-  replaceable MassTransfers.BaseClasses.partialSingleMassTransfer[no_cells_sorbent]
+  replaceable MassTransfers.BaseClasses.PartialSingleMassTransfer[no_cells_sorbent]
     massTransfer_massRecovery(
       each final is_activelyCloseable=true,
       each final is_flapValve=false,
@@ -182,16 +182,16 @@ public
   //
   // Definition of connectors
   //
-  replaceable Connectors.BaseClasses.partialMediaConnector VLE_evaporator(
+  replaceable Connectors.BaseClasses.PartialMediaConnector VLE_evaporator(
     final no_components=no_components_VLE,
     m_flow(start = m_flowInitial_VLE)) "Inlet fluid from evaporator"
     annotation (Placement(transformation(extent={{-10,-110},{10,-90}}),
         iconTransformation(extent={{-10,-110},{10,-90}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector VLE_condenser(
+  replaceable Connectors.BaseClasses.PartialMediaConnector VLE_condenser(
     each final no_components=no_components_VLE,
     each m_flow(start = -m_flowInitial_VLE)) "Inlet fluid port from condenser"
     annotation (Placement(transformation(extent={{-10,90},{10,110}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector VLE_massRecovery(
+  replaceable Connectors.BaseClasses.PartialMediaConnector VLE_massRecovery(
     final no_components=no_components_VLE,
     m_flow(start=m_flowInitial_VLE)) if allow_massRecovery
     "VLE port for mass recovery between adsorber beds"
@@ -260,6 +260,9 @@ equation
     end for;
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -308,4 +311,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialAdsorber_N1;
+end PartialAdsorber_N1;

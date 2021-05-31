@@ -6,6 +6,10 @@ record TILMedia_EtOH "EtOH media model for TIL media"
     final gasNames={"VDIWA2006.ETHANOL"},
     final condensingIndex=0,
     final mixingRatio_propertyCalculation={1});
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

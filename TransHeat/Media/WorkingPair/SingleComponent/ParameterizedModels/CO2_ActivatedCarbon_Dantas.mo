@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.ParameterizedModels;
 partial model CO2_ActivatedCarbon_Dantas
   "CO2 / Activated Carbon, published by Dantas (2011)"
-  extends BaseClasses.partialSingleWPair_Surface(
+  extends BaseClasses.PartialSingleWPair_Surface(
     final M_adsorpt = 0.0440098,
     final no_coefficients = 3,
     redeclare final function func_x_pT =
@@ -47,6 +47,10 @@ equation
       "Temperature-dependent coefficients of Toth isotherm";
 
   end if;
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

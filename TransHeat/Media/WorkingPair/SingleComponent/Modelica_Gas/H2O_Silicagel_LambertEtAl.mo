@@ -15,6 +15,9 @@ model H2O_Silicagel_LambertEtAl
           Modelica.Media.IdealGases.SingleGases.H2O),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,5 +1,5 @@
 within TransHeat.Components.MassTransfers.BaseClasses;
-partial model partialMassTransfer
+partial model PartialMassTransfer
   "Base model for all mass transfer models"
 
   //
@@ -27,14 +27,20 @@ partial model partialMassTransfer
   // Definition of parameters describing the mass transfer model
   //
   parameter Boolean calculate_FluidProperties = false
-    "= true, if actual fluid properties at port A and B are needed"
+    "= true, to calculate actual fluid properties at port A and B"
+    annotation (Dialog(tab="General",group="Mass Transfer"),
+                Evaluate = true,
+                HideResult=true);
+  parameter Boolean use_beta_input = false
+    "= true, if mass transport resistance is given by input"
     annotation (Dialog(tab="General",group="Mass Transfer"),
                 Evaluate = true,
                 HideResult=true);
   parameter Internals.Types.PositionProperties propertiesPosition=
     Internals.Types.PositionProperties.Average
     "Tye defining calculation approach of fluid properties if needed"
-    annotation (Dialog(tab="General",group="Mass Transfer"),
+    annotation (Dialog(tab="General",group="Mass Transfer",
+                enable = not use_beta_input),
                 Evaluate = true,
                 HideResult=true);
 
@@ -79,7 +85,7 @@ public
   // Definition of variables
   //
   Modelica.SIunits.Pressure dp
-    "Total pressure drop";
+    "Total pressure difference";
 
   //
   // Definition of connectors for conditional removed models / variables
@@ -156,4 +162,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMassTransfer;
+end PartialMassTransfer;

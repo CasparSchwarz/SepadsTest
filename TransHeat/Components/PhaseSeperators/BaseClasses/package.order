@@ -1,4 +1,4 @@
-partialPhaseSeperator
-partialSinglePhaseSeperator
-partialBinaryPhaseSeperator_GE
-partialTester_binaryPhaseSeperator_GE
+PartialPhaseSeperator
+PartialSinglePhaseSeperator
+PartialBinaryPhaseSeperator_GE
+PartialTesterBinaryPhaseSeperator_GE

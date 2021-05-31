@@ -1,8 +1,7 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
-partial model partialMultiMediaModel
-  "Base model for all models calculating fluid properties required by 
+partial model PartialMultiMediaModel "Base model for all models calculating fluid properties required by 
    adsorption equilibrium models of multi-component adsorption"
-  extends WorkingPair.BaseClasses.partialMediaModel;
+  extends TransHeat.Media.WorkingPair.BaseClasses.PartialMediaModel;
 
   //
   // Definition of parameters
@@ -11,7 +10,6 @@ partial model partialMultiMediaModel
     "Number of components"
     annotation (Dialog(tab = "General", group = "Adsorpt"),
                 HideResult = true);
-
 
   parameter Modelica.SIunits.SpecificHeatCapacity[no_components]
     cp_adsorpt_fixed = {4180, 2570}
@@ -89,6 +87,9 @@ partial model partialMultiMediaModel
     "Specific volumes of adsorpts at x_adsorpt_j - dx_j: Depends on calculation approach"
     annotation (Dialog(tab = "General", group = "Outputs", enable=false));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -133,4 +134,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialMultiMediaModel;
+end PartialMultiMediaModel;

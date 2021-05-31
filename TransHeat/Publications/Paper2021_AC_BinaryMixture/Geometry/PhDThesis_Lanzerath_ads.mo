@@ -7,6 +7,9 @@ record PhDThesis_Lanzerath_ads
     final length_hx = 7.355,
     final nParallelTubes_hx = 1);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

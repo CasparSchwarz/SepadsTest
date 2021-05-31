@@ -1,4 +1,5 @@
-VLEMassTransferDiffusion
-VLEBinaryMassTransfer_Superposition
+MassTransfer_VLE_dp
+MassTransfer_VLE_dx
+MassTransfer_Superposition_VLE_dx
 Tester
 VerificationWithSorpLib

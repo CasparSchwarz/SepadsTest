@@ -1,7 +1,7 @@
 within TransHeat.Components.PhaseSeperators.ModelicaMediaLibrary;
 model SinglePhaseSeperator
   "Phase seperator of pure fluid using the Modelica.Media library"
-  extends BaseClasses.partialSinglePhaseSeperator(
+  extends BaseClasses.PartialSinglePhaseSeperator(
     final type_Media=Internals.Types.MediaModel.Modelica_VLE,
     redeclare final Connectors.ModelicaMediaLibrary.VLEPort_a liquidPort(
       redeclare each final package Medium = Medium),
@@ -70,6 +70,9 @@ equation
   h_vap = Medium.dewEnthalpy(satProperties)
     "Dew density of fluid in phase seperator";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
