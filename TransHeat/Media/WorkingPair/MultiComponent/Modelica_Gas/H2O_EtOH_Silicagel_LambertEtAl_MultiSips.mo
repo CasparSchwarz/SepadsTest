@@ -20,6 +20,9 @@ model H2O_EtOH_Silicagel_LambertEtAl_MultiSips
       redeclare final package Medium_comp2 =
         Modelica.Media.IdealGases.SingleGases.C2H5OH));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

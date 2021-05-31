@@ -2,6 +2,9 @@ within TransHeat.Internals.ClassTypes;
 partial record Record
   "Icon for records"
 
+  //
+  // Annotations
+  //
 annotation (Icon(graphics={
       Rectangle(
         extent={{-90,70},{90,-70}},

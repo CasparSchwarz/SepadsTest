@@ -20,6 +20,10 @@ record FluidCell "Record containing all relevant information of a fluid cell"
 
   parameter Real nParallelHydraulicFlows(min=1) = 1
     "Number of parallel flows";
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

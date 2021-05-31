@@ -1,6 +1,6 @@
 within TransHeat.Components.Connectors.Thermal;
 connector Port_b "Thermal connector at design outlet"
-  extends BaseClasses.partialHeatConnector;
+  extends BaseClasses.PartialHeatConnector;
 
   //
   // Annotations

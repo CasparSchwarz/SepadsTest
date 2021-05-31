@@ -1,6 +1,5 @@
 within TransHeat.Components.ClosedAdsorbers.BaseClasses;
-partial model partialAdsorber
-  "Base model for all adsorber models"
+partial model PartialAdsorber "Base model for all adsorber models"
 
   //
   // Definition of general parameters
@@ -30,19 +29,26 @@ partial model partialAdsorber
   //
   // Definition of parameters describing transport phenomena
   //
+  parameter Boolean use_casing = false
+    " = true, to enable casing; otherwise, no casing is used"
+    annotation (Dialog(tab = "Transport Phenomena", group = "Heat Transfer"),
+                Evaluate=true,
+                HideResult = true);
+
   replaceable model HeatTransfer_WPair_to_TubeWall =
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+      (
     constantAlphaA=100)
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalHeatTransfer
     "Heat transfer model for heat transfer coefficient between heat exchanger
      wall cells and working pair cells"
     annotation (Dialog(tab = "Transport Phenomena", group = "Heat Transfer"),
                choices(choice(redeclare model HeatTransfer_WPair_to_TubeWall =
-            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlpha
                          "Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
                        choice(redeclare model HeatTransfer_WPair_to_TubeWall =
-            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
                          "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")),
                 Evaluate=true,
                 HideResulte=true);
@@ -55,79 +61,96 @@ partial model partialAdsorber
                 HideResult = true);
 
   replaceable model HeatTransferModel_NS =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.partialWallHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalWallHeatTransfer
     "Heat transfer model for north-south direction of wall"
     annotation (Dialog(tab = "Transport Phenomena", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")),
                 Evaluate=true,
                 HideResult = true);
 
   replaceable model HeatTransferModel_WE =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.partialWallHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalWallHeatTransfer
      "Heat transder model for west-east direction of wall"
     annotation (Dialog(tab = "Transport Phenomena", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")),
                 Evaluate=true,
                 HideResult = true);
 
   replaceable model HeatTransferModel_TubeSide =
-    TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+    TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.ConstantAlphaA
     constrainedby
-    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.partialHeatTransferCoefficient
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialExternalHeatTransferCoefficientLiquidTube
     "Heat transfer model for heat transfer coefficient betwenn liquid and wall
      cells"
     annotation (Dialog(tab = "Transport Phenomena", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.ConstantAlpha
                           "Liquid heat exchanger | Constant alpha for each cell"),
                         choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.ConstantAlphaA
                           "Liquid heat exchanger | Constant alphaA for each cell"),
                         choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
                           "Liquid heat exchanger | Sieder-Tate correlation"),
                         choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.Schmidt
                           "Liquid heat exchanger | Schmidt-Korrelation")),
                 Evaluate=true,
                 HideResult = true);
 
-  replaceable model PressureDropModel =
-    TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+  replaceable model HeatTransfer_Casing =
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlpha
     constrainedby
-    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialPressureDrop
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalHeatTransfer
+    "Heat transfer model for heat transfer calculation between casing and
+    phase seperator"
+    annotation (Dialog(tab = "Transport Phenomena", group = "Heat Transfer",
+               enable = use_casing),
+               choices(choice(redeclare model HeatTransfer_Casing =
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlpha
+                         "Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
+                       choice(redeclare model HeatTransfer_Casing =
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+                         "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")),
+                Evaluate=true,
+                HideResulte=true);
+
+  replaceable model PressureDropModel =
+    TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop
+    constrainedby
+    TransHeat.Components.Fittings.HydraulicResistors.BaseClasses.PartialPressureDropLiquidTubes
     "Pressure drop model"
     annotation (Dialog(tab="Transport Phenomena", group="Pressure Drop"),
                 Evaluate=true,
                 HideResult = true,
                 choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+            TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop
                           "Liquid heat exchanger | Zero pressure drop (i.e, 0 Pa)"),
                         choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ConstantZeta
+            TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ConstantZeta
                           "Liquid heat exchanger | Constant resistance for each cell (i.e., zeta)"),
                         choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.Konakov
+            TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.Konakov
                           "Liquid heat exchanger | Konakov correlation")));
 
   //
@@ -145,8 +168,8 @@ partial model partialAdsorber
                 HideResult = true);
 
   replaceable model WorkingPair =
-    Media.WorkingPair.BaseClasses.partialWorkingPair
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    Media.WorkingPair.BaseClasses.PartialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses.PartialWorkingPair
     "Working pair model"
     annotation (Dialog(tab="Media",group="Working Pair"),
                 choicesAllMatching = true,
@@ -198,6 +221,12 @@ partial model partialAdsorber
     annotation (Dialog(group = "Initial Values", tab = "Initialisation"),
                 HideResult=true);
 
+  parameter Modelica.SIunits.Temperature TInitial_casing = 313.15
+    "Initial value for casing temperature"
+    annotation (Dialog(tab="Initialisation", group="Initial Values",
+                enable = use_casing),
+                HideResult = true);
+
   parameter Modelica.SIunits.MassFlowRate m_flowInitial_Liquid = 1e-4
     "Start value for mass flow rate"
     annotation (Dialog(tab="Initialisation", group="Start Values"),
@@ -215,7 +244,7 @@ partial model partialAdsorber
   //
   // Definition of models
   //
-  replaceable HeatExchangers.Liquid.BaseClasses.partialLiquidHeatExchanger
+  replaceable HeatExchangers.Liquid.BaseClasses.PartialLiquidHeatExchanger
     liquidHeatExchanger(
     final no_components=no_components_liquid,
     final xiInitial=xiInitial_liquidCell,
@@ -264,7 +293,16 @@ partial model partialAdsorber
      and wall cells of heat exchanger tube"
     annotation (Placement(transformation(extent={{50,-4},{30,4}})));
 
-  replaceable Cells.BaseClasses.partialWorkingPairCell[no_cells_sorbent]
+  HeatTransfers.HeatTransfer heatTransfer_CasingPhaseSeperator(
+    final n_A=1,
+    redeclare final model HeatTransfer = HeatTransfer_Casing) if use_casing
+    "Heat transfer model between casing and vapor phase or working pair" annotation (
+      Placement(transformation(
+        extent={{10,-4},{-10,4}},
+        rotation=180,
+        origin={-60,0})));
+
+  replaceable Cells.BaseClasses.PartialWorkingPairCell[no_cells_sorbent]
     WPairCell(
     each final no_components=no_components_VLE,
     each final m_sorbent=m_sorbent/no_cells_sorbent,
@@ -274,24 +312,39 @@ partial model partialAdsorber
     annotation (Placement(transformation(extent={{20,-20},{-20,20}},rotation=90,
                 origin={0,0})));
 
+  replaceable Cells.BaseClasses.PartialWallCell casing(
+    final cellGeometry(final volume=adsorberGeometry.wallVolume_casing),
+    final balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NoResistances,
+    redeclare final model HeatTransferModel_NS =
+        HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR,
+    redeclare final model HeatTransferModel_WE =
+        HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR,
+    final TInitial=TInitial_casing,
+    final type_energyBalance=TransHeat.Internals.Types.BalanceEquations.Transient_FixedInitial) if
+       use_casing "Casing of evaporator or condenser" annotation (Placement(
+        transformation(
+        extent={{-6,6},{6,-6}},
+        rotation=270,
+        origin={-80,0})));
+
   //
   // Definition of connectors
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector liquid_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector liquid_a(
     final no_components=no_components_liquid,
     m_flow(start = m_flowInitial_Liquid))
     "Inlet liquid port at design direction"
     annotation (Placement(transformation(extent={{90,-50},{110,-30}}),
         iconTransformation(extent={{90,-50},{110,-30}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector liquid_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector liquid_b(
     final no_components=no_components_liquid,
     m_flow(start = -m_flowInitial_Liquid))
     "Outlet liquid port at design direction"
     annotation (Placement(transformation(extent={{90,32},{110,52}}),
         iconTransformation(extent={{90,32},{110,52}})));
 
-  Connectors.Thermal.Port_a heatPort if false
+  Connectors.Thermal.Port_a heatPort if use_casing
     "Heat port to environment of adsorber"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
 
@@ -319,6 +372,15 @@ equation
   connect(heatTransfer_WPair_to_TubeWall.heatPort_b, WPairCell.heatPort_a)
     annotation (Line(
       points={{30,0},{12,0}},
+      color={238,46,47},
+      thickness=1));
+  connect(heatPort, casing.heatPort_N) annotation (Line(
+      points={{-100,0},{-86,0}},
+      color={238,46,47},
+      thickness=1));
+  connect(casing.heatPort_S, heatTransfer_CasingPhaseSeperator.heatPort_a[1])
+    annotation (Line(
+      points={{-74,0},{-70,0}},
       color={238,46,47},
       thickness=1));
 
@@ -989,4 +1051,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialAdsorber;
+end PartialAdsorber;

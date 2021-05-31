@@ -13,6 +13,9 @@ model N2_ActivatedCarbon_Dantas
         redeclare final Media.TILMediaDefinition.Gas.TILMedia_N2 gasType),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

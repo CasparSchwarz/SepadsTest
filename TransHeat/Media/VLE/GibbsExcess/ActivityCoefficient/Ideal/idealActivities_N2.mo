@@ -1,7 +1,7 @@
 within TransHeat.Media.VLE.GibbsExcess.ActivityCoefficient.Ideal;
-model idealActivities_N2
+model IdealActivities_N2
   "Ideal VLE, i.e., all activity coefficients are equal to 1"
-  extends BaseClasses.partialActivityModel(
+  extends BaseClasses.PartialActivityModel(
     final no_components = 2);
 
 equation
@@ -60,4 +60,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end idealActivities_N2;
+end IdealActivities_N2;

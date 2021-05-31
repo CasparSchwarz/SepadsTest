@@ -3,7 +3,7 @@ model SingleMediaModel_Surface_Modelica_VLE
   "Media model required by adsorption equilibrium models of single component 
    adsorption based on the surface approach and using the Modelica.Media library
    to calculate fluid properties"
-  extends BaseClasses.partialSingleMediaModel_Surface;
+  extends BaseClasses.PartialSingleMediaModel_Surface;
 
   //
   // Definition of parameters

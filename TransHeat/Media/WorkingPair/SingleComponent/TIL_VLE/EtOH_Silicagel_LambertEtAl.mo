@@ -9,6 +9,9 @@ model EtOH_Silicagel_LambertEtAl
         redeclare final TILMedia.VLEFluidTypes.TILMedia_Ethanol vleType),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

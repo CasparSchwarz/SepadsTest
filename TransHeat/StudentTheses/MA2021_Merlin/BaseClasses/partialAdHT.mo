@@ -1,5 +1,5 @@
 ﻿within TransHeat.StudentTheses.MA2021_Merlin.BaseClasses;
-partial model partialAdHT
+partial model PartialAdHT
   "Base model for all adsorption heat transformer models"
 
   /* Optimal design regarding SHP_max:
@@ -115,7 +115,7 @@ partial model partialAdHT
   // Definition of boundaries
   //
 protected
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
     evaporatorInlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -126,7 +126,7 @@ protected
     final T=T_med) "Boundary for evaporator inlet"
     annotation (Placement(transformation(extent={{-90,-50},{-70,-30}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
     evaporatorOutlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -135,7 +135,7 @@ protected
     final p=100000) "Boundary for evaporaotr outlet"
     annotation (Placement(transformation(extent={{90,-50},{70,-30}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
     condenserInlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -147,7 +147,7 @@ protected
     final T=T_low) "Boundary for condenser inlet"
     annotation (Placement(transformation(extent={{-90,30},{-70,50}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
     condenserOutlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -156,7 +156,7 @@ protected
     final p=100000) "Boundary for condenser outlet"
     annotation (Placement(transformation(extent={{-70,60},{-90,80}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary adsorberBedOneInlet(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary adsorberBedOneInlet(
     final no_components=1,
     boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
@@ -164,7 +164,7 @@ protected
     use_TInput=true) "Boundary for inlet of adsorber bed"
     annotation (Placement(transformation(extent={{-90,-24},{-70,-4}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary adsorberBedOneOutlet(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary adsorberBedOneOutlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
@@ -273,4 +273,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialAdHT;
+end PartialAdHT;

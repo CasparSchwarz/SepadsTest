@@ -1,5 +1,5 @@
 within TransHeat.Media.Function.SingleComponent.BaseClasses;
-partial function partiaVolumetricFunction
+partial function PartiaVolumetricFunction
   "Base function for all equilibrium functions based on the volumetric approach"
   extends Modelica.Icons.Function;
 
@@ -12,6 +12,9 @@ partial function partiaVolumetricFunction
   input Real c[:]
     "Coefficients for characteristic curve";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -56,4 +59,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partiaVolumetricFunction;
+end PartiaVolumetricFunction;

@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.Recooler.BaseClasses;
-partial model partialDryCooler
+partial model PartialDryCooler
   "Base model for all dry coolers cooling liquid media against ambient air"
-  extends HeatExchangers.BaseClasses.partialHeatExchanger(
+  extends TransHeat.Components.HeatExchangers.BaseClasses.PartialHeatExchanger(
     final type_overallMassBalance=
       Internals.Types.BalanceEquations.SteadyState_FreeInitial,
     final type_independentMassBalances=
@@ -21,8 +21,7 @@ partial model partialDryCooler
     annotation (Dialog(tab="General", group="Ambient Conditions"));
 
   replaceable parameter Recooler.Parametrization.DryCooler_Guenther_GFHC_WD_063
-    typeDryRecooler constrainedby
-    Recooler.BaseClasses.partialParametrizationRecord
+    typeDryRecooler constrainedby PartialParametrizationRecord
     "Paremetrization record of recooler"
     annotation (Dialog(tab="General", group="Recooler Specifications"),
                 Evaluate=true,
@@ -389,4 +388,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialDryCooler;
+end PartialDryCooler;

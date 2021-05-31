@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.Converter;
 model TIL_VLE__TIL_Gas
   "Converter between fluid ports: TIL VLE medium to TIL gas medium"
-  extends BaseClasses.partialConverter(
+  extends BaseClasses.PartialConverter(
     redeclare final TILMediaLibrary.VLEPort_a port_mediaLibraryA(
       final no_components=no_components,
       final vleFluidType=Medium_LibraryA),
@@ -78,6 +78,9 @@ equation
   port_mediaLibraryB.h_outflow = mediumB_pT.h
     "No change in energy in converter model";
 
+  //
+  // Annotations
+  //
   annotation (Diagram(graphics={Text(
           extent={{-18,28},{18,24}},
           lineColor={0,0,0},

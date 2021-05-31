@@ -2,7 +2,7 @@ within TransHeat.Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedMo
 model AspenApproach_WaterEthanol
   "Calculates activity coefficients of the binary mixture 'Water/Ethanol' 
    according to Aspen approach"
-  extends binaryMixture_N2(
+  extends AspenApproach_N2(
     final a_12 = -0.0503,
     final b_12 = -69.6372,
     final c_12 = 0,

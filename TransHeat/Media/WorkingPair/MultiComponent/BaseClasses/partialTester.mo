@@ -1,5 +1,5 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
-partial model partialTester
+partial model PartialTester
   "Base test model for working pairs describing multi-component adsorption"
   extends Modelica.Icons.Example;
 
@@ -12,8 +12,8 @@ partial model partialTester
                 HideResult = true);
 
   replaceable model WorkingPair =
-    BaseClasses.partialMultiWPair
-    constrainedby BaseClasses.partialMultiWPair
+    PartialMultiWPair
+    constrainedby PartialMultiWPair
     "Model of multi-component working pair"
     annotation(choicesAllMatching = true);
 
@@ -37,6 +37,9 @@ protected
     "Equilibrium temperature"
     annotation (HideResult = true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -81,4 +84,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialTester;
+end PartialTester;

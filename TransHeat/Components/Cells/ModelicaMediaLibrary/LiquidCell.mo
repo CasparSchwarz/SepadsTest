@@ -1,7 +1,7 @@
 within TransHeat.Components.Cells.ModelicaMediaLibrary;
 model LiquidCell
   "Model of a homogenous liquid cell"
-  extends BaseClasses.partialFluidCell(
+  extends BaseClasses.PartialLiquidVLECell(
     p(stateSelect=if neglectDerivativeP then StateSelect.default else
       StateSelect.prefer),
     state_phxi=false,
@@ -42,20 +42,22 @@ model LiquidCell
   //
   // Definition of outputs
   //
-  output Cells.TransportPhenomena.PropertyRecord.FluidCellProperties
-    fluidProperties(
-      final T = T,
-      final rho = rho,
-      final lambda = if calc_propertyRecord then
-        Medium.thermalConductivity(stateProperties) else -1,
-      final eta = if calc_propertyRecord then
-        Medium.dynamicViscosity(stateProperties) else -1,
-      final Pr= if calc_propertyRecord then
-        Medium.prandtlNumber(stateProperties) else -1,
-      final m_flow_portA = port_a.m_flow,
-      final m_flow_portB = port_b.m_flow)
+  output PropertyRecord.FluidCellProperties fluidProperties(
+    final T=T,
+    final rho=rho,
+    final lambda=if calc_propertyRecord then Medium.thermalConductivity(
+        stateProperties) else -1,
+    final eta=if calc_propertyRecord then Medium.dynamicViscosity(
+        stateProperties) else -1,
+    final Pr=if calc_propertyRecord then Medium.prandtlNumber(stateProperties)
+         else -1,
+    final m_flow_portA=port_a.m_flow,
+    final m_flow_portB=port_b.m_flow)
     "Record containing fluid properties required by models of transport phenomena"
-    annotation (Dialog(tab = "General", group = "Outputs",enable=false));
+    annotation (Dialog(
+      tab="General",
+      group="Outputs",
+      enable=false));
 
   //
   // Definition of media models
@@ -134,6 +136,9 @@ equation
     end if;
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

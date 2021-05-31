@@ -31,6 +31,9 @@ algorithm
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation(smoothOrder=1, inverse(x = squareFunction_inverse_noEvent(y,delta_x)),
     Documentation(revisions="<html>
 <ul>

@@ -1,6 +1,5 @@
 within TransHeat.Components.Connectors.BaseClasses;
-partial model partialConverter
-  "Base model for all converter models"
+partial model PartialConverter "Base model for all converter models"
 
   //
   // Definition of parameters
@@ -14,13 +13,13 @@ partial model partialConverter
   //
   // Definition of connectors
   //
-  replaceable partialMediaConnector port_mediaLibraryA(final no_components=
-        no_components) constrainedby partialMediaConnector
+  replaceable PartialMediaConnector port_mediaLibraryA(final no_components=
+        no_components) constrainedby PartialMediaConnector
     "Port of media library A" annotation (Dialog(tab="General", group=
           "Connectors"), Placement(transformation(extent={{-84,-4},{-76,4}})));
 
-  replaceable partialMediaConnector port_mediaLibraryB(final no_components=
-        no_components) constrainedby partialMediaConnector
+  replaceable PartialMediaConnector port_mediaLibraryB(final no_components=
+        no_components) constrainedby PartialMediaConnector
     "Port of media library B" annotation (Dialog(tab="General", group=
           "Connectors"), Placement(transformation(extent={{76,4},{84,-4}})));
 
@@ -180,4 +179,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialConverter;
+end PartialConverter;

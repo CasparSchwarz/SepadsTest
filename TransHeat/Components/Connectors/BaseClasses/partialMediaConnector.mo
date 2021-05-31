@@ -1,5 +1,6 @@
 within TransHeat.Components.Connectors.BaseClasses;
-partial connector partialMediaConnector "Base model for all media ports"
+partial connector PartialMediaConnector
+  "Base model for all media ports"
 
   //
   // Definition of parameters
@@ -34,6 +35,9 @@ public
   stream Modelica.SIunits.MassFraction xi_outflow[no_components - 1]
     "Independent mass fractions m_i/m close to the connection point if m_flow < 0";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -82,4 +86,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMediaConnector;
+end PartialMediaConnector;

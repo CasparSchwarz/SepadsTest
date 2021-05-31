@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function TothIsotherm_inverse
   "Inverse of Toth isotherm"
-  extends BaseClasses.partialSurfaceFunction_inverse;
+  extends BaseClasses.PartialSurfaceFunction_inverse;
 
   //
   // Definition of outputs

@@ -2,7 +2,7 @@ within TransHeat.Components.Cells.ModelicaMediaLibrary;
 model SingleVLEWPairCell
   "Model of a homogenoeus working pair cell describing single-component adsorption
   and using a VLE fluid"
-  extends BaseClasses.partialSingleWPairCell(
+  extends BaseClasses.PartialSingleWPairCell(
     final type_Media=Internals.Types.MediaModel.Modelica_VLE,
     redeclare replaceable model SingleWPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy,

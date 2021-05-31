@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid;
 model ConstantAlphaA
   "Liquid heat exchanger | Constant alphaA for each cell"
-  extends BaseClasses.partialHeatTransferCoefficient(
+  extends HeatTransfers.BaseClasses.PartialExternalHeatTransferCoefficientLiquidTube(
       final calc_propertyRecord = false);
 
   //
@@ -15,6 +15,9 @@ equation
   alphaA = constantAlphaA/no_cells_liquid
     "Correct value according to discretization number";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

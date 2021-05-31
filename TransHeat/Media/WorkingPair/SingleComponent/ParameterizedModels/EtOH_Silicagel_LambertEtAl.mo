@@ -2,7 +2,7 @@ within TransHeat.Media.WorkingPair.SingleComponent.ParameterizedModels;
 partial model EtOH_Silicagel_LambertEtAl
   "EtOH / Silicagel, measured by Lambrecht et al. (1931) and fitted by
    Postweiler (2020)"
-  extends BaseClasses.partialSingleWPair_Surface(
+  extends BaseClasses.PartialSingleWPair_Surface(
     final M_adsorpt = 0.04606844,
     final no_coefficients = 3,
     redeclare final function func_x_pT =
@@ -49,6 +49,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

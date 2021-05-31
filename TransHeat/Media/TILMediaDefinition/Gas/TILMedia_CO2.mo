@@ -6,6 +6,10 @@ record TILMedia_CO2 "CO2 media model for TIL media"
     final gasNames={"TILMediaXTR.CARBON_DIOXIDE"},
     final condensingIndex=0,
     final mixingRatio_propertyCalculation={1});
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

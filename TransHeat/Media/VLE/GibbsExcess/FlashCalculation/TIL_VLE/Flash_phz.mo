@@ -1,7 +1,7 @@
 within TransHeat.Media.VLE.GibbsExcess.FlashCalculation.TIL_VLE;
 model Flash_phz
   "Model performing flash calculation based on states p, h_m, and z_m"
-  extends BaseClasses.partialFlash_N2_TIL_VLE;
+  extends BaseClasses.PartialFlash_N2_TIL_VLE;
 
   //
   // Definition of inputs

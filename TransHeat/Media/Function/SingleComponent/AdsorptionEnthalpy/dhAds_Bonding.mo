@@ -22,6 +22,9 @@ algorithm
   dh_ads := h_sorptive - h_adsorpt
    "Calculation of adsorption enthalpy";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(info="<html>
 <p>
 A short introduction.

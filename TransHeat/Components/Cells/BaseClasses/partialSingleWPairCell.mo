@@ -1,7 +1,7 @@
 within TransHeat.Components.Cells.BaseClasses;
-partial model partialSingleWPairCell
+partial model PartialSingleWPairCell
   "Base model for all working pair cells describing single-component adsorption"
-  extends partialWorkingPairCell(
+  extends PartialWorkingPairCell(
     redeclare final model WorkingPair = SingleWPair);
 
   //
@@ -13,9 +13,9 @@ partial model partialSingleWPairCell
                 HideResult=true);
 
   replaceable model SingleWPair =
-    Media.WorkingPair.SingleComponent.BaseClasses.partialSingleWPair
+    Media.WorkingPair.SingleComponent.BaseClasses.PartialSingleWPair
     constrainedby
-    Media.WorkingPair.SingleComponent.BaseClasses.partialSingleWPair(
+    Media.WorkingPair.SingleComponent.BaseClasses.PartialSingleWPair(
       final T_adsorpt=T,
       final p_adsorpt=p,
       final x_adsorpt=x)
@@ -58,17 +58,16 @@ partial model partialSingleWPairCell
   //
   // Definition of ports
   //
-  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_a(
     final no_components=no_components,
     m_flow(start = m_flowInitial))
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_B] port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[nPorts_B] port_b(
     each final no_components=no_components,
     each m_flow(start = -m_flowInitial))
     "Outlet fluid port at design direction"
     annotation (Placement(transformation(extent={{42,-10},{62,10}})));
-
 
 initial equation
   if type_massBalance ==
@@ -154,6 +153,9 @@ equation
       "Transient mass balance with loading as differential state";
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -212,4 +214,4 @@ xxx
 <li>Lanzerath, F.; Bau, U.; Seiler, J.; Bardow, A. Optimal design of adsorption chillers based on a validated dynamic object-oriented model. Science and Technology for the Built Environment, 2015, 21(3), 248-257. </li>
 </ul>
 </html>"));
-end partialSingleWPairCell;
+end PartialSingleWPairCell;

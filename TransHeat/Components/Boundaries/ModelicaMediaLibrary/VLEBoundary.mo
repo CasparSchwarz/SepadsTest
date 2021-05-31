@@ -1,7 +1,7 @@
 within TransHeat.Components.Boundaries.ModelicaMediaLibrary;
 model VLEBoundary
   "Boundary model for a VLE medium of the Modelica.Media library"
-  extends BaseClasses.partialMediaLibraryBoundary(
+  extends BaseClasses.PartialMediaLibraryBoundary(
     redeclare final Connectors.ModelicaMediaLibrary.VLEPort_a port(
       final no_components=no_components,
       redeclare final package Medium=Medium),

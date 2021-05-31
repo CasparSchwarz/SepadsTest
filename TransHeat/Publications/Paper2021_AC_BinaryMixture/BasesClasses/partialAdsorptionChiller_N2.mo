@@ -1,7 +1,7 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.BasesClasses;
-partial model partialAdsorptionChiller_N2
+partial model PartialAdsorptionChiller_N2
   "Base model for all two-bed adsorption chillers based on binary-component adsorption"
-  extends partialAdsorptionChiller(redeclare
+  extends PartialAdsorptionChiller(redeclare
       Applications.AdsorptionChiller.TILMediaLibrary.TwoBedAdsorptionChiller_N2
       adsorptionChiller(
       final no_components_VLE=2,
@@ -23,26 +23,22 @@ partial model partialAdsorptionChiller_N2
           dx_adsorpt=1e-6),
       final is_individualFlapValve=false,
       redeclare final model MassTransfer_evaporator_comp1 =
-          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-          (
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
           D=D_ads_comp1),
       redeclare final model MassTransfer_evaporator_comp2 =
-          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-          (
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
           D=D_ads_comp2),
       redeclare final model MassTransfer_condenser_comp1 =
-          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-          (
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
           D=D_des_comp1),
       redeclare final model MassTransfer_condenser_comp2 =
-          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-          (
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
           D=D_des_comp2),
@@ -131,6 +127,10 @@ equation
       points={{30,4.8},{34,4.8},{34,4},{40,4},{40,10},{60,10}},
       color={28,108,200},
       thickness=1));
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -179,4 +179,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialAdsorptionChiller_N2;
+end PartialAdsorptionChiller_N2;

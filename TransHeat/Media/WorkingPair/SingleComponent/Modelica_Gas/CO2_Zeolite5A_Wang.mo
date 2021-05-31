@@ -14,6 +14,9 @@ model CO2_Zeolite5A_Wang
         Modelica.Media.IdealGases.SingleGases.CO2),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,6 +1,5 @@
 within TransHeat.Components.Cells.BaseClasses;
-partial model partialWorkingPairCell
-  "Base model for all working pair cells"
+partial model PartialWorkingPairCell "Base model for all working pair cells"
 
   //
   // Definition of general parameters
@@ -17,8 +16,8 @@ partial model partialWorkingPairCell
                 HideResult=true);
 
   replaceable model WorkingPair =
-    Media.WorkingPair.BaseClasses.partialWorkingPair
-    constrainedby Media.WorkingPair.BaseClasses.partialWorkingPair
+    Media.WorkingPair.BaseClasses.PartialWorkingPair
+    constrainedby Media.WorkingPair.BaseClasses.PartialWorkingPair
     "Working pair model"
     annotation (Dialog(tab="General",group="Working Pair"),
                 choicesAllMatching = true,
@@ -242,4 +241,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialWorkingPairCell;
+end PartialWorkingPairCell;

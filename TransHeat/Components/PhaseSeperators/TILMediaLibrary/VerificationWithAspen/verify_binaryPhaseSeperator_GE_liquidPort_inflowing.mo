@@ -2,7 +2,7 @@ within TransHeat.Components.PhaseSeperators.TILMediaLibrary.VerificationWithAspe
 model verify_binaryPhaseSeperator_GE_liquidPort_inflowing
   "Model to compare results for inflowing liquid of phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m"
   extends
-    TILMediaLibrary.Tester.test_binaryPhaseSeperator_GE_liquidPort_inflowing(
+    Tester.TestBinaryPhaseSeperator_GE_liquidPort_inflowing(
     v_m_start=0.000100255, u_m_start=5003);
 
   //

@@ -16,6 +16,10 @@ record WallCell
 
   parameter Modelica.SIunits.Volume volume = crossSectionalArea*length_WE
     "Volume of wall cell (e.g., used for calculation of mass)";
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

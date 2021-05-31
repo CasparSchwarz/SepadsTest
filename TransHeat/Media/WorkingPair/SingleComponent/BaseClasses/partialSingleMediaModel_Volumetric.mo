@@ -1,9 +1,8 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialSingleMediaModel_Volumetric
-  "Base model for all models calculating fluid properties required by 
+partial model PartialSingleMediaModel_Volumetric "Base model for all models calculating fluid properties required by 
    adsorption equilibrium models of single component adsorption based on the 
    volumetric approach"
-  extends partialSingleMediaModel(
+  extends PartialSingleMediaModel(
     type_SpecEnthalpyAdsorpt=
       Internals.Types.SpecificEnthalpyAdsorpt.BondEnthalpy,
     type_AdsorptionEnthalpy= if (type_SpecEnthalpyAdsorpt==
@@ -167,4 +166,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSingleMediaModel_Volumetric;
+end PartialSingleMediaModel_Volumetric;

@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialSingleWPair
+partial model PartialSingleWPair
   "Base model for all working pairs models describing single component adsorption"
-  extends WorkingPair.BaseClasses.partialWorkingPair(
+  extends TransHeat.Media.WorkingPair.BaseClasses.PartialWorkingPair(
     final type_WPair=Internals.Types.WPairModel.SingleAdsorption);
 
   //
@@ -19,7 +19,6 @@ protected
     annotation (Dialog(tab = "General", group = "Adsorpt"),
                 Evaluate=true,
                 HideResult=true);
-
 
 public
   parameter Modelica.SIunits.SpecificHeatCapacity cp_adsorpt_fixed = 4180
@@ -202,4 +201,4 @@ or empirical validation.
 <li>N&uacute;&ntilde;ez, T. Charakterisierung und Bewertung von Adsorbentien f&uuml;r W&auml;rmetransformationsanwendungen. PhD Thesis. Freiburg, 2001. </li>
 </ul>
 </html>"));
-end partialSingleWPair;
+end PartialSingleWPair;

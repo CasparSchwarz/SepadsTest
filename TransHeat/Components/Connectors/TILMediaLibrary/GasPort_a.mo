@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.TILMediaLibrary;
 connector GasPort_a
   "Connector for gas media basend on the Modelica.Media library at design inlet"
-  extends BaseClasses.partialMediaConnector_TIL_Gas;
+  extends BaseClasses.PartialMediaConnector_TIL_Gas;
 
   //
   // Annotations

@@ -1,7 +1,7 @@
 within TransHeat.Components.Boundaries.TILMediaLibrary;
 model GasBoundary
   "Boundary model for a gas medium of the TILMedia library"
-  extends BaseClasses.partialMediaLibraryBoundary(
+  extends BaseClasses.PartialMediaLibraryBoundary(
     redeclare final Connectors.TILMediaLibrary.GasPort_a port(
       final no_components=no_components,
       final gasType=Medium),

@@ -1,8 +1,7 @@
 within TransHeat.Applications.BasesClasses;
-partial model partialOneBedSystem_N1_ModelicaMediaLibrary
-  "Base model for all one-bed adsorption systems based on single component
+partial model PartialOneBedSystem_N1_ModelicaMediaLibrary "Base model for all one-bed adsorption systems based on single component
   adsorption and the Modelica.Media library"
-  extends BasesClasses.partialOneBedSystem_N1(
+  extends PartialOneBedSystem_N1(
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
         type_isotherm=Internals.Types.Isotherm.Inverse),
@@ -12,6 +11,7 @@ partial model partialOneBedSystem_N1_ModelicaMediaLibrary
         redeclare final package VLE_Medium = Medium_VLE,
         redeclare final package Liquid_Medium = Medium_cond_Liquid,
         redeclare final model Solid = Solid_cond,
+      redeclare final model SolidCasing = SolidCasing_cond,
         final TInitial_VLE=TInitial_cond_VLE,
         final rhoInitial_VLE=rhoInitial_cond_VLE,
       nPorts_Vapor=1),
@@ -21,6 +21,7 @@ partial model partialOneBedSystem_N1_ModelicaMediaLibrary
         redeclare final package VLE_Medium = Medium_VLE,
         redeclare final package Liquid_Medium = Medium_evap_Liquid,
         redeclare final model Solid = Solid_evap,
+      redeclare final model SolidCasing = SolidCasing_evap,
         final TInitial_VLE=TInitial_evap_VLE,
         final rhoInitial_VLE=rhoInitial_evap_VLE,
       nPorts_Vapor=1),
@@ -38,7 +39,8 @@ partial model partialOneBedSystem_N1_ModelicaMediaLibrary
         final pStart_WPair=pStart_WPair,
         redeclare final package Medium_VLE = Medium_VLE,
         redeclare final package Medium_Liquid = Medium_ads_Liquid,
-        redeclare final model Solid = Solid_ads),
+        redeclare final model Solid = Solid_ads,
+      redeclare final model SolidCasing = SolidCasing_ads),
     redeclare
       Components.Valves.ModelicaMediaLibrary.VLEvalve_constantFillingLevel
       returnValve(redeclare final package Medium = Medium_VLE),
@@ -91,25 +93,52 @@ partial model partialOneBedSystem_N1_ModelicaMediaLibrary
                 Hide=true);
   replaceable model Solid_evap =
     Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Copper
-    constrainedby Media.SolidMediaDefinition.BaseClasses.partialSolidMedia
-    "Solid media"
-    annotation (Dialog(tab = "Media", group = "Media Model "),
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of tubes"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
   replaceable model Solid_cond =
     Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Copper
-    constrainedby Media.SolidMediaDefinition.BaseClasses.partialSolidMedia
-    "Solid media"
-    annotation (Dialog(tab = "Media", group = "Media Model "),
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of tubes"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
   replaceable model Solid_ads =
     Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
-    constrainedby Media.SolidMediaDefinition.BaseClasses.partialSolidMedia
-    "Solid media"
-    annotation (Dialog(tab = "Media", group = "Media Model "),
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of tubes"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model SolidCasing_evap =
+    Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_evap),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model SolidCasing_cond =
+    Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_cond),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model SolidCasing_ads =
+    Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing_ads),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -129,6 +158,9 @@ equation
       color={0,140,72},
       thickness=1));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -177,4 +209,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialOneBedSystem_N1_ModelicaMediaLibrary;
+end PartialOneBedSystem_N1_ModelicaMediaLibrary;

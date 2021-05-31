@@ -1,7 +1,7 @@
 within TransHeat.Components.Cells.BaseClasses;
-partial model partialMultiWPairCell
+partial model PartialMultiWPairCell
   "Base model for all working pair cells describing multi-component adsorption"
-  extends partialWorkingPairCell(
+  extends PartialWorkingPairCell(
     no_components = 2,
     redeclare final model WorkingPair = MultiWPair);
 
@@ -9,9 +9,9 @@ partial model partialMultiWPairCell
   // Definition of general parameters
   //
   replaceable model MultiWPair =
-    Media.WorkingPair.MultiComponent.BaseClasses.partialMultiWPair
+    Media.WorkingPair.MultiComponent.BaseClasses.PartialMultiWPair
     constrainedby
-    Media.WorkingPair.MultiComponent.BaseClasses.partialMultiWPair(
+    Media.WorkingPair.MultiComponent.BaseClasses.PartialMultiWPair(
       final T_adsorpt=T,
       final p_adsorpt=p,
       final x_adsorpt=x)
@@ -57,12 +57,12 @@ partial model partialMultiWPairCell
   //
   // Definition of ports
   //
-  replaceable Connectors.BaseClasses.partialMediaConnector[no_components] port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[no_components] port_a(
     each final no_components=1,
     m_flow(start = m_flowInitial))
     "Inlet fluid ports at design direction"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector[no_components] port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[no_components] port_b(
     each final no_components=1,
     m_flow(start = -m_flowInitial))
     "Outlet fluid ports at design direction"
@@ -154,6 +154,9 @@ equation
       "Transient mass balance with loading as differential state";
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -202,4 +205,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialMultiWPairCell;
+end PartialMultiWPairCell;

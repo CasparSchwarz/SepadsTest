@@ -2,7 +2,7 @@ within TransHeat.Media.Function.MultiComponent.AdsorptionEnthalpy;
 function dhAds_ClausiusClapeyron
   "Function that calculates adsorption enthalpy using Clausius-Clapeyron
   approach for an abitrary  mixture"
-  extends BaseClasses.partial_dhAds_ClausiusClapeyron;
+  extends BaseClasses.Partial_dhAds_ClausiusClapeyron;
 
   //
   // Definition of variables

@@ -2,7 +2,7 @@ within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.MUSCOD.ModelicaMedia
 model IdealHeatTransformer_FHP
   "Ideal, one-bed adsorption heat transformer models used to optimize the 
   flex-hand Pareto Frontier and based on the Modelica.Media library"
-  extends BasesClasses.partialIdealHeatTransformer_FHP(
+  extends BasesClasses.PartialIdealHeatTransformer_FHP(
     final h_evp_l=Modelica.Media.Water.WaterIF97_ph.bubbleEnthalpy(
         Modelica.Media.Water.WaterIF97_ph.setSat_T(T_medium)),
     final h_evp_v=Modelica.Media.Water.WaterIF97_ph.dewEnthalpy(
@@ -44,6 +44,9 @@ model IdealHeatTransformer_FHP
       redeclare final model Solid =
           Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

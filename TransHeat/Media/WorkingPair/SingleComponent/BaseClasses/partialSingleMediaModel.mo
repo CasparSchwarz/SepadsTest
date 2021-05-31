@@ -1,8 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialSingleMediaModel
-  "Base model for all models calculating fluid properties required by 
+partial model PartialSingleMediaModel "Base model for all models calculating fluid properties required by 
   adsorption equilibrium models of single component adsorption"
-  extends WorkingPair.BaseClasses.partialMediaModel;
+  extends TransHeat.Media.WorkingPair.BaseClasses.PartialMediaModel;
 
   //
   // Definition of parameters
@@ -64,6 +63,9 @@ equation
   connect(cp_adsorpt, cp_adsorpt_dummy);
   connect(cp_adsorpt, cp_adsorpt_constant);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -108,4 +110,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSingleMediaModel;
+end PartialSingleMediaModel;

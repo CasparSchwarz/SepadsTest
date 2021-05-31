@@ -30,7 +30,7 @@ model VLEPressures_N2_Tx
 
   replaceable model ActivityModel =
     Wilson.ParametrizedModels.AspenApproach_WaterEthanol
-    constrainedby BaseClasses.partialActivityModel
+    constrainedby BaseClasses.PartialActivityModel
     "Model to calculate activity coefficients"
     annotation(Dialog(tab="General", group="Vapor-Liquid-Equilibrium"),
                __Dymola_choicesAllMatching=true,

@@ -20,6 +20,9 @@ equation
     TransHeat.Internals.Numerics.squareFunction_noEvent(m_flow, 1e-4)
     "Correct zeta according to number of cells";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

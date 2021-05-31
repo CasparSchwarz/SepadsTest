@@ -14,6 +14,9 @@ model H2O_Zeolite5A_Wang
           Modelica.Media.IdealGases.SingleGases.H2O),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

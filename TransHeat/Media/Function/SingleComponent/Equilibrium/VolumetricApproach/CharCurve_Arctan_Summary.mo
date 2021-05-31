@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.VolumetricApproach;
 model CharCurve_Arctan_Summary
   "Summary of functions using arctan-approach"
-  extends BaseClasses.partialCharCurve_Summary;
+  extends BaseClasses.PartialCharCurve_Summary;
 
 equation
   //
@@ -33,6 +33,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

@@ -1,7 +1,7 @@
 within TransHeat.Components.ClosedAdsorbers.ModelicaMediaLibrary;
 model ClosedAdsorber
   "Closed adsorber model based on the Modelica.Media library"
-  extends BaseClasses.partialAdsorber_N1(
+  extends BaseClasses.PartialAdsorber_N1(
     redeclare replaceable model WorkingPair =
       Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
         type_isotherm=Internals.Types.Isotherm.Inverse),
@@ -32,36 +32,39 @@ model ClosedAdsorber
       Fittings.SplitterJunctions.ModelicaMediaLibrary.VLESplitterJunction
       splitterJunction_condenser(
         redeclare each final package Medium = Medium_VLE),
-    redeclare MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion
+    redeclare MassTransfers.ModelicaMediaLibrary.MassTransfer_VLE_dx
       massTransfer_evap_to_WPair(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortA,
-        redeclare each model MassTransfer_dx = MassTransfer_evaporator,
-        redeclare each final model WorkingPair = WorkingPair,
-        redeclare each final package Medium = Medium_VLE,
-        final T_B_theoEqu=WPairCell.T,
-        final x_B_act=WPairCell.x),
-    redeclare MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion
+      redeclare each model MassTransfer_dx = MassTransfer_evaporator,
+      redeclare each final model WorkingPair = WorkingPair,
+      redeclare each final package Medium = Medium_VLE,
+      final T_B_theoEqu=WPairCell.T,
+      final x_B_act=WPairCell.x),
+    redeclare MassTransfers.ModelicaMediaLibrary.MassTransfer_VLE_dx
       massTransfer_massRecovery(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.ActualInlet,
-        redeclare each final model MassTransfer_dx = MassTransfer_massRecovery,
+      redeclare each final model MassTransfer_dx = MassTransfer_massRecovery,
       redeclare each final model WorkingPair = WorkingPair,
-        redeclare each final package Medium = Medium_VLE,
-        final T_B_theoEqu=WPairCell.T,
-        final x_B_act=WPairCell.x),
-    redeclare MassTransfers.ModelicaMediaLibrary.VLEMassTransferDiffusion
+      redeclare each final package Medium = Medium_VLE,
+      final T_B_theoEqu=WPairCell.T,
+      final x_B_act=WPairCell.x),
+    redeclare MassTransfers.ModelicaMediaLibrary.MassTransfer_VLE_dx
       massTransfer_cond_to_WPair(
       each propertiesPosition=TransHeat.Internals.Types.PositionProperties.PortB,
-        redeclare each final model MassTransfer_dx = MassTransfer_condenser,
+      redeclare each final model MassTransfer_dx = MassTransfer_condenser,
       redeclare each final model WorkingPair = WorkingPair,
-        redeclare each final package Medium = Medium_VLE,
-        final T_B_theoEqu=WPairCell.T,
-        final x_B_act=WPairCell.x),
+      redeclare each final package Medium = Medium_VLE,
+      final T_B_theoEqu=WPairCell.T,
+      final x_B_act=WPairCell.x),
     redeclare
       Fittings.SplitterJunctions.ModelicaMediaLibrary.VLESplitterJunction
       splitterJunction_massRecovery(
         redeclare each final package Medium = Medium_VLE),
     redeclare Connectors.ModelicaMediaLibrary.VLEPort_a VLE_massRecovery(
-        redeclare final package Medium = Medium_VLE));
+        redeclare final package Medium = Medium_VLE),
+    heatTransfer_CasingPhaseSeperator(final n_B=no_cells_sorbent),
+    redeclare Cells.ModelicaMediaLibrary.WallCell casing(
+        redeclare final model Solid = SolidCasing));
 
   //
   // Definition of parameters describing the medium
@@ -83,9 +86,18 @@ model ClosedAdsorber
                 Hide=true);
   replaceable model Solid =
     Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
-    constrainedby Media.SolidMediaDefinition.BaseClasses.partialSolidMedia
-    "Solid media"
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of tubes"
     annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+  replaceable model SolidCasing =
+    Media.SolidMediaDefinition.SimpleSolidMediaDefinition.Aluminium
+    constrainedby Media.SolidMediaDefinition.BaseClasses.PartialSolidMedia
+    "Solid media of casing"
+    annotation (Dialog(tab = "Media", group = "Media Model",
+                enable = use_casing),
                 choicesAllMatching=true,
                 Evaluate=true,
                 Hide=true);
@@ -131,7 +143,15 @@ equation
   connect(massTransfer_massRecovery.port_b,  WPairCell.port_b[2])
     annotation (Line(points={{-50,-40},{-50,-26},{0,-26},{0,-10.4}},color={0,140,72},
       thickness=1));
+  connect(heatTransfer_CasingPhaseSeperator.heatPort_b, WPairCell.heatPort_b)
+    annotation (Line(
+      points={{-50,0},{-12,0}},
+      color={238,46,47},
+      thickness=1));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

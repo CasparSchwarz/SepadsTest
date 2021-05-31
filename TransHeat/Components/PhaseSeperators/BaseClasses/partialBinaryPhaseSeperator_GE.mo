@@ -1,7 +1,7 @@
 within TransHeat.Components.PhaseSeperators.BaseClasses;
-partial model partialBinaryPhaseSeperator_GE
+partial model PartialBinaryPhaseSeperator_GE
   "Base model for all phase seperator models of binary mixtures using GE-models"
-  extends partialPhaseSeperator(
+  extends PartialPhaseSeperator(
     p(start=pInitial),
     T(start=TInitial),
     no_components = 2,
@@ -31,17 +31,17 @@ partial model partialBinaryPhaseSeperator_GE
                 HideResult = true);
 
   replaceable model ActivityModel =
-    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
+    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.PartialActivityModel
     constrainedby
-    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
+    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.PartialActivityModel
     "Activity model"
     annotation (Dialog(tab="Media", group="VLE Model"),
                 choicesAllMatching=true,
                 Evaluate = true,
                 HideResult = true);
   replaceable model FlashCalculation =
-    Media.VLE.BaseClasses.partialFlash
-    constrainedby Media.VLE.BaseClasses.partialFlash
+    Media.VLE.BaseClasses.PartialFlash
+    constrainedby Media.VLE.BaseClasses.PartialFlash
     "Flash model (i.e., defining idenpendent states)"
     annotation (Dialog(tab="Media", group="VLE Model"),
                 choicesAllMatching=true,
@@ -163,12 +163,12 @@ protected
   // Definition of ports
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_Vapor_comp1]
+  replaceable Connectors.BaseClasses.PartialMediaConnector[nPorts_Vapor_comp1]
     vaporPorts_comp1(each final no_components=1)
     "Individual vapor ports for component 1"
     annotation (Placement(transformation(extent={{-40,78},{-20,98}}),
                 iconTransformation(extent={{-40,78},{-20,98}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_Vapor_comp2]
+  replaceable Connectors.BaseClasses.PartialMediaConnector[nPorts_Vapor_comp2]
     vaporPorts_comp2(each final no_components=1)
     "Individual vapor ports for component 2"
     annotation (Placement(transformation(extent={{20,78},{40,98}}),
@@ -586,4 +586,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialBinaryPhaseSeperator_GE;
+end PartialBinaryPhaseSeperator_GE;

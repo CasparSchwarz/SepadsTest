@@ -17,7 +17,7 @@ model WallCell
   //
   // Extensions
   //
-  extends BaseClasses.partialWallCell;
+  extends BaseClasses.PartialWallCell;
 
   //
   // Instanziation of models
@@ -40,6 +40,9 @@ equation
   lambda = solid.lambda
     "Thermal conductivity of wall cell";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

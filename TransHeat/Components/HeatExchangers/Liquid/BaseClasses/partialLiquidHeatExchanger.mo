@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.Liquid.BaseClasses;
-partial model partialLiquidHeatExchanger
+partial model PartialLiquidHeatExchanger
   "Base model of liquid heat exchangers allowing for variable discretization"
-  extends HeatExchangers.BaseClasses.partialHeatExchanger(
+  extends TransHeat.Components.HeatExchangers.BaseClasses.PartialHeatExchanger(
     final pInitial=pInitial_liquidCell_1);
 
   //
@@ -33,79 +33,79 @@ partial model partialLiquidHeatExchanger
                 HideResult = true);
 
   replaceable model HeatTransferModel_TubeSide =
-    TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+    TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.ConstantAlphaA
     constrainedby
-    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.partialHeatTransferCoefficient
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialExternalHeatTransferCoefficientLiquidTube
     "Heat transfer model for heat transfer coefficient betwenn liquid and wall
      cells"
     annotation (Dialog(tab = "General", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlpha
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.ConstantAlpha
                           "Liquid heat exchanger | Constant alpha for each cell"),
                         choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.ConstantAlphaA
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.ConstantAlphaA
                           "Liquid heat exchanger | Constant alphaA for each cell"),
                         choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
                           "Liquid heat exchanger | Sieder-Tate correlation"),
                         choice(redeclare model HeatTransferModel_TubeSide =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+            TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.Schmidt
                           "Liquid heat exchanger | Schmidt-Korrelation")),
                 Evaluate=true,
                 HideResult = true);
 
   replaceable model HeatTransferModel_NS =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.partialWallHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalWallHeatTransfer
     "Heat transfer model for north-south direction of wall"
     annotation (Dialog(tab = "General", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_NS =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")),
                 Evaluate=true,
                 HideResult = true);
 
   replaceable model HeatTransferModel_WE =
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
     constrainedby
-    TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.BaseClasses.partialWallHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalWallHeatTransfer
      "Heat transder model for west-east direction of wall"
     annotation (Dialog(tab = "General", group = "Heat Transfer"),
                 choices(choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
                          "Wall cell | Constant heat transfer resistance of cell"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaPlain_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaPlain_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for plain heat flow"),
                        choice(redeclare model HeatTransferModel_WE =
-            TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
                          "Wall cell | Geometry-based heat transfer coefficient for circular heat flow")),
                 Evaluate=true,
                 HideResult = true);
 
   replaceable model PressureDropModel =
-    TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+    TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop
                                                      constrainedby
-    TransHeat.Components.HeatExchangers.TransportPhenomena.BaseClasses.PartialPressureDrop
+    TransHeat.Components.Fittings.HydraulicResistors.BaseClasses.PartialPressureDropLiquidTubes
     "Pressure drop model"
     annotation (Dialog(tab="General", group="Pressure Drop"),
                 Evaluate=true,
                 HideResult = true,
                 choices(choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop
+            TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop
                           "Liquid heat exchanger | Zero pressure drop (i.e, 0 Pa)"),
                         choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ConstantZeta
+            TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ConstantZeta
                           "Liquid heat exchanger | Constant resistance for each cell (i.e., zeta)"),
                         choice(redeclare model PressureDropModel =
-            TransHeat.Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.Konakov
+            TransHeat.Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.Konakov
                           "Liquid heat exchanger | Konakov correlation")));
 
   //
@@ -186,7 +186,7 @@ protected
   // Definition of models
   //
 public
-  replaceable Cells.BaseClasses.partialWallCell[no_cells_wall] wallCells(
+  replaceable Cells.BaseClasses.PartialWallCell[no_cells_wall] wallCells(
     final cellGeometry(
       final length_WE=heatExchangerGeometry.length*dl_wall,
       final length_NS=heatExchangerGeometry.length_heatTransfer*dl_wall,
@@ -200,12 +200,14 @@ public
     "Discretized wall of liquid heat exchanger"
     annotation (Placement(transformation(extent={{-6,20},{6,32}})));
 
-  replaceable Cells.BaseClasses.partialFluidCell[no_cells_liquid] liquidCellls(
+  replaceable Cells.BaseClasses.PartialLiquidVLECell[no_cells_liquid]
+    liquidCellls(
     final cellGeometry(
       each final hydraulicDiameter=heatExchangerGeometry.d_inner,
       final length=heatExchangerGeometry.length*dl_liquid,
       each final hydraulicCrossSectionalArea=heatExchangerGeometry.innerCrossSectionalArea,
-      final heatTransferArea=heatExchangerGeometry.innerHeatTransferArea*dl_liquid,
+      final heatTransferArea=heatExchangerGeometry.innerHeatTransferArea*
+          dl_liquid,
       final volume=heatExchangerGeometry.innerVolume*dl_liquid,
       each final nParallelHydraulicFlows=heatExchangerGeometry.nParallelTubes),
     each final no_components=no_components,
@@ -241,43 +243,50 @@ public
     annotation (Placement(transformation(extent={{6,2},{-6,-2}},
                 rotation=270, origin={0,8})));
 
-  replaceable partialHydraulicResistor hydraulicResistor_portA(
-    final no_cells_liquid=no_cells_liquid,
-    redeclare final model PressureDropModel = PressureDropModel,
+  replaceable Fittings.HydraulicResistors.BaseClasses.PartialHydraulicResistorLiquidTubes
+    hydraulicResistor_portA(
+    final no_cells=no_cells_liquid,
+    redeclare final model PressureDropModelLiquid = PressureDropModel,
     final cellGeometry(
-      final roughness = heatExchangerGeometry.roughness,
+      final roughness=heatExchangerGeometry.roughness,
       final d_inner=heatExchangerGeometry.d_inner,
       final length=heatExchangerGeometry.length*dl_liquid[1]/2,
-      final length_heatTransfer=heatExchangerGeometry.length_heatTransfer*dl_liquid[1]/2,
+      final length_heatTransfer=heatExchangerGeometry.length_heatTransfer*
+          dl_liquid[1]/2,
       final innerCrossSectionalArea=heatExchangerGeometry.innerCrossSectionalArea,
-      final innerHeatTransferArea=heatExchangerGeometry.innerHeatTransferArea*dl_liquid[1]/2))
-    "Hydraulic resistor at port A: 1/2 + dp_cell"
+      final innerHeatTransferArea=heatExchangerGeometry.innerHeatTransferArea*
+          dl_liquid[1]/2)) "Hydraulic resistor at port A: 1/2 + dp_cell"
     annotation (Placement(transformation(extent={{-60,-6},{-40,-14}})));
 
-  replaceable partialHydraulicResistor[no_cells_liquid-1] hydraulicResistors(
-    each final no_cells_liquid=no_cells_liquid,
-    redeclare each final model PressureDropModel = PressureDropModel,
+  replaceable Fittings.HydraulicResistors.BaseClasses.PartialHydraulicResistorLiquidTubes[
+    no_cells_liquid - 1] hydraulicResistors(
+    each final no_cells=no_cells_liquid,
+    redeclare each final model PressureDropModelLiquid = PressureDropModel,
     final cellGeometry(
-      each final roughness = heatExchangerGeometry.roughness,
+      each final roughness=heatExchangerGeometry.roughness,
       each final d_inner=heatExchangerGeometry.d_inner,
-      final length=heatExchangerGeometry.length*dl_liquid[1:no_cells_liquid-1],
-      final length_heatTransfer=heatExchangerGeometry.length_heatTransfer*dl_liquid[1:no_cells_liquid-1],
+      final length=heatExchangerGeometry.length*dl_liquid[1:no_cells_liquid - 1],
+      final length_heatTransfer=heatExchangerGeometry.length_heatTransfer*
+          dl_liquid[1:no_cells_liquid - 1],
       each final innerCrossSectionalArea=heatExchangerGeometry.innerCrossSectionalArea,
-      final innerHeatTransferArea=heatExchangerGeometry.innerHeatTransferArea*dl_liquid[1:no_cells_liquid-1]))
+      final innerHeatTransferArea=heatExchangerGeometry.innerHeatTransferArea*
+          dl_liquid[1:no_cells_liquid - 1]))
     "Hydraulic resistors between liquid cells"
     annotation (Placement(transformation(extent={{10,-26},{-10,-34}})));
 
-  replaceable partialHydraulicResistor hydraulicResistor_portB(
-    final no_cells_liquid=no_cells_liquid,
-    redeclare final model PressureDropModel =  PressureDropModel,
+  replaceable Fittings.HydraulicResistors.BaseClasses.PartialHydraulicResistorLiquidTubes
+    hydraulicResistor_portB(
+    final no_cells=no_cells_liquid,
+    redeclare final model PressureDropModelLiquid = PressureDropModel,
     final cellGeometry(
-      final roughness = heatExchangerGeometry.roughness,
+      final roughness=heatExchangerGeometry.roughness,
       final d_inner=heatExchangerGeometry.d_inner,
       final length=heatExchangerGeometry.length*dl_liquid[1]/2,
-      final length_heatTransfer=heatExchangerGeometry.length_heatTransfer*dl_liquid[1]/2,
+      final length_heatTransfer=heatExchangerGeometry.length_heatTransfer*
+          dl_liquid[1]/2,
       final innerCrossSectionalArea=heatExchangerGeometry.innerCrossSectionalArea,
-      final innerHeatTransferArea=heatExchangerGeometry.innerHeatTransferArea*dl_liquid[1]/2))
-    "Hydraulic resistor at port B: 1/2 + dp_cell"
+      final innerHeatTransferArea=heatExchangerGeometry.innerHeatTransferArea*
+          dl_liquid[1]/2)) "Hydraulic resistor at port B: 1/2 + dp_cell"
     annotation (Placement(transformation(extent={{40,-6},{60,-14}})));
 
   //
@@ -413,13 +422,12 @@ equation
       points={{0,32},{0,40}},
       color={238,46,47},
       thickness=1));
-
+  connect(heatTransferCoefficient_tubeSide.alphaA, heatTransfers_liquidToWall.alphaA_input)
+    annotation (Line(points={{-7.6,8},{-2,8}}, color={0,0,127}));
 
   //
   // Annotations
   //
-  connect(heatTransferCoefficient_tubeSide.alphaA, heatTransfers_liquidToWall.alphaA_input)
-    annotation (Line(points={{-7.6,8},{-2,8}}, color={0,0,127}));
   annotation (Icon(graphics={
         Rectangle(
           extent={{-100,40},{100,-40}},
@@ -494,4 +502,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialLiquidHeatExchanger;
+end PartialLiquidHeatExchanger;

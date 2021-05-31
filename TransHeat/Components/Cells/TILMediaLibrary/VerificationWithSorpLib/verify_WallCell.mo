@@ -1,13 +1,15 @@
 within TransHeat.Components.Cells.TILMediaLibrary.VerificationWithSorpLib;
-model verify_WallCell
+model verify_wallCell
   "Compare wall cell with wall cell implemented in original SorpLib"
   extends Modelica.Icons.Example;
   WallCell wallCell_TH(
     balancingWallElement=TransHeat.Internals.Types.BalancingWallElement.NoResistances,
     redeclare model HeatTransferModel_NS =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+        HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (constantR=
+            1e12),
     redeclare model HeatTransferModel_WE =
-        TransportPhenomena.HeatTransfer.Wall.ConstantR (constantR=1e12),
+        HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (constantR=
+            1e12),
     TInitial=323.15) "Wall cell implemented in library TransHeat"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
 
@@ -128,4 +130,4 @@ xxx
 xxx
 </p>
 </html>"));
-end verify_WallCell;
+end verify_wallCell;

@@ -1,7 +1,7 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.BasesClasses;
-partial model partialAdsorptionChiller_N1
+partial model PartialAdsorptionChiller_N1
   "Base model for all two-bed adsorption chillers based on pure component adsorption"
-  extends partialAdsorptionChiller(redeclare
+  extends PartialAdsorptionChiller(redeclare
       Applications.AdsorptionChiller.TILMediaLibrary.TwoBedAdsorptionChiller
       adsorptionChiller(
       final no_components_VLE=1,
@@ -9,14 +9,12 @@ partial model partialAdsorptionChiller_N1
       final no_components_liquid_cond=1,
       final no_components_liquid_ads=1,
       redeclare final model MassTransfer_evaporator =
-          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-          (
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
           D=D_ads_comp1),
       redeclare final model MassTransfer_condenser =
-          Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-          (
+          Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
           m_sorbent=m_sorbent,
           r_sorbent=0.00045,
           D=D_des_comp1),
@@ -100,6 +98,10 @@ equation
       points={{30,4.8},{34,4.8},{34,4},{40,4},{40,10},{60,10}},
       color={28,108,200},
       thickness=1));
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -148,4 +150,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialAdsorptionChiller_N1;
+end PartialAdsorptionChiller_N1;

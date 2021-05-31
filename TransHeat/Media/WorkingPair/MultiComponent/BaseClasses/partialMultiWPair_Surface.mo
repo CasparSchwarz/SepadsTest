@@ -1,8 +1,7 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
-partial model partialMultiWPair_Surface
-  "Base model for all working pairs models describing multi-component 
+partial model PartialMultiWPair_Surface "Base model for all working pairs models describing multi-component 
    adsorption based on surface approach (e.g., Multi-Sips)"
-  extends partialMultiWPair(
+  extends PartialMultiWPair(
     final type_SpecEnthalpyAdsorpt=
       Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy,
     final type_AdsorptionEnthalpy=
@@ -24,7 +23,7 @@ partial model partialMultiWPair_Surface
 
   replaceable function func_multi_x_pyT =
     Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm
-    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction
+    constrainedby Function.MultiComponent.BaseClasses.PartialSurfaceFunction
     "Classical form of multi-component isotherm: Calculates x_adsorpt from 
      p_total, y_i and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -34,7 +33,7 @@ partial model partialMultiWPair_Surface
   replaceable function func_multi_py_xT =
     Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm_inverse
     constrainedby
-    Function.MultiComponent.BaseClasses.partialSurfaceFunction_inverse
+    Function.MultiComponent.BaseClasses.PartialSurfaceFunction_inverse
     "Inverse form of multi-component isotherm: Calculates p_total and y_i from 
      x_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -44,7 +43,7 @@ partial model partialMultiWPair_Surface
 
   replaceable function func_multi_dx_dp_pyT =
     Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdp
-    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction
+    constrainedby Function.MultiComponent.BaseClasses.PartialSurfaceFunction
     "Classical form of multi-component isotherm: Calculates partial derivative 
      of x_adsorpt wrt. p_total from p_total, y_i and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -53,7 +52,7 @@ partial model partialMultiWPair_Surface
                 HideResult = true);
   replaceable function func_multi_dx_dy_pyT =
     Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdy_i
-    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction
+    constrainedby Function.MultiComponent.BaseClasses.PartialSurfaceFunction
     "Classical form of multi-component isotherm: Calculates partial derivative 
      of x_adsorpt wrt. y_i from p_total, y_i and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -62,7 +61,7 @@ partial model partialMultiWPair_Surface
                 HideResult = true);
   replaceable function func_multi_dx_dT_pyT =
     Function.MultiComponent.Equilibrium.SurfaceApproach.SipsIsotherm__dxdT
-    constrainedby Function.MultiComponent.BaseClasses.partialSurfaceFunction_dT
+    constrainedby Function.MultiComponent.BaseClasses.PartialSurfaceFunction_dT
     "Classical form of multi-component isotherm: Calculates partial derivative 
      of x_adsorpt wrt. T_adsorpt from p_total, y_i and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -72,7 +71,7 @@ partial model partialMultiWPair_Surface
 
   replaceable function func_single_dx_dp_pT =
     Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdp
-    constrainedby Function.SingleComponent.BaseClasses.partialSurfaceFunction
+    constrainedby Function.SingleComponent.BaseClasses.PartialSurfaceFunction
     "Classical form of single component isotherms: Calculates partial derivative 
      of x_adsorpt wrt. p_adsorpt from p_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -82,7 +81,7 @@ partial model partialMultiWPair_Surface
   replaceable function func_single_dx_dT_pT =
     Function.SingleComponent.Equilibrium.SurfaceApproach.TothIsotherm__dxdT
     constrainedby
-    Function.SingleComponent.BaseClasses.partialSurfaceFunction_dT
+    Function.SingleComponent.BaseClasses.PartialSurfaceFunction_dT
     "Classical form of single component isotherms: Calculates partial derivative 
      of x_adsorpt wrt. T_adsorpt from p_adsorpt and T_adsorpt"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -90,16 +89,14 @@ partial model partialMultiWPair_Surface
                 Evaluate=true,
                 HideResult = true);
 
-
   replaceable model MediaModel =
-    BaseClasses.partialMultiMediaModel_Surface
-    constrainedby BaseClasses.partialMultiMediaModel_Surface
+    PartialMultiMediaModel_Surface
+    constrainedby PartialMultiMediaModel_Surface
     "Model containing media models to calculate fluid properties required by 
      adsorption equilibrium model"
     annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true);
-
 
   parameter Modelica.SIunits.Pressure p_total_start=100
     "Start value for total equilibrium pressure"
@@ -112,7 +109,6 @@ partial model partialMultiWPair_Surface
     annotation (Dialog(tab = "Initialisation", group = "Start Values",
                 enable = (type_isotherm == Internals.Types.Isotherm.Classical)),
                 HideResult = true);
-
 
   parameter Boolean use_du_avgi_dxj = true
     " = true, if partial derivatives of average internal energies (i.e.,
@@ -190,7 +186,6 @@ protected
     "Mole fractions of independent components in vapor or gas phase"
     annotation (HideResult = true);
 
-
   Real[no_single_coefficients,no_components] c_single_isotherm
     "Temperature-dependent coefficients of Toth isotherm"
     annotation (HideResult = true);
@@ -198,7 +193,6 @@ protected
     "Derivative of temperature-dependent coefficients of Toth isotherm wrt.
      temperature"
     annotation (HideResult = true);
-
 
   Real[no_integral,no_components,no_components] x_adsorpt_pxj(final unit="kg/kg")
     "Loadings of adsorpts (i.e., equilirium loadings in kg_adsorpt_i/kg_sorbent)
@@ -231,7 +225,6 @@ protected
   Modelica.SIunits.Pressure[no_integral,no_components,no_components] p_i_mxj
     "Equilibrium pressures at x_adsorpt_j - dx_j"
     annotation (HideResult = true);
-
 
   Modelica.SIunits.SpecificEnthalpy[no_integral,no_components,no_components]
     dh_ads_pxj
@@ -852,6 +845,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -896,4 +892,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialMultiWPair_Surface;
+end PartialMultiWPair_Surface;

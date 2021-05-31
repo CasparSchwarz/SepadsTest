@@ -1,5 +1,6 @@
 within TransHeat.Components.Connectors.BaseClasses;
-partial connector partialHeatConnector "Base model for all heat ports"
+partial connector PartialHeatConnector
+  "Base model for all heat ports"
 
   //
   // Definition of connector variables
@@ -10,6 +11,9 @@ partial connector partialHeatConnector "Base model for all heat ports"
   flow Modelica.SIunits.HeatFlowRate Q_flow
     "Heat flow rate from the connection point into the component";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -58,4 +62,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialHeatConnector;
+end PartialHeatConnector;

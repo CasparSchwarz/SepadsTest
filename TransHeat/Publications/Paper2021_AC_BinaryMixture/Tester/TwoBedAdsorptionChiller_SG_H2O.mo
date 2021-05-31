@@ -1,7 +1,7 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.Tester;
 model TwoBedAdsorptionChiller_SG_H2O
   "Test model for two-bed adsorption chiller with silicagel / water as working pair"
-  extends BasesClasses.partialModelicaTester(redeclare
+  extends BasesClasses.PartialModelicaTester(redeclare
       MUSCOD.TwoBedAdsorptionChiller_SG_H2O twoBedAdsorptionChiller);
 
   //

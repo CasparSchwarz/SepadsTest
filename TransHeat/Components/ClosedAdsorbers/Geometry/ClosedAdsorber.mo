@@ -59,6 +59,9 @@ record ClosedAdsorber
   parameter Real nParallelTubes_hx(min=1) = 1
     "Number of parallel heat exchanger tubes";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

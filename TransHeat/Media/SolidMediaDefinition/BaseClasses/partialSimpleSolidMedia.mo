@@ -1,17 +1,20 @@
 within TransHeat.Media.SolidMediaDefinition.BaseClasses;
-partial model partialSimpleSolidMedia
+partial model PartialSimpleSolidMedia
   "Base record all simple solid media models"
-  extends partialSolidMedia;
+  extends PartialSolidMedia;
 
 equation
   //
   // Constant wall properties
   //
-  c = c_nom
+  c = c_ref
     "Heat capacity of wall material";
-  lambda = lambda_nom
+  lambda = lambda_ref
     "Thermal conductivity of wall material";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -56,4 +59,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSimpleSolidMedia;
+end PartialSimpleSolidMedia;

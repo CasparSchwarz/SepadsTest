@@ -2,6 +2,9 @@ within TransHeat.Internals.ClassTypes;
 partial class ComponentPackage
   "Icon for component packages"
 
+  //
+  // Annotations
+  //
   annotation(Icon(graphics={Ellipse(
              extent={{-100,100},{100,-100}},
              fillColor={170,213,255},

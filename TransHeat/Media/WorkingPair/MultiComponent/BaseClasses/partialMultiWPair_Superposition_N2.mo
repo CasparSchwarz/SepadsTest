@@ -1,16 +1,15 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
-partial model partialMultiWPair_Superposition_N2
-  "Base model for all working pairs models describing multi component adsorption
+partial model PartialMultiWPair_Superposition_N2 "Base model for all working pairs models describing multi component adsorption
    based on the superposition approach; here, two components are considered"
-  extends partialMultiWPair(
+  extends PartialMultiWPair(
     final use_singleAdsorptionEnthalpy=true);
 
   //
   // Definition of parameters
   //
   replaceable model WorkingPair_comp1 =
-   SingleComponent.BaseClasses.partialSingleWPair
-   constrainedby SingleComponent.BaseClasses.partialSingleWPair
+   SingleComponent.BaseClasses.PartialSingleWPair
+   constrainedby SingleComponent.BaseClasses.PartialSingleWPair
    "Working pair model of component 1"
    annotation (Dialog(tab="General", group="Equilibrium Model"),
                choicesAllMatching=true,
@@ -18,8 +17,8 @@ partial model partialMultiWPair_Superposition_N2
                Hide=true);
 
   replaceable model WorkingPair_comp2 =
-   SingleComponent.BaseClasses.partialSingleWPair
-   constrainedby SingleComponent.BaseClasses.partialSingleWPair
+   SingleComponent.BaseClasses.PartialSingleWPair
+   constrainedby SingleComponent.BaseClasses.PartialSingleWPair
    "Working pair model of component 2"
    annotation (Dialog(tab="General", group="Equilibrium Model"),
                choicesAllMatching=true,
@@ -136,6 +135,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -180,4 +182,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialMultiWPair_Superposition_N2;
+end PartialMultiWPair_Superposition_N2;

@@ -36,6 +36,9 @@ algorithm
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (derivative(order=2, noDerivative=transitionPoint,
               noDerivative=transitionLength) = smoothTransition_der2_noEvent,
       Documentation(revisions="<html>

@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.VolumetricApproach;
 function CharCurve_Arctan__dWdA
   "Function for derivative dWdA of characteristic curve W(A) using arctan-approach"
-  extends BaseClasses.partiaVolumetricFunction;
+  extends BaseClasses.PartiaVolumetricFunction;
 
   //
   // Definition of outputs

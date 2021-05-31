@@ -1,7 +1,7 @@
 within TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.Tester.ModelicaMediaLibrary;
 model TwoBedAdHT_MR_PreHeating_Greater_PreDesorption
   "Test model for a two-bed adsorption heat transformer"
-  extends BaseClasses.partialModelicaTester(redeclare
+  extends BaseClasses.PartialModelicaTester(redeclare
       MUSCOD.ModelicaMediaLibrary.TwoBedAdHT_MR
                                              twoBedAdHT(
       activateAdsorberVolumeFlow_ads1=cycleController.V_flow_A1,

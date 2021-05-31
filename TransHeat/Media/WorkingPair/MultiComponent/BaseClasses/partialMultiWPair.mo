@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
-partial model partialMultiWPair
+partial model PartialMultiWPair
   "Base model for all working pairs models describing multi component adsorption"
-  extends WorkingPair.BaseClasses.partialWorkingPair(
+  extends TransHeat.Media.WorkingPair.BaseClasses.PartialWorkingPair(
     final type_WPair=Internals.Types.WPairModel.MultiAdsorption);
 
   //
@@ -25,7 +25,6 @@ protected
     annotation (Dialog(tab = "General", group = "Adsorpt"),
                 Evaluate=true,
                 HideResult = true);
-
 
 public
   parameter Boolean use_singleAdsorptionEnthalpy = false
@@ -202,4 +201,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialMultiWPair;
+end PartialMultiWPair;

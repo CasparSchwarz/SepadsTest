@@ -1,5 +1,5 @@
 within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.BasesClasses;
-partial model partialIdealHeatTransformer
+partial model PartialIdealHeatTransformer
   "Base model for all ideal heat transformers"
 
   //
@@ -91,7 +91,7 @@ public
   //
   // Definition of models
   //
-  replaceable Components.ClosedAdsorbers.BaseClasses.partialAdsorber_N1
+  replaceable Components.ClosedAdsorbers.BaseClasses.PartialAdsorber_N1
     adsorberBed(
     final no_cells_liquid=nCells_liquid,
     final no_cells_wall=nCells_wall,
@@ -103,18 +103,18 @@ public
       final length_heatTransfer_hx=geometryModel.n_tube*geometryModel.l_tube_wFins,
       final wallVolume_hx=geometryModel.m_hx/geometryModel.rho_hx),
     redeclare final model HeatTransfer_WPair_to_TubeWall =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=geometryModel.alphaA),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=geometryModel.alphaA),
     redeclare final model HeatTransferModel_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased
         (d_inner=geometryModel.d_inner, d_outer=geometryModel.d_outer),
     redeclare final model HeatTransferModel_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12*nCells_wall),
     redeclare final model HeatTransferModel_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate,
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate,
     redeclare final model PressureDropModel =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     final no_components_VLE=1,
     final no_components_liquid=1,
     final m_sorbent=geometryModel.m_sor,
@@ -128,19 +128,16 @@ public
     final is_activelyCloseable=true,
     final is_flapValve=false,
     redeclare model MassTransfer_evaporator =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=geometryModel.m_sor/nCells_sorbent,
         r_sorbent=geometryModel.r_sorbent,
         D=D),
     redeclare model MassTransfer_condenser =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=geometryModel.m_sor/nCells_sorbent,
         r_sorbent=geometryModel.r_sorbent,
         D=D),
-    xInitial_Wpair=0.1)
-      "Model of the adsorber bed"
+    xInitial_Wpair=0.1) "Model of the adsorber bed"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
 
 protected
@@ -154,7 +151,7 @@ protected
     "Model to calculate geometric parameters and parameters of transport phenomena of adsorber heat exchanger"
     annotation (Placement(transformation(extent={{-98,62},{-62,98}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary evaporator(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary evaporator(
     final avoid_events=true,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
@@ -167,7 +164,7 @@ protected
         rotation=90,
         origin={0,-80})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary condenser(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary condenser(
     final avoid_events=true,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
@@ -180,7 +177,7 @@ protected
         rotation=90,
         origin={0,80})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
     adsorberInlet(
     final avoid_events=true,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
@@ -189,7 +186,7 @@ protected
     final use_TInput=true)
     "Boundary model for adsorber inlet"
     annotation (Placement(transformation(extent={{70,-30},{50,-10}})));
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
     adsorberOutlet(
     final avoid_events=true,
                    final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
@@ -198,21 +195,21 @@ protected
     final T=T_medium)  "Boundary model for adsorber outlet"
     annotation (Placement(transformation(extent={{70,10},{50,30}})));
 
-  replaceable Components.Sensors.Fluid.BaseClasses.partialFlowSensor
+  replaceable Components.Sensors.Fluid.BaseClasses.PartialFlowSensor
     sensor_m_flow_evap(final avoid_events=true)
     "Mass flow sensor to measure evaporated mass flow rate"
     annotation (Placement(transformation(
         extent={{-6,-6},{6,6}},
         rotation=90,
         origin={0,-36})));
-  replaceable Components.Sensors.Fluid.BaseClasses.partialFlowSensor
+  replaceable Components.Sensors.Fluid.BaseClasses.PartialFlowSensor
     sensor_m_flow_cond(final avoid_events=true)
     "Mass flow sensor to measure condensed mass flow rate"
     annotation (Placement(transformation(
         extent={{-6,-6},{6,6}},
         rotation=90,
         origin={0,36})));
-  replaceable Components.Sensors.Fluid.BaseClasses.partialFlowSensor
+  replaceable Components.Sensors.Fluid.BaseClasses.PartialFlowSensor
     sensor_specificEnthalpy_cond(final avoid_events=true)
     "Specific enthalpy sensor to measure specific enthalpy entering condenser"
     annotation (Placement(transformation(
@@ -380,4 +377,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialIdealHeatTransformer;
+end PartialIdealHeatTransformer;

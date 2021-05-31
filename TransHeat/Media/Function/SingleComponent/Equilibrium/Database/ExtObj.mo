@@ -52,6 +52,10 @@ class ExtObj
                   Library = "workingPair",
                   IncludeDirectory = "modelica://TransHeat/Resources/Include/",
                   LibraryDirectory = "modelica://TransHeat/Resources/Library/");
+
+    //
+    // Annotations
+    //
     annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -116,6 +120,10 @@ xxx
                   Library = "workingPair",
                   IncludeDirectory = "modelica://TransHeat/Resources/Include/",
                   LibraryDirectory = "modelica://TransHeat/Resources/Library/");
+
+    //
+    // Annotations
+    //
     annotation (Documentation(revisions="<html>
 <ul>
   <li>

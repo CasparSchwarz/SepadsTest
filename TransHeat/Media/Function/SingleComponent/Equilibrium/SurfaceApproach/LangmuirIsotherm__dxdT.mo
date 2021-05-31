@@ -2,7 +2,7 @@ within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function LangmuirIsotherm__dxdT
   "Derivative of Langmuir isotherm with resprect to temperature at constant
    pressure"
-  extends BaseClasses.partialSurfaceFunction_dT;
+  extends BaseClasses.PartialSurfaceFunction_dT;
 
   //
   // Definition of variables

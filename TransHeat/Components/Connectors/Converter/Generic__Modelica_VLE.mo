@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.Converter;
 model Generic__Modelica_VLE
   "Converter between fluid ports: Generic medium to Modelica VLE medium"
-  extends BaseClasses.partialGenericConverter(
+  extends BaseClasses.PartialGenericConverter(
     redeclare final GenericMediaLibrary.Port_a port_mediaLibraryA(
       final no_components=no_components),
     redeclare final ModelicaMediaLibrary.VLEPort_a port_mediaLibraryB(

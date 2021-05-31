@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.VolumetricApproach;
 function CharCurve_Arctan_inverse
   "Function for inverse of characteristic curve W(A) using arctan-approach"
-  extends BaseClasses.partiaVolumetricFunction_inverse;
+  extends BaseClasses.PartiaVolumetricFunction_inverse;
 
   //
   // Definition of outputs

@@ -43,7 +43,10 @@ record EvaporatorCondenser
     "Total outer tube volume";
   parameter Modelica.SIunits.Volume wallVolume=
     wallCrossSectionalArea * length
-    "Wall volume (e.g., used for mass calculation of wall)";
+    "Wall volume of tubes (e.g., used for mass calculation of wall)";
+  parameter Modelica.SIunits.Volume casingVolume=
+    0.0025
+    "Wall volume of casing (e.g., used for mass calculation of casing)";
 
   parameter Modelica.SIunits.Area innerHeatTransferArea=
     Modelica.Constants.pi * d_inner * length_heatTransfer
@@ -55,6 +58,9 @@ record EvaporatorCondenser
   parameter Real nParallelTubes(min=1) = 1
     "Number of parallel tubes";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

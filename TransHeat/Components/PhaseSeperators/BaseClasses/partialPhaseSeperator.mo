@@ -1,6 +1,5 @@
 within TransHeat.Components.PhaseSeperators.BaseClasses;
-partial model partialPhaseSeperator
-  "Base model for all phase seperators"
+partial model PartialPhaseSeperator "Base model for all phase seperators"
 
   //
   // Definition of general parameters
@@ -126,13 +125,13 @@ public
     annotation (Placement(transformation(extent={{50,-10},{70,10}}),
                 iconTransformation(extent={{50,-10},{70,10}})));
 
-  replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_Liquid] liquidPort(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[nPorts_Liquid] liquidPort(
     each final no_components=no_components,
     each m_flow(start = m_flowInitial))
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-10,-100},{10,-80}}),
         iconTransformation(extent={{-10,-100},{10,-80}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector[nPorts_Vapor] vaporPort(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[nPorts_Vapor] vaporPort(
     each final no_components=no_components,
     each m_flow(start = -m_flowInitial))
     "Outlet fluid port at design direction"
@@ -304,4 +303,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialPhaseSeperator;
+end PartialPhaseSeperator;

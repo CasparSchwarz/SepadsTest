@@ -2,7 +2,7 @@ within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function LangmuirIsotherm_inverse__dpdx
   "Derivative of inverse of Langmuir isotherm with respect to loading at 
    constant temperature"
-  extends BaseClasses.partialSurfaceFunction_inverse;
+  extends BaseClasses.PartialSurfaceFunction_inverse;
 
   //
   // Definition of outputs

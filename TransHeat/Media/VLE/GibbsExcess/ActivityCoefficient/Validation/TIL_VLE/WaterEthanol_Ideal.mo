@@ -13,8 +13,8 @@ model WaterEthanol_Ideal
     "Type record of the VLE fluid or VLE fluid mixture";
 
   replaceable model ActivityModel =
-    Ideal.idealActivities_N2
-    constrainedby BaseClasses.partialActivityModel
+    Ideal.IdealActivities_N2
+    constrainedby BaseClasses.PartialActivityModel
     "Model to calculate activity coefficients"
     annotation(Dialog(tab="General", group="Vapor-Liquid-Equilibrium"),
                __Dymola_choicesAllMatching=true);

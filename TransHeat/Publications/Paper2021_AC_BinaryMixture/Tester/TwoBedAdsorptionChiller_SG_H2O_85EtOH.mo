@@ -1,7 +1,7 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.Tester;
 model TwoBedAdsorptionChiller_SG_H2O_85EtOH
   "Test model for two-bed adsorption chiller with silicagel / water + ethanol as working pair / 85-mol% ethanol"
-  extends BasesClasses.partialModelicaTester(redeclare
+  extends BasesClasses.PartialModelicaTester(redeclare
       MUSCOD.TwoBedAdsorptionChiller_SG_H2O_85EtOH twoBedAdsorptionChiller);
 
   //

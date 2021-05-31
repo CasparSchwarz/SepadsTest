@@ -1,8 +1,7 @@
 within TransHeat.Publications.Paper2019_AdHT_AdsorberDesign.BasesClasses;
-partial model partialIdealHeatTransformer_IP
-  "Base model for alle ideal, one-bed adsorption heat transformer models used 
+partial model PartialIdealHeatTransformer_IP "Base model for alle ideal, one-bed adsorption heat transformer models used 
    to optimize ideal Pareto Frontiers"
-  extends partialIdealHeatTransformer;
+  extends PartialIdealHeatTransformer;
 
   //
   // Definition of variables
@@ -101,6 +100,9 @@ equation
     ((Modelica.Constants.small+time) * (geometryModel.m_sor + geometryModel.m_hx + geometryModel.m_hx_fluid)) + Q_A_use /
     ((Modelica.Constants.small+time)^2 * (geometryModel.m_sor + geometryModel.m_hx + geometryModel.m_hx_fluid)) * der(time);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -149,4 +151,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialIdealHeatTransformer_IP;
+end PartialIdealHeatTransformer_IP;

@@ -22,6 +22,10 @@ record FluidCellProperties
     "Mass flow rate at port A";
   Modelica.SIunits.MassFlowRate m_flow_portB
     "Mass flow rate at port B";
+
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

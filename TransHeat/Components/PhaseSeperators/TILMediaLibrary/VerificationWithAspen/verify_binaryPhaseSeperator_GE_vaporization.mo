@@ -1,7 +1,7 @@
 within TransHeat.Components.PhaseSeperators.TILMediaLibrary.VerificationWithAspen;
 model verify_binaryPhaseSeperator_GE_vaporization
   "Model to compare results for inflowing heat flow of phase seperator of binary mixturing using GE model and depending on u_m, v_m, and z_m"
-  extends Tester.test_binaryPhaseSeperator_GE_vaporization(
+  extends Tester.TestBinaryPhaseSeperator_GE_vaporization(
     v_m_start = 0.000100254,
     z_i_start = {0.780379});
 

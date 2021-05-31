@@ -1,6 +1,5 @@
 within TransHeat.Media.WorkingPair.BaseClasses;
-partial model partialWorkingPair
-  "Base model for all working pair models"
+partial model PartialWorkingPair "Base model for all working pair models"
 
   //
   // Definition of inputs
@@ -30,13 +29,11 @@ partial model partialWorkingPair
                 Evaluate=true,
                 HideResult = true);
 
-
   parameter Boolean use_pInitial = false
     "= true, if initial value for pressure is used for calculations"
     annotation (Dialog(group = "Initial Values", tab = "Initialisation"),
                 Evaluate=true,
                 HideResult = true);
-
 
   parameter Internals.Types.AdsorptionEnthalpy type_AdsorptionEnthalpy=
     Internals.Types.AdsorptionEnthalpy.Bonding
@@ -84,7 +81,6 @@ partial model partialWorkingPair
                 enable = calculate_caloric_properties and use_SpecVolumeAdsorpt),
                 Evaluate=true,
                 HideResult = true);
-
 
   parameter Boolean avoid_events = true
     "= true, if events are avoid by using noEvent()-operator"
@@ -173,4 +169,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialWorkingPair;
+end PartialWorkingPair;

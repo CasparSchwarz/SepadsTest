@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.ModelicaMediaLibrary;
 connector VLEPort_b
   "Connector for VLE media basend on the Modelica.Media library at design outlet"
-  extends BaseClasses.partialMediaConnector_Modelica(
+  extends BaseClasses.PartialMediaConnector_Modelica(
     final type_Media=Internals.Types.MediaModel.Modelica_VLE);
 
   //

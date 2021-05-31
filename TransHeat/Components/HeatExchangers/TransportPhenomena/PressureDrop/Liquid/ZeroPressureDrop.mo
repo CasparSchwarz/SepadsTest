@@ -8,6 +8,9 @@ equation
   pressureDrop = 0
     "No pressure drop";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

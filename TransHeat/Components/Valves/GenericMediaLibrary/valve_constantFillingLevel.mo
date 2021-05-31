@@ -1,7 +1,7 @@
 within TransHeat.Components.Valves.GenericMediaLibrary;
-model valve_constantFillingLevel
+model Valve_constantFillingLevel
   "Valve model ensuring a constant filling level at port B"
-  extends BaseClasses.partialValve_constantFillingLevel(
+  extends BaseClasses.PartialValve_constantFillingLevel(
     final type_Media= Internals.Types.MediaModel.Generic,
     redeclare final Connectors.GenericMediaLibrary.Port_b port_b,
     redeclare final Connectors.GenericMediaLibrary.Port_a port_a);
@@ -62,4 +62,4 @@ xxx
 xxx
 </p>
 </html>"));
-end valve_constantFillingLevel;
+end Valve_constantFillingLevel;

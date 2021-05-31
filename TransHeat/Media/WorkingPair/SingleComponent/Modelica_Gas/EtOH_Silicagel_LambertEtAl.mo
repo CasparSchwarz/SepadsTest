@@ -15,6 +15,9 @@ model EtOH_Silicagel_LambertEtAl
           Modelica.Media.IdealGases.SingleGases.C2H5OH),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

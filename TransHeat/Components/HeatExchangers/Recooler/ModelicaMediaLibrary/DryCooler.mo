@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.Recooler.ModelicaMediaLibrary;
 model DryCooler
   "Model of a simple steady-state dry cooler based on the Modelica.Media library"
-  extends BaseClasses.partialDryCooler(
+  extends BaseClasses.PartialDryCooler(
     final type_Media=Internals.Types.MediaModel.Modelica_IL,
     redeclare final Connectors.ModelicaMediaLibrary.LiquidPort_a port_a(
       redeclare final package Medium = Medium_Liquid),
@@ -117,6 +117,9 @@ equation
   cp_air_in = Medium_Air.specificHeatCapacityCp(airProperties_inlet)
     "Specific heat capacity of air at inlet";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

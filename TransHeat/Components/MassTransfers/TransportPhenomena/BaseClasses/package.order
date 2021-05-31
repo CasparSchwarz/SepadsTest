@@ -1,2 +1,5 @@
-partialMassTransfer
-partialMassTransfer_dx
+PartialInternalMassTransfer
+PartiallInternalMassTransfer_dp
+PartiallInternalMassTransfer_dx
+PartialExternalMassTransfer
+PartialExternalMassTransferOpenAdsorber_dp

@@ -1,5 +1,5 @@
 within TransHeat.Publications.Paper2021_AC_BinaryMixture.BasesClasses;
-partial model partialAdsorptionChiller
+partial model PartialAdsorptionChiller
   "Base model for all adsorption chiller models used for this paper"
 
   //
@@ -76,7 +76,7 @@ partial model partialAdsorptionChiller
   //
   // Definition of models
   //
-  replaceable Applications.BasesClasses.partialTwoBedSystem adsorptionChiller(
+  replaceable Applications.BasesClasses.PartialTwoBedSystem adsorptionChiller(
     final no_evap_cells_liquid=10,
     final no_evap_cells_wall=10,
     final no_cond_cells_liquid=10,
@@ -91,47 +91,47 @@ partial model partialAdsorptionChiller
     final is_flapValve=true,
     final allow_massRecovery=false,
     redeclare final model HeatTransfer_evap_VLESide =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=alphaA_evp),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=alphaA_evp),
     final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_evap_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_evap_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_evap_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
         (SiederTateConstant=0.05),
     redeclare final model PressureDropModel_evap =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare final model HeatTransfer_cond_VLESide =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=alphaA_cond),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=alphaA_cond),
     final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_cond_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_cond_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_cond_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.Schmidt
         (coilDiameter=0.075),
     redeclare final model PressureDropModel_cond =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare final model HeatTransfer_ads_WPair_to_TubeWall =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=alphaA_adsorber),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=alphaA_adsorber),
     final balancingWallElement_ads=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_ads_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_ads_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_ads_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
         (SiederTateConstant=0.033885),
     redeclare final model PressureDropModel_ads =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     final m_sorbent=m_sorbent,
     pInitial_evap_liquidCell_1=100000,
     TInitial_evap_liquidCell_1=T_low_start,
@@ -354,4 +354,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialAdsorptionChiller;
+end PartialAdsorptionChiller;

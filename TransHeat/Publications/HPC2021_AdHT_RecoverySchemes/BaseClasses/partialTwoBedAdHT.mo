@@ -1,60 +1,60 @@
 within TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.BaseClasses;
-partial model partialTwoBedAdHT
+partial model PartialTwoBedAdHT
   "Base model for all one-bed adsorption heat transformer models"
-  extends partialAdHT;
+  extends PartialAdHT;
 
   //
   // Definition of models
   //
-  replaceable Applications.BasesClasses.partialTwoBedSystem_N1 AdHT(
-    redeclare final Geometry.PhDThesis_Lanzerath_evp evaporatorGeometry(
-      final length=2.31*scale_evap),
-    redeclare final Geometry.PhDThesis_Lanzerath_cond condenserGeometry(
-      final length=4.55*scale_cond),
+  replaceable Applications.BasesClasses.PartialTwoBedSystem_N1 AdHT(
+    redeclare final Geometry.PhDThesis_Lanzerath_evp evaporatorGeometry(final
+        length=2.31*scale_evap),
+    redeclare final Geometry.PhDThesis_Lanzerath_cond condenserGeometry(final
+        length=4.55*scale_cond),
     final adsorberGeometry=if use_LanzerathAdsorber > 0.5 then
         adsorberGeometryLanzerath else adsorberGeometryFinnedTube,
     redeclare final model HeatTransfer_evap_VLESide =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=alphaA_evp),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=alphaA_evp),
     final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_evap_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_evap_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_evap_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
         (SiederTateConstant=0.05),
     redeclare final model PressureDropModel_evap =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare final model HeatTransfer_cond_VLESide =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=alphaA_cond),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=alphaA_cond),
     final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_cond_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_cond_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_cond_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.Schmidt
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.Schmidt
         (coilDiameter=0.075),
     redeclare final model PressureDropModel_cond =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     redeclare final model HeatTransfer_ads_WPair_to_TubeWall =
-        Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA (
-          constantAlphaA=alphaA_adsorber),
+        Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
+        (constantAlphaA=alphaA_adsorber),
     final balancingWallElement_ads=TransHeat.Internals.Types.BalancingWallElement.NS,
     redeclare final model HeatTransferModel_ads_NS =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.LambdaCircular_GeometryBased,
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
     redeclare final model HeatTransferModel_ads_WE =
-        Components.Cells.TransportPhenomena.HeatTransfer.Wall.ConstantR (
+        Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR (
           constantR=1e12),
     redeclare final model HeatTransferModel_ads_TubeSide =
-        Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid.SiederTate
+        Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
         (SiederTateConstant=0.033885),
     redeclare final model PressureDropModel_ads =
-        Components.HeatExchangers.TransportPhenomena.PressureDrop.Liquid.ZeroPressureDrop,
+        Components.Fittings.HydraulicResistors.TransportPhenomena.LiquidTube.ZeroPressureDrop,
     final no_components_VLE=1,
     final no_components_liquid_evap=1,
     final no_components_liquid_cond=1,
@@ -84,14 +84,12 @@ partial model partialTwoBedAdHT
     TInitial_ads_WPair=(T_med + T_hot)/2,
     final avoid_events=true,
     redeclare final model MassTransfer_evaporator =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=m_sorbent,
         r_sorbent=geometryModel.r_sorbent,
         D=D_ads),
     redeclare final model MassTransfer_condenser =
-        Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
-        (
+        Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf (
         m_sorbent=m_sorbent,
         r_sorbent=geometryModel.r_sorbent,
         D=D_des),
@@ -108,7 +106,7 @@ partial model partialTwoBedAdHT
   // Definition of boundaries
   //
 protected
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary adsorberBedTwoInlet(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary adsorberBedTwoInlet(
     final no_components=1,
     boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.VolumeFlow,
     boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
@@ -116,7 +114,7 @@ protected
     use_TInput=true) "Boundary for inlet of adsorber bed"
     annotation (Placement(transformation(extent={{70,-24},{50,-4}})));
 
-  replaceable Components.Boundaries.BaseClasses.partialMediaLibraryBoundary adsorberBedTwoOutlet(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary adsorberBedTwoOutlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
@@ -176,6 +174,9 @@ equation
         points={{60,-14},{40,-14},{40,-3},{30,-3}}, color={28,108,200},
       thickness=1));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -224,4 +225,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialTwoBedAdHT;
+end PartialTwoBedAdHT;

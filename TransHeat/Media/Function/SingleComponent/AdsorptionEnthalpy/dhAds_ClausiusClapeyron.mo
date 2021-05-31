@@ -38,6 +38,9 @@ algorithm
     max(dx_dp, Modelica.Constants.small)
    "Calculation of adsorption enthalpy";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(info="<html>
 <p>
 A short introduction.

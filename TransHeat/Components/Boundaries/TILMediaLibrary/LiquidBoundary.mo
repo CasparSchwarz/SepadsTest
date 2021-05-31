@@ -1,7 +1,7 @@
 within TransHeat.Components.Boundaries.TILMediaLibrary;
 model LiquidBoundary
   "Boundary model for a liquid medium of the TILMedia library"
-  extends BaseClasses.partialMediaLibraryBoundary(
+  extends BaseClasses.PartialMediaLibraryBoundary(
     redeclare final Connectors.TILMediaLibrary.LiquidPort_a port(
       final no_components=no_components,
       final liquidType=Medium),

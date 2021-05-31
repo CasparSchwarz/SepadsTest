@@ -1,6 +1,5 @@
 within TransHeat.Components.HeatExchangers.TransportPhenomena.PropertyRecord;
-record geometricProperties
-  "Record containing all relevant geometric properties to calculate pressure
+record GeometricProperties "Record containing all relevant geometric properties to calculate pressure
    losses and heat transfer coefficients of a liquid heat exchanger"
   extends Internals.ClassTypes.Record;
 
@@ -23,6 +22,9 @@ record geometricProperties
     Modelica.Constants.pi * d_inner * length_heatTransfer
     "Inner heat transfer area";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -71,4 +73,4 @@ xxx
 xxx
 </p>
 </html>"));
-end geometricProperties;
+end GeometricProperties;

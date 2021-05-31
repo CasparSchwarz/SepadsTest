@@ -1,6 +1,5 @@
 within TransHeat.Components.Fittings.SplitterJunctions.BaseClasses;
-partial model partialSplitterJunction
-  "Spliter and junction model"
+partial model PartialSplitterJunction "Spliter and junction model"
 
   //
   // Definition of parameters
@@ -30,10 +29,10 @@ protected
   // Connectors
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_a(
     final  no_components=no_components) "Single port"
     annotation (Placement(transformation(extent={{50,-10},{70,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector[no_ports_b] port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[no_ports_b] port_b(
     each final no_components=no_components) "Multiple ports"
     annotation (Placement(transformation(extent={{-70,-10},{-50,10}})));
 
@@ -149,4 +148,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialSplitterJunction;
+end PartialSplitterJunction;

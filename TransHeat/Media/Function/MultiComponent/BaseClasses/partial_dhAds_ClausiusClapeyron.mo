@@ -1,6 +1,5 @@
 within TransHeat.Media.Function.MultiComponent.BaseClasses;
-partial function partial_dhAds_ClausiusClapeyron
-  "Partial function to calculate adsorption enthalpy using Clausius-Clapeyron
+partial function Partial_dhAds_ClausiusClapeyron "Partial function to calculate adsorption enthalpy using Clausius-Clapeyron
    approach"
   extends Modelica.Icons.Function;
 
@@ -42,6 +41,9 @@ partial function partial_dhAds_ClausiusClapeyron
     "Adsorption enthalpies of all components"
     annotation (Dialog(tab="General", group="Outputs", enable=false));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -86,4 +88,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partial_dhAds_ClausiusClapeyron;
+end Partial_dhAds_ClausiusClapeyron;

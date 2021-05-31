@@ -1,12 +1,11 @@
 ﻿within TransHeat.Applications.BasesClasses;
-partial model partialTwoBedSystem_N2
-  "Base model for all two-bed adsorption systems based on binary-component 
+partial model PartialTwoBedSystem_N2 "Base model for all two-bed adsorption systems based on binary-component 
    adsorption"
-  extends partialTwoBedSystem(
+  extends PartialTwoBedSystem(
     no_components_VLE=2,
-    redeclare replaceable Components.ClosedAdsorbers.BaseClasses.partialAdsorber_N2
+    redeclare replaceable Components.ClosedAdsorbers.BaseClasses.PartialAdsorber_N2
       adsorberBedOne,
-    redeclare replaceable Components.ClosedAdsorbers.BaseClasses.partialAdsorber_N2
+    redeclare replaceable Components.ClosedAdsorbers.BaseClasses.PartialAdsorber_N2
       adsorberBedTwo);
 
   //
@@ -24,82 +23,82 @@ partial model partialTwoBedSystem_N2
   // Definition of parameters describing transport phenomena
   //
   replaceable model MassTransfer_evaporator_comp1 =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    Components.MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for adsorption phase of component 1"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers"),
                 choices(choice(redeclare model MassTransfer_evaporator_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_evaporator_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_evaporator_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_evaporator_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
   replaceable model MassTransfer_evaporator_comp2 =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    Components.MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for adsorption phase of component 2"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers"),
                 choices(choice(redeclare model MassTransfer_evaporator_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_evaporator_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_evaporator_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_evaporator_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
   replaceable model MassTransfer_condenser_comp1 =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    Components.MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for desorption phase of component 1"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers"),
                 choices(choice(redeclare model MassTransfer_condenser_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_condenser_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_condenser_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_condenser_comp1 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
   replaceable model MassTransfer_condenser_comp2 =
-    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+    TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
     constrainedby
-    Components.MassTransfers.TransportPhenomena.BaseClasses.partialMassTransfer_dx
+    Components.MassTransfers.TransportPhenomena.BaseClasses.PartiallInternalMassTransfer_dx
     "Mass transfer model for desorption phase of component 2"
     annotation (Dialog(tab="Transport Phenomena",group="Mass Transfers"),
                 choices(choice(redeclare model MassTransfer_condenser_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantCoefficient
                          "Mass Transfer | Constant mass transfer coefficient for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_condenser_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_ConstantSpecificCoefficient
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.ConstantSpecificCoefficient
                          "Mass Transfer | Constant specific mass transfer coefficient for loading-driven mass transfe"),
                        choice(redeclare model MassTransfer_condenser_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_Glueckauf
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.Glueckauf
                          "Mass Transfer | Glückauf-approach for loading-driven mass transfer"),
                        choice(redeclare model MassTransfer_condenser_comp2 =
-            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.dx_GlueckaufArrhenius
+            TransHeat.Components.MassTransfers.TransportPhenomena.LoadingDriven.GlueckaufArrhenius
                          "Mass Transfer | Glückauf-approach with temperature-dependent diffusion coefficient for loading-driven mass transfer")),
                  Evaluate=true,
                  HideResult=true);
@@ -117,7 +116,7 @@ partial model partialTwoBedSystem_N2
   replaceable model ActivityModel =
     Media.VLE.GibbsExcess.ActivityCoefficient.Wilson.ParametrizedModels.AspenApproach_WaterEthanol
     constrainedby
-    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.partialActivityModel
+    Media.VLE.GibbsExcess.ActivityCoefficient.BaseClasses.PartialActivityModel
     "Activity model"
     annotation (Dialog(tab="Media", group="VLE Model"),
                 choicesAllMatching=true,
@@ -360,4 +359,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialTwoBedSystem_N2;
+end PartialTwoBedSystem_N2;

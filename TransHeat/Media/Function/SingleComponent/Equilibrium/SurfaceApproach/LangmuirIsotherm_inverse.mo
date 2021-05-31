@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.SingleComponent.Equilibrium.SurfaceApproach;
 function LangmuirIsotherm_inverse
   "Inverse of Langmuir isotherm"
-  extends BaseClasses.partialSurfaceFunction_inverse;
+  extends BaseClasses.PartialSurfaceFunction_inverse;
 
   //
   // Definition of outputs

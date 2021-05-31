@@ -26,17 +26,17 @@ model HeatTransfer
   // Definition of models
   //
   replaceable model HeatTransfer =
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+    TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlpha
     constrainedby
-    TransHeat.Components.HeatTransfers.HeatTransferPhenomena.BaseClasses.PartialHeatTransfer
+    TransHeat.Components.HeatTransfers.BaseClasses.PartialInternalHeatTransfer
     "Heat transfer model"
     annotation (Dialog(tab = "General", group = "Heat transfer",
                enable = not use_alphaA_input),
                choices(choice(redeclare model HeatTransfer =
-            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlpha
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlpha
                          "Heat transfer | Heat transfer model with constant heat transfer coefficient alpha"),
                        choice(redeclare model HeatTransfer =
-            TransHeat.Components.HeatTransfers.HeatTransferPhenomena.ConstantAlphaA
+            TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
                          "Heat transfer | Heat transfer model with constant heat transfer coefficient alphaA")),
                 Evaluate=true,
                 HideResulte=true);

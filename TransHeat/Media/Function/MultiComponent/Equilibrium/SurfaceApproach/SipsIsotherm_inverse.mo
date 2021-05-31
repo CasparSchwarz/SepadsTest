@@ -1,7 +1,7 @@
 within TransHeat.Media.Function.MultiComponent.Equilibrium.SurfaceApproach;
 function SipsIsotherm_inverse
   "Inverse of Multi-Sips isotherm"
-  extends BaseClasses.partialSurfaceFunction_inverse;
+  extends BaseClasses.PartialSurfaceFunction_inverse;
 
   //
   // Definition of outputs
@@ -58,6 +58,9 @@ algorithm
       "Mole fractions of independent components";
   end for;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

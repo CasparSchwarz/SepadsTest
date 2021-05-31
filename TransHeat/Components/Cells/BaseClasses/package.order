@@ -1,5 +1,7 @@
-partialFluidCell
-partialWallCell
-partialWorkingPairCell
-partialSingleWPairCell
-partialMultiWPairCell
+PartialFluidCell
+PartialGasCell
+PartialLiquidVLECell
+PartialWallCell
+PartialWorkingPairCell
+PartialSingleWPairCell
+PartialMultiWPairCell

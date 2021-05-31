@@ -14,6 +14,9 @@ model H2O_Silicagel_LambertEtAl
         redeclare final Media.TILMediaDefinition.Gas.TILMedia_H2O gasType),
     final avoid_events=true);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

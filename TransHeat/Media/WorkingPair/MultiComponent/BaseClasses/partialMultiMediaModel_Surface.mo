@@ -1,9 +1,8 @@
 within TransHeat.Media.WorkingPair.MultiComponent.BaseClasses;
-partial model partialMultiMediaModel_Surface
-  "Base model for all models calculating fluid properties required by 
+partial model PartialMultiMediaModel_Surface "Base model for all models calculating fluid properties required by 
    adsorption equilibrium models of multi-component adsorption based on the 
    surface approach"
-  extends partialMultiMediaModel(
+  extends PartialMultiMediaModel(
     type_SpecEnthalpyAdsorpt=
       Internals.Types.SpecificEnthalpyAdsorpt.AdsEnthalpy,
     type_AdsorptionEnthalpy=
@@ -64,4 +63,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialMultiMediaModel_Surface;
+end PartialMultiMediaModel_Surface;

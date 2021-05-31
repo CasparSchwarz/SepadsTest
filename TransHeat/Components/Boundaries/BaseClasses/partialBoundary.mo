@@ -1,6 +1,5 @@
 within TransHeat.Components.Boundaries.BaseClasses;
-partial model partialBoundary
-  "Base model for all boundary models"
+partial model PartialBoundary "Base model for all boundary models"
 
   //
   // Definition of parameters defining the boundary type
@@ -146,7 +145,6 @@ protected
     not use_hInput)
     "Fixed specific enthalpy input";
 
-
   Modelica.Blocks.Interfaces.RealOutput p_(final unit="Pa")
     "Pressure at boundary";
   Modelica.Blocks.Interfaces.RealOutput m_flow_(final unit="kg/s")
@@ -160,9 +158,9 @@ protected
   // Definition of ports
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector port(final
+  replaceable Connectors.BaseClasses.PartialMediaConnector port(final
       no_components=no_components) constrainedby
-    Connectors.BaseClasses.partialMediaConnector "Fluid port"
+    Connectors.BaseClasses.PartialMediaConnector "Fluid port"
     annotation (Dialog(tab="General", group="Connectors"), Placement(
         transformation(extent={{-4,-4},{4,4}})));
 
@@ -244,4 +242,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialBoundary;
+end PartialBoundary;

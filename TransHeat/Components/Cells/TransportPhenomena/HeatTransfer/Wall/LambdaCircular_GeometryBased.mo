@@ -1,7 +1,7 @@
 within TransHeat.Components.Cells.TransportPhenomena.HeatTransfer.Wall;
 model LambdaCircular_GeometryBased
   "Wall cell | Geometry-based heat transfer coefficient for circular heat flow"
-  extends BaseClasses.partialWallHeatTransfer;
+  extends BaseClasses.PartialWallHeatTransfer;
 
   //
   // Definition of parameters
@@ -31,6 +31,9 @@ equation
     "Calculation of heat transfer coefficient: From cell center to heat port 
      (e.g., N or E)";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

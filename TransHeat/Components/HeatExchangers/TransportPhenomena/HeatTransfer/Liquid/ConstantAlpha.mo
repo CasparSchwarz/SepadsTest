@@ -1,7 +1,7 @@
 within TransHeat.Components.HeatExchangers.TransportPhenomena.HeatTransfer.Liquid;
 model ConstantAlpha
   "Liquid heat exchanger | Constant alpha for each cell"
-  extends BaseClasses.partialHeatTransferCoefficient(
+  extends HeatTransfers.BaseClasses.PartialExternalHeatTransferCoefficientLiquidTube(
       final calc_propertyRecord = false);
 
   //
@@ -14,6 +14,9 @@ model ConstantAlpha
 equation
   alphaA = constantAlpha*cellGeometry.innerHeatTransferArea;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

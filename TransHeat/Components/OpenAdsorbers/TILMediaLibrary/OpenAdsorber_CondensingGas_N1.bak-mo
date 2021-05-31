@@ -1,0 +1,143 @@
+within TransHeat.Components.OpenAdsorbers.TILMediaLibrary;
+model OpenAdsorber_CondensingGas_N1
+  "Model of an open adsorber using a gas mixture with one condensing component that is the adsorptive"
+  extends BaseModels.PartialOpenAdsorber(
+    redeclare replaceable model WorkingPair =
+      Media.WorkingPair.SingleComponent.Modelica_VLE.H2O_AQSOAZ02_Goldsworthy (
+        type_isotherm=Internals.Types.Isotherm.Inverse),
+    redeclare Fittings.HydraulicResistors.TILMediaLibrary.OpenAdsorbers
+      hydraulicResistors(
+      fluidProperties_portA=gas[1:no_cells - 1].fluidProperties,
+      fluidProperties_portB=gas[2:no_cells].fluidProperties,
+                         each final gasType=gasType),
+    redeclare Fittings.HydraulicResistors.TILMediaLibrary.OpenAdsorbers
+      hydraulicResistor_b(final fluidProperties_portA=gas[no_cells].fluidProperties,
+      final fluidProperties_portB=fluidProperties_portB_instream,
+                          final gasType=gasType),
+    redeclare Fittings.HydraulicResistors.TILMediaLibrary.OpenAdsorbers
+      hydraulicResistor_a(
+      final fluidProperties_portA=fluidProperties_portA_instream,
+                          final fluidProperties_portB=gas[1].fluidProperties,
+                          final gasType=gasType),
+    redeclare Cells.TILMediaLibrary.CondensingGasCell gas(
+      each final gasType=gasType,
+      each final vleFluidType=vleFluidType,
+      each final use_explicitlyWrittenDerivitives=true),
+    redeclare Cells.TILMediaLibrary.WallCell casing(redeclare each final model
+        WallMaterial = WallMaterial),
+    redeclare Connectors.TILMediaLibrary.GasPort_a gas_a(final gasType=gasType),
+    redeclare Connectors.TILMediaLibrary.GasPort_b gas_b(final gasType=gasType),
+    redeclare MassTransfers.TILMediaLibrary.MassTransfer_VLE_dp massTransfer(
+      each final pInitial=pStart_WPair,
+      each final m_flowInitial=m_flowInitial,                                each final
+              vleFluidType=vleFluidType),
+    redeclare Cells.TILMediaLibrary.SingleVLEWPairCell workingPair(
+      redeclare each final model SingleWPair = WorkingPair,
+      each final xInitial=xInitial,
+      each final m_flowInitial=m_flowInitial,
+      each final pStart=pStart_WPair,                              each final
+        vleFluidType=vleFluidType),
+    massTransportCoefficient(final fluidProperties=gas.fluidProperties),
+    heatTransferCoefficient_gasToWorkingPair(final fluidProperties=gas.fluidProperties),
+    heatTransferCoefficient_gasToCasing(final fluidProperties=gas.fluidProperties));
+
+  //
+  // Definition of parameters
+  //
+  replaceable parameter TILMedia.GasTypes.TILMedia_MoistAir gasType
+    constrainedby TILMedia.GasTypes.BaseGas
+    "Gas model (i.e., ideal gas mixture)"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+
+  replaceable parameter TILMedia.VLEFluidTypes.TILMedia_Water vleFluidType
+    constrainedby TILMedia.VLEFluidTypes.BaseVLEFluid
+    "VLE model (i.e., adsorptiv)"
+    annotation (Dialog(tab = "Media", group = "Media Model"),
+                choicesAllMatching=true,
+                Evaluate=true,
+                Hide=true);
+
+  replaceable model WallMaterial =
+    TILMedia.SolidTypes.TILMedia_Aluminum
+    constrainedby TILMedia.SolidTypes.BaseSolid
+    "Model calculating properties of wall material"
+    annotation (Dialog(tab="Media", group="Media Model"),
+                choicesAllMatching = true,
+                Evaluate=true,
+                HideResult = true);
+
+  //
+  // Definition of media models
+  //
+  TILMedia.Gas_ph stateProperties_portA_instream(
+    final gasType=gasType,
+    final computeTransportProperties=hydraulicResistor_a.calc_propertyRecord,
+    final p = gas_a.p,
+    final h = inStream(gas_a.h_outflow),
+    final xi = inStream(gas_a.xi_outflow))
+    "Record describing instreaming state properties at port A"
+    annotation (HideResult = true);
+  TILMedia.Gas_ph stateProperties_portB_instream(
+    final gasType=gasType,
+    final computeTransportProperties=hydraulicResistor_b.calc_propertyRecord,
+    final p = gas_b.p,
+    final h = inStream(gas_b.h_outflow),
+    final xi = inStream(gas_b.xi_outflow))
+    "Record describing instreaming state properties at port B"
+    annotation (HideResult = true);
+
+  //
+  // Definition of property records
+  //
+  Cells.PropertyRecord.FluidCellProperties fluidProperties_portA_instream(
+    final T=if hydraulicResistor_a.calc_propertyRecord then stateProperties_portA_instream.T else -1,
+    final rho=if hydraulicResistor_a.calc_propertyRecord then stateProperties_portA_instream.d
+         else -1,
+    final lambda=if hydraulicResistor_a.calc_propertyRecord then stateProperties_portA_instream.transp.lambda
+         else -1,
+    final eta=if hydraulicResistor_a.calc_propertyRecord then stateProperties_portA_instream.transp.eta
+         else -1,
+    final Pr=if hydraulicResistor_a.calc_propertyRecord then stateProperties_portA_instream.transp.Pr
+         else -1,
+    final m_flow_portA=-1,
+    final m_flow_portB=-1)
+    "Record containing fluid properties required by models of transport phenomena"
+    annotation (HideResult=true);
+
+  Cells.PropertyRecord.FluidCellProperties fluidProperties_portB_instream(
+    final T=if hydraulicResistor_b.calc_propertyRecord then stateProperties_portB_instream.T else -1,
+    final rho=if hydraulicResistor_b.calc_propertyRecord then stateProperties_portB_instream.d
+         else -1,
+    final lambda=if hydraulicResistor_b.calc_propertyRecord then stateProperties_portB_instream.transp.lambda
+         else -1,
+    final eta=if hydraulicResistor_b.calc_propertyRecord then stateProperties_portB_instream.transp.eta
+         else -1,
+    final Pr=if hydraulicResistor_b.calc_propertyRecord then stateProperties_portB_instream.transp.Pr
+         else -1,
+    final m_flow_portA=-1,
+    final m_flow_portB=-1)
+    "Record containing fluid properties required by models of transport phenomena"
+    annotation (HideResult=true);
+
+equation
+  //
+  // Connections of fluid ports
+  //
+  connect(workingPair.port_a, massTransfer.port_b) annotation (Line(
+      points={{-7,-80},{-30,-80},{-30,-60}},
+      color={0,140,72},
+      thickness=1));
+  connect(massTransfer.port_a, gas.port_adsorptiv) annotation (Line(
+      points={{-30,-40},{-30,-20},{0,-20},{0,-6}},
+      color={0,140,72},
+      thickness=1));
+
+  //
+  // Conenctions of signals
+  //
+  connect(massTransportCoefficient.beta, massTransfer.beta_input) annotation (
+      Line(points={{-47,-50},{-44,-50},{-44,-53},{-40,-53}}, color={0,0,127}));
+end OpenAdsorber_CondensingGas_N1;

@@ -1,6 +1,5 @@
 within TransHeat.Components.Valves.BaseClasses;
-partial model partialValve
-  "Base model for all valves"
+partial model PartialValve "Base model for all valves"
 
   //
   // Definition of parameters
@@ -24,10 +23,10 @@ protected
   // Connectors
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_a(
     final  no_components=no_components) "Design inlet"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector port_b(
     final no_components=no_components) "Design outlet"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
 
@@ -119,4 +118,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialValve;
+end PartialValve;

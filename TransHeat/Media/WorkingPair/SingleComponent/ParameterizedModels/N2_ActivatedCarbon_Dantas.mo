@@ -1,7 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.ParameterizedModels;
 partial model N2_ActivatedCarbon_Dantas
   "N2 / Activated Carbon, published by Dantas (2011)"
-  extends BaseClasses.partialSingleWPair_Surface(
+  extends BaseClasses.PartialSingleWPair_Surface(
     final M_adsorpt = 0.02801348,
     final no_coefficients = 3,
     redeclare final function func_x_pT =
@@ -48,6 +48,9 @@ equation
 
   end if;
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

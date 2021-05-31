@@ -1,7 +1,7 @@
 within TransHeat.Media.VLE.GibbsExcess.ActivityCoefficient.NRTL;
 model AspenApproach_N2
   "Aspen approach for temperature-dependent parameters of a binary mixture"
-  extends BaseClasses.partialActivityModel(
+  extends BaseClasses.PartialActivityModel(
     final no_components = 2);
 
   //

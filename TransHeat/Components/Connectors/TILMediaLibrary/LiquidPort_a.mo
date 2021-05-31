@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.TILMediaLibrary;
 connector LiquidPort_a
   "Connector for liquid media basend on the Modelica.Media library at design inlet"
-  extends BaseClasses.partialMediaConnector_TIL_Liquid;
+  extends BaseClasses.PartialMediaConnector_TIL_Liquid;
 
   //
   // Annotations

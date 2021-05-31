@@ -3,7 +3,7 @@ model SingleMediaModel_Volumetric_Modelica_VLE
   "Media model required by adsorption equilibrium models of single component 
    adsorption based on the volumetric approach and using the Modelica.Media 
    library to calculate fluid properties"
-  extends BaseClasses.partialSingleMediaModel_Volumetric;
+  extends BaseClasses.PartialSingleMediaModel_Volumetric;
 
   //
   // Definition of parameters

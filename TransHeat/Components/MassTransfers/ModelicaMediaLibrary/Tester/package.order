@@ -1,1 +1,2 @@
-test_VLEMassTransferDiffusion_ExternallyClosed
+TestMassTransfer_VLE_dp
+TestMassTransfer_VLE_dx

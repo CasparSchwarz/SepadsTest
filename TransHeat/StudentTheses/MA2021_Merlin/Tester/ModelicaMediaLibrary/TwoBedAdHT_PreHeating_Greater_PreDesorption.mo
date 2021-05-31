@@ -1,7 +1,7 @@
 within TransHeat.StudentTheses.MA2021_Merlin.Tester.ModelicaMediaLibrary;
 model TwoBedAdHT_PreHeating_Greater_PreDesorption
   "Test model for a two-bed adsorption heat transformer"
-  extends BaseClasses.partialModelicaTester(
+  extends BaseClasses.PartialModelicaTester(
      redeclare MUSCOD.ModelicaMediaLibrary.TwoBedAdHT
       twoBedAdHT(
       activateAdsorberVolumeFlow_ads1=cycleController.V_flow_A1,

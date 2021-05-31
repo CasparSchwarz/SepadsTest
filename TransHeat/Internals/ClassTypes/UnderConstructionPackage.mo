@@ -2,6 +2,9 @@ within TransHeat.Internals.ClassTypes;
 partial class UnderConstructionPackage
   "Icon for packages that are under construction"
 
+  //
+  // Annotations
+  //
   annotation(Icon(graphics={
         Rectangle(
           extent={{-100,102},{-60,100}},

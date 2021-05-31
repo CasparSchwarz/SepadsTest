@@ -1,8 +1,7 @@
 within TransHeat.Media.WorkingPair.SingleComponent.BaseClasses;
-partial model partialSingleWPair_Volumetric
-  "Base model for all working pairs models describing single component 
+partial model PartialSingleWPair_Volumetric "Base model for all working pairs models describing single component 
   adsorption based on volumetric approach (e.g., Dubinin)"
-  extends partialSingleWPair(
+  extends PartialSingleWPair(
     type_SpecEnthalpyAdsorpt=
       Internals.Types.SpecificEnthalpyAdsorpt.BondEnthalpy,
     final type_AdsorptionEnthalpy= if (type_SpecEnthalpyAdsorpt==
@@ -20,7 +19,7 @@ partial model partialSingleWPair_Volumetric
                 Evaluate=true);
   replaceable function func_W_A =
     Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan
-    constrainedby Function.SingleComponent.BaseClasses.partiaVolumetricFunction
+    constrainedby Function.SingleComponent.BaseClasses.PartiaVolumetricFunction
     "Classical form of characteristic curve: Calculates W from A"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
                 choicesAllMatching=true,
@@ -29,7 +28,7 @@ partial model partialSingleWPair_Volumetric
   replaceable function func_A_W =
     Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_inverse
     constrainedby
-    Function.SingleComponent.BaseClasses.partiaVolumetricFunction_inverse
+    Function.SingleComponent.BaseClasses.PartiaVolumetricFunction_inverse
     "Inverse form of characteristic curve: Calculates A from W"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
                 choicesAllMatching=true,
@@ -37,7 +36,7 @@ partial model partialSingleWPair_Volumetric
                 HideResult = true);
   replaceable function func_dW_dA_A =
     Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan__dWdA
-    constrainedby Function.SingleComponent.BaseClasses.partiaVolumetricFunction
+    constrainedby Function.SingleComponent.BaseClasses.PartiaVolumetricFunction
     "Classical form of characteristic curve: Calculates partial darivative of W
      wrt. A from A"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -47,7 +46,7 @@ partial model partialSingleWPair_Volumetric
   replaceable function func_dA_dW_W =
     Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan__dAdW
     constrainedby
-    Function.SingleComponent.BaseClasses.partiaVolumetricFunction_inverse
+    Function.SingleComponent.BaseClasses.PartiaVolumetricFunction_inverse
     "Inverse form of characteristic curve: Calculates partial derivative of A 
      wrt. W from W"
     annotation (Dialog(tab="General", group="Equilibrium Model"),
@@ -56,7 +55,7 @@ partial model partialSingleWPair_Volumetric
                 HideResult = true);
   replaceable model CharCurve =
     Function.SingleComponent.Equilibrium.VolumetricApproach.CharCurve_Arctan_Summary
-    constrainedby Function.SingleComponent.BaseClasses.partialCharCurve_Summary
+    constrainedby Function.SingleComponent.BaseClasses.PartialCharCurve_Summary
     "Equilibrium model that summarizes important quantities of characteristic
      curve and that is required if adsorption enthalpy is calculated
      by Clausius-Clapeyron approach using the finite difference approach"
@@ -64,15 +63,13 @@ partial model partialSingleWPair_Volumetric
                 HideResult=true,
                 Evaluate=true);
 
-
-  replaceable model MediaModel = partialSingleMediaModel_Volumetric
-    constrainedby partialSingleMediaModel_Volumetric
+  replaceable model MediaModel = PartialSingleMediaModel_Volumetric
+    constrainedby PartialSingleMediaModel_Volumetric
     "Model containing media models to calculate fluid properties required by 
      adsorption equilibrium models"
     annotation (Dialog(tab = "Media", group = "Media Model"),
                 choicesAllMatching=true,
                 Evaluate=true);
-
 
   parameter Modelica.SIunits.SpecificEnergy A_start = 1e5
     "Start value for adsorption potential"
@@ -82,7 +79,6 @@ partial model partialSingleWPair_Volumetric
     "Start value for specific volume of adsorbate"
     annotation (Dialog(tab = "Initialisation", group = "Start Values"),
                 HideResult=true);
-
 
   parameter Modelica.SIunits.TemperatureDifference dT_AdsEnt_CC=1e-4
     "Temperature difference required to calculate adsorption enthalpy with
@@ -392,6 +388,9 @@ equation
   connect(dh_ads_,dh_ads_Bonding);
   connect(dh_ads_,dh_ads_CC);
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -443,4 +442,4 @@ or empirical validation.
 <li>N&uacute;&ntilde;ez, T. Charakterisierung und Bewertung von Adsorbentien f&uuml;r W&auml;rmetransformationsanwendungen. PhD Thesis. Freiburg, 2001. </li>
 </ul>
 </html>"));
-end partialSingleWPair_Volumetric;
+end PartialSingleWPair_Volumetric;

@@ -1,5 +1,5 @@
 within TransHeat.Media.SolidMediaDefinition.BaseClasses;
-partial model partialSolidMedia
+partial model PartialSolidMedia
   "Base model for all solid media models"
   extends Internals.ClassTypes.Record;
 
@@ -11,11 +11,11 @@ partial model partialSolidMedia
     annotation (Dialog(tab = "General", group = "Wall Properties"),
                 HideResult = true);
 
-  parameter Modelica.SIunits.SpecificHeatCapacity c_nom = 920
+  parameter Modelica.SIunits.SpecificHeatCapacity c_ref = 920
     "Heat capacity of wall material"
     annotation (Dialog(tab = "General", group = "Wall Properties"),
                 HideResult = true);
-  parameter Modelica.SIunits.ThermalConductivity lambda_nom = 215
+  parameter Modelica.SIunits.ThermalConductivity lambda_ref = 215
     "Thermal conductivity of wall material"
     annotation (Dialog(tab = "General", group = "Wall Properties"),
                 HideResult = true);
@@ -37,6 +37,9 @@ partial model partialSolidMedia
     "Thermal conductivity of wall material"
     annotation (Dialog(tab="General", group="Outputs", enable=false));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -81,4 +84,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialSolidMedia;
+end PartialSolidMedia;

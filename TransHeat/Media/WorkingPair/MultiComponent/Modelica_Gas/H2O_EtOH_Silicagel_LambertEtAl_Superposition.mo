@@ -2,7 +2,7 @@ within TransHeat.Media.WorkingPair.MultiComponent.Modelica_Gas;
 model H2O_EtOH_Silicagel_LambertEtAl_Superposition
   "Superposition of H2O or EtOH / Silicagel, measured by Lambrecht et al. (1931)
    and fitted by Postweiler (2020)"
-  extends BaseClasses.partialMultiWPair_Superposition_N2(
+  extends BaseClasses.PartialMultiWPair_Superposition_N2(
     final no_components = 2,
     final M_adsorpt = {0.018015267,0.04606844},
     final use_SpecVolumeAdsorpt=false,
@@ -27,6 +27,9 @@ model H2O_EtOH_Silicagel_LambertEtAl_Superposition
       final use_stateLimiter=use_stateLimiter,
       final p_min=p_min[2]));
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>

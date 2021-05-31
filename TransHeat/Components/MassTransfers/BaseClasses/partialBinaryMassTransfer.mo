@@ -1,7 +1,7 @@
 within TransHeat.Components.MassTransfers.BaseClasses;
-partial model partialBinaryMassTransfer
+partial model PartialBinaryMassTransfer
   "Base model for all mass transfer models of binary mixtures"
-  extends partialMassTransfer(
+  extends PartialMassTransfer(
     no_components = 2);
 
   //
@@ -19,8 +19,8 @@ partial model partialBinaryMassTransfer
   // Definition of parameters describing the mass transfer models
   //
   replaceable model MassTransfer_comp1 =
-    TransportPhenomena.BaseClasses.partialMassTransfer
-    constrainedby TransportPhenomena.BaseClasses.partialMassTransfer
+    TransportPhenomena.BaseClasses.PartialInternalMassTransfer
+    constrainedby TransportPhenomena.BaseClasses.PartialInternalMassTransfer
     "Mass transfer model of component 1"
     annotation (Dialog(tab="General",group="Mass Transfer"),
                 choicesAllMatching = true,
@@ -28,8 +28,8 @@ partial model partialBinaryMassTransfer
                 HideResult=true);
 
   replaceable model MassTransfer_comp2 =
-    TransportPhenomena.BaseClasses.partialMassTransfer
-    constrainedby TransportPhenomena.BaseClasses.partialMassTransfer
+    TransportPhenomena.BaseClasses.PartialInternalMassTransfer
+    constrainedby TransportPhenomena.BaseClasses.PartialInternalMassTransfer
     "Mass transfer model of component 2"
     annotation (Dialog(tab="General",group="Mass Transfer"),
                 choicesAllMatching = true,
@@ -55,12 +55,13 @@ partial model partialBinaryMassTransfer
   //
   MassTransfer_comp1 massTransfer_comp1
     "Mass transfer model of component 1"
-    annotation (Placement(transformation(extent={{-10,6},{10,26}})));
+    annotation (Placement(transformation(extent={{-10,6},{10,26}})),
+                Hide=use_beta_input);
 
   MassTransfer_comp2 massTransfer_comp2
     "Mass transfer model of component 2"
-    annotation (Placement(transformation(extent={{-10,-26},{10,-6}})));
-
+    annotation (Placement(transformation(extent={{-10,-26},{10,-6}})),
+                Hide=use_beta_input);
 
   //
   // Definition of variables
@@ -84,20 +85,114 @@ protected
     loading differences in extended models"
     annotation (HideResult=true);
 
+  Modelica.SIunits.Temperature[no_components] T_adsorptive(each min=-1)
+    "Temperature of adsorptive if required for transport phenomena"
+    annotation (HideResult=true);
+  Modelica.SIunits.Density[no_components] d_adsorptive(each min=-1)
+    "Density of adsorptive if required for transport phenomena"
+    annotation (HideResult=true);
+  Modelica.SIunits.DynamicViscosity[no_components] eta_adsorptive(each min=-1)
+    "Dynamic viscosity of adsorptive if required for transport phenomena"
+    annotation (HideResult=true);
+
   //
   // Definition of connectors
   //
 public
-  replaceable Connectors.BaseClasses.partialMediaConnector[no_components] port_a(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[no_components] port_a(
     each final no_components=1,
     m_flow(start = m_flowInitial))
     "Inlet fluid port at design direction"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
-  replaceable Connectors.BaseClasses.partialMediaConnector[no_components] port_b(
+  replaceable Connectors.BaseClasses.PartialMediaConnector[no_components] port_b(
     each final no_components=1,
     m_flow(start = -m_flowInitial))
     "Outlet fluid port at design direction"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
+
+  Modelica.Blocks.Interfaces.RealInput[no_components] beta_input if
+       use_beta_input
+    "Mass transport coefficients calculated externally"
+    annotation (Placement(transformation(extent={{-20,-20},{20,20}},
+                rotation=90,origin={30,-100})),
+                HideResult=not beta_input);
+
+  //
+  // Definition of connectors for conditional removed models / variables
+  //
+protected
+  Modelica.Blocks.Interfaces.RealInput[no_components] beta_calculated=
+    {massTransfer_comp1.beta, massTransfer_comp2.beta} if
+       not use_beta_input
+    "Mass transport coefficient calculated internally"
+    annotation (HideResult=true);
+
+  Modelica.Blocks.Interfaces.RealInput T_adsorptive1_dummy(final unit="K")=
+    -1 if not massTransfer_comp1.calculate_FluidProperties
+    "Dummy temperature of adsorptiv 1"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealInput d_adsorptive1_dummy(final unit="kg/m3")=
+    -1 if not massTransfer_comp1.calculate_FluidProperties
+    "Dummy density of adsorptiv 1"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealInput eta_adsorptive1_dummy(final unit="Pa.s")=
+    -1 if not massTransfer_comp1.calculate_FluidProperties
+    "Dummy dynamic viscosity of adsorptiv 1"
+    annotation (HideResult=true);
+
+  Modelica.Blocks.Interfaces.RealInput T_adsorptive2_dummy(final unit="K")=
+    -1 if not massTransfer_comp2.calculate_FluidProperties
+    "Dummy temperature of adsorptiv 2"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealInput d_adsorptive2_dummy(final unit="kg/m3")=
+    -1 if not massTransfer_comp2.calculate_FluidProperties
+    "Dummy density of adsorptiv 2"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealInput eta_adsorptive2_dummy(final unit="Pa.s")=
+    -1 if not massTransfer_comp2.calculate_FluidProperties
+    "Dummy dynamic viscosity of adsorptiv 2"
+    annotation (HideResult=true);
+
+  Modelica.Blocks.Interfaces.RealOutput[no_components] beta_internal
+    "Mass transport coefficient"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput T_adsorptive1_A_internal(final unit="K")
+    "Temperature of adsorptive 1 at port A"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput T_adsorptive1_B_internal(final unit="K")
+    "Temperature of adsorptive 1 at port B"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput d_adsorptive1_A_internal(final unit="kg/m3")
+    "Density of adsorptive 1 at port A"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput d_adsorptive1_B_internal(final unit="kg/m3")
+    "Density of adsorptive 1 at port B"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput eta_adsorptive1_A_internal(final unit="Pa.s")
+    "Dynamic viscosity of adsorptive 1 at port A"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput eta_adsorptive1_B_internal(final unit="Pa.s")
+    "Dynamic viscosity of adsorptive 1 at port B"
+    annotation (HideResult=true);
+
+  Modelica.Blocks.Interfaces.RealOutput T_adsorptive2_A_internal(final unit="K")
+    "Temperature of adsorptive 2 at port A"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput T_adsorptive2_B_internal(final unit="K")
+    "Temperature of adsorptive 2 at port B"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput d_adsorptive2_A_internal(final unit="kg/m3")
+    "Density of adsorptive 2 at port A"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput d_adsorptive2_B_internal(final unit="kg/m3")
+    "Density of adsorptive 2 at port B"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput eta_adsorptive2_A_internal(final unit="Pa.s")
+    "Dynamic viscosity of adsorptive 2 at port A"
+    annotation (HideResult=true);
+  Modelica.Blocks.Interfaces.RealOutput eta_adsorptive2_B_internal(final unit="Pa.s")
+    "Dynamic viscosity of adsorptive 2 at port B"
+    annotation (HideResult=true);
 
 equation
   //
@@ -142,18 +237,18 @@ equation
   //
   if avoid_events then
     port_a[1].m_flow = if noEvent(open[1] > 0.5) then
-      massTransfer_comp1.beta*drivingForce[1] else 0
+      beta_internal[1]*drivingForce[1] else 0
       "Mass flow depends on status of driving force (i.e., open or closed)";
     port_a[2].m_flow = if noEvent(open[2] > 0.5) then
-      massTransfer_comp2.beta*drivingForce[2] else 0
+      beta_internal[2]*drivingForce[2] else 0
       "Mass flow depends on status of driving force (i.e., open or closed)";
 
   else
     port_a[1].m_flow = if open[1] > 0.5 then
-      massTransfer_comp1.beta*drivingForce[1] else 0
+      beta_internal[1]*drivingForce[1] else 0
       "Mass flow depends on status of driving force (i.e., open or closed)";
     port_a[2].m_flow = if open[2] > 0.5 then
-      massTransfer_comp2.beta*drivingForce[2] else 0
+      beta_internal[2]*drivingForce[2] else 0
       "Mass flow depends on status of driving force (i.e., open or closed)";
 
   end if;
@@ -215,6 +310,149 @@ equation
   end if;
 
   //
+  // Calculate fluid properties if required for mass transport phenomena
+  //
+  if massTransfer_comp1.calculate_FluidProperties and not use_beta_input then
+    //
+    // Calculate fluid properties
+    //
+    if propertiesPosition == Internals.Types.PositionProperties.ActualInlet then
+      if avoid_events then
+        if noEvent(port_a[1].m_flow > 0) then
+          T_adsorptive[1] = T_adsorptive1_A_internal;
+          d_adsorptive[1] = d_adsorptive1_A_internal;
+          eta_adsorptive[1] = eta_adsorptive1_A_internal;
+
+        else
+          T_adsorptive[1] = T_adsorptive1_B_internal;
+          d_adsorptive[1] = d_adsorptive1_B_internal;
+          eta_adsorptive[1] = eta_adsorptive1_B_internal;
+
+        end if;
+
+     else
+        if port_a[1].m_flow > 0 then
+          T_adsorptive[1] = T_adsorptive1_A_internal;
+          d_adsorptive[1] = d_adsorptive1_A_internal;
+          eta_adsorptive[1] = eta_adsorptive1_A_internal;
+
+        else
+          T_adsorptive[1] = T_adsorptive1_B_internal;
+          d_adsorptive[1] = d_adsorptive1_B_internal;
+          eta_adsorptive[1] = eta_adsorptive1_B_internal;
+
+        end if;
+
+      end if;
+
+    elseif propertiesPosition == Internals.Types.PositionProperties.PortA then
+      T_adsorptive[1] = T_adsorptive1_A_internal;
+      d_adsorptive[1] = d_adsorptive1_A_internal;
+      eta_adsorptive[1] = eta_adsorptive1_A_internal;
+
+    elseif propertiesPosition == Internals.Types.PositionProperties.PortB then
+      T_adsorptive[1] = T_adsorptive1_B_internal;
+      d_adsorptive[1] = d_adsorptive1_B_internal;
+      eta_adsorptive[1] = eta_adsorptive1_B_internal;
+
+    else
+      T_adsorptive[1] = (T_adsorptive1_A_internal+T_adsorptive1_B_internal)/2;
+      d_adsorptive[1] = (d_adsorptive1_A_internal+d_adsorptive1_B_internal)/2;
+      eta_adsorptive[1] = (eta_adsorptive1_A_internal+eta_adsorptive1_B_internal)/2;
+
+    end if;
+
+  else
+    //
+    // Set dummy values
+    //
+    T_adsorptive[1] = -1;
+    d_adsorptive[1] = -1;
+    eta_adsorptive[1] = -1;
+
+  end if;
+
+  if massTransfer_comp2.calculate_FluidProperties and not use_beta_input then
+    //
+    // Calculate fluid properties
+    //
+    if propertiesPosition == Internals.Types.PositionProperties.ActualInlet then
+      if avoid_events then
+        if noEvent(port_a[2].m_flow > 0) then
+          T_adsorptive[2] = T_adsorptive2_A_internal;
+          d_adsorptive[2] = d_adsorptive2_A_internal;
+          eta_adsorptive[2] = eta_adsorptive2_A_internal;
+
+        else
+          T_adsorptive[2] = T_adsorptive2_B_internal;
+          d_adsorptive[2] = d_adsorptive2_B_internal;
+          eta_adsorptive[2] = eta_adsorptive2_B_internal;
+
+        end if;
+
+     else
+        if port_a[2].m_flow > 0 then
+          T_adsorptive[2] = T_adsorptive2_A_internal;
+          d_adsorptive[2] = d_adsorptive2_A_internal;
+          eta_adsorptive[2] = eta_adsorptive2_A_internal;
+
+        else
+          T_adsorptive[2] = T_adsorptive2_B_internal;
+          d_adsorptive[2] = d_adsorptive2_B_internal;
+          eta_adsorptive[2] = eta_adsorptive2_B_internal;
+
+        end if;
+
+      end if;
+
+    elseif propertiesPosition == Internals.Types.PositionProperties.PortA then
+      T_adsorptive[2] = T_adsorptive2_A_internal;
+      d_adsorptive[2] = d_adsorptive2_A_internal;
+      eta_adsorptive[2] = eta_adsorptive2_A_internal;
+
+    elseif propertiesPosition == Internals.Types.PositionProperties.PortB then
+      T_adsorptive[2] = T_adsorptive2_B_internal;
+      d_adsorptive[2] = d_adsorptive2_B_internal;
+      eta_adsorptive[2] = eta_adsorptive2_B_internal;
+
+    else
+      T_adsorptive[2] = (T_adsorptive2_A_internal+T_adsorptive2_B_internal)/2;
+      d_adsorptive[2] = (d_adsorptive2_A_internal+d_adsorptive2_B_internal)/2;
+      eta_adsorptive[2] = (eta_adsorptive2_A_internal+eta_adsorptive2_B_internal)/2;
+
+    end if;
+
+  else
+    //
+    // Set dummy values
+    //
+    T_adsorptive[2] = -1;
+    d_adsorptive[2] = -1;
+    eta_adsorptive[2] = -1;
+
+  end if;
+
+  //
+  // Connections
+  //
+  connect(beta_internal, beta_calculated);
+  connect(beta_internal, beta_input);
+
+  connect(T_adsorptive1_A_internal, T_adsorptive1_dummy);
+  connect(T_adsorptive1_B_internal, T_adsorptive1_dummy);
+  connect(d_adsorptive1_A_internal, d_adsorptive1_dummy);
+  connect(d_adsorptive1_B_internal, d_adsorptive1_dummy);
+  connect(eta_adsorptive1_A_internal, eta_adsorptive1_dummy);
+  connect(eta_adsorptive1_B_internal, eta_adsorptive1_dummy);
+
+  connect(T_adsorptive2_A_internal, T_adsorptive2_dummy);
+  connect(T_adsorptive2_B_internal, T_adsorptive2_dummy);
+  connect(d_adsorptive2_A_internal, d_adsorptive2_dummy);
+  connect(d_adsorptive2_B_internal, d_adsorptive2_dummy);
+  connect(eta_adsorptive2_A_internal, eta_adsorptive2_dummy);
+  connect(eta_adsorptive2_B_internal, eta_adsorptive2_dummy);
+
+  //
   // Annotations
   //
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
@@ -267,4 +505,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialBinaryMassTransfer;
+end PartialBinaryMassTransfer;

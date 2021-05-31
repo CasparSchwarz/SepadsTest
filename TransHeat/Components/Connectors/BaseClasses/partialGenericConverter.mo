@@ -1,7 +1,7 @@
 within TransHeat.Components.Connectors.BaseClasses;
-partial model partialGenericConverter
+partial model PartialGenericConverter
   "Base model for all generic converter models"
-  extends partialConverter;
+  extends PartialConverter;
 
 equation
   //
@@ -12,6 +12,9 @@ equation
   port_mediaLibraryB.h_outflow = inStream(port_mediaLibraryA.h_outflow)
     "No change in energy in converter model";
 
+  //
+  // Annotations
+  //
   annotation (Documentation(revisions="<html>
 <ul>
   <li>
@@ -60,4 +63,4 @@ xxx
 xxx
 </p>
 </html>"));
-end partialGenericConverter;
+end PartialGenericConverter;

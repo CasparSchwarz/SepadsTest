@@ -1,6 +1,5 @@
 within TransHeat.Media.VLE.BaseClasses;
-partial model partialFlash
-  "Base model for all flash models"
+partial model PartialFlash "Base model for all flash models"
 
   //
   // Definition of inputs
@@ -551,4 +550,4 @@ or empirical validation.
 xxx
 </p>
 </html>"));
-end partialFlash;
+end PartialFlash;
