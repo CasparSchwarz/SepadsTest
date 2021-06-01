@@ -4,6 +4,12 @@ partial model PartialModelicaTester
   extends Modelica.Icons.Example;
 
   //
+  // Definition of parameters
+  //
+  parameter Integer cyclicSteadyState= 50
+    "Cycle at which cyclic-steady-state condition is assmued";
+
+  //
   // Definition of models
   //
   replaceable PartialAdsorptionChiller twoBedAdsorptionChiller(

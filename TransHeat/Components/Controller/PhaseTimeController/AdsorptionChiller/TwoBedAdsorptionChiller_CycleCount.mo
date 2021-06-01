@@ -42,7 +42,7 @@ model TwoBedAdsorptionChiller_CycleCount
   output Modelica.SIunits.Temperature T_input_ads2
     "Input temperature of adsorber 2"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
-  output Real cycle(start=0, fixed=true)
+  output Integer cycle(start=0, fixed=true)
     "Actual cycle"
     annotation(Dialog(tab="General",group="Outputs",enable=false));
 

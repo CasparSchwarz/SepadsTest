@@ -34,10 +34,10 @@ model TwoBedAdsorptionChiller_SG_H2O_10EtOH
     "Specific cooling power";
 
 algorithm
-  when (cycleController.cou==30) then
+  when (cycleController.cycle==cyclicSteadyState) then
     integrate :=1;
   end when;
-  when not (cycleController.cou==30) then
+  when not (cycleController.cycle==cyclicSteadyState) then
     integrate :=0;
   end when;
 equation

@@ -1,0 +1,79 @@
+within TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.Tester.ModelicaMediaLibrary.UseCaseVaporization;
+model TwoBedAdHT_MR_PreHeating_Greater_PreDesorption
+  "Test model for a two-bed adsorption heat transformer"
+  extends TransHeat.Publications.HPC2021_AdHT_RecoverySchemes.BaseClasses.PartialModelicaTester(redeclare
+      MUSCOD.ModelicaMediaLibrary.TwoBedAdHT_MR
+                                             twoBedAdHT(
+      activateAdsorberVolumeFlow_ads1=cycleController.V_flow_A1,
+      openEvaporator_ads1=cycleController.openEvaporator_ads1,
+      openCondenser_ads1=cycleController.openCondenser_ads1,
+      T_input_ads1=cycleController.T_A1,
+      activateAdsorberVolumeFlow_ads2=cycleController.V_flow_A2,
+      openEvaporator_ads2=cycleController.openEvaporator_ads2,
+      openCondenser_ads2=cycleController.openCondenser_ads2,
+      T_input_ads2=cycleController.T_A2,
+      T_low=cycleController.T_low,
+      T_med=cycleController.T_medium,
+      T_hot=cycleController.T_hot,
+      massRecovery=cycleController.openMassRecoveryValves));
+
+  //
+  // Definition of models
+  //
+  Components.Controller.PhaseTimeController.AdsorptionHeatTransformer.TwoBedlAdsorptionHeatTransformer_MR_8Phases_PHgPD_CycleCount
+    cycleController
+    "Model of the phase time controller"
+    annotation (Placement(transformation(extent={{-80,-30},{-20,30}})));
+
+  //
+  // Annotations
+  //
+  annotation (experiment(StopTime=25000), Documentation(revisions="<html>
+<ul>
+  <li>
+  January 28, 2021, by Mirko Engelpracht:<br/>
+  First implementation.
+  </li>
+</ul>
+</html>", info="<html>
+<p>
+A short introduction.
+</p>
+<h4>Main equations</h4>
+<p>
+xxx
+</p>
+<h4>Assumptions and limitations</h4>
+<p>
+xxx
+</p>
+<h4>Typical use and important parameters</h4>
+<p>
+xxx
+</p>
+<h4>Options</h4>
+<p>
+xxx
+</p>
+<h4>Dynamics</h4>
+<p>
+Describe which states and dynamics are present in the model
+and which parameters may be used to influence them.
+This need not be added in partial classes.
+</p>
+<h4>Validation</h4>
+<p>
+Describe whether the validation was done using
+analytical validation, comparative model validation
+or empirical validation.
+</p>
+<h4>Implementation</h4>
+<p>
+xxx
+</p>
+<h4>References</h4>
+<p>
+xxx
+</p>
+</html>"));
+end TwoBedAdHT_MR_PreHeating_Greater_PreDesorption;

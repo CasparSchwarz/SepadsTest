@@ -5,8 +5,8 @@ record PhDThesis_Lanzerath_evp
     final d_inner = 0.01467,
     final d_outer = 0.01772,
     length = 2.31,
-    final refrigerantArea=0.051,
-    final refrigerantVolume=3/1000,
+    refrigerantArea=0.051,
+    refrigerantVolume=3/1000,
     final nParallelTubes = 1);
 
   //

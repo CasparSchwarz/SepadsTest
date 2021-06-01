@@ -203,23 +203,6 @@ def set_rwth_color(name, brightness=100):
         print('Color not known. Use black instead.')
         return '#000000'
 
-# Data frame with COPs and SCPs
-#
-def fill_dataframe(DF, DATA):
-    # Iterate through list and write values to data frame
-    #
-    index = 0
-
-    for _, val in enumerate(DATA):
-        for _, res in enumerate(val):
-
-            DF.loc[index, 'COP'] = res[0][0]
-            DF.loc[index, 'SCP_sor'] = res[0][1]
-
-            index += 1
-
-    return DF
-
 # Pareto Frontier
 #
 def pareto_frontier(x_p, y_p, max_x=True, max_y=True):
@@ -271,120 +254,101 @@ def pareto_frontier(x_p, y_p, max_x=True, max_y=True):
 
     return p_front_x, p_front_y
 
-# List with pareto frontier
-#
-def list_pareto_frontier(DATA_LIST):
-    DF = pd.DataFrame(np.nan,
-                      index=[val for val in range(0,
-                                                  sum(np.array([len(item) for item in DATA_LIST])),
-                                                  1)],
-                      columns=['COP', 'SCP_sor'])
-
-    DF = fill_dataframe(DF, DATA_LIST)
-
-    return pareto_frontier(DF['COP'].values, DF['SCP_sor'].values)
-
 
 #%% Load data
 #
-H2O__5_20_85 = [pickle.load(open("01_SG_H2O\\Python\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                pickle.load(open("01_SG_H2O\\Python\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                pickle.load(open("01_SG_H2O\\Python\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                pickle.load(open("01_SG_H2O\\Python\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
-
-H2O__10_20_85 = [pickle.load(open("01_SG_H2O\\Python\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                pickle.load(open("01_SG_H2O\\Python\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                pickle.load(open("01_SG_H2O\\Python\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                pickle.load(open("01_SG_H2O\\Python\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+H2O__5_20_85 = pickle.load(open("01_SG_H2O\\Python\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O__10_20_85 = pickle.load(open("01_SG_H2O\\Python\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
 
-EtOH__5_20_85 = [pickle.load(open("02_SG_EtOH\\Python\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                 pickle.load(open("02_SG_EtOH\\Python\\5_20_85\\COP_SCP_605_1100.pkl", "rb" ))]
-
-EtOH__10_20_85 = [pickle.load(open("02_SG_EtOH\\Python\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                 pickle.load(open("02_SG_EtOH\\Python\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                 pickle.load(open("02_SG_EtOH\\Python\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                 pickle.load(open("02_SG_EtOH\\Python\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+EtOH__M5_20_85 = pickle.load(open("02_SG_EtOH\\Python\\M5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+EtOH__0_20_85 = pickle.load(open("02_SG_EtOH\\Python\\0_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+EtOH__5_20_85 = pickle.load(open("02_SG_EtOH\\Python\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+EtOH__10_20_85 = pickle.load(open("02_SG_EtOH\\Python\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
 
-H2O_10EtOH__5_20_85 = [pickle.load(open("03_SG_10EtOH\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                       pickle.load(open("03_SG_10EtOH\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                       pickle.load(open("03_SG_10EtOH\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                       pickle.load(open("03_SG_10EtOH\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
-
-H2O_10EtOH__10_20_85 = [pickle.load(open("03_SG_10EtOH\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                        pickle.load(open("03_SG_10EtOH\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                        pickle.load(open("03_SG_10EtOH\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                        pickle.load(open("03_SG_10EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+H2O_5EtOH__M5_20_85 = pickle.load(open("07_SG_5EtOH\\M5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_5EtOH__0_20_85 = pickle.load(open("07_SG_5EtOH\\0_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_5EtOH__5_20_85 = pickle.load(open("07_SG_5EtOH\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_5EtOH__10_20_85 = pickle.load(open("07_SG_5EtOH\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
 
-H2O_25EtOH__5_20_85 = [pickle.load(open("04_SG_25EtOH\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                       pickle.load(open("04_SG_25EtOH\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                       pickle.load(open("04_SG_25EtOH\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                       pickle.load(open("04_SG_25EtOH\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
-
-H2O_25EtOH__10_20_85 = [pickle.load(open("04_SG_25EtOH\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                        pickle.load(open("04_SG_25EtOH\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                        pickle.load(open("04_SG_25EtOH\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                        pickle.load(open("04_SG_25EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+H2O_10EtOH__M5_20_85 = pickle.load(open("03_SG_10EtOH\\M5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_10EtOH__0_20_85 = pickle.load(open("03_SG_10EtOH\\0_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_10EtOH__5_20_85 = pickle.load(open("03_SG_10EtOH\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_10EtOH__10_20_85 = pickle.load(open("03_SG_10EtOH\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
 
-H2O_40EtOH__5_20_85 = [pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                       pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                       pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                       pickle.load(open("05_SG_40EtOH\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
-
-H2O_40EtOH__10_20_85 = [pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                        pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                        pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                        pickle.load(open("05_SG_40EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+H2O_15EtOH__M5_20_85 = pickle.load(open("05_SG_15EtOH\\M5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_15EtOH__0_20_85 = pickle.load(open("05_SG_15EtOH\\0_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_15EtOH__5_20_85 = pickle.load(open("05_SG_15EtOH\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_15EtOH__10_20_85 = pickle.load(open("05_SG_15EtOH\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
 
-H2O_55EtOH__5_20_85 = [pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                       pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                       pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                       pickle.load(open("06_SG_55EtOH\\5_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+H2O_20EtOH__M5_20_85 = pickle.load(open("06_SG_20EtOH\\M5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_20EtOH__0_20_85 = pickle.load(open("06_SG_20EtOH\\0_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_20EtOH__5_20_85 = pickle.load(open("06_SG_20EtOH\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_20EtOH__10_20_85 = pickle.load(open("06_SG_20EtOH\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
-H2O_55EtOH__10_20_85 = [pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_100_600.pkl", "rb" )),
-                        pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_605_1100.pkl", "rb" )),
-                        pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_1105_1600.pkl", "rb" )),
-                        pickle.load(open("06_SG_55EtOH\\10_20_85\\COP_SCP_1605_2100.pkl", "rb" ))]
+
+H2O_25EtOH__10_20_85 = pickle.load(open("04_SG_25EtOH\\10_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_25EtOH__5_20_85 = pickle.load(open("04_SG_25EtOH\\5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_25EtOH__0_20_85 = pickle.load(open("04_SG_25EtOH\\0_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
+H2O_25EtOH__M5_20_85 = pickle.load(open("04_SG_25EtOH\\M5_20_85_SAA_1_SC1_1_SC2_1\\DataFrame_CSS.pkl", "rb" ))
 
 
 #%% Combine data
 #
-PF__H2O__5_20_85 = list_pareto_frontier(H2O__5_20_85)
-PF__EtOH__5_20_85 = list_pareto_frontier(EtOH__5_20_85)
-PF__10EtOH__5_20_85 = list_pareto_frontier(H2O_10EtOH__5_20_85)
-PF__25EtOH__5_20_85 = list_pareto_frontier(H2O_25EtOH__5_20_85)
-PF__40EtOH__5_20_85 = list_pareto_frontier(H2O_40EtOH__5_20_85)
-PF__45EtOH__5_20_85 = list_pareto_frontier(H2O_55EtOH__5_20_85)
+PF__EtOH__M5_20_85 = pareto_frontier(EtOH__M5_20_85['COP'].values, EtOH__M5_20_85['SCP_sor'].values)
+PF__5EtOH__M5_20_85 = pareto_frontier(H2O_5EtOH__M5_20_85['COP'].values, H2O_5EtOH__M5_20_85['SCP_sor'].values)
+PF__10EtOH__M5_20_85 = pareto_frontier(H2O_10EtOH__M5_20_85['COP'].values, H2O_10EtOH__M5_20_85['SCP_sor'].values)
+PF__15EtOH__M5_20_85 = pareto_frontier(H2O_15EtOH__M5_20_85['COP'].values, H2O_15EtOH__M5_20_85['SCP_sor'].values)
+PF__20EtOH__M5_20_85 = pareto_frontier(H2O_20EtOH__M5_20_85['COP'].values, H2O_20EtOH__M5_20_85['SCP_sor'].values)
+PF__25EtOH__M5_20_85 = pareto_frontier(H2O_25EtOH__M5_20_85['COP'].values, H2O_25EtOH__M5_20_85['SCP_sor'].values)
 
-PF__H2O__10_20_85 = list_pareto_frontier(H2O__10_20_85)
-PF__EtOH__10_20_85 = list_pareto_frontier(EtOH__10_20_85)
-PF__10EtOH__10_20_85 = list_pareto_frontier(H2O_10EtOH__10_20_85)
-PF__25EtOH__10_20_85 = list_pareto_frontier(H2O_25EtOH__10_20_85)
-PF__40EtOH__10_20_85 = list_pareto_frontier(H2O_40EtOH__10_20_85)
-PF__55EtOH__10_20_85 = list_pareto_frontier(H2O_55EtOH__10_20_85)
+PF__EtOH__0_20_85 = pareto_frontier(EtOH__0_20_85['COP'].values, EtOH__0_20_85['SCP_sor'].values)
+PF__5EtOH__0_20_85 = pareto_frontier(H2O_5EtOH__0_20_85['COP'].values, H2O_5EtOH__0_20_85['SCP_sor'].values)
+PF__10EtOH__0_20_85 = pareto_frontier(H2O_10EtOH__0_20_85['COP'].values, H2O_10EtOH__0_20_85['SCP_sor'].values)
+PF__15EtOH__0_20_85 = pareto_frontier(H2O_15EtOH__0_20_85['COP'].values, H2O_15EtOH__0_20_85['SCP_sor'].values)
+PF__20EtOH__0_20_85 = pareto_frontier(H2O_20EtOH__0_20_85['COP'].values, H2O_20EtOH__0_20_85['SCP_sor'].values)
+PF__25EtOH__0_20_85 = pareto_frontier(H2O_25EtOH__0_20_85['COP'].values, H2O_25EtOH__0_20_85['SCP_sor'].values)
+
+PF__H2O__5_20_85 = pareto_frontier(H2O__5_20_85['COP'].values, H2O__5_20_85['SCP_sor'].values)
+PF__EtOH__5_20_85 = pareto_frontier(EtOH__5_20_85['COP'].values, EtOH__5_20_85['SCP_sor'].values)
+PF__5EtOH__5_20_85 = pareto_frontier(H2O_5EtOH__5_20_85['COP'].values, H2O_5EtOH__5_20_85['SCP_sor'].values)
+PF__10EtOH__5_20_85 = pareto_frontier(H2O_10EtOH__5_20_85['COP'].values, H2O_10EtOH__5_20_85['SCP_sor'].values)
+PF__15EtOH__5_20_85 = pareto_frontier(H2O_15EtOH__5_20_85['COP'].values, H2O_15EtOH__5_20_85['SCP_sor'].values)
+PF__20EtOH__5_20_85 = pareto_frontier(H2O_20EtOH__5_20_85['COP'].values, H2O_20EtOH__5_20_85['SCP_sor'].values)
+PF__25EtOH__5_20_85 = pareto_frontier(H2O_25EtOH__5_20_85['COP'].values, H2O_25EtOH__5_20_85['SCP_sor'].values)
+
+PF__H2O__10_20_85 = pareto_frontier(H2O__10_20_85['COP'].values, H2O__10_20_85['SCP_sor'].values)
+PF__EtOH__10_20_85 = pareto_frontier(EtOH__10_20_85['COP'].values, EtOH__10_20_85['SCP_sor'].values)
+PF__5EtOH__10_20_85 = pareto_frontier(H2O_5EtOH__10_20_85['COP'].values, H2O_5EtOH__10_20_85['SCP_sor'].values)
+PF__10EtOH__10_20_85 = pareto_frontier(H2O_10EtOH__10_20_85['COP'].values, H2O_10EtOH__10_20_85['SCP_sor'].values)
+PF__15EtOH__10_20_85 = pareto_frontier(H2O_15EtOH__10_20_85['COP'].values, H2O_15EtOH__10_20_85['SCP_sor'].values)
+PF__20EtOH__10_20_85 = pareto_frontier(H2O_20EtOH__10_20_85['COP'].values, H2O_20EtOH__10_20_85['SCP_sor'].values)
+PF__25EtOH__10_20_85 = pareto_frontier(H2O_25EtOH__10_20_85['COP'].values, H2O_25EtOH__10_20_85['SCP_sor'].values)
 
 
 #%% Plot data
 #
-fig, (ax1, ax2) = plt.subplots(1, 2, sharey=True, figsize=(15/2.54, 15/2.54))
+fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, sharex=True, sharey=True, figsize=(25/2.54, 30/2.54))
 
 # Plot data
 #
+ax1.text(0.025,350,'10 | 20 | 85 °C')
+
 ax1.plot(PF__H2O__10_20_85[0],
          PF__H2O__10_20_85[1],
          c=set_rwth_color('blue'),
          ls='-',
          label='H2O')
 
-ax1.plot(PF__EtOH__10_20_85[0],
-         PF__EtOH__10_20_85[1],
-         c=set_rwth_color('red'),
-         ls='-.',
-         label='EtOH')
+ax1.plot(PF__5EtOH__10_20_85[0],
+         PF__5EtOH__10_20_85[1],
+         c=set_rwth_color('orange'),
+         ls='--',
+         label='H2O & 5-mol% EtOH')
 
 ax1.plot(PF__10EtOH__10_20_85[0],
          PF__10EtOH__10_20_85[1],
@@ -392,24 +356,39 @@ ax1.plot(PF__10EtOH__10_20_85[0],
          ls='--',
          label='H2O & 10-mol% EtOH')
 
+ax1.plot(PF__15EtOH__10_20_85[0],
+         PF__15EtOH__10_20_85[1],
+         c=set_rwth_color('black'),
+         ls='-.',
+         label='H2O & 15-mol% EtOH')
+
+ax1.plot(PF__20EtOH__10_20_85[0],
+         PF__20EtOH__10_20_85[1],
+         c=set_rwth_color('yellow'),
+         ls='-',
+         label='H2O & 20-mol% EtOH')
+
+
 ax1.plot(PF__25EtOH__10_20_85[0],
          PF__25EtOH__10_20_85[1],
          c=set_rwth_color('purple'),
          ls=':',
          label='H2O & 25-mol% EtOH')
 
-ax1.plot(PF__40EtOH__10_20_85[0],
-         PF__40EtOH__10_20_85[1],
-         c=set_rwth_color('black'),
-         ls='-',
-         label='H2O & 40-mol% EtOH')
+#ax1.plot(PF__85EtOH__10_20_85[0],
+#         PF__85EtOH__10_20_85[1],
+#         c=set_rwth_color('maygreen'),
+#         ls=':',
+#         label='H2O & 85-mol% EtOH')
+#
+ax1.plot(PF__EtOH__10_20_85[0],
+         PF__EtOH__10_20_85[1],
+         c=set_rwth_color('red'),
+         ls='-.',
+         label='EtOH')
 
-ax1.plot(PF__55EtOH__10_20_85[0],
-         PF__55EtOH__10_20_85[1],
-         c=set_rwth_color('yellow'),
-         ls='--',
-         label='H2O & 55-mol% EtOH')
 
+ax2.text(0.025,350,'5 | 20 | 85 °C')
 
 ax2.plot(PF__H2O__5_20_85[0],
          PF__H2O__5_20_85[1],
@@ -417,11 +396,11 @@ ax2.plot(PF__H2O__5_20_85[0],
          ls='-',
          label='H2O')
 
-ax2.plot(PF__EtOH__5_20_85[0],
-         PF__EtOH__5_20_85[1],
-         c=set_rwth_color('red'),
-         ls='-.',
-         label='EtOH')
+ax2.plot(PF__5EtOH__5_20_85[0],
+         PF__5EtOH__5_20_85[1],
+         c=set_rwth_color('orange'),
+         ls='--',
+         label='H2O & 5-mol% EtOH')
 
 ax2.plot(PF__10EtOH__5_20_85[0],
          PF__10EtOH__5_20_85[1],
@@ -429,23 +408,119 @@ ax2.plot(PF__10EtOH__5_20_85[0],
          ls='--',
          label='H2O & 10-mol% EtOH')
 
+ax2.plot(PF__15EtOH__5_20_85[0],
+         PF__15EtOH__5_20_85[1],
+         c=set_rwth_color('black'),
+         ls='-.',
+         label='H2O & 15-mol% EtOH')
+
+ax2.plot(PF__20EtOH__5_20_85[0],
+         PF__20EtOH__5_20_85[1],
+         c=set_rwth_color('yellow'),
+         ls='-',
+         label='H2O & 20-mol% EtOH')
+
 ax2.plot(PF__25EtOH__5_20_85[0],
          PF__25EtOH__5_20_85[1],
          c=set_rwth_color('purple'),
          ls=':',
          label='H2O & 25-mol% EtOH')
 
-ax2.plot(PF__40EtOH__5_20_85[0],
-         PF__40EtOH__5_20_85[1],
-         c=set_rwth_color('black'),
-         ls='-',
-         label='H2O & 40-mol% EtOH')
+ax2.plot(PF__EtOH__5_20_85[0],
+         PF__EtOH__5_20_85[1],
+         c=set_rwth_color('red'),
+         ls='-.',
+         label='EtOH')
 
-ax2.plot(PF__55EtOH__10_20_85[0],
-         PF__55EtOH__10_20_85[1],
-         c=set_rwth_color('yellow'),
+
+ax3.text(0.025,350,'0 | 20 | 85 °C')
+
+ax3.plot(PF__5EtOH__0_20_85[0],
+         PF__5EtOH__0_20_85[1],
+         c=set_rwth_color('orange'),
+         marker="X",
+         markersize=5,
+         markeredgecolor=set_rwth_color('red'),
+         markevery=10,
          ls='--',
-         label='H2O & 55-mol% EtOH')
+         label='H2O & 5-mol% EtOH')
+
+ax3.plot(PF__10EtOH__0_20_85[0],
+         PF__10EtOH__0_20_85[1],
+         c=set_rwth_color('green'),
+         ls='--',
+         label='H2O & 10-mol% EtOH')
+
+ax3.plot(PF__15EtOH__0_20_85[0],
+         PF__15EtOH__0_20_85[1],
+         c=set_rwth_color('black'),
+         ls='-.',
+         label='H2O & 15-mol% EtOH')
+
+ax3.plot(PF__20EtOH__0_20_85[0],
+         PF__20EtOH__0_20_85[1],
+         c=set_rwth_color('yellow'),
+         ls='-',
+         label='H2O & 20-mol% EtOH')
+
+ax3.plot(PF__25EtOH__0_20_85[0],
+         PF__25EtOH__0_20_85[1],
+         c=set_rwth_color('purple'),
+         ls=':',
+         label='H2O & 25-mol% EtOH')
+
+ax3.plot(PF__EtOH__0_20_85[0],
+         PF__EtOH__0_20_85[1],
+         c=set_rwth_color('red'),
+         ls='-.',
+         label='EtOH')
+
+
+ax4.text(0.025,350,'-5 | 20 | 85 °C')
+
+ax4.plot(PF__5EtOH__M5_20_85[0],
+         PF__5EtOH__M5_20_85[1],
+         c=set_rwth_color('orange'),
+         marker="X",
+         markersize=5,
+         markeredgecolor=set_rwth_color('red'),
+         markevery=10,
+         ls='--',
+         label='H2O & 5-mol% EtOH')
+
+ax4.plot(PF__10EtOH__M5_20_85[0],
+         PF__10EtOH__M5_20_85[1],
+         c=set_rwth_color('green'),
+         marker="X",
+         markersize=5,
+         markeredgecolor=set_rwth_color('red'),
+         markevery=10,
+         ls='--',
+         label='H2O & 10-mol% EtOH')
+
+ax4.plot(PF__15EtOH__M5_20_85[0],
+         PF__15EtOH__M5_20_85[1],
+         c=set_rwth_color('black'),
+         ls='-.',
+         label='H2O & 15-mol% EtOH')
+
+ax4.plot(PF__20EtOH__M5_20_85[0],
+         PF__20EtOH__M5_20_85[1],
+         c=set_rwth_color('yellow'),
+         ls='-',
+         label='H2O & 20-mol% EtOH')
+
+ax4.plot(PF__25EtOH__M5_20_85[0],
+         PF__25EtOH__M5_20_85[1],
+         c=set_rwth_color('purple'),
+         ls=':',
+         label='H2O & 25-mol% EtOH')
+
+ax4.plot(PF__EtOH__M5_20_85[0],
+         PF__EtOH__M5_20_85[1],
+         c=set_rwth_color('red'),
+         ls='-.',
+         label='EtOH')
 
 # Plot setup
 #
@@ -458,11 +533,10 @@ ax1.set_ylim(0, 375)
 ax1.xaxis.set_tick_params(width=0.5)
 ax1.yaxis.set_tick_params(width=0.5)
 
-ax1.set_xlabel(r'COP / W W$^{-1} \longrightarrow$')
 ax1.set_ylabel(r'SCP / W kg$^{-1} \longrightarrow$')
-#ax1.legend(bbox_to_anchor=(0.05,0.25), loc='lower left',
-#           labelspacing  = 0.05,
-#           frameon=False)
+ax1.legend(loc='lower right',
+           labelspacing  = 0.05,
+           frameon=False)
 
 ax2.spines['top'].set_visible(False)
 ax2.spines['right'].set_visible(False)
@@ -473,7 +547,43 @@ ax2.set_ylim(0, 375)
 ax2.xaxis.set_tick_params(width=0.5)
 ax2.yaxis.set_tick_params(width=0.5)
 
-ax2.set_xlabel(r'COP / W W$^{-1} \longrightarrow$')
-ax2.legend(bbox_to_anchor=(0.05,0.75), loc='lower left',
+ax2.legend(loc='best',
            labelspacing  = 0.05,
            frameon=False)
+ax3.spines['top'].set_visible(False)
+ax3.spines['right'].set_visible(False)
+ax3.spines['left'].set_linewidth(0.5)
+ax3.spines['bottom'].set_linewidth(0.5)
+ax3.set_xlim(0, 0.7)
+ax3.set_ylim(0, 375)
+ax3.xaxis.set_tick_params(width=0.5)
+ax3.yaxis.set_tick_params(width=0.5)
+
+ax3.set_xlabel(r'COP / W W$^{-1} \longrightarrow$')
+ax3.set_ylabel(r'SCP / W kg$^{-1} \longrightarrow$')
+ax3.legend(loc='best',
+           labelspacing  = 0.05,
+           frameon=False)
+
+ax4.spines['top'].set_visible(False)
+ax4.spines['right'].set_visible(False)
+ax4.spines['left'].set_linewidth(0.5)
+ax4.spines['bottom'].set_linewidth(0.5)
+ax4.set_xlim(0, 0.7)
+ax4.set_ylim(0, 375)
+ax4.xaxis.set_tick_params(width=0.5)
+ax4.yaxis.set_tick_params(width=0.5)
+
+ax4.set_xlabel(r'COP / W W$^{-1} \longrightarrow$')
+ax4.legend(loc='best',
+           labelspacing  = 0.05,
+           frameon=False)
+
+# Tight layout
+#
+fontdict = {'family': 'Arial',
+            'size': 10}
+matplotlib.rc('font', **fontdict)
+
+fig.align_ylabels()
+fig.tight_layout()
