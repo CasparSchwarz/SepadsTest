@@ -1,8 +1,18 @@
-within TransHeat.Publications;
-package Paper2021_AC_BinaryMixture "Package containing two-bed adsorption chiller models for binary mixtures"
-extends Internals.ClassTypes.ApplicationPackage;
+within TransHeat.Publications.Geometry;
+record PhDThesis_Bau_cond
+  "Geometry of condenser used by Bau in his PhD thesis (i.e., control paper)"
+  extends Components.HeatExchangers.Geometry.EvaporatorCondenser(
+    final d_inner = 0.008,
+    final d_outer = 0.01,
+    length = 4.625,
+    refrigerantArea=Modelica.Constants.pi/4*0.095^2,
+    refrigerantVolume=2.126465527/1000,
+    final nParallelTubes = 1);
 
-annotation (Documentation(revisions="<html>
+  //
+  // Annotations
+  //
+  annotation (Documentation(revisions="<html>
 <ul>
   <li>
   January 29, 2021, by Mirko Engelpracht:<br/>
@@ -50,4 +60,4 @@ xxx
 xxx
 </p>
 </html>"));
-end Paper2021_AC_BinaryMixture;
+end PhDThesis_Bau_cond;

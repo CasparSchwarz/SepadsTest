@@ -1,6 +1,6 @@
-within TransHeat.StudentTheses;
-package MA2021_Merlin "Package containing models used by Merlin"
-extends Internals.ClassTypes.ApplicationPackage;
+within TransHeat.Publications.AdsorptionHeatTransformer.Paper2021_AdHT_ThermoEconomics.MUSCOD;
+package ModelicaMediaLibrary "Package containing models based on the Modelica.Media library"
+extends Internals.ClassTypes.ModelPackage;
 
 annotation (Documentation(revisions="<html>
 <ul>
@@ -50,4 +50,4 @@ xxx
 xxx
 </p>
 </html>"));
-end MA2021_Merlin;
+end ModelicaMediaLibrary;

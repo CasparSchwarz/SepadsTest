@@ -1,4 +1,4 @@
-within TransHeat.StudentTheses.MA2021_Merlin.MUSCOD;
+within TransHeat.Publications.TransportPhenomena.PressureDrop;
 model KonakovScaling
   "Liquid heat exchanger | Konakov correlation w. scale factors"
   extends

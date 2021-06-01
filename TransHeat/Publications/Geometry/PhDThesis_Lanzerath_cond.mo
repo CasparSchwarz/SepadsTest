@@ -1,11 +1,21 @@
-within TransHeat.Publications;
-package HPC2021_AdHT_RecoverySchemes "Package containing two-bed AdHT with different recovery schemes"
-extends Internals.ClassTypes.ApplicationPackage;
+within TransHeat.Publications.Geometry;
+record PhDThesis_Lanzerath_cond
+  "Geometry of condenser used by Lanzerath in his PhD thesis"
+  extends Components.HeatExchangers.Geometry.EvaporatorCondenser(
+    final d_inner = 0.008,
+    final d_outer = 0.01,
+    length = 4.55,
+    refrigerantArea=9.503317777e-3,
+    refrigerantVolume=3.373677811/1000,
+    final nParallelTubes = 1);
 
-annotation (Documentation(revisions="<html>
+  //
+  // Annotations
+  //
+  annotation (Documentation(revisions="<html>
 <ul>
   <li>
-  January 28, 2021, by Mirko Engelpracht:<br/>
+  January 29, 2021, by Mirko Engelpracht:<br/>
   First implementation.
   </li>
 </ul>
@@ -50,4 +60,4 @@ xxx
 xxx
 </p>
 </html>"));
-end HPC2021_AdHT_RecoverySchemes;
+end PhDThesis_Lanzerath_cond;

@@ -88,8 +88,7 @@ partial model PartialAdHT
   //
   // Definition of final parameters
   //
-  final parameter
-    Publications.HPC2021_AdHT_RecoverySchemes.Geometry.PhDThesis_Lanzerath_ads
+  final parameter TransHeat.Publications.Geometry.PhDThesis_Lanzerath_ads
     adsorberGeometryLanzerath(final length_hx=7.355*scale_ads)
     "Adsorber geometry according to lanzerath";
   final parameter Components.ClosedAdsorbers.Geometry.ClosedAdsorber
@@ -108,8 +107,7 @@ partial model PartialAdHT
   //
   // Definition of models
   //
-  Publications.HPC2021_AdHT_RecoverySchemes.Geometry.CalcGeometry_FinnedTubedHeatExchanger
-    geometryModel(
+  Publications.Geometry.CalcGeometry_FinnedTubedHeatExchanger geometryModel(
     d_inner(displayUnit="mm") = 0.00888,
     t_wall(displayUnit="mm") = 0.00032,
     final l_tube=0.5*scale_ads,
@@ -119,8 +117,7 @@ partial model PartialAdHT
     final h_fin_outer=h_fin_outer,
     rho_bulk=761,
     d_sorbent(displayUnit="mm") = 0.0009,
-    alpha=0.482*331)
-    "Model to calculate geometric and kinetic properties of the adsorber heat 
+    alpha=0.482*331) "Model to calculate geometric and kinetic properties of the adsorber heat 
      exchanger: Made from aluminium, data according to Wätas GmbH (W 3522)"
     annotation (Placement(transformation(extent={{62,-98},{98,-62}})));
 

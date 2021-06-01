@@ -14,14 +14,12 @@ partial model PartialTwoBedAdHT
     final no_ads_cells_liquid=5,
     final no_ads_cells_wall,
     final no_ads_cells_sorbent=1,
-    redeclare final
-      Publications.HPC2021_AdHT_RecoverySchemes.Geometry.PhDThesis_Lanzerath_evp
+    redeclare final TransHeat.Publications.Geometry.PhDThesis_Lanzerath_evp
       evaporatorGeometry(
       final length=2.31*scale_evap,
       refrigerantArea=0.051*scale_evap,
       refrigerantVolume=3/1000*scale_evap),
-    redeclare final
-      Publications.HPC2021_AdHT_RecoverySchemes.Geometry.PhDThesis_Lanzerath_cond
+    redeclare final TransHeat.Publications.Geometry.PhDThesis_Lanzerath_cond
       condenserGeometry(
       final length=4.55*scale_cond,
       refrigerantArea=9.503317777e-3*scale_cond,
@@ -30,48 +28,54 @@ partial model PartialTwoBedAdHT
         adsorberGeometryLanzerath else adsorberGeometryFinnedTube,
     redeclare final model HeatTransfer_evap_VLESide =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
-        ( constantAlphaA=alphaA_evp*scale_evap),
+        (constantAlphaA=alphaA_evp*scale_evap),
     final balancingWallElement_evap=TransHeat.Internals.Types.BalancingWallElement.NS,
+
     redeclare final model HeatTransferModel_evap_NS =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
+
     redeclare final model HeatTransferModel_evap_WE =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
-        ( constantR=1e12),
+        (constantR=1e12),
     redeclare final model HeatTransferModel_evap_TubeSide =
         TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.SiederTate
         (SiederTateConstant=0.05),
     redeclare final model PressureDropModel_evap =
-        TransHeat.StudentTheses.MA2021_Merlin.MUSCOD.KonakovScaling (SF=
-            scale_evap),
+        TransHeat.Publications.TransportPhenomena.KonakovScaling (SF=scale_evap),
+
     redeclare final model HeatTransfer_cond_VLESide =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
-        ( constantAlphaA=alphaA_cond*scale_cond),
+        (constantAlphaA=alphaA_cond*scale_cond),
     final balancingWallElement_cond=TransHeat.Internals.Types.BalancingWallElement.NS,
+
     redeclare final model HeatTransferModel_cond_NS =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
+
     redeclare final model HeatTransferModel_cond_WE =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
-        ( constantR=1e12),
+        (constantR=1e12),
     redeclare final model HeatTransferModel_cond_TubeSide =
         TransHeat.Components.HeatTransfers.TransportPhenomena.External.LiquidTube.Schmidt
         (coilDiameter=0.075),
     redeclare final model PressureDropModel_cond =
-        TransHeat.StudentTheses.MA2021_Merlin.MUSCOD.KonakovScaling (SF=
-            scale_cond),
+        TransHeat.Publications.TransportPhenomena.KonakovScaling (SF=scale_cond),
+
     redeclare final model HeatTransfer_ads_WPair_to_TubeWall =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.General.ConstantAlphaA
-        ( constantAlphaA=alphaA_adsorber),
+        (constantAlphaA=alphaA_adsorber),
     final balancingWallElement_ads=TransHeat.Internals.Types.BalancingWallElement.NS,
+
     redeclare final model HeatTransferModel_ads_NS =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.LambdaCircular_GeometryBased,
+
     redeclare final model HeatTransferModel_ads_WE =
         TransHeat.Components.HeatTransfers.TransportPhenomena.Internal.Wall.ConstantR
-        ( constantR=1e12),
+        (constantR=1e12),
     redeclare final model HeatTransferModel_ads_TubeSide =
-        MUSCOD.GnielinskiDittusBoelter,
+        TransHeat.Publications.TransportPhenomena.GnielinskiDittusBoelter,
     redeclare final model PressureDropModel_ads =
-        TransHeat.StudentTheses.MA2021_Merlin.MUSCOD.KonakovScaling (SF=
-            scale_ads),
+        TransHeat.Publications.TransportPhenomena.KonakovScaling (SF=scale_ads),
+
     final no_components_VLE=1,
     final no_components_liquid_evap=1,
     final no_components_liquid_cond=1,
@@ -113,8 +117,7 @@ partial model PartialTwoBedAdHT
     rhoInitial_cond_VLE=300,
     xInitial_Wpair_ads1=0.125,
     xInitial_Wpair_ads2=0.125,
-    pStart_WPair=50000)
-    "Model of the adsorption heat transformer"
+    pStart_WPair=50000) "Model of the adsorption heat transformer"
     annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
 
   replaceable Components.Machines.Pumps.BaseClasses.PartialSimplePump

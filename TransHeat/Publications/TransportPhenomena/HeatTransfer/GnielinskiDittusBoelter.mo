@@ -1,6 +1,5 @@
-within TransHeat.StudentTheses.MA2021_Merlin.MUSCOD;
-model GnielinskiDittusBoelter
-  "Liquid heat exchanger | GnielinskiDittusBoelter"
+within TransHeat.Publications.TransportPhenomena.HeatTransfer;
+model GnielinskiDittusBoelter "Liquid heat exchanger | GnielinskiDittusBoelter"
   extends
     TransHeat.Components.HeatTransfers.BaseClasses.PartialExternalHeatTransferCoefficientLiquidTube(
      final calc_propertyRecord=true);

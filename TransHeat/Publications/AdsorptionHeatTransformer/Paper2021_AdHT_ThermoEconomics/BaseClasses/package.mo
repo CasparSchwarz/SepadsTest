@@ -1,11 +1,11 @@
-within TransHeat.Publications;
-package Paper2019_AdHT_AdsorberDesign "Package containing models used for paper of simulative adsorber design"
-  extends Internals.ClassTypes.ApplicationPackage;
+within TransHeat.Publications.AdsorptionHeatTransformer.Paper2021_AdHT_ThermoEconomics;
+package BaseClasses "Package containing base models for AdHT models w/wo recovery schemes"
+extends Internals.ClassTypes.PartialPackage;
 
 annotation (Documentation(revisions="<html>
 <ul>
   <li>
-  January 28, 2021, by Mirko Engelpracht:<br/>
+  Feburary 1, 2021, by Mirko Engelpracht:<br/>
   First implementation.
   </li>
 </ul>
@@ -50,4 +50,4 @@ xxx
 xxx
 </p>
 </html>"));
-end Paper2019_AdHT_AdsorberDesign;
+end BaseClasses;
