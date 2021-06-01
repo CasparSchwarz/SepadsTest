@@ -31,6 +31,11 @@ partial model PartialSimplePump "Base model for all simple pump models"
   //
   // Definition of parameters describing advanced options
   //
+  parameter Boolean assumeIsenthalpicPump = false
+    "=true, if internal losses due not affect energy balance"
+    annotation (Dialog(tab = "Advanced", group = "Conservation Equations"),
+                Evaluate=true,
+                HideResult = true);
   parameter Boolean avoid_events = true
     "= true, if events are avoid by using noEvent()-operator"
     annotation (Dialog(tab = "Advanced", group = "Numerics"),
@@ -208,8 +213,8 @@ equation
   P_loss_internal = P_shaft - P_hydraulic
     "Internal power losses of pump (i.e., increase outflowing specific enthalpy)";
 
-  port_b.h_outflow = inStream(port_a.h_outflow) -
-    (1/eta_pump - 1) * dp / rho_in
+  port_b.h_outflow = if assumeIsenthalpicPump then inStream(port_a.h_outflow) else
+    inStream(port_a.h_outflow) - (1/eta_pump - 1) * dp / rho_in
     "Increase in specific enthalpy due to internal losses of pump";
   port_a.h_outflow = inStream(port_b.h_outflow)
     "Stream variable: Trivial equation since flow is only allowd from port A

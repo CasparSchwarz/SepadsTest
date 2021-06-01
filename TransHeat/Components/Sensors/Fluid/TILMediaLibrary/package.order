@@ -1,3 +1,5 @@
 VLE_MassFlowRate
 VLE_SpecificEnthalpy
+Liquid_MassFlowRate
+Liquid_SpecificEnthalpy
 Tester

@@ -10,8 +10,8 @@ model TwoBedAdsorptionChiller_SG_H2O_10EtOH
       TInitial_cond_VLE = 303.15,
       final z_iInitial_evap_VLE={0.859473},
       final z_iInitial_cond_VLE={0.859473},
-      final xInitial_Wpair_ads1={0.15,0.006},
-      final xInitial_Wpair_ads2={0.15,0.005}));
+      final xInitial_Wpair_ads1={0.15,0.0055},
+      final xInitial_Wpair_ads2={0.15,0.0055}));
 
   //
   // Annotations

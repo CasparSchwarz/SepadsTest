@@ -357,7 +357,7 @@ def adsorptionEnthalpyMultiSips(p, T, y1, c):
 
     return [Dh_ads1, Dh_ads2]
 
-# % Ableitungstester
+# %% Ableitungstester
 #
 p = 100
 T = 313.15

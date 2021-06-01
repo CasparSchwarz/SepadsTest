@@ -68,9 +68,9 @@ partial model PartialAdsorptionChiller
   parameter Real scale_D_ads_comp2 = 1
     "Scaling factor for diffusion coefficient of component 2 during adsorption";
 
-  parameter Modelica.SIunits.Temperature T_low_start=T_low
+  parameter Modelica.SIunits.Temperature T_low_start=283.15
     "Start value for low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med_start=T_med
+  parameter Modelica.SIunits.Temperature T_med_start=293.15
     "Start value for low-temperature level";
 
   //
@@ -144,11 +144,7 @@ partial model PartialAdsorptionChiller
     TInitial_cond_wallCell_1=T_med_start,
     TInitial_cond_wallCell_N=T_med_start,
     pInitial_ads_liquidCell_1=100000,
-    TInitial_ads_liquidCell_1=(T_med + T_hot)/2,
-    TInitial_ads_liquidCell_N=(T_med + T_hot)/2,
-    TInitial_ads_wallCell_1=(T_med + T_hot)/2,
-    TInitial_ads_wallCell_N=(T_med + T_hot)/2,
-    TInitial_ads_WPair=(T_med + T_hot)/2,
+    pInitial_ads_liquidCell_N=100000,
     final avoid_events=true) "Model of the two-bed adsorption chiller"
     annotation (Placement(transformation(extent={{-30,-30},{30,30}})));
 

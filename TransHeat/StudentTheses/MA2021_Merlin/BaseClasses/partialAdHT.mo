@@ -27,42 +27,46 @@ partial model PartialAdHT
 
   parameter Modelica.SIunits.Temperature T_low = 298.15
     "Low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med = 358.15
+  parameter Modelica.SIunits.Temperature T_med = 363.15
     "Medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot = 388.15
+  parameter Modelica.SIunits.Temperature T_hot = 383.15
     "Hot-temperature level";
 
   parameter Modelica.SIunits.VolumeFlowRate V_flow_evap = 11.5/60/1000
     "Volume flow rate of evaporator";
   parameter Modelica.SIunits.VolumeFlowRate V_flow_cond = 6.7/60/1000
     "Volume flow rate of condenser";
-  parameter Real V_flow_rel_condRecooler = 0.5
-    "Relative volume flow of condenser's recooler";
   parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorbers";
+    "Volume flow rate of adsorbers during adsorption";
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_des = 10/60/1000
+    "Volume flow rate of adsorbers during desorption";
+  parameter Real V_flow_rel_condRecooler = 0.5
+    "Relative volume flow of condenser's recooler (i.e., values between 0 and 1)";
 
   parameter Real scale_evap = 1
-    "Factor to scale evaporator";
+    "Factor to scale evaporator"
+    annotation(Evaluate=false);
   parameter Real scale_cond = 1
-    "Factor to scale condenser";
-  parameter Real scale_condCooler = 0.025
-    "Factor to scale recooler of condenser";
+    "Factor to scale condenser"
+    annotation(Evaluate=false);
   parameter Real scale_ads = 1
     "Factor to scale adsorber";
+  parameter Real scale_condCooler = 0.025
+    "Factor to scale recooler of condenser";
 
   parameter Real use_LanzerathAdsorber = 0
     "= 1, if adsorber is used from Lanzerath; = 0, use finned-tube adsorber heat exchanger";
-  parameter Real n_fin_outer = 465
+  parameter Real n_fin_outer = 350
     "Number of fins";
   parameter Modelica.SIunits.Length t_fin_outer = 0.12/1000
     "Thickness of fins: Production possible down to 0.12 mm";
-  parameter Modelica.SIunits.Length h_fin_outer=6.9025/1000
+  parameter Modelica.SIunits.Length h_fin_outer=5/1000
     "Length of fins: Pitch between two core tubes is d_outer + 2 * h_fin_outer";
 
   parameter Modelica.SIunits.ThermalConductance alphaA_evp = 176
     "Constant value for alphaA at VLE-side in evaporator";
   final parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=
-    if use_LanzerathAdsorber > 0.5 then 331 else
+    if use_LanzerathAdsorber > 0.5 then 331*scale_ads else
     geometryModel.alphaA
     "Constant value for alphaA at sorbent-side in adsorbers";
   parameter Modelica.SIunits.ThermalConductance alphaA_cond = 3174
@@ -72,6 +76,14 @@ partial model PartialAdHT
     "Diffusion coefficient during desorption";
   parameter Real D_ads = 1.8e-10
     "Diffusion coefficient during adsorption";
+
+  parameter Modelica.SIunits.Efficiency eta_pump = 0.6
+    "Efficiency of pumps";
+  parameter Modelica.SIunits.Efficiency eta_pump_drive = 0.9
+    "Efficiency of pumps";
+
+  parameter Modelica.SIunits.HeatFlowRate Q_flow_min = 500
+    "Minimum average useful heat flow rate";
 
   //
   // Definition of final parameters
@@ -90,7 +102,7 @@ partial model PartialAdHT
     "Adsorber geometry according to model for finned-tube heat exchanger";
 
   final parameter Modelica.SIunits.Mass m_sorbent=
-    if use_LanzerathAdsorber > 0.5 then 2.236 else geometryModel.m_sor
+    if use_LanzerathAdsorber > 0.5 then 2.236*scale_ads else geometryModel.m_sor
     "Mass of dry sorbent per adsorber";
 
   //
@@ -107,9 +119,10 @@ partial model PartialAdHT
     final h_fin_outer=h_fin_outer,
     rho_bulk=761,
     d_sorbent(displayUnit="mm") = 0.0009,
-    alpha=153) "Model to calculate geometric and kinetic properties of the adsorber heat 
+    alpha=0.482*331)
+    "Model to calculate geometric and kinetic properties of the adsorber heat 
      exchanger: Made from aluminium, data according to Wätas GmbH (W 3522)"
-    annotation (Placement(transformation(extent={{62,62},{98,98}})));
+    annotation (Placement(transformation(extent={{62,-98},{98,-62}})));
 
   //
   // Definition of boundaries
@@ -120,8 +133,8 @@ protected
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
-    final use_VFlowInput=false,
-    final V_flow=-V_flow_evap*scale_evap,
+    final use_pInput=false,
+    final p=100000,
     final use_TInput=false,
     final T=T_med) "Boundary for evaporator inlet"
     annotation (Placement(transformation(extent={{-90,-50},{-70,-30}})));
@@ -139,28 +152,45 @@ protected
     condenserInlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
-    boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
-    use_hInput=true,
-    final use_VFlowInput=false,
-    final V_flow=-V_flow_cond*scale_cond,
-    final use_TInput=false,
-    final T=T_low) "Boundary for condenser inlet"
+    final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    final use_pInput=false,
+    final p=100000,
+    final use_hInput=true) "Boundary for condenser inlet"
     annotation (Placement(transformation(extent={{-90,30},{-70,50}})));
 
-  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary
-    condenserOutlet(
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary condenserOutlet(
     final no_components=1,
     final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
     final use_pInput=false,
-    final p=100000) "Boundary for condenser outlet"
+    final p=100000)
+    "Boundary for condenser outlet"
+    annotation (Placement(transformation(extent={{90,30},{70,50}})));
+
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary recoolerInlet(
+    final no_components=1,
+    final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    final use_pInput=false,
+    final p=100000,
+    final use_hInput=true)
+    "Boundary for recooler inlet"
+    annotation (Placement(transformation(extent={{90,60},{70,80}})));
+
+  replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary recoolerOutlet(
+    final no_components=1,
+    final boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
+    final boundaryType_S=TransHeat.Internals.Types.BoundaryStream.SpecificEnthalpy,
+    final use_pInput=false,
+    final p=100000) "Boundary for recooler outlet"
     annotation (Placement(transformation(extent={{-70,60},{-90,80}})));
 
   replaceable Components.Boundaries.BaseClasses.PartialMediaLibraryBoundary adsorberBedOneInlet(
     final no_components=1,
     boundaryType_PF=TransHeat.Internals.Types.BoundaryPotentialFlow.Pressure,
     boundaryType_S=TransHeat.Internals.Types.BoundaryStream.Temperature,
-    p=1000000,
+    final use_pInput=false,
+    final p=1000000,
     use_TInput=true) "Boundary for inlet of adsorber bed"
     annotation (Placement(transformation(extent={{-90,-24},{-70,-4}})));
 

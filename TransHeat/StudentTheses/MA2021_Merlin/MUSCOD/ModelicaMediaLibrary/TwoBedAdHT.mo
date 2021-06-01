@@ -54,7 +54,7 @@ model TwoBedAdHT
     redeclare Components.Boundaries.ModelicaMediaLibrary.LiquidBoundary
       condenserInlet(redeclare final package Medium = Medium_Liquid),
     redeclare Components.Boundaries.ModelicaMediaLibrary.LiquidBoundary
-      condenserOutlet(redeclare final package Medium = Medium_Liquid),
+      recoolerOutlet(redeclare final package Medium = Medium_Liquid),
     redeclare Components.Boundaries.ModelicaMediaLibrary.LiquidBoundary
       adsorberBedOneOutlet(redeclare final package Medium = Medium_Liquid),
     redeclare Components.Boundaries.ModelicaMediaLibrary.LiquidBoundary
@@ -69,31 +69,56 @@ model TwoBedAdHT
       adsorberBedTwoInlet(redeclare final package Medium = Medium_Liquid),
     EvaporatorInput_ads2(y=openEvaporator_ads2),
     CondenserInput_ads2(y=openCondenser_ads2),
-    redeclare
-      Components.HeatExchangers.Recooler.ModelicaMediaLibrary.DryCooler
+    redeclare Components.HeatExchangers.Recooler.ModelicaMediaLibrary.DryCooler
       condenserCooler(redeclare final package Medium_Liquid = Medium_Liquid),
     redeclare Components.Machines.Pumps.ModelicaMediaLibrary.SimplePump
-      condenserPump(final avoid_events=true, redeclare final package Medium =
-          Medium_Liquid),
+      condenserPump(
+      final assumeIsenthalpicPump=true,
+      final avoid_events=true,
+      redeclare final package Medium = Medium_Liquid),
     redeclare Components.Machines.Pumps.ModelicaMediaLibrary.SimplePump
-      adsorberPump2(final avoid_events=true, redeclare final package Medium =
-          Medium_Liquid),
+      adsorberPump2(
+      final assumeIsenthalpicPump=true,
+      final avoid_events=true,
+      redeclare final package Medium = Medium_Liquid),
     redeclare Components.Machines.Pumps.ModelicaMediaLibrary.SimplePump
-      adsorberPump1(final avoid_events=true, redeclare final package Medium =
-          Medium_Liquid),
+      adsorberPump1(
+      final assumeIsenthalpicPump=true,
+      final avoid_events=true,
+      redeclare final package Medium = Medium_Liquid),
     redeclare Components.Machines.Pumps.ModelicaMediaLibrary.SimplePump
-      evaporatorPump(final avoid_events=true, redeclare final package Medium =
-          Medium_Liquid));
+      evaporatorPump(
+      final assumeIsenthalpicPump=true,
+      final avoid_events=true,
+      redeclare final package Medium = Medium_Liquid),
+    VFlowInput_ads1(y=scale_ads*activateAdsorberVolumeFlow_ads1*(
+          openEvaporator_ads1*V_flow_ads + openCondenser_ads1*V_flow_des)),
+    VFlowInput_ads2(y=scale_ads*activateAdsorberVolumeFlow_ads2*(
+          openEvaporator_ads2*V_flow_ads + openCondenser_ads2*V_flow_des)),
+    redeclare
+      Components.Sensors.Fluid.ModelicaMediaLibrary.Liquid_SpecificEnthalpy
+      specificEnthalpySensor_recOut(final allowFlowReversal=true,
+      redeclare final package Medium = Medium_Liquid),
+    redeclare
+      Components.Sensors.Fluid.ModelicaMediaLibrary.Liquid_SpecificEnthalpy
+      specificEnthalpySensor_condOut(final allowFlowReversal=true,
+      redeclare final package Medium = Medium_Liquid),
+    redeclare Components.Machines.Pumps.ModelicaMediaLibrary.SimplePump
+      recoolerPump(redeclare final package Medium = Medium_Liquid),
+    redeclare Components.Boundaries.ModelicaMediaLibrary.LiquidBoundary
+      recoolerInlet(redeclare final package Medium = Medium_Liquid),
+    redeclare Components.Boundaries.ModelicaMediaLibrary.LiquidBoundary
+      condenserOutlet(redeclare final package Medium = Medium_Liquid));
 
   //
   // Definition of paramters
   //
-   replaceable package Medium_Liquid =
-     Modelica.Media.Water.ConstantPropertyLiquidWater
-     annotation (choicesAllMatching=true);
-//   replaceable package Medium_Liquid =
-//     Modelica.Media.Water.WaterIF97_R1pT
-//     annotation (choicesAllMatching=true);
+    replaceable package Medium_Liquid =
+      Modelica.Media.Water.ConstantPropertyLiquidWater
+      annotation (choicesAllMatching=true);
+//     replaceable package Medium_Liquid =
+//       Modelica.Media.Water.WaterIF97_R1pT
+//       annotation (choicesAllMatching=true);
 
   //
   // Definition of boundaries
@@ -123,6 +148,11 @@ public
   Modelica.SIunits.Energy E_A1(start=0, fixed=true)
     "Integrated exergy flow of adsorber 2";
 
+  Modelica.SIunits.Energy Q_A_use1(start=0, fixed=true)
+    "Useful heat provided by adsorber during adsorption";
+  Modelica.SIunits.Energy Q_A_use2(start=0, fixed=true)
+    "Useful heat provided by adsorber during adsorption";
+
   Modelica.SIunits.Energy E_A_input1(start=0, fixed=true)
     "Provided exergy to adsorber for desorption";
   Modelica.SIunits.Energy E_A_use1(start=0, fixed=true)
@@ -140,28 +170,37 @@ public
     "Electrical work required by first adsorber pump";
   Modelica.SIunits.Energy W_el_pumpAds2(start=0, fixed=true)
     "Electrical work required by second adsorber pump";
+  Modelica.SIunits.Energy W_el_pumpCooler(start=0, fixed=true)
+    "Electrical work required by recooler pump";
   Modelica.SIunits.Energy W_el_cooler(start=0, fixed=true)
     "Electrical work required by condenser's dry cooler";
 
-  Real Q_E_SHP_sor(unit="J/kg", start=0, fixed=true)
+  Real Q_A_SHP_sor(unit="J/kg", start=0, fixed=true)
     "Integrated useful heat flows of adsorbers for SHP_sor";
-  Real Q_E_SHP_sor_ads(unit="J/kg", start=0, fixed=true)
+  Real Q_A_SHP_sor_ads(unit="J/kg", start=0, fixed=true)
     "Integrated useful heat flows of adsorbers for SHP_sor_ads";
-  Real Q_E_SHP_sor_ads_evp_cond(unit="J/kg", start=0, fixed=true)
+  Real Q_A_SHP_sor_ads_evp_cond(unit="J/kg", start=0, fixed=true)
     "Integrated useful heat flows of adsorbers for SHP_sor_ads_evp_cond";
+
+  Real COP(unit="J/J") = -(Q_A_use1 + Q_A_use2) /
+    (AdHT.summary.Q_A_ads1_input+
+     AdHT.summary.Q_A_ads2_input+
+     AdHT.summary.Q_E+
+     Modelica.Constants.small)
+    "Coefficient of performance";
 
   Real COP_ex(unit="J/J") = -(E_A_use1 + E_A_use2) /
     (E_A_input1+E_A_input2+E_E+Modelica.Constants.small)
     "Exergy coefficient of performance";
 
-  Real EER(unit="J/J") = -(AdHT.summary.Q_A_ads1_output +
-    AdHT.summary.Q_A_ads1_output) / (W_el_pumpEvap+W_el_pumpCond+
-    W_el_pumpAds1+W_el_pumpAds2+W_el_cooler+Modelica.Constants.small)
+  Real EER(unit="J/J") = -(Q_A_use1 + Q_A_use2) /
+    (W_el_pumpEvap+W_el_pumpCond+W_el_pumpAds1+W_el_pumpAds2+W_el_cooler+
+    W_el_pumpCooler+Modelica.Constants.small)
     "Energy efficiency ratio";
 
   Real EER_ex(unit="J/J") = -(E_A_use1 + E_A_use2) /
     (W_el_pumpEvap+W_el_pumpCond+W_el_pumpAds1+W_el_pumpAds2+W_el_cooler+
-    Modelica.Constants.small)
+    W_el_pumpCooler+Modelica.Constants.small)
     "Exergy energy efficiency ratio";
 
   Modelica.SIunits.HeatFlowRate E_flow_E=
@@ -200,13 +239,23 @@ public
       AdHT.adsorberBedTwo.liquidHeatExchanger.stateProperties_portB))
     "Exergy flow rate of adsorber: Positive value = From liquid into wall";
 
+  Modelica.SIunits.HeatFlowRate Q_flow_A_use1=
+    if noEvent(AdHT.summary.adsorberBedOne.DH_liquid < 0 and openEvaporator_ads1 > 0.5 and AdHT.summary.adsorberBedOne.T_liq_outlet > T_hot)
+    then AdHT.summary.adsorberBedOne.DH_liquid else 0
+    "Heat flow rate of adsorber: Positive value = From wall into liquid";
+
+  Modelica.SIunits.HeatFlowRate Q_flow_A_use2=
+    if noEvent(AdHT.summary.adsorberBedTwo.DH_liquid < 0 and openEvaporator_ads2 > 0.5 and AdHT.summary.adsorberBedTwo.T_liq_outlet > T_hot)
+    then AdHT.summary.adsorberBedTwo.DH_liquid else 0
+    "Heat flow rate of adsorber: Positive value = From wall into liquid";
+
   Modelica.SIunits.HeatFlowRate E_flow_A_input1=
     if noEvent(AdHT.summary.adsorberBedOne.DH_liquid > 0 and openCondenser_ads1 > 0.5)
     then E_flow_A1 else 0
     "Exergy flow rate of adsorber: Positive value = From liquid into wall";
 
   Modelica.SIunits.HeatFlowRate E_flow_A_use1=
-    if noEvent(AdHT.summary.adsorberBedOne.DH_liquid < 0 and openEvaporator_ads1 > 0.5)
+    if noEvent(AdHT.summary.adsorberBedOne.DH_liquid < 0 and openEvaporator_ads1 > 0.5 and AdHT.summary.adsorberBedOne.T_liq_outlet > T_hot)
     then E_flow_A1 else 0
     "Exergy flow rate of adsorber: Positive value = From wall into liquid";
 
@@ -216,7 +265,7 @@ public
     "Exergy flow rate of adsorber: Positive value = From liquid into wall";
 
   Modelica.SIunits.HeatFlowRate E_flow_A_use2=
-    if noEvent(AdHT.summary.adsorberBedTwo.DH_liquid < 0 and openEvaporator_ads2 > 0.5)
+    if noEvent(AdHT.summary.adsorberBedTwo.DH_liquid < 0 and openEvaporator_ads2 > 0.5 and AdHT.summary.adsorberBedTwo.T_liq_outlet > T_hot)
     then E_flow_A2 else 0
     "Exergy flow rate of adsorber: Positive value = From wall into liquid";
 
@@ -228,6 +277,7 @@ equation
   der(W_el_pumpCond) = condenserPump.P_drive;
   der(W_el_pumpAds1) = adsorberPump1.P_drive;
   der(W_el_pumpAds2) = adsorberPump2.P_drive;
+  der(W_el_pumpCooler) = recoolerPump.P_drive;
   der(W_el_cooler) = condenserCooler.P_el_fans;
 
   der(E_E) = E_flow_E;
@@ -235,21 +285,24 @@ equation
   der(E_A1) = E_flow_A1;
   der(E_A2) = E_flow_A2;
 
+  der(Q_A_use1) = Q_flow_A_use1;
+  der(Q_A_use2) = Q_flow_A_use2;
+
   der(E_A_input1) = E_flow_A_input1;
   der(E_A_use1) = E_flow_A_use1;
   der(E_A_input2) = E_flow_A_input2;
   der(E_A_use2) = E_flow_A_use2;
 
-  der(Q_E_SHP_sor) = -(AdHT.summary.Q_flow_ads1_output+
-    AdHT.summary.Q_flow_ads2_output)/
-    (m_sorbent);
-  der(Q_E_SHP_sor_ads) = -(AdHT.summary.Q_flow_ads1_output+
-    AdHT.summary.Q_flow_ads2_output)/
-    (m_sorbent +
+  der(Q_A_SHP_sor) = (Q_flow_A_use1+
+    Q_flow_A_use2)/
+    (2*m_sorbent);
+  der(Q_A_SHP_sor_ads) = (Q_flow_A_use1+
+    Q_flow_A_use2)/
+    (2*m_sorbent +
     AdHT.summary.mass_hx_ads);
-  der(Q_E_SHP_sor_ads_evp_cond) = -(AdHT.summary.Q_flow_ads1_output+
-    AdHT.summary.Q_flow_ads2_output)/
-    (m_sorbent +
+  der(Q_A_SHP_sor_ads_evp_cond) = (Q_flow_A_use1+
+    Q_flow_A_use2)/
+    (2*m_sorbent +
     AdHT.summary.mass_hx_ads +
     AdHT.summary.mass_hx_evap +
     AdHT.summary.mass_hx_cond);

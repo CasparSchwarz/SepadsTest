@@ -25,11 +25,11 @@ partial model PartialAdHT
   parameter Modelica.SIunits.Temperature T_amb = T_low
     "Ambient temperature required for exergy calculations";
 
-  parameter Modelica.SIunits.Temperature T_low = 298.15
+  parameter Modelica.SIunits.Temperature T_low = 293.15
     "Low-temperature level";
-  parameter Modelica.SIunits.Temperature T_med = 358.15
+  parameter Modelica.SIunits.Temperature T_med = 363.15
     "Medium-temperature level";
-  parameter Modelica.SIunits.Temperature T_hot = 388.15
+  parameter Modelica.SIunits.Temperature T_hot = 383.15
     "Hot-temperature level";
 
   parameter Modelica.SIunits.TemperatureDifference DT_SHC = 2.5
@@ -39,13 +39,17 @@ partial model PartialAdHT
     "Volume flow rate of evaporator";
   parameter Modelica.SIunits.VolumeFlowRate V_flow_cond = 6.7/60/1000
     "Volume flow rate of condenser";
-  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 10/60/1000
-    "Volume flow rate of adsorbers";
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_ads = 1/60/1000
+    "Volume flow rate of adsorbers during adsorption";
+  parameter Modelica.SIunits.VolumeFlowRate V_flow_des = 10/60/1000
+    "Volume flow rate of adsorbers during desorption";
 
   parameter Real scale_evap = 1
-    "Factor to scale evaporator";
+    "Factor to scale evaporator"
+    annotation(Evaluate=false);
   parameter Real scale_cond = 1
-    "Factor to scale condenser";
+    "Factor to scale condenser"
+    annotation(Evaluate=false);
   parameter Real scale_ads = 1
     "Factor to scale adsorber";
 
@@ -61,7 +65,7 @@ partial model PartialAdHT
   parameter Modelica.SIunits.ThermalConductance alphaA_evp = 176
     "Constant value for alphaA at VLE-side in evaporator";
   final parameter Modelica.SIunits.ThermalConductance alphaA_adsorber=
-    if use_LanzerathAdsorber > 0.5 then 331 else
+    if use_LanzerathAdsorber > 0.5 then 331*scale_ads else
     geometryModel.alphaA
     "Constant value for alphaA at sorbent-side in adsorbers";
   parameter Modelica.SIunits.ThermalConductance alphaA_cond = 3174
@@ -88,13 +92,14 @@ partial model PartialAdHT
     "Adsorber geometry according to model for finned-tube heat exchanger";
 
   final parameter Modelica.SIunits.Mass m_sorbent=
-    if use_LanzerathAdsorber > 0.5 then 2.236 else geometryModel.m_sor
+    if use_LanzerathAdsorber > 0.5 then 2.236*scale_ads else geometryModel.m_sor
     "Mass of dry sorbent per adsorber";
 
   //
   // Definition of models
   //
   Geometry.CalcGeometry_FinnedTubedHeatExchanger geometryModel(
+    final n_tube=10,
     d_inner(displayUnit="mm") = 0.00888,
     t_wall(displayUnit="mm") = 0.00032,
     final l_tube=0.5*scale_ads,
@@ -102,9 +107,10 @@ partial model PartialAdHT
     final n_fin_outer=n_fin_outer*scale_ads,
     final t_fin_outer=t_fin_outer,
     final h_fin_outer=h_fin_outer,
-    rho_bulk=761,
-    d_sorbent(displayUnit="mm") = 0.0009,
-    alpha=153) "Model to calculate geometric and kinetic properties of the adsorber heat 
+    final rho_bulk=761,
+    final d_sorbent(displayUnit="mm") = 0.0009,
+    final alpha=0.482*331)
+               "Model to calculate geometric and kinetic properties of the adsorber heat 
      exchanger: Made from aluminium, data according to Wätas GmbH (W 3522)"
     annotation (Placement(transformation(extent={{-18,52},{18,88}})));
 
